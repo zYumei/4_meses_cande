@@ -75,25 +75,24 @@ dt{font:500 .58rem "Cinzel",serif;color:#76532e;text-transform:uppercase;letter-
 .seal-caption{font:500 .55rem "Cinzel",serif;letter-spacing:.16em;text-transform:uppercase;color:#795a39;margin:16px 0 18px}
 .doc-footer{display:flex;justify-content:center;align-items:center;gap:11px;font:500 .48rem "Cinzel",serif;letter-spacing:.2em;color:#86643b}
 .doc-footer i{font-style:normal;color:#a47b44}
-/* Carta: papel trabajado, marco editorial y tipografía de lectura. */
+/* Carta: el pergamino ilustrado es una imagen real, no una tarjeta CSS. */
 .tools{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:10px;z-index:15;display:flex;gap:6px;flex-wrap:wrap}
 .tools button{min-height:38px;padding:6px 11px;background:#09070bd9;border:1px solid #a98a5255;color:#e4d4b5;font:500 .6rem "Cinzel",serif;letter-spacing:.05em}
-.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:76px 14px 60px}
-.parch{position:relative;width:min(94vw,760px);margin:0 auto;min-height:78vh;padding:44px clamp(28px,7vw,78px) 52px;font-size:var(--fs);line-height:1.76;color:#2b1a10;font-style:italic;
- background:radial-gradient(ellipse at 20% 10%,#f9edcf,transparent 58%),radial-gradient(ellipse at 90% 90%,#b88d4a66,transparent 55%),repeating-linear-gradient(0deg,#76542a08 0 1px,transparent 1px 4px),linear-gradient(135deg,#f0e1bd,#d5bd8e 60%,#ead7ac);
- border:1px solid #87623b;outline:1px solid #c9a24a88;outline-offset:-9px;box-shadow:0 0 70px #000c,0 0 40px #d7a55b22,inset 0 0 65px #7a4f1a44;transform-origin:50% 0;animation:candle 4s infinite alternate}
-.parch:before{content:"";position:absolute;inset:17px;border:1px solid #86653d55;pointer-events:none}
-.paper-top,.paper-bottom{display:flex;align-items:center;justify-content:center;gap:14px;color:#89683f;font:500 .55rem "Cinzel",serif;letter-spacing:.2em;text-transform:uppercase}
-.paper-top span,.paper-bottom span{font-size:.8rem}.paper-top i,.paper-bottom i{font-style:normal}
-.paper-crest{width:42px;height:42px;margin:17px auto 12px;border:1px solid #99744b;border-radius:50%;display:grid;place-items:center;color:#7c1d27;font:500 1.3rem "Cinzel",serif;box-shadow:inset 0 0 0 3px #d9c49b}
-.paper-rule{height:1px;background:linear-gradient(90deg,transparent,#977248,transparent);margin:0 0 30px}
-.parch h2{margin:0 0 1.2em;font:500 1.35em "Cormorant Garamond",serif;color:#5a0a14}
-.parch p{margin:0 0 1em}
-#firma{text-align:right;opacity:0;transition:opacity 2s;color:#5a0a14;margin-top:1.8em}.done #firma{opacity:1}
-.ej{position:absolute;bottom:28px;left:32px;padding:10px;font:500 .58em "Cinzel",serif;letter-spacing:.3em;color:#6b4a1e;opacity:.08;transition:opacity 2s;cursor:pointer}.ej.show{opacity:.9;text-shadow:0 0 8px #ffb347}
-.paper-bottom{margin-top:42px}
-#end{display:block;margin:32px auto 0}
-body.read .parch{background:#f1e7cd;box-shadow:none;outline:none;animation:none;font-size:calc(var(--fs)*1.12);line-height:1.85;color:#1a0e08}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:24px 14px 70px;scrollbar-color:#8b6841 #130e0b}
+.parch{position:relative;width:min(90vw,820px);min-height:calc(min(90vw,820px)*1.5);margin:0 auto;padding:clamp(150px,18vw,205px) clamp(76px,11vw,118px) clamp(180px,20vw,230px);font-size:var(--fs);line-height:1.78;color:#28170f;font-family:"IM Fell English","Cormorant Garamond",serif;font-style:normal;
+ background:url("assets/carta-pergamino.webp") center top/100% 100% no-repeat;filter:drop-shadow(0 22px 35px #000b);transform-origin:50% 0;animation:candle 4s infinite alternate}
+.parch:before{content:none}
+.paper-top{position:absolute;top:10.8%;left:16%;right:16%;display:flex;align-items:center;justify-content:center;gap:13px;color:#59351f;font:500 .55rem "Cinzel",serif;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.paper-top span{color:#6b1c1d;font-size:.8rem}
+.paper-crest,.paper-rule{display:none}
+.parch h2{margin:0 0 1.25em;font:italic 1.42em "IM Fell English","Cormorant Garamond",serif;color:#4c1717;letter-spacing:.02em}
+.parch p{margin:0 0 1.05em;text-shadow:0 0 .25px #3b2417}
+#txt p{white-space:normal}
+#firma{text-align:right;opacity:0;transition:opacity 2s;color:#4c1717;margin-top:1.8em;font-style:italic}.done #firma{opacity:1}
+.ej{position:absolute;bottom:9%;left:15%;padding:10px;font:500 .58em "Cinzel",serif;letter-spacing:.3em;color:#6b1c1d;opacity:.08;transition:opacity 2s;cursor:pointer}.ej.show{opacity:.9;text-shadow:0 0 8px #ffb347}
+.paper-bottom{display:none}
+#end{display:block;margin:32px auto 0;background:#34171a;border:1px solid #8c6338;color:#f1dfb9;padding:12px 24px;font:500 .62rem "Cinzel",serif;letter-spacing:.14em;text-transform:uppercase}
+body.read .parch{filter:drop-shadow(0 12px 24px #0008);font-size:calc(var(--fs)*1.08);line-height:1.85;color:#1a0e08}
 body.read .paper-top,body.read .paper-crest,body.read .paper-rule,body.read .paper-bottom,body.read .ej{display:none}
 #s3.closing .parch{animation:close 2.4s ease-in forwards}#s3.closing .tools{opacity:0}
 /* La escena final usa una ilustración completa, quieta y detallada; no siluetas animadas. */
@@ -121,7 +120,7 @@ body.read .paper-top,body.read .paper-crest,body.read .paper-rule,body.read .pap
  .doc{width:min(92vw,500px);padding:34px 23px 23px}
  dl{grid-template-columns:88px 1fr;gap:10px 10px}
  .tools{max-width:calc(100vw - 16px)}.tools button{font-size:.54rem;padding:5px 8px}
- .scroll{padding-top:68px}.parch{padding:42px 27px 48px}
+ .scroll{padding:56px 4px 40px}.parch{width:min(96vw,650px);min-height:calc(min(96vw,650px)*1.5);padding:clamp(125px,24vw,165px) clamp(52px,10vw,76px) clamp(155px,27vw,190px);font-size:17px}.paper-top{top:10.5%;font-size:.47rem;letter-spacing:.12em}
  #big{top:29%;width:92vw}#big img{max-height:45vh}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
