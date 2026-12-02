@@ -49,29 +49,28 @@
 
 <section id="s2" class="sc">
   <div class="document-backdrop"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"/></filter>
+    <filter id="stamp"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="7" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.3" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+  </defs></svg>
   <article class="doc">
-    <div class="doc-corner tl"></div><div class="doc-corner tr"></div>
-    <div class="doc-corner bl"></div><div class="doc-corner br"></div>
-    <div class="doc-emblem"><span>✦</span><b> B </b><span>✦</span></div>
-    <p class="doc-kicker">Colegio de Guerra · Archivo de Basgiath</p>
-    <h2>Documento reservado</h2>
-    <p class="doc-subtitle">Correspondencia de carácter privado</p>
-    <div class="doc-rule"><i></i><span>❖</span><i></i></div>
-    <dl>
-      <dt>Destinataria</dt><dd id="to"></dd>
-      <dt>Remitente</dt><dd>Coronel Lewis Markham<br><small>Cuadrante de Escribas</small></dd>
-      <dt>Referencia</dt><dd>Comunicación personal</dd>
-    </dl>
-    <div class="confidential">
-      <span class="confidential-mark">✧</span>
-      <p>Este documento está destinado exclusivamente a <strong id="to2"></strong>.<br>Ninguna otra persona está autorizada a abrirlo.</p>
+    <div class="doc-body">
+      <p class="doc-kicker">Colegio de Guerra de Basgiath</p>
+      <h2>Documento reservado</h2>
+      <div class="doc-rule"></div>
+      <dl>
+        <dt>Para</dt><dd id="to"></dd>
+        <dt>De</dt><dd>Coronel Lewis Markham<small>Jefe del Cuadrante de Escribas</small></dd>
+        <dt>Asunto</dt><dd>Comunicación personal</dd>
+      </dl>
+      <p class="stmt">Este documento está dirigido exclusivamente a <strong id="to2"></strong>. Ninguna otra persona está autorizada a abrirlo.</p>
     </div>
+    <div class="stamp"><b>Reservado</b><span>Cuadrante de Escribas</span></div>
     <button id="seal" aria-label="Romper el sello de lacre">
-      <span class="wax-ring"></span><span class="wax-dragon">♜</span><span class="wax-initials">E · J</span>
+      <img class="sh sh1" src="assets/sello-lacre.webp" alt="" draggable="false"><img class="sh sh2" src="assets/sello-lacre.webp" alt="" draggable="false"><span class="seal-ej">E · J</span>
     </button>
-    <p class="seal-caption">Rompé el sello para revelar el contenido</p>
-    <div class="doc-footer"><span>HONOR</span><i>✦</i><span>DISCIPLINA</span><i>✦</i><span>LEALTAD</span></div>
   </article>
+  <p class="seal-caption">Tocá el sello para abrir</p>
 </section>
 
 <section id="s3" class="sc">
