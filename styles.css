@@ -124,3 +124,60 @@ body.read .paper-top,body.read .paper-crest,body.read .paper-rule,body.read .pap
  #big{top:29%;width:92vw}#big img{max-height:45vh}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* --- Carta V3: pergamino ilustrado real, no un degradado CSS --- */
+#s3 .scroll{padding:24px 12px 55px}
+#s3 .parch{
+  position:relative;
+  width:min(88vw,650px);
+  min-height:975px;
+  margin:0 auto 30px;
+  padding:142px 104px 205px;
+  box-sizing:border-box;
+  font-family:"IM Fell English","Cormorant Garamond",Georgia,serif;
+  font-size:var(--fs);
+  line-height:1.82;
+  color:#2a1a12;
+  font-style:normal;
+  background:#8c6035 url("assets/carta-pergamino.webp") center top/100% 100% no-repeat;
+  border:0;
+  outline:0;
+  box-shadow:0 22px 65px #000b;
+  animation:none;
+  transform:none;
+}
+#s3 .parch:before{display:none}
+#s3 .paper-top,#s3 .paper-bottom{display:none}
+#s3 .parch h2{
+  margin:0 0 1.15em;
+  color:#4b1716;
+  font-family:"IM Fell English","Cormorant Garamond",Georgia,serif;
+  font-size:1.48em;
+  font-weight:400;
+  line-height:1.35;
+  letter-spacing:.01em;
+}
+#s3 #txt p{margin:0 0 1.05em;text-indent:1.5em}
+#s3 #firma{
+  margin-top:2.2em;
+  padding-right:8px;
+  text-align:right;
+  color:#4b1716;
+  font-family:"IM Fell English","Cormorant Garamond",Georgia,serif;
+  font-size:1.12em;
+}
+#s3 .ej{bottom:95px;left:50%;transform:translateX(-50%);color:#5b351d}
+#s3 #end{margin-top:22px}
+@media(max-width:700px){
+  #s3 .scroll{padding:12px 4px 35px}
+  #s3 .parch{
+    width:94vw;
+    min-height:141vw;
+    padding:18% 14% 29%;
+    font-size:clamp(15px,3.8vw,18px);
+    background-size:100% 100%;
+  }
+  #s3 .parch h2{font-size:1.28em}
+  #s3 .ej{bottom:11%;font-size:.48em}
+}

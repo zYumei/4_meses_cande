@@ -44,7 +44,7 @@ function build(){$('#salu').textContent=C.saludo;const box=$('#txt');box.innerHT
 function show(k){let r=k,cur;full.forEach(o=>{const m=Math.min(r,o.t.length);o.a.data=o.t.slice(0,m);o.h.textContent=o.t.slice(m);if(m>0&&m<o.t.length)cur=o;r-=m});
 if(cur&&!touched){const rg=document.createRange(),n=cur.a.length;rg.setStart(cur.a,n-1);rg.setEnd(cur.a,n);const b=rg.getBoundingClientRect().bottom,sc=$('.scroll');if(b>innerHeight*.8)sc.scrollTop+=b-innerHeight*.6}}
 function done(){$('#parch').classList.add('done');$('#end').hidden=false}
-function type(){const dur=Math.min(45000,Math.max(6000,tot*30)),t0=performance.now();(function f(now){const k=Math.min(tot,Math.floor((now-t0)/dur*tot));show(k);if(k<tot&&!skipped)raf=requestAnimationFrame(f);else done()})(t0)}
+function type(){const dur=Math.min(33000,Math.max(4500,tot*22)),t0=performance.now();(function f(now){const k=Math.min(tot,Math.floor((now-t0)/dur*tot));show(k);if(k<tot&&!skipped)raf=requestAnimationFrame(f);else done()})(t0)}
 $('.scroll').addEventListener('touchstart',()=>touched=1,{passive:true});$('.scroll').addEventListener('wheel',()=>touched=1,{passive:true});
 $('#skip').onclick=()=>{skipped=1;cancelAnimationFrame(raf);show(tot);done()};
 $('#rd').onclick=()=>document.body.classList.toggle('read');
