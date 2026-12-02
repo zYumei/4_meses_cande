@@ -231,3 +231,108 @@ body.read .paper-top,body.read .paper-crest,body.read .paper-rule,body.read .pap
 /* V4 hotfix: el sprite debe tener una caja visible con dimensiones explícitas */
 #s4 #big{display:block;min-width:280px}
 #s4 #big .dragon-flight{display:block;width:100%;height:100%;min-height:100%}
+
+
+/* FINAL V5: escena cinematográfica a pantalla completa + transición suave entre poses */
+#s4{
+  display:block;
+  padding:0;
+  width:100vw;
+  height:100vh;
+  min-height:100svh;
+  overflow:hidden;
+  background:#09070a;
+  isolation:isolate;
+}
+#s4 .final-sky{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg,rgba(5,4,7,.20),rgba(5,4,7,.04) 42%,rgba(5,4,7,.28)),
+    url("assets/dragon-frame-2.webp") center center / cover no-repeat;
+  transform:scale(1.035);
+  animation:sky-drift 28s ease-in-out infinite alternate;
+  filter:brightness(.82) saturate(.88);
+}
+#s4 #big{
+  position:absolute;
+  inset:0;
+  top:0;left:0;
+  width:100vw;height:100vh;
+  max-width:none;
+  aspect-ratio:auto;
+  min-width:0;
+  transform:none;
+  opacity:0;
+  overflow:hidden;
+  filter:none;
+  transition:opacity 2.2s ease;
+  z-index:2;
+}
+#s4 #big.fly{opacity:1;transform:scale(1.025);animation:flight-camera 18s ease-in-out infinite alternate}
+#s4 .flight-frame{
+  position:absolute;
+  inset:0;
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  opacity:0;
+  will-change:opacity,transform;
+  animation:frame-dissolve 3.6s linear infinite;
+  filter:drop-shadow(0 12px 30px rgba(0,0,0,.24));
+}
+#s4 .frame-1{background-image:url("assets/dragon-frame-1.webp");animation-delay:0s}
+#s4 .frame-2{background-image:url("assets/dragon-frame-2.webp");animation-delay:-.6s}
+#s4 .frame-3{background-image:url("assets/dragon-frame-3.webp");animation-delay:-1.2s}
+#s4 .frame-4{background-image:url("assets/dragon-frame-4.webp");animation-delay:-1.8s}
+#s4 .frame-5{background-image:url("assets/dragon-frame-5.webp");animation-delay:-2.4s}
+#s4 .frame-6{background-image:url("assets/dragon-frame-6.webp");animation-delay:-3s}
+#s4 .final-caption{
+  top:6vh;
+  left:0;right:0;
+  width:100%;
+  padding:0 20px;
+  z-index:5;
+  text-shadow:0 3px 24px #000,0 0 45px #000;
+}
+#s4 .final-caption p{color:#e7c58a}
+#s4 .final-caption h2{color:#f1dba9}
+#s4 .final-atmosphere{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.16) 72%,rgba(0,0,0,.55) 100%),
+    linear-gradient(180deg,rgba(0,0,0,.34),transparent 23%,transparent 72%,rgba(0,0,0,.48));
+}
+#s4 #again{
+  z-index:7;
+  bottom:7vh;
+  color:#f2dfbd;
+  background:rgba(20,12,14,.62);
+  border:1px solid rgba(208,168,104,.8);
+  padding:13px 25px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 8px 35px #0008;
+}
+@keyframes frame-dissolve{
+  0%,10%{opacity:1}
+  16.666%,100%{opacity:0}
+}
+@keyframes flight-camera{from{transform:scale(1.025) translate3d(-.25%,.25%,0)}to{transform:scale(1.075) translate3d(.25%,-.5%,0)}}
+@keyframes sky-drift{
+  from{transform:scale(1.035) translate3d(-.3%,0,0)}
+  to{transform:scale(1.10) translate3d(.3%,-.5%,0)}
+}
+@media(max-width:650px){
+  #s4 .final-sky,#s4 .flight-frame{background-position:center center}
+  #s4 .final-caption{top:8vh}
+  #s4 .final-caption h2{font-size:clamp(1.2rem,6vw,2rem)}
+  #s4 #again{bottom:7vh}
+}
+@media(prefers-reduced-motion:reduce){
+  #s4 .flight-frame{animation:none;opacity:0}
+  #s4 .frame-1{opacity:1}
+  #s4 .final-sky{animation:none}
+}
