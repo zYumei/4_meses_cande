@@ -192,7 +192,10 @@ body.read .paper-top,body.read .paper-crest,body.read .paper-rule,body.read .pap
 #s4 .final-caption{top:5.5%;width:100%;padding:0 18px;z-index:5;text-shadow:0 3px 22px #000}
 #s4 .final-caption p{margin:0 0 10px;font-size:.62rem;letter-spacing:.34em}
 #s4 .final-caption h2{margin:0;font-size:clamp(1.45rem,4vw,3rem);letter-spacing:.12em}
-#big{position:absolute;z-index:2;top:19%;left:50%;height:min(72vh,800px);width:auto;max-width:88vw;aspect-ratio:557/470;
+#big{position:absolute;z-index:2;top:19%;left:50%;
+  /* El contenedor necesita ancho explícito: al ser vacío y tener un hijo absoluto,
+     width:auto lo colapsaba a 0px y por eso no se veía ningún dragón. */
+  width:min(88vw,780px);height:auto;max-width:88vw;aspect-ratio:557/470;
   opacity:0;transform:translate(-50%,8vh) scale(.78);filter:drop-shadow(0 22px 48px #000d);
   transition:opacity 2.5s ease,transform 12s cubic-bezier(.2,.65,.25,1);}
 #big.fly{opacity:1;transform:translate(-50%,0) scale(1.02)}
@@ -224,3 +227,7 @@ body.read .paper-top,body.read .paper-crest,body.read .paper-rule,body.read .pap
  #again{bottom:8vh}
 }
 @media(prefers-reduced-motion:reduce){.dragon-flight{animation:none;background-position:0% 0%}#big{transition:none}}
+
+/* V4 hotfix: el sprite debe tener una caja visible con dimensiones explícitas */
+#s4 #big{display:block;min-width:280px}
+#s4 #big .dragon-flight{display:block;width:100%;height:100%;min-height:100%}
