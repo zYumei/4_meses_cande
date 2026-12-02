@@ -336,3 +336,64 @@ body.read .paper-top,body.read .paper-crest,body.read .paper-rule,body.read .pap
   #s4 .frame-1{opacity:1}
   #s4 .final-sky{animation:none}
 }
+
+
+/* HOTFIX V5.1 — fondo final real a pantalla completa.
+   Se usa un <img> explícito para evitar que los fondos CSS colapsen o queden recortados. */
+#s4{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  min-height:100svh;
+  padding:0;
+  display:block;
+  overflow:hidden;
+  background:#09070a;
+}
+#s4 .final-flight{
+  position:absolute;
+  display:block;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:center center;
+  z-index:0;
+  opacity:1;
+  transform:scale(1.025);
+  transform-origin:center;
+  animation:final-flight-drift 24s ease-in-out infinite alternate;
+  pointer-events:none;
+  user-select:none;
+}
+#s4 .final-sky{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    linear-gradient(180deg,rgba(5,4,7,.22) 0%,rgba(5,4,7,.02) 38%,rgba(5,4,7,.24) 72%,rgba(5,4,7,.58) 100%),
+    radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.38) 100%);
+  pointer-events:none;
+  animation:none;
+  transform:none;
+  filter:none;
+}
+#s4 #big{display:none!important}
+#s4 .final-caption{z-index:5}
+#s4 .final-atmosphere{z-index:4}
+#s4 #again{z-index:7}
+@keyframes final-flight-drift{
+  0%{transform:scale(1.025) translate3d(-.25%,.15%,0)}
+  50%{transform:scale(1.075) translate3d(.15%,-.2%,0)}
+  100%{transform:scale(1.12) translate3d(.3%,-.35%,0)}
+}
+@media(max-width:650px){
+  #s4 .final-flight{object-position:center center}
+}
+@media(prefers-reduced-motion:reduce){
+  #s4 .final-flight{animation:none;transform:scale(1.025)}
+}
