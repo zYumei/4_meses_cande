@@ -1,0 +1,36 @@
+/* Escena final: render en canvas a 60 fps. Fondo vertical + dragones recortados con vuelo, aleteo interpolado, cámara lenta y textos en secuencia. */
+const Finale=(()=>{
+const D={a:{w:892,h:530,ax:558,ay:254,n:6,fps:5},b:{w:436,h:248,ax:264,ay:130,n:5,fps:6.5}},BW=1114,BH=1880,IM={};
+let cv,cx,dpr=1,cw=0,ch=0,ready=0,loaded=0,run=0,t0=0,last=0,timers=[];
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=q=>q*q*(3-2*q);
+function load(){if(loaded)return;loaded=1;const L=(k,src)=>{const i=new Image();i.onload=()=>ready++;i.src=src;IM[k]=i};L('bg','assets/fin-bg.webp');for(let i=0;i<6;i++)L('a'+i,`assets/fin-a-${i}.webp`);for(let i=0;i<5;i++)L('b'+i,`assets/fin-b-${i}.webp`)}
+function size(){cv=cv||$('#fin');cx=cx||cv.getContext('2d');dpr=Math.min(devicePixelRatio||1,2);cw=innerWidth;ch=innerHeight;cv.width=cw*dpr;cv.height=ch*dpr}
+// trayectorias: q∈[0,1] → x,y,escala,rotación,desenfoque. Los dragones del arte miran a la izquierda.
+const fade=q=>Math.min(1,q*7,(1-q)*7);
+const DR=[
+{k:'a',T:46,act:.8,t0:21,flip:0,al:.55,f:q=>[1350-1900*q,640+30*Math.sin(q*6),.24,.04*Math.cos(q*6),0]},
+{k:'a',T:40,act:.82,t0:13,flip:1,al:.7,f:q=>[-350+1800*q,1180+45*Math.sin(q*5),.3,-.05*Math.cos(q*5),0]},
+{k:'a',T:34,act:.85,t0:4,flip:0,al:.88,f:q=>[1350-1850*q,780+40*Math.sin(q*7),.4,.05*Math.cos(q*7),0]},
+{k:'b',T:30,act:.8,t0:6,flip:1,al:.75,f:q=>[-250+1650*q,1080-60*q+30*Math.sin(q*8),.34,-.06*Math.cos(q*8),0]},
+{k:'b',T:27,act:.85,t0:2,flip:0,al:1,f:q=>[1300-1700*q,930+70*Math.sin(q*9)-50*q,.7+.35*q,.07*Math.cos(q*9),0]},
+{k:'b',T:32,act:.5,t0:10,flip:0,al:1,fps:9,f:q=>{const m=Math.sin(Math.PI*q);return[1500-2300*q,1500-1000*ease(q)+110*Math.sin(q*5),1+2.7*Math.pow(m,1.15),-.12-.3*q,Math.max(0,(1+2.7*m-2.4))*1.7]},roar:1}];
+function frame(now){if(!run)return;requestAnimationFrame(frame);const t=(now-t0)/1000;if(ready<12){cx.fillStyle='#000';cx.fillRect(0,0,cv.width,cv.height);return}
+if(cw!==innerWidth||ch!==innerHeight)size();
+const k=Math.max(cw/BW,ch/BH),z=1+.16*ease(clamp(t/45,0,1)),s=k*z,dx=clamp(cw/2-BW*.57*s+Math.sin(t*.1)*cw*.03,cw-BW*s,0),dy=clamp(ch/2-BH*.5*s,ch-BH*s,0);
+cx.setTransform(1,0,0,1,0,0);cx.filter='none';cx.globalAlpha=1;cx.clearRect(0,0,cv.width,cv.height);
+cx.setTransform(dpr*s,0,0,dpr*s,dpr*dx,dpr*dy);cx.drawImage(IM.bg,0,0);
+for(const d of DR){const u=(t-d.t0)/d.T;if(u<0)continue;const p=u%1;if(p>d.act){d.on=0;continue}const q=p/d.act;if(!d.on){d.on=1;if(d.roar&&typeof play==='function'){play('roar',.55);setTimeout(()=>play('roar',.3),3200)}}
+const[x,y,sc,rot,bl]=d.f(q),M=D[d.k],ph=(t*(d.fps||M.fps))%M.n,i=Math.floor(ph),f=ph-i;
+cx.save();cx.translate(x,y);cx.rotate(d.flip?-rot:rot);cx.scale(d.flip?-sc:sc,sc);if(bl>.2)try{cx.filter=`blur(${bl*dpr*s*sc/2}px)`}catch(e){}
+const a=d.al*fade(q);cx.globalAlpha=a;cx.drawImage(IM[d.k+i],-M.ax,-M.ay);cx.globalAlpha=a*f;cx.drawImage(IM[d.k+(i+1)%M.n],-M.ax,-M.ay);cx.restore()}
+cx.filter='none'}
+function at(sec,fn){timers.push(setTimeout(fn,sec*1000))}
+function start(){load();size();run=1;t0=performance.now();requestAnimationFrame(frame);
+const T=$('.fin-text'),[t1,t2,t3]=T.children,seal=$('.fin-seal'),tap=$('.fin-tap'),fl=$('.fin-flash');
+const sw=(a,b)=>{a.classList.remove('in');a.classList.add('out');b.classList.add('in')};
+at(2.2,()=>t1.classList.add('in'));at(6,()=>sw(t1,t2));at(9.6,()=>sw(t2,t3));
+at(14,()=>{seal.classList.add('in');typeof play==='function'&&play('chime',1)});at(16,()=>tap.classList.add('in'));at(16.5,()=>$('#again').classList.add('show'));
+const flash=()=>{if(!run)return;fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');typeof play==='function'&&setTimeout(()=>play('thunder'),400);timers.push(setTimeout(flash,9000+Math.random()*6000))};at(7,flash);
+$('#s4').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(typeof spark==='function')spark(e.clientX,e.clientY,'255,170,60',34);const n=performance.now();if(n-(start.r||0)>3000){start.r=n;typeof play==='function'&&play('roar',.22)}})}
+addEventListener('load',()=>setTimeout(load,2500));
+return{start,load}})();

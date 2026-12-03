@@ -52,7 +52,7 @@ let fs=18;const setFs=d=>{fs=Math.max(14,Math.min(30,fs+d));document.documentEle
 build();
 // ---------- Final ----------
 $('#end').onclick=()=>{$('.scroll').scrollTop=0;$('#s3').classList.add('closing');play('paper');document.body.classList.remove('read');
-setTimeout(()=>{go(4);play('roar',.5);requestAnimationFrame(()=>$('#big').classList.add('fly'));setTimeout(()=>play('roar',.65),4200);setTimeout(()=>play('roar',.35),8200);setTimeout(()=>$('#again').classList.add('show'),14500)},2600)};
+setTimeout(()=>{go(4);play('roar',.5);Finale.start()},2600)};
 $('#again').onclick=()=>location.reload();
 // ---------- Controles de audio ----------
 $('#vol').oninput=e=>{if(master&&!muted)master.gain.value=e.target.value};
