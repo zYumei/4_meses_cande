@@ -43,16 +43,24 @@ $('.ej').onclick=e=>{play('chime',4);e.target.classList.add('show');spark(e.clie
 function build(){$('#salu').textContent=C.saludo;const box=$('#txt');box.innerHTML='';full=C.parrafos.map(t=>{const p=document.createElement('p'),a=document.createTextNode(''),h=document.createElement('span');h.textContent=t;h.style.visibility='hidden';p.append(a,h);box.append(p);return{a,h,t}});tot=C.parrafos.join('').length;$('#firma').textContent=C.firma}
 function show(k){let r=k,cur;full.forEach(o=>{const m=Math.min(r,o.t.length);o.a.data=o.t.slice(0,m);o.h.textContent=o.t.slice(m);if(m>0&&m<o.t.length)cur=o;r-=m});
 if(cur&&!touched){const rg=document.createRange(),n=cur.a.length;rg.setStart(cur.a,n-1);rg.setEnd(cur.a,n);const b=rg.getBoundingClientRect().bottom,sc=$('.scroll');if(b>innerHeight*.8)sc.scrollTop+=b-innerHeight*.6}}
-function done(){$('#parch').classList.add('done');$('#end').hidden=false}
+function done(){if($('#parch').classList.contains('done'))return;$('#parch').classList.add('done');if(!touched)setTimeout(()=>$('.scroll').scrollTo({top:1e5,behavior:'smooth'}),400)}
 function type(){const dur=Math.min(33000,Math.max(4500,tot*22)),t0=performance.now();(function f(now){const k=Math.min(tot,Math.floor((now-t0)/dur*tot));show(k);if(k<tot&&!skipped)raf=requestAnimationFrame(f);else done()})(t0)}
 $('.scroll').addEventListener('touchstart',()=>touched=1,{passive:true});$('.scroll').addEventListener('wheel',()=>touched=1,{passive:true});
-$('#skip').onclick=()=>{skipped=1;cancelAnimationFrame(raf);show(tot);done()};
-$('#rd').onclick=()=>document.body.classList.toggle('read');
-let fs=18;const setFs=d=>{fs=Math.max(14,Math.min(30,fs+d));document.documentElement.style.setProperty('--fs',fs+'px')};$('#fm').onclick=()=>setFs(-2);$('#fp').onclick=()=>setFs(2);
+$('#parch').addEventListener('click',e=>{if(e.target.closest('#sealend')||skipped||!tot)return;skipped=1;cancelAnimationFrame(raf);show(tot);done()}); // tocar el texto muestra la carta completa
 build();
-// ---------- Final ----------
-$('#end').onclick=()=>{$('.scroll').scrollTop=0;$('#s3').classList.add('closing');play('paper');document.body.classList.remove('read');
-setTimeout(()=>{go(4);play('roar',.5);Finale.start()},2600)};
+// ---- Cerrar la carta tocando el sello: el pergamino se enrolla de abajo hacia arriba y pasa a la escena final ----
+let closing=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function closeLetter(){if(closing||!$('#parch').classList.contains('done'))return;closing=1;
+const sc=$('.scroll'),Pc=$('#parch'),R=$('#roll'),sl=$('#sealend'),rs=R.querySelector('.rs'),W=Pc.offsetWidth,Hh=Pc.offsetHeight,L=Pc.offsetLeft,T=Pc.offsetTop,thF=clamp(W*.11,30,58),sealOff=W*.18,r=sl.getBoundingClientRect();
+play('paper');spark(r.left+r.width/2,r.top+r.height/2,'224,41,58',34);sl.style.visibility='hidden';
+R.hidden=false;R.style.left=L+'px';R.style.width=W+'px';R.style.setProperty('--sw',W*.21+'px');
+const t0=performance.now(),D=3000;setTimeout(()=>play('paper'),1300);
+(function f(now){const p=clamp((now-t0)/D,0,1),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,edge=Hh*(1-e),th=6+(thF-6)*e;
+R.style.setProperty('--th',th+'px');R.style.height=th+'px';R.style.top=(T+edge-th*.5)+'px';Pc.style.clipPath=`inset(0 0 ${Hh-edge}px 0)`;
+rs.style.transform=`translate(-50%,-50%) translateY(${-sealOff*(1-clamp(e*4,0,1))}px)`;
+sc.scrollTop=Math.min(sc.scrollTop,Math.max(0,T+edge-sc.clientHeight*.6));
+if(p<1)requestAnimationFrame(f);else{R.classList.add('tied');play('chime',2);setTimeout(()=>{go(4);play('roar',.5);Finale.start()},1500)}})(t0)}
+$('#sealend').onclick=closeLetter;
 $('#again').onclick=()=>location.reload();
 // ---------- Controles de audio ----------
 $('#vol').oninput=e=>{if(master&&!muted)master.gain.value=e.target.value};
