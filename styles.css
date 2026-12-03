@@ -225,6 +225,39 @@ body.rev .scene-background{transform:scale(1.04)}
 .roll{position:absolute;z-index:6;pointer-events:none;border-radius:999px;background:linear-gradient(180deg,#000a 0,#0000 28%,#fff5 50%,#0000 72%,#000b 100%),url("assets/documento-papel.webp") 50% 40%/150% auto,#d9bd84;box-shadow:0 12px 26px #000c;transition:transform 1.2s ease}
 .roll .cap{position:absolute;top:0;bottom:0;width:calc(var(--th)*.85);border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 50%,#7a5a2c 0 1.1px,#ecd9a8 1.1px 3.2px);box-shadow:inset 0 0 7px #000a}
 .roll .cap.l{left:calc(var(--th)*-.4)}.roll .cap.r{right:calc(var(--th)*-.4)}
-.roll .cord{position:absolute;left:50%;top:-7%;bottom:-7%;width:calc(var(--th)*.34);transform:translateX(-50%);border-radius:3px;background:linear-gradient(90deg,#2e1b0c,#8c6537 45%,#2e1b0c);opacity:0;transition:opacity .8s;box-shadow:0 2px 6px #000a}
-.roll.tied .cord{opacity:1}.roll.tied{transform:scale(1.04)}
-.roll .rs{position:absolute;left:50%;top:50%;width:var(--sw);filter:drop-shadow(0 4px 8px #000b)}
+
+
+
+
+/* ===== Pantalla de inicio con la imagen de portada ===== */
+#start{display:block;z-index:25;background:#000}
+#start .st-bg{position:absolute;inset:-3%;background:url("assets/portada.webp") center/cover no-repeat;opacity:0;animation:stfade 2.6s .2s ease forwards,stzoom 40s linear forwards}
+#start .st-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#e3a85c40,transparent 42%);mix-blend-mode:screen;opacity:0;animation:stpulse 5s 1.5s ease-in-out infinite}
+#start .st-scrim{position:absolute;inset:0;background:linear-gradient(180deg,#000e 0,#000a 20%,transparent 38%,transparent 66%,#000d 90%,#000)}
+#start .st-text{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 8%);padding:0 9vw;text-align:center;text-shadow:0 2px 18px #000,0 0 6px #000}
+.st-line{opacity:0;transform:translateY(14px);animation:stline 1.8s ease forwards}
+.st-line.l1{font:italic 400 clamp(1.05rem,4.8vw,1.55rem)/1.4 "IM Fell English","Cormorant Garamond",serif;color:#f0dfb8;animation-delay:1.4s}
+.st-line.l2{margin-top:.8em;font:italic 400 clamp(1.05rem,4.8vw,1.55rem)/1.4 "IM Fell English","Cormorant Garamond",serif;color:#f0dfb8;animation-delay:3.4s}
+.st-line.l3{margin-top:1.5em;font:500 clamp(.85rem,3.8vw,1.15rem) "Cinzel",serif;letter-spacing:.3em;text-transform:uppercase;color:#e2b765;animation-delay:5.6s}
+#start .st-btn{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10vh);margin:auto;width:max-content;opacity:0;animation:stline 1.6s 6.8s ease forwards}
+#start small{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 5vh);text-align:center;font:500 .6rem "Cinzel",serif;letter-spacing:.3em;text-transform:uppercase;color:#d8bf8c;opacity:0;animation:stsmall 1.6s 7.4s ease forwards}
+@keyframes stfade{to{opacity:1}}@keyframes stzoom{from{transform:scale(1)}to{transform:scale(1.14)}}@keyframes stpulse{0%,100%{opacity:.15}50%{opacity:.8}}
+@keyframes stline{to{opacity:1;transform:none}}@keyframes stsmall{to{opacity:.55}}
+/* ===== Frases finales (tres líneas que van apareciendo) ===== */
+.fin-text{top:calc(env(safe-area-inset-top) + 13%)}
+.fin-text>*{position:relative;left:auto;right:auto;margin:0 0 .75em;padding:0 7vw}
+.fin-t1,.fin-t2{font:italic 400 clamp(1rem,4.6vw,1.6rem)/1.35 "IM Fell English","Cormorant Garamond",serif;letter-spacing:.05em;text-transform:none;color:#ecd6a6}
+.fin-t3{margin-top:1.2em!important;font:500 clamp(1.1rem,5.3vw,2.2rem)/1.35 "Cinzel",serif;letter-spacing:.07em;color:#f6e2b0}
+/* ===== Rollo atado con listón ===== */
+.roll .rib{position:absolute;left:50%;top:50%;width:0;height:0}
+.rib i{position:absolute;display:block;opacity:0}
+.rib .rb{left:calc(var(--th)*-.27);top:calc(var(--th)*-.6);width:calc(var(--th)*.54);height:calc(var(--th)*1.2);background:linear-gradient(90deg,#4f0713,#a8122a 30%,#e04058 50%,#a8122a 70%,#4f0713);border-radius:2px;box-shadow:0 3px 8px #000b;transform:scaleY(0)}
+.rib .kn{left:calc(var(--th)*-.2);top:calc(var(--th)*-.2);width:calc(var(--th)*.4);height:calc(var(--th)*.4);border-radius:42%;background:radial-gradient(circle at 35% 30%,#ff7288,#b3152b 55%,#5b0a16);box-shadow:0 2px 6px #000b;transform:scale(0);z-index:3}
+.rib .lp{top:calc(var(--th)*-.36);width:calc(var(--th)*.62);height:calc(var(--th)*.5);border-radius:50%;border:calc(var(--th)*.12) solid #b3152b;box-shadow:0 2px 5px #0009,inset 0 0 0 1px #ff8a9a66;transform:scale(0)}
+.rib .lp.l{left:calc(var(--th)*-.8);transform-origin:100% 65%}.rib .lp.r{left:calc(var(--th)*.18);transform-origin:0 65%}
+.rib .tl{top:calc(var(--th)*.12);width:calc(var(--th)*.3);height:calc(var(--th)*1);background:linear-gradient(90deg,#4f0713,#b3152b 50%,#7a0c1d);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform-origin:50% 0;transform:scaleY(0)}
+.rib .tl.l{left:calc(var(--th)*-.34);--r:15deg}.rib .tl.r{left:calc(var(--th)*.04);--r:-15deg}
+.tied .rb{opacity:1;animation:ribwrap .6s .05s ease-out forwards}.tied .kn{opacity:1;animation:ribpop .45s .6s cubic-bezier(.3,1.6,.5,1) forwards}
+.tied .lp{opacity:1;animation:ribpop .55s .85s cubic-bezier(.3,1.5,.5,1) forwards}.tied .tl{opacity:1;animation:ribtail .75s 1.05s ease-out forwards}
+@keyframes ribwrap{to{transform:scaleY(1)}}@keyframes ribpop{to{transform:scale(1)}}@keyframes ribtail{to{transform:rotate(var(--r)) scaleY(1)}}
+#sealend.gone{pointer-events:none}#sealend.gone img{opacity:0;transform:scale(1.35) rotate(10deg);transition:transform .5s ease-out,opacity .45s}#sealend.gone:before{display:none}

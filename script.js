@@ -51,15 +51,17 @@ build();
 // ---- Cerrar la carta tocando el sello: el pergamino se enrolla de abajo hacia arriba y pasa a la escena final ----
 let closing=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function closeLetter(){if(closing||!$('#parch').classList.contains('done'))return;closing=1;
-const sc=$('.scroll'),Pc=$('#parch'),R=$('#roll'),sl=$('#sealend'),rs=R.querySelector('.rs'),W=Pc.offsetWidth,Hh=Pc.offsetHeight,L=Pc.offsetLeft,T=Pc.offsetTop,thF=clamp(W*.11,30,58),sealOff=W*.18,r=sl.getBoundingClientRect();
-play('paper');spark(r.left+r.width/2,r.top+r.height/2,'224,41,58',34);sl.style.visibility='hidden';
-R.hidden=false;R.style.left=L+'px';R.style.width=W+'px';R.style.setProperty('--sw',W*.21+'px');
-const t0=performance.now(),D=3000;setTimeout(()=>play('paper'),1300);
+const sc=$('.scroll'),Pc=$('#parch'),R=$('#roll'),sl=$('#sealend'),W=Pc.offsetWidth,Hh=Pc.offsetHeight,L=Pc.offsetLeft,T=Pc.offsetTop,thF=clamp(W*.15,40,72),r=sl.getBoundingClientRect(),cxs=r.left+r.width/2,cys=r.top+r.height/2;
+play('crack');spark(cxs,cys,'224,41,58',44);spark(cxs,cys,'255,170,60',22);sl.classList.add('gone');setTimeout(()=>play('paper'),250);
+setTimeout(()=>{R.hidden=false;R.style.left=L+'px';R.style.width=W+'px';const t0=performance.now(),D=2600;
 (function f(now){const p=clamp((now-t0)/D,0,1),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,edge=Hh*(1-e),th=6+(thF-6)*e;
 R.style.setProperty('--th',th+'px');R.style.height=th+'px';R.style.top=(T+edge-th*.5)+'px';Pc.style.clipPath=`inset(0 0 ${Hh-edge}px 0)`;
-rs.style.transform=`translate(-50%,-50%) translateY(${-sealOff*(1-clamp(e*4,0,1))}px)`;
 sc.scrollTop=Math.min(sc.scrollTop,Math.max(0,T+edge-sc.clientHeight*.6));
-if(p<1)requestAnimationFrame(f);else{R.classList.add('tied');play('chime',2);setTimeout(()=>{go(4);play('roar',.5);Finale.start()},1500)}})(t0)}
+if(p<1)requestAnimationFrame(f);else center()})(t0)},450);
+function center(){Pc.style.visibility='hidden';const rr=R.getBoundingClientRect(),nw=Math.min(rr.width,innerWidth-2*(thF*.45+12));
+R.style.position='fixed';R.style.left=rr.left+'px';R.style.top=rr.top+'px';R.style.width=rr.width+'px';R.style.transition='top 1.25s cubic-bezier(.55,0,.25,1),left 1.25s cubic-bezier(.55,0,.25,1),width 1.25s cubic-bezier(.55,0,.25,1)';void R.offsetWidth;
+R.style.top=(innerHeight*.47-rr.height/2)+'px';R.style.left=(innerWidth-nw)/2+'px';R.style.width=nw+'px';
+setTimeout(()=>{R.classList.add('tied');play('chime',2)},1350);setTimeout(()=>{go(4);play('roar',.5);Finale.start()},4300)}}
 $('#sealend').onclick=closeLetter;
 $('#again').onclick=()=>location.reload();
 // ---------- Controles de audio ----------
