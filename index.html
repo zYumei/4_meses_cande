@@ -7,8 +7,8 @@
 <title>Basgiath · Documento reservado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261203c">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261204a">
 </head>
 <body>
 <div id="world">
@@ -18,28 +18,53 @@
   <div class="flash"></div>
 </div>
 <canvas id="fx"></canvas>
+<div class="whisper" id="whisper" aria-live="polite"></div>
 
 <div id="start">
   <div class="st-bg"></div><div class="st-glow"></div><div class="st-scrim"></div>
-  <div class="st-text"><div class="st-line l1">Has cruzado el parapeto, afortunadamente.</div><div class="st-line l2">Y ahora has recibido un documento de suma confidencialidad.</div><div class="st-line l3">Prepárate para entrar</div></div>
-  <button class="st-btn">Entrar</button><small>Con sonido, mejor</small>
+  <div class="st-text">
+    <div class="st-line st-head"><span>Colegio de Guerra de Basgiath</span></div>
+    <h1 class="st-line st-h1">Has sobrevivido al parapeto.</h1>
+    <p class="st-line st-p1">Y eso significa que tu entrenamiento apenas comienza.</p>
+    <p class="st-line st-p2">Entre estas murallas, los secretos pueden ser tan peligrosos como los propios dragones. No todos los documentos llegan a manos de una cadete por casualidad.</p>
+    <p class="st-line st-p3">Por orden del coronel Lewis Markham, se te ha confiado un documento de carácter estrictamente confidencial.</p>
+    <div class="st-line st-go">Prepárate para entrar</div>
+  </div>
+  <button class="st-btn" aria-label="Entrar al Colegio de Guerra de Basgiath">Entrar</button>
+  <div class="st-ins"><span>Algunos secretos merecen ser descubiertos.</span></div>
 </div>
 
 <div id="aud" hidden>
-  <button id="mu" title="Música">♫</button>
-  <button id="mt" title="Silenciar">◖))</button>
+  <button id="mu" title="Música" aria-label="Activar o pausar la música">♫</button>
+  <button id="mt" title="Silenciar" aria-label="Silenciar todo el sonido">◖))</button>
   <input id="vol" type="range" min="0" max="1" step=".05" value=".6" aria-label="Volumen">
 </div>
 
 <section id="s1" class="sc on">
+  <div class="gate-stage" id="stage">
+    <img class="stage-img" src="assets/basgiath-entrada.webp" alt="" draggable="false">
+    <div class="door" id="door">
+      <div class="interior" id="interior"></div>
+      <div class="door-bloom" id="bloom"></div>
+      <div class="leaves" id="leaves">
+        <i class="leaf L" id="leafL"><img src="assets/puerta-izq.webp" alt="" draggable="false"></i>
+        <i class="leaf R" id="leafR"><img src="assets/puerta-der.webp" alt="" draggable="false"></i>
+      </div>
+    </div>
+    <div class="spill" id="spill"></div>
+    <button class="gate" id="gate" aria-label="Abrir las puertas principales de Basgiath"></button>
+    <button class="hot" style="left:19%;top:8%;width:5%;height:9%" data-w="La luna ya vio entrar a muchas cadetes." aria-label="Luna"></button>
+    <button class="hot torch" style="left:38.6%;top:65.5%;width:3%;height:6%" data-w="Las antorchas de Basgiath nunca se apagan." aria-label="Antorcha"></button>
+    <button class="hot torch" style="left:42.4%;top:68.5%;width:2.4%;height:5%" data-w="E · J" aria-label="Antorcha"></button>
+    <button class="hot torch" style="left:55.4%;top:68.5%;width:2.4%;height:5%" data-w="Alguien te está esperando adentro." aria-label="Antorcha"></button>
+    <button class="hot torch" style="left:58.8%;top:65.5%;width:3%;height:6%" data-w="Las antorchas de Basgiath nunca se apagan." aria-label="Antorcha"></button>
+  </div>
   <div class="entry-shade"></div>
   <div class="title">
     <small>El cuadrante de jinetes</small>
     <h1>Basgiath</h1>
     <p>Donde se forjan las leyendas... o termina todo.</p>
   </div>
-  <!-- La zona clicable coincide con la puerta que ya existe en la imagen de fondo. -->
-  <button class="gate" id="gate" aria-label="Entrar por la puerta principal de Basgiath"></button>
   <div class="entry-instruction"><span></span>Tocá las puertas para entrar<span></span></div>
 </section>
 
@@ -52,7 +77,9 @@
   <article class="doc">
     <div class="doc-body">
       <p class="doc-kicker">Colegio de Guerra de Basgiath</p>
+      <p class="doc-sub">Cuadrante de Escribas</p>
       <h2>Documento reservado</h2>
+      <p class="doc-class">Clasificación: <b>Confidencial</b></p>
       <div class="doc-rule"></div>
       <dl>
         <dt>Para</dt><dd id="to"></dd>
@@ -60,8 +87,10 @@
         <dt>Asunto</dt><dd>Comunicación personal</dd>
       </dl>
       <p class="stmt">Este documento está dirigido exclusivamente a <strong id="to2"></strong>. Ninguna otra persona está autorizada a abrirlo.</p>
+      <p class="warn">La divulgación, reproducción o lectura no autorizada de este documento queda estrictamente prohibida.</p>
     </div>
-    <div class="stamp"><b>Reservado</b><span>Cuadrante de Escribas</span></div>
+    <div class="doc-water" aria-hidden="true">Confidencial</div>
+    <p class="doc-file">Archivo: E-J / 001</p>
     <button id="seal" aria-label="Romper el sello de lacre">
       <img class="sh sh1" src="assets/sello-lacre.webp" alt="" draggable="false"><img class="sh sh2" src="assets/sello-lacre.webp" alt="" draggable="false"><span class="seal-ej">E · J</span>
     </button>
@@ -75,7 +104,11 @@
       <h2 id="salu"></h2>
       <div id="txt"></div>
       <p id="firma"></p>
-      <i class="ej" title="Un detalle oculto">E · J</i>
+      <svg class="quill" id="quill" viewBox="0 0 44 44" aria-hidden="true"><path d="M3 41C9 28 19 11 40 3C36 17 26 30 11 37Z" fill="#efe4c8" stroke="#6b4a2c" stroke-width="1.2"/><path d="M3 41C14 27 24 15 40 3" fill="none" stroke="#6b4a2c" stroke-width="1"/></svg>
+      <i class="ej hid" data-w="E · J">E · J</i>
+      <span class="hid note" data-w="Shhh… que nadie más lo lea.">(esto es solo para vos)</span>
+      <svg class="hid sym" viewBox="0 0 30 24" data-w="El vínculo permanece." aria-label="Símbolo"><path d="M2 14C6 6 11 4 15 8C19 4 24 6 28 14C24 11 21 11 19 14C17 11 13 11 11 14C9 11 6 11 2 14Z M15 8V21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="hid heart" viewBox="0 0 40 36" data-w="Dibujado a mano, solo para vos." aria-label="Corazón dibujado a mano"><path d="M20 33C7 23 2 15 6 8.5C10 2.5 17.5 4.5 20 11C22.5 4 30 2.5 34 8C38.5 14.5 33 23 20 33Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <button id="sealend" aria-label="Cerrar la carta"><img src="assets/sello-lacre.webp" alt="" draggable="false"></button>
       <span class="sealhint">Tocá el sello</span>
     </article>
@@ -84,15 +117,16 @@
 </section>
 
 <section id="s4" class="sc">
-  <canvas id="fin" aria-label="Dragones sobrevuelan la fortaleza de Basgiath"></canvas>
+  <canvas id="fin" aria-label="Siete dragones sobrevuelan la fortaleza de Basgiath"></canvas>
+  <div class="fin-cloud c1"></div><div class="fin-cloud c2"></div>
   <div class="fin-fog f1"></div><div class="fin-fog f2"></div><div class="fin-vig"></div><div class="fin-flash"></div>
-  <div class="fin-text"><p class="fin-t1">Sin importar el lugar</p><p class="fin-t2">Sin importar la época</p><h2 class="fin-t3">Hacéme el amor y no la guerra</h2></div>
+  <div class="fin-text"><p class="fin-t1">Sin importar el lugar</p><p class="fin-t2">Sin importar la época</p><h2 class="fin-t3">Haceme el amor y no la guerra</h2></div>
   <p class="fin-tap">Tocá el cielo</p>
   <button id="again">Volver a vivirlo</button>
 </section>
 
-<script src="carta.js?v=20261203c"></script>
-<script src="script.js?v=20261203c"></script>
-<script src="final.js?v=20261203c"></script>
+<script src="carta.js?v=20261204a"></script>
+<script src="script.js?v=20261204a"></script>
+<script src="final.js?v=20261204a"></script>
 </body>
 </html>
