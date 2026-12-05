@@ -22,7 +22,7 @@ holdEl.addEventListener('contextmenu',e=>e.preventDefault());
 // ---- inicio ----
 function boot(){
  $('#to').textContent=$('#to2').textContent=$('#to3').textContent=window.CARTA.destinataria;
- Aud.setup();E.init();Scene1.init();Dossier.init();Finale.init();
+ SD.load();Aud.setup();E.init();Scene1.init();Dossier.init();Finale.init();
  E.Scenes[1]={canvas:false,enter:Scene1.enter,leave:Scene1.leave};
  $('#start').addEventListener('click',e=>{if(!e.target.closest('button'))$('#start').classList.add('fast')});
  $('#start button').onclick=()=>{Aud.init();Aud.resume();$('#start').classList.add('off');$('#aud').hidden=false;document.body.classList.add('rev');Flow.first(1);setTimeout(()=>Aud.play('roar',.15),4000)};

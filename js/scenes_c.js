@@ -2,8 +2,6 @@
 (()=>{
 const {clamp,lerp,ease,rng,mix,rgb}=G,{Scenes,cam}=E,TAU=Math.PI*2;
 const person=(x,look,px,py,h,P,o)=>{x.save();x.translate(px,py);x.scale(h,h);const r=Human.draw(x,look,P,o);x.restore();return r};
-function dragonAt(x,id,px,gy,s,dir,pose,rider){const d=Dragons.D[id];x.save();x.translate(px,gy-Dragons.footOff(d)*s*(d.bl));x.scale(dir*s,s);const r=Dragons.draw(x,d,pose,rider);x.restore();return r}
-const REST=(t,ph,extra)=>Object.assign({t,ph:0,amp:.05,fold:1.15,wingBias:-.62,bob:Math.sin(t*.8+ph)*.006,tw:.7,nw:.6,sw:.45,headPitch:.04*Math.sin(t*.4+ph),mouth:0,tuck:0,gy:.95},extra||{});
 /* ================= PANTALLA 7 · LA TRILLA ================= */
 const S7=(()=>{
 const WW=7600,GY=840,LEDGE_X=6100,LEDGE_Y=560;let L={},cx=300,hold=false,v=0,ph=0,dr=[],fl=[],prog=0,outro=0,seen=0,lastStep=0,done=0,eyeT=0;
@@ -19,10 +17,10 @@ function bake(){Sc.initTex();
  L.ledge=E.bake(1300,700,(x,w,h)=>{const r=rng(9);const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#2e2830');g.addColorStop(.6,'#4a3e40');g.addColorStop(1,'#2a2428');x.fillStyle=g;x.beginPath();x.moveTo(0,h);x.lineTo(30,520);x.lineTo(160,300);x.lineTo(280,190);x.lineTo(520,130);x.lineTo(820,150);x.lineTo(1050,210);x.lineTo(1180,420);x.lineTo(1300,h);x.closePath();x.fill();
   for(let i=0;i<90;i++){x.fillStyle=`rgba(${r()<.5?'0,0,0':'255,200,150'},${.05+r()*.1})`;const X=80+r()*1100,Y=170+r()*500;x.beginPath();x.moveTo(X,Y);x.lineTo(X+40+r()*80,Y+10+r()*30);x.lineTo(X+10,Y+70+r()*80);x.closePath();x.fill()}
   x.strokeStyle='rgba(255,200,150,.3)';x.lineWidth=3;x.beginPath();x.moveTo(160,300);x.lineTo(280,190);x.lineTo(520,130);x.lineTo(820,150);x.lineTo(1050,210);x.stroke()},.7)}
-function mk(){const A=[ // dragones de la Trilla: cada uno con su propio diseño
- ['escarlata',1750,.9,500,-1,'watch'],['umbra',2750,.72,540,1,'walk'],['dorado',3450,.6,520,-1,'perch'],['aguja',4150,.84,450,1,'rest'],['plata',4700,.7,520,-1,'watch'],['terra',900,.58,520,1,'walk'],['brasa',5350,.9,400,-1,'rest'],['escarlata',2000,.5,420,1,'rest'],['umbra',4300,.5,430,-1,'perch'],['dorado',1200,.46,380,-1,'rest']];
+function mk(){ const A=[ // dragones de la Trilla (ilustraciones aportadas). La dorada (Andarna) es más pequeña que el resto.
+ ['rojo',1750,.9,520,-1,'watch'],['negro',2750,.72,560,1,'walk'],['dorado',3450,.6,300,-1,'perch'],['azul',4150,.84,470,1,'rest'],['naranja',4700,.7,520,-1,'watch'],['marron',900,.58,540,1,'walk'],['rojo',5350,.9,420,-1,'rest'],['azul',2000,.5,440,1,'rest'],['marron',4300,.5,440,-1,'perch'],['naranja',1200,.46,400,-1,'rest']];
  dr=A.map(([id,x,d,s,dir,m],i)=>({id,x,d,s,dir,m,ph:i*1.7,sd:i}));
- fl=[['aguja',1,.22,2600,180],['terra',2,.28,5200,150],['dorado',3,.34,1600,230],['brasa',4,.18,3900,130]].map(([id,sd,d,x0,s])=>({id,d,x0,s,sd,f:Dragons.flightState(id,sd),y:300+sd*50,sp:60+sd*14}))}
+ fl=[['azul',1,.22,2600,.26],['marron',2,.28,5200,.22],['naranja',3,.34,1600,.3],['rojo',4,.18,3900,.2]].map(([id,sd,d,x0,s])=>({id,d,x0,s,sd,f:SD.flightState(id,sd),y:300+sd*50,sp:60+sd*14}))}
 function enter(){cam.z=1;Sc.initTex();if(!L.far)bake();mk();cx=300;hold=false;v=0;prog=0;outro=0;seen=0;done=0;eyeT=0;cam.x=700;cam.y=620;
  UI.quote('«Los dragones no eligen a quienes más desean el poder. Eligen a quienes consideran dignos».',2200);UI.prompt('Mantené presionado para avanzar entre los dragones');UI.hold('Avanzar',true);UI.skipAfter(80,()=>{cx=5600;prog=1})}
 function setHold(h){hold=h&&!outro;document.querySelector('#hold').classList.toggle('on',hold)}
@@ -40,14 +38,14 @@ function update(dt,t){const END=5560;
  // polvo, piedras bajo los pasos de los dragones
  dr.forEach(d=>{if(d.m==='walk'&&E.visible(d.x*d.d-900,d.x*d.d+900,d.d)){if(Math.random()<.12)E.spawn({x:d.x*d.d+(Math.random()-.5)*400+cam.x*(1-d.d),y:lerp(760,GY,d.d)-6,vx:(Math.random()-.5)*40,vy:-20-Math.random()*30,life:2.6,r:6+Math.random()*8,col:[170,140,110],a:.28,drag:.5,grow:5})}});
  if(Math.random()<.5)E.spawn({x:cam.x-E.vw/2,y:cam.y+(Math.random()-.2)*500,vx:90+Math.random()*80,vy:(Math.random()-.5)*20,life:3,r:1.4,col:[230,200,160],a:.3});
- eyeT+=dt;fl.forEach(f=>{f.x0+=f.sp*dt*(f.sd%2?1:-1);if(f.x0>WW+400)f.x0=-300;if(f.x0<-400)f.x0=WW+300;Dragons.flight(f.f,dt,t)})}
+ eyeT+=dt;fl.forEach(f=>{f.x0+=f.sp*dt*(f.sd%2?1:-1);if(f.x0>WW+400)f.x0=-300;if(f.x0<-400)f.x0=WW+300;SD.flight(f.f,dt,t)})}
 function draw(x,dt,t){
  Sc.skyGrad(x,[[0,[34,26,48]],[.25,[108,76,92]],[.48,[214,140,104]],[.6,[240,176,122]],[1,[40,28,32]]]);
  Sc.clouds(x,Sc.tex.warm,{y:.02,h:.5,speed:6,alpha:.7,cam:.03,t,blend:'screen'});Sc.clouds(x,Sc.tex.cloud,{y:0,h:.45,speed:10,alpha:.5,cam:.04,t,tilew:1.8});
  // sol bajo, detrás de la cresta
  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='lighter';{const sx=E.W*(.7-(cam.x/WW)*.3),sy=E.H*.5,g=x.createRadialGradient(sx,sy,0,sx,sy,E.H*.6);g.addColorStop(0,'rgba(255,214,150,.55)');g.addColorStop(1,'rgba(255,150,80,0)');x.fillStyle=g;x.fillRect(0,0,E.W,E.H)}x.globalCompositeOperation='source-over';
  // dragones voladores lejanos
- fl.forEach(f=>{E.tf(f.d,1);const px=f.x0,py=f.y+Math.sin(t*.4+f.sd)*30;if(!E.visible(px-300,px+300,f.d))return;const dir=f.sd%2?1:-1;const P=Dragons.flight(Object.assign({},f.f),0,t);x.save();x.translate(px,py);x.rotate(.08*Math.sin(t*.5+f.sd));x.scale(dir*f.s,f.s);Dragons.draw(x,Dragons.D[f.id],P);x.restore()});
+ fl.forEach(f=>{E.tf(f.d,1);const px=f.x0,py=f.y+Math.sin(t*.4+f.sd)*30;if(!E.visible(px-300,px+300,f.d))return;const dir=f.sd%2?1:-1;SD.draw(x,f.id,{px,py,s:f.s,dir,ph:f.f.ph,amp:f.f.amp,t,pitch:.06*Math.sin(t*.5+f.sd),bank:Math.sin(t*.3+f.sd)});});
  E.tf(.16,1);x.drawImage(L.far,-1400,-120,L.far.lw,L.far.lh);
  E.tf(.38,1);x.drawImage(L.mid,-1400,-60,L.mid.lw,L.mid.lh);
  E.tf(.55,1);Sc.fogBand(x,Sc.tex.warm,-800,640,5200,300,t,8,.28);
@@ -55,22 +53,17 @@ function draw(x,dt,t){
  const order=dr.slice().sort((a,b)=>a.d-b.d);
  order.forEach(d=>{E.tf(d.d,1);const gy=lerp(740,GY,d.d)+Math.sin(d.sd)*0;const px=d.x;if(!E.visible(px-d.s*1.4,px+d.s*1.4,d.d))return;
   // suelo propio de ese plano
-  let P;if(d.m==='walk'){P=REST(t,d.ph);P.walk=t*.22+d.ph;P.stride=.55;P.lift=.7;P.amp=.08;P.bob=Math.sin(t*.22*TAU+d.ph)*.012;d.x+=d.dir*14*dt;if(d.x>WW)d.x=0;if(d.x<0)d.x=WW}
-  else if(d.m==='watch'){P=REST(t,d.ph);P.headYaw=Math.sin(t*.3+d.ph)*.18;P.headPitch=-.1+.1*Math.sin(t*.25);P.neckK=1}
-  else if(d.m==='perch'){P=REST(t,d.ph);P.amp=.12;P.neckK=1.1}
-  else{P=REST(t,d.ph);P.neckK=.4;P.headPitch=.5;P.mouth=0}
+  const sp={t,ph:t*.5+d.ph,amp:.07,fold:.28,breath:1};if(d.m==='walk'){d.x+=d.dir*14*dt;if(d.x>WW)d.x=0;if(d.x<0)d.x=WW;sp.bob=-Math.abs(Math.sin(t*1.1+d.ph))*7*d.d;sp.pitch=Math.sin(t*1.1+d.ph)*.008;sp.amp=.1;sp.fold=.1}else if(d.m==='watch'){sp.fold=.4;sp.amp=.05}else if(d.m==='perch'){sp.fold=.35}else{sp.fold=.55;sp.amp=.04}
   const base=gy-(d.m==='perch'?160*d.d:0);if(d.m==='perch'){x.fillStyle='#3a3038';x.beginPath();x.moveTo(px-d.s*.5,gy+10);x.lineTo(px-d.s*.35,base+20);x.lineTo(px+d.s*.35,base+10);x.lineTo(px+d.s*.55,gy+10);x.closePath();x.fill()}
-  dragonAt(x,d.id,px,base,d.s*d.d,d.dir,P);
+  SD.draw(x,d.id,Object.assign({px,py:base,s:d.s*d.d/1000*1.55,dir:d.dir},sp));
   // velo atmosférico por distancia
   });
  E.tf(1,1);x.drawImage(L.ground,-1500,GY-20,L.ground.lw,L.ground.lh);
  // elevación rocosa y Vaerath
  x.drawImage(L.ledge,LEDGE_X-650,LEDGE_Y-130,1300,700);
- {const a=.28+.72*seen;x.save();x.globalAlpha=a;const P=REST(t,.4);P.neckK=1.05;P.headPitch=.12+Math.min(1,outro)*.0;
-  // gira la cabeza hacia Cande: la estudia sin moverse
-  P.headYaw=-.08;P.mouth=0;dragonAt(x,'vaerath',LEDGE_X+60,LEDGE_Y-70,520,-1,P);x.restore();
+ {const a=.28+.72*seen;x.save();x.globalAlpha=a;SD.draw(x,'verde',{px:LEDGE_X+40,py:LEDGE_Y-60,s:.62,dir:-1,t,ph:t*.6,amp:.05,fold:.3,headDrop:.0});x.restore();
   // ojo que brilla cuando ya lo has descubierto
-  x.save();x.globalCompositeOperation='lighter';const ex=LEDGE_X-360,ey=LEDGE_Y-470;G.glow(x,ex,ey,50+16*Math.sin(t*2),[255,200,80],seen*.7);x.restore()}
+  x.save();x.globalCompositeOperation='lighter';const ex=LEDGE_X-190,ey=LEDGE_Y-380;G.glow(x,ex,ey,50+16*Math.sin(t*2),[255,200,80],seen*.7);x.restore()}
  // haz de luz sobre la elevación
  x.save();x.globalCompositeOperation='lighter';const gl=x.createLinearGradient(LEDGE_X-500,-200,LEDGE_X-100,LEDGE_Y+60);gl.addColorStop(0,`rgba(255,214,150,${.0+.22*seen})`);gl.addColorStop(1,'rgba(255,180,100,0)');x.fillStyle=gl;x.beginPath();x.moveTo(LEDGE_X-700,-300);x.lineTo(LEDGE_X-200,-300);x.lineTo(LEDGE_X+120,LEDGE_Y+60);x.lineTo(LEDGE_X-400,LEDGE_Y+60);x.closePath();x.fill();x.restore();
  // Cande
@@ -85,7 +78,7 @@ Scenes[7]={canvas:true,enter,update,draw,hold:setHold,pd(){setHold(true)},pu(){s
 /* ================= PANTALLA 8 · EL VÍNCULO ================= */
 const S8=(()=>{
 const GY=900,CX=760;let HAND=null,L={},tm=0,ox=0,walk=0,stepT=0,st=0,charge=0,holdB=false,flash=0,grav=0,pause=0,drop=0,ring=0,msg=0,rocks=[],done=0,pushed=0,lastBeat=0,lastShake=0;
-const S=980;
+const S=1.12*1536;
 function bake(){Sc.initTex();
  L.back=E.bake(5200,1300,(x,w,h)=>{x.drawImage(G.ridge(w,h*.55,{base:.9,amp:.42,seed:81,f:1.4,top:[120,88,104],bot:[48,38,50],rim:[255,196,140],o:6}),0,h*.2,w,h*.55)},.4);
  L.ground=E.bake(7200,400,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#5e5046');g.addColorStop(.4,'#2c2420');g.addColorStop(1,'#100c0c');x.fillStyle=g;x.fillRect(0,0,w,h);const r=rng(3);for(let i=0;i<900;i++){x.fillStyle=`rgba(${r()<.5?'0,0,0':'210,180,140'},${.05+r()*.08})`;x.beginPath();x.ellipse(r()*w,r()*h,8+r()*60,2+r()*10,0,0,TAU);x.fill()}
@@ -99,7 +92,7 @@ function headTarget(){return CX+350}
 function sealed(){st=9;UI.hold('',0);UI.prompt('');UI.acts(null);UI.quote('«No confundas mi elección con sumisión, pequeña jinete».',700);Aud.play('bond');setTimeout(()=>{UI.next('Hacia el expediente',()=>Flow.go(9,'flash'))},4800)}
 function update(dt,t){tm+=dt;
  // 0: aproximación pesada  1: se detiene  2: baja la cabeza  3: interacción  4: pausa  5: vínculo  9: fin
- if(st===0){const target=CX+560;const sp=lerp(300,120,ease(clamp((1-(ox-target)/2900),0,1)));ox-=sp*dt;walk+=dt*sp*.0033;const sp2=Math.sin(walk*TAU);
+ if(st===0){const target=CX+840;const sp=lerp(300,120,ease(clamp((1-(ox-target)/2900),0,1)));ox-=sp*dt;walk+=dt*sp*.0033;const sp2=Math.sin(walk*TAU);
   if(sp2<-.95&&stepT<=0){stepT=.2;shake(.55+.35*(1-(ox-target)/2900));Aud.play('clunk',.55);Aud.play('stone',.5);puff()}stepT-=dt;
   if(ox<=target){st=1;tm=0;Aud.play('roar',.22)}}
  else if(st===1){if(tm>1.1){st=2;tm=0}}
@@ -133,12 +126,9 @@ function draw(x,dt,t){
  E.tf(.6,1);Sc.fogBand(x,Sc.tex.warm,-600,700,4800,300,t,6,.3);
  E.tf(1,1);x.drawImage(L.ground,-1600,GY-26,L.ground.lw,L.ground.lh);
  // Vaerath: peso en cada paso (marcha diagonal), cuello y cabeza descienden hacia Cande
- {const k=ease(drop);let P=REST(t,0);P.wingBias=-.3;P.fold=.9;P.amp=.09+(st===0?.05:0);P.tw=.9;P.nw=.7;P.sw=.6;
-  if(st===0){P.walk=walk;P.stride=.75;P.lift=.85;P.bob=Math.sin(walk*TAU*2)*.018;P.neckK=1.0;P.headPitch=.05;P.headYaw=0}
-  else{P.walk=null;P.bob=Math.sin(t*.9)*.006*(1+0)}
-  P.neckK=lerp(1,.18,k);P.headPitch=lerp(.05,.62,k)+(st>=3?.02*Math.sin(t*1.3):0);P.mouth=0;
-  if(st>=5){P.mouth=.0}
-  dragonAt(x,'vaerath',ox,GY+16,S,-1,P);
+{const k=ease(drop);const sp={px:ox,py:GY+16,s:1.12,dir:-1,t,ph:t*.8,amp:.06,fold:.3,headDrop:k,bob:0,pitch:0};
+  if(st===0){sp.bob=-Math.abs(Math.sin(walk*TAU))*16;sp.pitch=Math.sin(walk*TAU)*.012;sp.amp=.12;sp.fold=.15}else{sp.bob=Math.sin(t*.9)*2}
+  SD.draw(x,'verde',sp);
   // brillo de los ojos
   if(st>=3){x.save();x.globalCompositeOperation='lighter';x.restore()}}
  // Cande

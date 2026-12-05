@@ -11,7 +11,7 @@ Experiencia web interactiva de once pantallas. Sin dependencias ni build: HTML +
 `carta.js`: `destinataria`, `saludo`, `parrafos` (uno por párrafo) y `firma`.
 
 ## Estructura
-- `js/dragons.js` — ocho dragones con modelo anatómico propio (Vaerath + siete), vuelo continuo
+- `js/sprites.js` + `assets/dragones/` — dragones con tus ilustraciones, separados en capas (cuerpo, alas y, en Vaerath, cuello y cabeza) para aletear y bajar la cabeza
 - `js/rig.js` — figuras humanas articuladas · `js/scenery.js`, `js/gfx.js` — escenarios y utilidades
 - `js/scene1.js`, `scenes_a/b/c.js`, `dossier.js`, `finale.js` — las once pantallas
 - `js/audio.js` — música y efectos sintetizados · `js/engine.js` — cámara, partículas y navegación
