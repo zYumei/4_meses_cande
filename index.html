@@ -4,19 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080609">
-<title>Basgiath · Documento reservado</title>
+<title>Cande: la elegida de Vaerath · Basgiath War College</title>
+<meta name="description" content="Una historia original ambientada en el universo de Alas de Sangre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261204a">
+<link rel="stylesheet" href="styles.css?v=20261205a">
 </head>
-<body>
-<div id="world">
-  <div class="scene-background"></div>
-  <div class="weather"></div>
-  <div id="dragons" aria-hidden="true"></div>
-  <div class="flash"></div>
-</div>
+<body data-s="0">
+
+<canvas id="cv" aria-label="Escena de la historia"></canvas>
 <canvas id="fx"></canvas>
 <div class="whisper" id="whisper" aria-live="polite"></div>
 
@@ -36,11 +33,12 @@
 
 <div id="aud" hidden>
   <button id="mu" title="Música" aria-label="Activar o pausar la música">♫</button>
-  <button id="mt" title="Silenciar" aria-label="Silenciar todo el sonido">◖))</button>
+  <button id="mt" title="Silenciar" aria-label="Silenciar todo el sonido">🔊</button>
   <input id="vol" type="range" min="0" max="1" step=".05" value=".6" aria-label="Volumen">
 </div>
 
-<section id="s1" class="sc on">
+<!-- ===== PANTALLA 1 · El Día de Conscripción ===== -->
+<section id="s1" class="sc">
   <div class="gate-stage" id="stage">
     <img class="stage-img" src="assets/basgiath-entrada.webp" alt="" draggable="false">
     <div class="door" id="door">
@@ -59,46 +57,79 @@
     <button class="hot torch" style="left:55.4%;top:68.5%;width:2.4%;height:5%" data-w="Alguien te está esperando adentro." aria-label="Antorcha"></button>
     <button class="hot torch" style="left:58.8%;top:65.5%;width:3%;height:6%" data-w="Las antorchas de Basgiath nunca se apagan." aria-label="Antorcha"></button>
   </div>
+  <canvas id="s1fx" aria-hidden="true"></canvas>
   <div class="entry-shade"></div>
-  <div class="title">
-    <small>El cuadrante de jinetes</small>
-    <h1>Basgiath</h1>
-    <p>Donde se forjan las leyendas... o termina todo.</p>
+  <div class="s1-head"><small>Basgiath War College · Una historia original</small><h1>Cande</h1><p>La elegida de Vaerath</p></div>
+  <div class="s1-foot">
+    <p class="s1-quote">«En Basgiath, nadie te promete un futuro. Solamente te ofrecen la posibilidad de luchar por uno».</p>
+    <button id="begin" class="plaque"><i></i><b>Comenzar el recorrido</b><i></i></button>
   </div>
-  <div class="entry-instruction"><span></span>Tocá las puertas para entrar<span></span></div>
 </section>
 
-<section id="s2" class="sc">
-  <div class="document-backdrop"></div>
+<!-- ===== HUD común a las pantallas 2 a 11 ===== -->
+<div id="hud" class="off">
+  <div id="chap"><span class="act"></span><span class="ttl"></span><div class="pips"><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></div></div>
+  <p id="quote" aria-live="polite"></p>
+  <p id="prompt"></p>
+  <button id="hold" aria-label="Mantener presionado"><span></span></button>
+  <div id="acts"></div>
+  <button id="next" class="plaque" disabled><i></i><b>Continuar</b><i></i></button>
+  <button id="skip" class="ghost">Saltar la prueba</button>
+</div>
+
+<!-- ===== PANTALLA 9 · El expediente confidencial ===== -->
+<section id="s9" class="sc">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"/></filter>
     <filter id="stamp"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="7" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.3" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
   </defs></svg>
-  <article class="doc">
-    <div class="doc-body">
-      <p class="doc-kicker">Colegio de Guerra de Basgiath</p>
-      <p class="doc-sub">Cuadrante de Escribas</p>
-      <h2>Documento reservado</h2>
-      <p class="doc-class">Clasificación: <b>Confidencial</b></p>
-      <div class="doc-rule"></div>
-      <dl>
-        <dt>Para</dt><dd id="to"></dd>
-        <dt>De</dt><dd>Coronel Lewis Markham<small>Jefe del Cuadrante de Escribas</small></dd>
-        <dt>Asunto</dt><dd>Comunicación personal</dd>
-      </dl>
-      <p class="stmt">Este documento está dirigido exclusivamente a <strong id="to2"></strong>. Ninguna otra persona está autorizada a abrirlo.</p>
-      <p class="warn">La divulgación, reproducción o lectura no autorizada de este documento queda estrictamente prohibida.</p>
+  <div class="dossier" id="dossier">
+    <article class="doc" id="doc">
+      <div class="doc-body">
+        <p class="doc-kicker">Colegio de Guerra de Basgiath</p>
+        <p class="doc-sub">Cuadrante de Escribas</p>
+        <h2>Expediente confidencial</h2>
+        <p class="doc-class">Clasificación: <b>Confidencial</b></p>
+        <div class="doc-rule"></div>
+        <dl class="rv">
+          <dt>Para</dt><dd id="to"></dd>
+          <dt>De</dt><dd>Coronel Lewis Markham<small>Jefe del Cuadrante de Escribas</small></dd>
+          <dt>Asunto</dt><dd>Registro de vinculación</dd>
+        </dl>
+        <div class="rec rv">
+          <h3>Vinculación registrada</h3>
+          <p><b>Cadete</b><span>Cande · Cuadrante de Jinetes</span></p>
+          <p><b>Dragón</b><span>Vaerath · guarida Verde · cola maza</span></p>
+          <p><b>Perfil</b><span>Elegida por su determinación, sin arrogancia. Un vínculo de elección mutua, no inmediato.</span></p>
+          <p><b>Signet</b><span>Dominio gravitatorio: compresión, levitación, impacto gravitacional, dominio del campo y colapso. Exige concentración y consume energía; el colapso no puede repetirse sin consecuencias.</span></p>
+          <p><b>Observaciones</b><span>Se registra el potencial de la jinete y de su dragón. Se recomienda observación atenta.</span></p>
+        </div>
+        <p class="stmt rv">Este documento está dirigido exclusivamente a <strong id="to2"></strong>. Ninguna otra persona está autorizada a abrirlo.</p>
+      </div>
+      <div class="doc-water" aria-hidden="true">Confidencial</div>
+      <p class="doc-file">Archivo: E-J / 001</p>
+    </article>
+    <div class="folder" id="folder">
+      <div class="fcover">
+        <div class="fgrain"></div>
+        <div class="fframe"></div>
+        <p class="f-kick">Colegio de Guerra de Basgiath</p>
+        <h2>Expediente</h2>
+        <p class="f-cls">Confidencial</p>
+        <p class="f-id">Archivo: E-J / 001</p>
+        <p class="f-to">Destinataria<br><b id="to3"></b></p>
+        <p class="f-from">Coronel Lewis Markham</p>
+        <button id="seal" aria-label="Romper el sello de lacre">
+          <img class="sh sh1" src="assets/sello-lacre.webp" alt="" draggable="false"><img class="sh sh2" src="assets/sello-lacre.webp" alt="" draggable="false"><span class="seal-ej">E · J</span>
+        </button>
+      </div>
     </div>
-    <div class="doc-water" aria-hidden="true">Confidencial</div>
-    <p class="doc-file">Archivo: E-J / 001</p>
-    <button id="seal" aria-label="Romper el sello de lacre">
-      <img class="sh sh1" src="assets/sello-lacre.webp" alt="" draggable="false"><img class="sh sh2" src="assets/sello-lacre.webp" alt="" draggable="false"><span class="seal-ej">E · J</span>
-    </button>
-  </article>
-  <p class="seal-caption">Tocá el sello para abrir</p>
+  </div>
+  <p class="seal-caption" id="sealcap">Tocá el sello para abrir</p>
 </section>
 
-<section id="s3" class="sc">
+<!-- ===== PANTALLA 10 · La carta ===== -->
+<section id="s10" class="sc">
   <div class="scroll">
     <article class="parch" id="parch">
       <h2 id="salu"></h2>
@@ -114,19 +145,30 @@
     </article>
     <div class="roll" id="roll" hidden><i class="cap l"></i><i class="cap r"></i><div class="rib"><i class="rb"></i><i class="tl l"></i><i class="tl r"></i><i class="lp l"></i><i class="lp r"></i><i class="kn"></i></div></div>
   </div>
+  <p class="letter-hint" id="lhint">Tocá la carta para leerla completa</p>
 </section>
 
-<section id="s4" class="sc">
-  <canvas id="fin" aria-label="Siete dragones sobrevuelan la fortaleza de Basgiath"></canvas>
-  <div class="fin-cloud c1"></div><div class="fin-cloud c2"></div>
-  <div class="fin-fog f1"></div><div class="fin-fog f2"></div><div class="fin-vig"></div><div class="fin-flash"></div>
+<!-- ===== PANTALLA 11 · El cielo de Basgiath (la escena se dibuja en #cv) ===== -->
+<div id="fin-ui" class="finui">
   <div class="fin-text"><p class="fin-t1">Sin importar el lugar</p><p class="fin-t2">Sin importar la época</p><h2 class="fin-t3">Haceme el amor y no la guerra</h2></div>
-  <p class="fin-tap">Tocá el cielo</p>
-  <button id="again">Volver a vivirlo</button>
-</section>
+  <button id="again" class="plaque"><i></i><b>Volver a vivirlo</b><i></i></button>
+</div>
 
-<script src="carta.js?v=20261204a"></script>
-<script src="script.js?v=20261204a"></script>
-<script src="final.js?v=20261204a"></script>
+<div id="veil"></div>
+
+<script src="carta.js?v=20261205a"></script>
+<script src="js/gfx.js?v=20261205a"></script>
+<script src="js/rig.js?v=20261205a"></script>
+<script src="js/dragons.js?v=20261205a"></script>
+<script src="js/audio.js?v=20261205a"></script>
+<script src="js/engine.js?v=20261205a"></script>
+<script src="js/scenery.js?v=20261205a"></script>
+<script src="js/scene1.js?v=20261205a"></script>
+<script src="js/scenes_a.js?v=20261205a"></script>
+<script src="js/scenes_b.js?v=20261205a"></script>
+<script src="js/scenes_c.js?v=20261205a"></script>
+<script src="js/dossier.js?v=20261205a"></script>
+<script src="js/finale.js?v=20261205a"></script>
+<script src="js/main.js?v=20261205a"></script>
 </body>
 </html>
