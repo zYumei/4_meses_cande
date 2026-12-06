@@ -460,7 +460,7 @@ body[data-s="11"] .finui{opacity:1}
 #s1 .courtyard-panel{position:absolute;inset:0;z-index:16;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
 #s1 .courtyard-panel.visible{opacity:1}
 #s1 .courtyard-panel .courtyard-thought{
-  position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 15.2vh);width:min(88vw,880px);max-width:880px;
+  position:absolute;left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom) + 15.2vh);width:min(88vw,880px);max-width:880px;
   margin:0;padding:13px 24px;transform:translate(-50%,12px);opacity:0;
   color:#f3e7d0;text-align:center;font:italic 500 clamp(1.12rem,2.4vw,1.7rem)/1.35 "Cormorant Garamond",serif;
   letter-spacing:.025em;text-shadow:0 2px 14px #000,0 0 8px #000;
@@ -495,3 +495,43 @@ body[data-s="11"] .finui{opacity:1}
 @media(prefers-reduced-motion:reduce){
  #s1 .gate-stage .approach-shot,#s1 .gate-stage .stage-img{transition-duration:.01ms!important;transition-delay:0ms!important}
 }
+
+#s1.courtyard-mode .entry-shade{opacity:.55;transition:opacity 1.2s ease}
+
+
+/* ================= v5 · Secuencia fotograma a fotograma + avance simple ================= */
+#s1 .gate-stage .cinematic-frame{
+  z-index:7;opacity:0;object-fit:cover;object-position:center 52%;
+  transform:scale(1.012);filter:saturate(.93) contrast(1.035);
+  transition:opacity .52s ease,transform .26s ease;
+}
+#s1 .gate-stage .cinematic-frame.frame-visible{opacity:1;transform:scale(1.025)}
+#s1 .gate-stage .cinematic-frame.frame-soft-out{opacity:0;transition:opacity .85s ease}
+#s1.cinematic-playing .s1-head,
+#s1.cinematic-playing .s1-foot{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#s1.gate-mode .s1-head,
+#s1.threshold-mode .s1-head{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#s1.gate-mode .s1-quote,
+#s1.threshold-mode .s1-quote{display:none!important}
+#s1.gate-mode .s1-foot,
+#s1.threshold-mode .s1-foot{opacity:1;visibility:visible;pointer-events:auto}
+#s1 .gate-stage.sequence-opening .open-shot{
+  clip-path:inset(0 0 0 0);
+  transition:opacity .85s ease,clip-path .95s cubic-bezier(.2,.7,.2,1),transform .95s ease;
+}
+#s1 .gate-stage.sequence-courtyard .courtyard-shot{transition:opacity .85s ease,transform .85s ease}
+#s1 .gate-stage.sequence-courtyard .open-shot{opacity:0;transition:opacity .7s ease}
+#s1 .courtyard-guidance{display:none!important}
+#s1 .read-dialog{display:none!important}
+#s1 #readConfirm{opacity:0;transform:translate(-50%,14px);pointer-events:none;white-space:nowrap}
+#s1 .courtyard-panel.visible #readConfirm{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#s1 .courtyard-panel .courtyard-thought{bottom:calc(env(safe-area-inset-bottom) + 14vh)}
+@media(max-width:700px){
+  #s1 .gate-stage .cinematic-frame{object-position:center 50%}
+  #s1 .courtyard-panel .courtyard-thought{top:5.5vh;bottom:auto}
+  #s1 #readConfirm{bottom:calc(env(safe-area-inset-bottom) + 3.1vh);font-size:.62rem;letter-spacing:.12em;padding:.95em 1.25em}
+}
+
+#s1 .gate-stage{isolation:auto}
+#s1 .entry-shade{z-index:0}
+#s1 .gate-stage{z-index:1}

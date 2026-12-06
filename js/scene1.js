@@ -1,13 +1,14 @@
-/* scene1.js — Llegada a Basgiath y pausa de lectura antes del Parapeto. */
+/* scene1.js — Llegada cinematográfica a Basgiath, umbral y patio antes del Parapeto. */
 const Scene1=(()=>{
 const $=s=>document.querySelector(s);
 const AR=1672/941;
-let stg,on=false,busy=false,state='approach',resizeFn;
+const FRAME_URLS=Array.from({length:12},(_,i)=>`assets/entrada_frames/frame-${String(i+1).padStart(2,'0')}.webp`);
+const FRAME_MS={approach:320,opening:360,enter:270};
+let stg,sec,frame,frameCache=[],on=false,busy=false,state='approach',resizeFn,runId=0;
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function layout(){
  if(!stg)return;
  const vw=innerWidth,vh=innerHeight,portrait=vw<vh;
- // En el patio usamos una composición vertical dedicada en móvil; así no se recortan
- // las familias de los extremos de la panorámica horizontal.
  if(portrait&&state==='courtyard'){
   Object.assign(stg.style,{left:'0px',top:'0px',width:vw+'px',height:vh+'px'});
   return;
@@ -18,75 +19,120 @@ function layout(){
  const left=(vw-w)/2,top=Math.min(0,(vh-h)*.5);
  Object.assign(stg.style,{left:left+'px',top:top+'px',width:w+'px',height:h+'px'});
 }
-function label(t){const b=$('#begin');if(b)b.querySelector('b').textContent=t}
-function approach(){
+function label(t){const b=$('#begin');if(b){b.querySelector('b').textContent=t;b.disabled=!t}}
+function preloadFrames(){
+ frameCache=FRAME_URLS.map(src=>{const im=new Image();im.decoding='async';im.src=src;return im});
+}
+async function showFrame(index,token,fadeIn=false){
+ const im=frameCache[index];
+ if(!im.complete||!im.naturalWidth){
+  await new Promise(resolve=>{im.onload=resolve;im.onerror=resolve});
+ }
+ if(token!==runId||!im.naturalWidth)return;
+ frame.src=im.src;
+ if(fadeIn){frame.classList.remove('frame-soft-out');frame.classList.add('frame-visible')}
+}
+async function playFrames(first,last,delay){
+ const token=++runId;
+ busy=true;
+ sec.classList.add('cinematic-playing');
+ frame.classList.remove('frame-soft-out');
+ for(let i=first;i<=last;i++){
+  if(token!==runId)return false;
+  await showFrame(i,token,i===first);
+  await wait(delay);
+ }
+ return token===runId;
+}
+async function fadeFrameOut(duration=850){
+ frame.classList.add('frame-soft-out');
+ await wait(duration);
+ frame.classList.remove('frame-visible','frame-soft-out');
+}
+function finishAnimation(){
+ busy=false;
+ sec.classList.remove('cinematic-playing');
+}
+async function approach(){
  if(busy||state!=='approach')return;
- busy=true;state='transition';
- stg.classList.remove('sequence-approach');stg.classList.add('sequence-transition');
- label('Acercándonos a Basgiath…');
- Aud.init();Aud.resume();Aud.play('whoosh',.3,.9);
- setTimeout(()=>Aud.play('step',.18,220),1900);
- // El zoom largo termina al mismo tiempo que la imagen cercana ocupa el encuadre.
- setTimeout(()=>{
-  stg.classList.remove('sequence-transition');stg.classList.add('sequence-gate');
-  state='gate';busy=false;label('Abrir las puertas');Aud.play('clank');
- },5500);
+ state='approach-animation';
+ Aud.init();Aud.resume();Aud.play('whoosh',.32,1.1);
+ const ok=await playFrames(0,4,FRAME_MS.approach);
+ if(!ok)return;
+ state='gate';
+ stg.classList.remove('sequence-approach');stg.classList.add('sequence-gate');
+ sec.classList.add('gate-mode');
+ $('#gateThought').textContent='Está tan cerca que casi puedo escuchar el ruido de las puertas. No voy a detenerme ahora.';
+ $('#gateThought').classList.add('visible');
+ label('Abrir las puertas');
+ finishAnimation();
+ Aud.play('step',.18,220);Aud.play('clank',.45);
 }
-function openDoors(){
+async function openDoors(){
  if(busy||state!=='gate')return;
- busy=true;state='opening';
- const sec=$('#s1');sec.classList.add('opening');
+ state='opening';
+ Aud.resume();Aud.play('gate',.8);setTimeout(()=>{if(on)Aud.play('roar',.12)},650);
+ // Fotogramas 6–8: las hojas comienzan a separarse y revelan el interior.
+ const ok=await playFrames(5,7,FRAME_MS.opening);
+ if(!ok)return;
+ state='threshold';
  stg.classList.remove('sequence-gate');stg.classList.add('sequence-opening');
- setTimeout(()=>$('#gateThought').classList.add('visible'),900);
- Aud.resume();Aud.play('gate');setTimeout(()=>Aud.play('roar',.12),700);
- setTimeout(()=>{
-  $('#gateThought').classList.remove('visible');
-  stg.classList.remove('sequence-opening');stg.classList.add('sequence-courtyard');
-  sec.classList.remove('opening');sec.classList.add('courtyard-mode');
-  state='courtyard';layout();
-  const panel=$('#courtyardPanel');panel.hidden=false;
-  requestAnimationFrame(()=>panel.classList.add('visible'));
-  busy=false;label('');Aud.play('bell',.5);
- },3900);
+ sec.classList.remove('gate-mode');sec.classList.add('threshold-mode');
+ // El fotograma final se funde con el recurso abierto de alta resolución del proyecto.
+ await fadeFrameOut(850);
+ $('#gateThought').textContent='Del otro lado empieza todo lo que vine a buscar. Respirá, Cande.';
+ $('#gateThought').classList.add('visible');
+ label('Entrar en Basgiath');
+ finishAnimation();
+ Aud.play('bell',.42);
 }
-function askReadConfirmation(){
- if(state!=='courtyard'||busy)return;
- $('#readDialog').hidden=false;
- requestAnimationFrame(()=>$('#readDialog').classList.add('visible'));
- $('#readStay').focus();
-}
-function closeReadConfirmation(){
- const dialog=$('#readDialog');dialog.classList.remove('visible');
- setTimeout(()=>{dialog.hidden=true;$('#readConfirm').focus()},220);
-}
-function confirmRead(){
- if(state!=='courtyard'||busy)return;
- busy=true;$('#readDialog').classList.remove('visible');$('#readDialog').hidden=true;
- Aud.play('step',.35,180);
- Flow.go(2,'fog',()=>{busy=false});
+async function enterCourtyard(){
+ if(busy||state!=='threshold')return;
+ state='entering-courtyard';
+ $('#gateThought').classList.remove('visible');
+ Aud.play('whoosh',.25,.8);Aud.play('step',.2,240);
+ const ok=await playFrames(8,11,FRAME_MS.enter);
+ if(!ok)return;
+ stg.classList.remove('sequence-opening');stg.classList.add('sequence-courtyard');
+ sec.classList.remove('threshold-mode');sec.classList.add('courtyard-mode');
+ state='courtyard';layout();
+ // La secuencia termina sobre el patio panorámico original, sin conservar el fotograma de montaje.
+ await fadeFrameOut(850);
+ const panel=$('#courtyardPanel');panel.hidden=false;
+ requestAnimationFrame(()=>panel.classList.add('visible'));
+ label('');
+ finishAnimation();
+ Aud.play('bell',.48);
 }
 function begin(){
  if(state==='approach')return approach();
  if(state==='gate')return openDoors();
- // No se avanza desde el patio con un clic accidental: requiere dos confirmaciones.
+ if(state==='threshold')return enterCourtyard();
+}
+function advanceToParapet(){
+ if(state!=='courtyard'||busy)return;
+ busy=true;
+ Aud.play('step',.35,180);
+ Flow.go(2,'fog',()=>{busy=false});
 }
 function init(){
- stg=$('#stage');resizeFn=()=>{if(on)layout()};addEventListener('resize',resizeFn);
+ stg=$('#stage');sec=$('#s1');frame=$('#cinematicFrame');
+ preloadFrames();
+ resizeFn=()=>{if(on)layout()};addEventListener('resize',resizeFn);
  $('#begin').addEventListener('click',begin);
- $('#readConfirm').addEventListener('click',askReadConfirmation);
- $('#readStay').addEventListener('click',closeReadConfirmation);
- $('#readGo').addEventListener('click',confirmRead);
- $('#readDialog').addEventListener('click',e=>{if(e.target===$('#readDialog'))closeReadConfirmation()});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#readDialog').hidden)closeReadConfirmation()});
+ $('#readConfirm').addEventListener('click',advanceToParapet);
 }
 function enter(){
- on=true;busy=false;state='approach';const sec=$('#s1');
- sec.classList.remove('opening','courtyard-mode');
+ on=true;busy=false;runId++;
+ state='approach';
+ sec.classList.remove('opening','courtyard-mode','cinematic-playing','gate-mode','threshold-mode');
  stg.className='gate-stage sequence-approach';stg.style.transform='';
- $('#gateThought').classList.remove('visible');$('#courtyardThought').classList.remove('visible');
+ frame.classList.remove('frame-visible');
+ $('#gateThought').classList.remove('visible');
+ $('#courtyardThought').classList.remove('visible');
  const panel=$('#courtyardPanel');panel.classList.remove('visible');panel.hidden=true;
- const dialog=$('#readDialog');dialog.classList.remove('visible');dialog.hidden=true;
- label('Acercarse a Basgiath');layout();
+ label('Acercarse a Basgiath');
+ layout();
 }
-function leave(){on=false}
+function leave(){on=false;runId++;busy=false;}
 return{init,enter,leave,layout,get on(){return on}}})();
