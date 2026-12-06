@@ -17,3 +17,10 @@ Experiencia web interactiva de once pantallas. Sin dependencias ni build: HTML +
 - `js/audio.js` — música y efectos sintetizados · `js/engine.js` — cámara, partículas y navegación
 
 Acceso directo para pruebas: `index.html?escena=N` (N = 1 a 11).
+
+
+## Entrada a Basgiath (revisión visual)
+
+La primera escena ahora sigue cuatro etapas separadas: aproximación a la fortaleza, presentación del portón cerrado, apertura de las dos hojas extraídas del nuevo portón y transición al patio interior. La aproximación permanece visible hasta que se pulsa «Comenzar el recorrido»; después, el botón cambia a «Abrir las puertas». La cámara se restablece a escala normal antes de mostrar el patio.
+
+Los recursos de esta escena están en `assets/entrada-aproximacion.webp`, `assets/porton-cerrado.webp`, `assets/porton-abierto.webp`, `assets/porton-hoja-izq.webp`, `assets/porton-hoja-der.webp` y `assets/patio-interior.webp`.
