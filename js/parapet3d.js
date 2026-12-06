@@ -19,7 +19,7 @@
   let canvas, gl, program, active=false, raf=0, last=0, t=0, built=false;
   let staticCount=0, staticBuffers={}, rainBuffers={}, rainCount=230, rainData=[];
   let u={}, a={}, projection=new Float32Array(16), view=new Float32Array(16), backgroundView=new Float32Array(16);
-  let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, destinationBuffer=null, destinationTexture=null, stoneTexture=null;
+  let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, stoneTexture=null;
   let tiltEnabled=false, tiltAxis=0, tiltCalibration=null, lastGamma=null, lastBeta=null, lastOrientationAt=0, swipeFallback=true;
   let player={x:0,z:9,y:1.72,vx:0}, checkpointZ=9, checkpointProgress=0, falls=0, progress=0;
   let state='ready', fallTime=0, fallStart=null, respawnTimer=0;
@@ -125,24 +125,22 @@
     if(!gl.getProgramParameter(envProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(envProgram)||'No se pudo crear el fondo panorámico.');
     envAttrib.position=gl.getAttribLocation(envProgram,'aPosition');envAttrib.uv=gl.getAttribLocation(envProgram,'aUv');
     envUniform.projection=gl.getUniformLocation(envProgram,'uProjection');envUniform.view=gl.getUniformLocation(envProgram,'uView');envUniform.texture=gl.getUniformLocation(envProgram,'uEnvironment');
-    // Backplate fotográfico panorámico de Basgiath, sin interfaz incrustada.
-    // Es el horizonte lejano; la pasarela, los bordes y el movimiento siguen siendo 3D.
-    const vertices=new Float32Array([
-      -570,-218,-174, 0,1,   570,-218,-174, 1,1,   570,222,-174, 1,0,
-      -570,-218,-174, 0,1,   570,222,-174, 1,0,  -570,222,-174, 0,0
-    ]);
-    envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
-    envTexture=makeTexture('assets/parapet-environment.webp',false);
-
-    // Fachada fotográfica de destino: coloca una fortaleza realista en el punto
-    // donde termina el puente, en lugar de un castillo construido con cajas simples.
-    const dw=142, dh=64, dz=-143.5, dy=29;
-    const destinationVertices=new Float32Array([
-      -dw/2,dy-dh/2,dz, 0,1,  dw/2,dy-dh/2,dz, 1,1,  dw/2,dy+dh/2,dz, 1,0,
-      -dw/2,dy-dh/2,dz, 0,1,  dw/2,dy+dh/2,dz, 1,0, -dw/2,dy+dh/2,dz, 0,0
-    ]);
-    destinationBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,destinationBuffer);gl.bufferData(gl.ARRAY_BUFFER,destinationVertices,gl.STATIC_DRAW);
-    destinationTexture=makeTexture('assets/parapet-destination.webp',false);
+    // Envolvente panorámica de 360°: la imagen rodea la cámara como horizonte,
+    // no como un cartel plano. El giro permite mirar a los cuatro costados sin
+    // descubrir un borde de imagen ni un decorado geométrico de baja calidad.
+    const radius=190, bottom=-92, top=112, segments=160, vertices=[];
+    for(let i=0;i<segments;i++){
+      const a0=-Math.PI+(i/segments)*Math.PI*2;
+      const a1=-Math.PI+((i+1)/segments)*Math.PI*2;
+      const u0=i/segments, u1=(i+1)/segments;
+      const x0=Math.sin(a0)*radius,z0=-Math.cos(a0)*radius;
+      const x1=Math.sin(a1)*radius,z1=-Math.cos(a1)*radius;
+      // La cara interior queda visible desde la cámara; culling permanece desactivado.
+      vertices.push(x0,bottom,z0,u0,1, x1,bottom,z1,u1,1, x1,top,z1,u1,0);
+      vertices.push(x0,bottom,z0,u0,1, x1,top,z1,u1,0, x0,top,z0,u0,0);
+    }
+    envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+    envTexture=makeTexture('assets/parapet-environment-wrap.webp',false);
     stoneTexture=makeTexture('assets/parapet-stone.webp',true);
   }
   function shader(type,src){
@@ -204,12 +202,6 @@
       }
     }
   }
-  function peak(x,y,z,w,h,d,col){
-    const a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],c=[x,y+h,z-d/2],d0=[x-w/2,y,z+d/2],e=[x+w/2,y,z+d/2],f=[x,y+h,z+d/2];
-    tri(a,b,c,[0,0,1],col);tri(e,d0,f,[0,0,-1],col);
-    tri(a,c,f,norm(cross(sub(c,a),sub(f,a))),col);tri(a,f,d0,norm(cross(sub(f,a),sub(d0,a))),col);
-    tri(b,e,f,norm(cross(sub(e,b),sub(f,b))),col);tri(b,f,c,norm(cross(sub(f,b),sub(c,b))),col);
-  }
   function stoneSlab(x,y,z,w,d,h,col){
     // Losa irregular de ocho lados, con cantos rotos y una superficie facetada.
     const outline=[[-.48,-.34],[-.28,-.50],[.24,-.49],[.49,-.20],[.47,.28],[.17,.50],[-.34,.46],[-.52,.06]];
@@ -237,40 +229,6 @@
     quad(a,b,c,d,[0,1,0],[.075,.075,.085]);
   }
   const stone=[.30,.29,.31],stoneLight=[.39,.37,.36],stoneDark=[.17,.17,.20],edge=[.23,.23,.25],gold=[.49,.32,.13],warm=[.95,.48,.16];
-  function tower(x,z,h,w){
-    box(x,h/2,z,w,h,w*.92,stone);
-    box(x,h*.77,z,w*1.12,h*.09,w*1.04,stoneLight);
-    box(x,h*.9,z,w*.8,h*.18,w*.76,stone);
-    pyramid(x,h*.99,z,w*.9,h*.42,w*.88,stoneDark);
-    for(let row=0;row<3;row++)for(const side of [-1,1]){
-      const wy=h*.28+row*h*.2;
-      box(x+side*w*.23,wy,z+w*.47,.18,h*.1,.035,warm,1.2);
-    }
-    box(x,h*.55,z+w*.48,w*.7,.12,.08,gold,.25);
-  }
-  function fortress(z){
-    // Muralla principal y contrafuertes.
-    box(0,9,z,42,18,4.5,stoneDark);
-    box(0,18.1,z,43,1.1,5.1,stoneLight);
-    for(let x=-20;x<=20;x+=2.4){
-      box(x,19.05,z,1.2,1,.9,stone);
-      box(x,4.2,z+2.31,.38,8.4,.44,stoneLight);
-      box(x,9.1,z+2.33,.34,.3,.48,gold,.12);
-      if(Math.abs(x)>2.8){box(x,12.8,z+2.31,.62,2.3,.12,stoneDark);box(x,12.9,z+2.39,.18,1.45,.04,warm,1.3)}
-    }
-    for(let x of [-18,18])tower(x,z,30,5.5);
-    tower(0,z-1.2,39,7.2);
-    // Portal y su arco apuntado, visible desde todo el puente.
-    box(0,4.3,z+2.8,6.4,8.6,.45,stoneLight);
-    box(0,3.8,z+3.08,4.8,7.2,.22,stoneDark);
-    box(-3.45,4.1,z+3.05,.72,8.2,.75,stoneLight);box(3.45,4.1,z+3.05,.72,8.2,.75,stoneLight);
-    pyramid(0,8.4,z+3.05,7.2,4.3,.72,stoneLight);
-    // Ventanas y estandarte central.
-    box(0,17,z+2.62,2.1,5.3,.14,stoneDark);
-    box(0,17.1,z+2.73,.42,3.7,.06,warm,1.2);
-    box(0,13.7,z+2.84,3.2,6,.08,[.065,.06,.075],.1);
-    box(0,13.1,z+2.91,.055,2.4,.06,gold,.9);box(0,13.1,z+2.92,1.05,.055,.06,gold,.9);
-  }
   function buildWorld(){
     world={positions:[],normals:[],colors:[],emissive:[]};
     // La pasarela tiene apenas 1,1 m de ancho útil. La base queda un poco más
@@ -301,12 +259,8 @@
     box(0,-.18,13,4.8,.55,13,stoneLight);
     box(0,-.18,-132,5.4,.62,15,stoneLight);
 
-    // Rocas laterales de primer plano para parallax, mientras el paisaje lejano
-    // lo aporta la panorámica fotográfica y no montañas geométricas de baja calidad.
-    for(let i=0;i<12;i++){
-      const side=i%2?1:-1,z=-18-i*8.8,x=side*rand(5.8,9.5),h=rand(5,13),w=rand(3.8,7.5);
-      peak(x,-5,z,w,h,rand(4,8),i%3?stoneDark:edge);
-    }
+    // Se eliminaron las montañas low-poly laterales: el abismo y las fortalezas
+    // se muestran exclusivamente mediante la panorámica fotográfica envolvente.
 
     // Braseros de piedra en las dos plataformas. El camino entre ambos queda expuesto.
     for(const z of [12,-132])for(const x of [-2.25,2.25]){
@@ -374,10 +328,8 @@
     gl.uniformMatrix4fv(envUniform.projection,false,projection);gl.uniformMatrix4fv(envUniform.view,false,backgroundView);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,envTexture);gl.uniform1i(envUniform.texture,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.enableVertexAttribArray(envAttrib.position);gl.vertexAttribPointer(envAttrib.position,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(envAttrib.uv);gl.vertexAttribPointer(envAttrib.uv,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,6);
-    // La fachada sí pertenece al mundo: crece y gana perspectiva al acercarse.
-    gl.uniformMatrix4fv(envUniform.view,false,view);
-    gl.bindTexture(gl.TEXTURE_2D,destinationTexture);
-    gl.bindBuffer(gl.ARRAY_BUFFER,destinationBuffer);gl.vertexAttribPointer(envAttrib.position,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(envAttrib.uv,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,6);
+    // No hay una imagen de destino pegada al final del recorrido: Basgiath forma
+    // parte del horizonte envolvente y permanece orientada correctamente al girar.
     gl.enable(gl.DEPTH_TEST);gl.useProgram(program);
     gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform3f(u.fog,.43,.47,.55);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,stoneTexture);gl.uniform1i(u.stone,0);
