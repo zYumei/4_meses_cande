@@ -59,17 +59,19 @@ const Flow=(()=>{
 const $=s=>document.querySelector(s);let cur=0,busy=0;
 const f={cur:()=>cur};
 const DOMS={1:'#s1',9:'#s9',10:'#s10',12:'#s12'};
-const MOOD={1:'mist',2:'danger',3:'mist',4:'hard',5:'hard',6:'hard',7:'major',8:'impact',9:'secret',10:'tender',11:'free'};
-const WIND={1:.2,2:.7,3:.35,4:.12,5:.18,6:.45,7:.4,8:.3,9:.05,10:.04,11:.5};
+const MOOD={1:'mist',2:'danger',3:'mist',4:'hard',5:'hard',6:'hard',7:'major',8:'impact',9:'secret',10:'tender',11:'free',12:'danger'};
+const WIND={1:.2,2:.7,3:.35,4:.12,5:.18,6:.45,7:.4,8:.3,9:.05,10:.04,11:.5,12:.58};
 function show(n){const dom=DOMS[n];['#s1','#s9','#s10','#s12'].forEach(id=>$(id).classList.toggle('on',id===dom));$('#s9').classList.toggle('broke',false);$('#cv').style.visibility=(n===1||n===12||n===2)?'hidden':'visible';$('#parapetGame').classList.toggle('active',n===2);
  $('#hud').classList.toggle('off',n===1||n===10||n===12||n===2);document.body.dataset.s=n}
 f.go=(n,tr='black',after)=>{if(busy)return;busy=1;const v=$('#veil');UI.hideNext();UI.hideSkip();UI.hold('',0);UI.acts(null);UI.prompt('');UI.hideQuote();
  const dur={black:1100,fog:1500,flash:900,smoke:1400,white:1400}[tr]||1100;v.className='';void v.offsetWidth;v.className='v-'+tr+' go';v.style.setProperty('--d',dur+'ms');
  setTimeout(()=>{const old=E.Scenes[cur];if(old&&old.leave)old.leave();cur=n;show(n);E.parts.length=0;const s=E.Scenes[n];E.cur=s||null;
-  Aud.setMood(MOOD[n]);Aud.setWind(WIND[n]);UI.chapter(n);
-  if(s){s.t=0;s.done=false;if(s.enter)s.enter();}
+  // El audio nunca debe poder interrumpir el flujo de escenas (p. ej. la intro 12).
+  try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0);}catch(err){console.warn('Audio de escena no disponible:',err)}
+  UI.chapter(n);
+  try{if(s){s.t=0;s.done=false;if(s.enter)s.enter();}}catch(err){console.error('No se pudo iniciar la escena '+n,err)}
   if(after)after();
   setTimeout(()=>{v.className='v-'+tr+' out';setTimeout(()=>{v.className='';busy=0},dur)},60)},dur*.52)};
 f.busy=()=>busy;
-f.first=(n)=>{cur=n;show(n);const s=E.Scenes[n];E.cur=s||null;Aud.setMood(MOOD[n]);Aud.setWind(WIND[n]);UI.chapter(n);if(s){s.t=0;s.done=false;if(s.enter)s.enter()}};
+f.first=(n)=>{cur=n;show(n);const s=E.Scenes[n];E.cur=s||null;try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0)}catch(err){console.warn('Audio de escena no disponible:',err)}UI.chapter(n);if(s){s.t=0;s.done=false;try{if(s.enter)s.enter()}catch(err){console.error('No se pudo iniciar la escena '+n,err)}}};
 return f})();

@@ -12,7 +12,7 @@ function init(){if(A)return;A=new(window.AudioContext||window.webkitAudioContext
  const n=A.sampleRate*2;NB=A.createBuffer(1,n,A.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
  wind();loop()}
 function wind(){const s=noise(),f=A.createBiquadFilter(),g=A.createGain(),l=A.createOscillator(),lg=A.createGain();f.type='bandpass';f.frequency.value=400;f.Q.value=.8;g.gain.value=.2;l.frequency.value=.13;lg.gain.value=250;l.connect(lg);lg.connect(f.frequency);s.connect(f);f.connect(g);g.connect(sfx);s.start();l.start();windG=g;windF=f}
-function setWind(v,fq){if(!A)return;windG.gain.setTargetAtTime(v,A.currentTime,.8);if(fq)windF.frequency.setTargetAtTime(fq,A.currentTime,1)}
+function setWind(v,fq){if(!A)return;v=Number.isFinite(Number(v))?Math.max(0,Math.min(1.5,Number(v))):0;windG.gain.setTargetAtTime(v,A.currentTime,.8);if(Number.isFinite(Number(fq))&&Number(fq)>0)windF.frequency.setTargetAtTime(Number(fq),A.currentTime,1)}
 // ---- música: tabla de estados de ánimo ----
 const N=(m)=>440*Math.pow(2,(m-69)/12);
 const MOODS={

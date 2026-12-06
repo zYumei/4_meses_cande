@@ -38,17 +38,19 @@ async function preloadRange(first,last){
  const key=`${first}-${last}`;
  if(cachedRange===key&&frameCache.has(first)&&frameCache.has(last))return;
  if(pendingRange===key&&pendingPromise)return pendingPromise;
- // Mantener solo una etapa decodificada para no consumir cientos de MB en teléfonos.
- for(const im of frameCache.values()){try{im.src=''}catch(_){}}
+ // Decodificar por tandas pequeñas evita picos de memoria en teléfonos.
  frameCache=new Map();cachedRange='';pendingRange=key;
  pendingPromise=(async()=>{
-  const jobs=[];
-  for(let n=first;n<=last;n++)jobs.push(loadImage(frameUrl(n)).then(im=>[n,im]));
+  const loaded=[];
+  for(let n=first;n<=last;n+=3){
+   const batch=[];
+   for(let k=n;k<=Math.min(last,n+2);k++)batch.push(loadImage(frameUrl(k)).then(im=>[k,im]));
+   loaded.push(...await Promise.all(batch));
+  }
   if(first<=36&&last>=36){
    const portraitUrl='assets/entrada_frames/frame-36-vertical.webp';
-   jobs.push(loadImage(portraitUrl).then(im=>['36v',im]));
+   loaded.push(['36v',await loadImage(portraitUrl)]);
   }
-  const loaded=await Promise.all(jobs);
   loaded.forEach(([n,im])=>frameCache.set(n,im));
   cachedRange=key;
  })();
@@ -83,19 +85,18 @@ async function settleOnStill(){
 }
 function finishAnimation(){busy=false;sec.classList.remove('cinematic-playing')}
 function warmNext(first,last,expectedState,buttonText){
- label(buttonText,false);
- preloadRange(first,last).then(()=>{
-  if(on&&state===expectedState&&!busy)label(buttonText,true);
- }).catch(err=>{
-  console.error(err);
-  if(on&&state===expectedState&&!busy)label('Reintentar',true);
- });
+ // El botón permanece disponible: si la precarga sigue en curso, la acción
+ // espera por ella después del toque en vez de parecer bloqueada.
+ label(buttonText,true);
+ preloadRange(first,last).catch(err=>console.error('Precarga cinematográfica:',err));
 }
 async function approach(){
  if(busy||state!=='approach')return;
- state='approach-animation';
+ state='approach-animation';busy=true;label('Preparando la aproximación…',false);
+ try{await preloadRange(1,12)}catch(err){console.error(err);busy=false;state='approach';label('Reintentar aproximación',true);return}
+ label('Acercándose a Basgiath…',false);
  Aud.init();Aud.resume();Aud.play('whoosh',.32,1.1);
- const ok=await playFrames(1,12,FRAME_MS.approach);if(!ok)return;
+ const ok=await playFrames(1,12,FRAME_MS.approach);if(!ok){finishAnimation();state='approach';label('Reintentar aproximación',true);return;}
  stg.classList.remove('sequence-approach');stg.classList.add('sequence-gate');
  await settleOnStill();
  state='gate';sec.classList.add('gate-mode');
@@ -108,8 +109,10 @@ async function approach(){
 async function openDoors(){
  if(busy||state!=='gate')return;
  state='opening';
+ busy=true;label('Preparando la apertura…',false);
+ try{await preloadRange(13,24)}catch(err){console.error(err);busy=false;state='gate';label('Reintentar apertura',true);return}
  Aud.resume();Aud.play('gate',.8);setTimeout(()=>{if(on)Aud.play('roar',.12)},650);
- const ok=await playFrames(13,24,FRAME_MS.opening);if(!ok)return;
+ const ok=await playFrames(13,24,FRAME_MS.opening);if(!ok){finishAnimation();state='gate';label('Reintentar apertura',true);return;}
  stg.classList.remove('sequence-gate');stg.classList.add('sequence-opening');
  sec.classList.remove('gate-mode');sec.classList.add('threshold-mode');
  await settleOnStill();
@@ -122,9 +125,11 @@ async function openDoors(){
 async function enterCourtyard(){
  if(busy||state!=='threshold')return;
  state='entering-courtyard';
+ busy=true;label('Preparando el ingreso…',false);
+ try{await preloadRange(25,36)}catch(err){console.error(err);busy=false;state='threshold';label('Reintentar ingreso',true);return}
  $('#gateThought').classList.remove('visible');
  Aud.play('whoosh',.25,.8);Aud.play('step',.2,240);
- const ok=await playFrames(25,36,FRAME_MS.enter);if(!ok)return;
+ const ok=await playFrames(25,36,FRAME_MS.enter);if(!ok){finishAnimation();state='threshold';label('Reintentar ingreso',true);return;}
  stg.classList.remove('sequence-opening');stg.classList.add('sequence-courtyard');
  sec.classList.remove('threshold-mode');sec.classList.add('courtyard-mode');
  state='courtyard';layout();
@@ -151,7 +156,8 @@ function init(){
  $('#begin').addEventListener('click',begin);
  $('#parapetEnter').addEventListener('click',advanceToParapet);
  // Cargar por etapas: primero la aproximación, luego cada bloque mientras se lee el pensamiento.
- preloadRange(1,12).then(()=>{if(state==='approach'&&on)label('Acercarse a Basgiath',true)}).catch(console.error);
+ label('Acercarse a Basgiath',true);
+ preloadRange(1,12).catch(console.error);
 }
 function enter(){
  on=true;busy=false;runId++;
@@ -162,8 +168,8 @@ function enter(){
  $('#gateThought').classList.remove('visible');
  $('#courtyardThought').classList.remove('visible');
  const panel=$('#courtyardPanel');panel.classList.remove('visible');panel.hidden=true;
- label('Cargando aproximación…',false);
- preloadRange(1,12).then(()=>{if(on&&state==='approach'&&!busy)label('Acercarse a Basgiath',true)}).catch(console.error);
+ label('Acercarse a Basgiath',true);
+ preloadRange(1,12).catch(console.error);
  layout();
 }
 function leave(){on=false;runId++;busy=false}
