@@ -143,7 +143,7 @@ function begin(){
 function advanceToParapet(){
  if(state!=='courtyard'||busy)return;
  busy=true;Aud.play('step',.35,180);
- Flow.go(2,'fog',()=>{busy=false});
+ Flow.go(12,'fog',()=>{busy=false});
 }
 function init(){
  stg=$('#stage');sec=$('#s1');frame=$('#cinematicFrame');

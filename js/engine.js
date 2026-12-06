@@ -39,8 +39,8 @@ return e})();
 /* ================= UI + Flow ================= */
 const UI=(()=>{
 const $=s=>document.querySelector(s);let qT,pT,sT;
-const ACTS=['','Acto I · El comienzo','Acto I · El comienzo','Acto I · El comienzo','Acto II · Convertirse en jinete','Acto II · Convertirse en jinete','Acto II · Convertirse en jinete','Acto III · La elección','Acto III · La elección','Acto IV · Lo que viene después','Acto IV · Lo que viene después','Acto IV · Lo que viene después'];
-const TITLES=['','El Día de Conscripción','El Parapeto','Los que lograron cruzar','El Cuadrante de Jinetes','El entrenamiento','El Gauntlet','La Trilla','El vínculo','El expediente confidencial','La carta','El cielo de Basgiath'];
+const ACTS=['','Acto I · El comienzo','Acto I · El comienzo','Acto I · El comienzo','Acto II · Convertirse en jinete','Acto II · Convertirse en jinete','Acto II · Convertirse en jinete','Acto III · La elección','Acto III · La elección','Acto IV · Lo que viene después','Acto IV · Lo que viene después','Acto IV · Lo que viene después','Acto I · El comienzo'];
+const TITLES=['','El Día de Conscripción','El Parapeto','Los que lograron cruzar','El Cuadrante de Jinetes','El entrenamiento','El Gauntlet','La Trilla','El vínculo','El expediente confidencial','La carta','El cielo de Basgiath','Antes del Parapeto'];
 const u={ACTS,TITLES,
  chapter(n){const c=$('#chap');c.classList.remove('in');void c.offsetWidth;$('#chap .act').textContent=ACTS[n];$('#chap .ttl').textContent=TITLES[n];$$('.pip').forEach((p,i)=>p.classList.toggle('on',i<n));$$('.pip').forEach((p,i)=>p.classList.toggle('cur',i==n-1));c.classList.add('in')},
  quote(t,delay=1200){const q=$('#quote');clearTimeout(qT);q.classList.remove('in');q.innerHTML=t?`<span>${t}</span>`:'';if(t)qT=setTimeout(()=>q.classList.add('in'),delay)},
@@ -58,11 +58,11 @@ const $$=s=>[...document.querySelectorAll(s)];
 const Flow=(()=>{
 const $=s=>document.querySelector(s);let cur=0,busy=0;
 const f={cur:()=>cur};
-const DOMS={1:'#s1',9:'#s9',10:'#s10'};
+const DOMS={1:'#s1',9:'#s9',10:'#s10',12:'#s12'};
 const MOOD={1:'mist',2:'danger',3:'mist',4:'hard',5:'hard',6:'hard',7:'major',8:'impact',9:'secret',10:'tender',11:'free'};
 const WIND={1:.2,2:.7,3:.35,4:.12,5:.18,6:.45,7:.4,8:.3,9:.05,10:.04,11:.5};
-function show(n){const dom=DOMS[n];['#s1','#s9','#s10'].forEach(id=>$(id).classList.toggle('on',id===dom));$('#s9').classList.toggle('broke',false);$('#cv').style.visibility=n===1?'hidden':'visible';
- $('#hud').classList.toggle('off',n===1||n===10);document.body.dataset.s=n}
+function show(n){const dom=DOMS[n];['#s1','#s9','#s10','#s12'].forEach(id=>$(id).classList.toggle('on',id===dom));$('#s9').classList.toggle('broke',false);$('#cv').style.visibility=(n===1||n===12||n===2)?'hidden':'visible';$('#parapetGame').classList.toggle('active',n===2);
+ $('#hud').classList.toggle('off',n===1||n===10||n===12||n===2);document.body.dataset.s=n}
 f.go=(n,tr='black',after)=>{if(busy)return;busy=1;const v=$('#veil');UI.hideNext();UI.hideSkip();UI.hold('',0);UI.acts(null);UI.prompt('');UI.hideQuote();
  const dur={black:1100,fog:1500,flash:900,smoke:1400,white:1400}[tr]||1100;v.className='';void v.offsetWidth;v.className='v-'+tr+' go';v.style.setProperty('--d',dur+'ms');
  setTimeout(()=>{const old=E.Scenes[cur];if(old&&old.leave)old.leave();cur=n;show(n);E.parts.length=0;const s=E.Scenes[n];E.cur=s||null;

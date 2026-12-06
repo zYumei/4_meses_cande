@@ -594,3 +594,89 @@ body[data-s="11"] .finui{opacity:1}
   #s1 .courtyard-panel .courtyard-thought{top:10vh!important;width:90%;padding:10px 13px;font-size:clamp(1rem,4vw,1.25rem)}
   #s1 #parapetEnter{bottom:calc(env(safe-area-inset-bottom) + 4vh);max-width:92vw;white-space:normal;text-align:center;font-size:.62rem;letter-spacing:.1em;padding:.95em 1em}
 }
+
+/* ===== Ajuste móvil de diálogos y controles de Basgiath ===== */
+#s1 .courtyard-panel{
+  position:absolute;inset:0;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  gap:clamp(18px,4vh,34px);padding:clamp(90px,13vh,150px) 5vw calc(env(safe-area-inset-bottom) + 5vh);
+  pointer-events:none;opacity:0;transition:opacity 1s ease;
+}
+#s1 .courtyard-panel.visible{opacity:1}
+#s1 .courtyard-panel .courtyard-thought{
+  position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  transform:none!important;opacity:0;width:min(88vw,760px);max-width:760px;margin:0 auto;padding:14px 20px;
+  font-size:clamp(1.05rem,2.1vw,1.55rem);line-height:1.42;text-align:center;
+  background:linear-gradient(90deg,transparent,#08070bf0 12%,#08070bf0 88%,transparent);
+  border-top:1px solid #c7a66a66;border-bottom:1px solid #c7a66a66;
+}
+#s1 .courtyard-panel.visible .courtyard-thought{opacity:1;transform:none!important}
+#s1 #parapetEnter{
+  position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;
+  transform:none!important;opacity:1;pointer-events:auto;margin:auto auto 0;max-width:90vw;white-space:normal;text-align:center;
+}
+#s1 .courtyard-panel.visible #parapetEnter{opacity:1;transform:none!important}
+@media(max-width:700px){
+  #s1 .courtyard-panel{padding:calc(env(safe-area-inset-top) + 12vh) 5vw calc(env(safe-area-inset-bottom) + 3vh);gap:16px}
+  #s1 .courtyard-panel .courtyard-thought{width:92vw;max-width:520px;padding:12px 14px;font-size:clamp(1rem,4vw,1.22rem);line-height:1.38}
+  #s1 #parapetEnter{width:min(92vw,380px);min-height:48px;padding:.95em 1em;font-size:clamp(.56rem,2.7vw,.7rem);letter-spacing:.11em;gap:.55em}
+  #s1 #parapetEnter i{width:6px;height:6px;flex:0 0 6px}
+  #quote{top:calc(env(safe-area-inset-top) + 19vh);max-height:20vh;overflow:hidden;padding:0 7vw;font-size:clamp(1.02rem,4vw,1.28rem);line-height:1.35}
+  #prompt{bottom:calc(env(safe-area-inset-bottom) + 112px);max-height:9vh;overflow:hidden;padding:0 9vw;font-size:.55rem;line-height:1.45;letter-spacing:.15em}
+  #hold{width:76px;height:76px;margin-left:-38px;bottom:calc(env(safe-area-inset-bottom) + 17px)}
+  #acts{bottom:calc(env(safe-area-inset-bottom) + 16px);gap:8px;padding:0 3vw}
+  #acts button{min-width:0;flex:1;padding:.9em .45em;font-size:.62rem;letter-spacing:.1em}
+  #next{bottom:calc(env(safe-area-inset-bottom) + 17px);max-width:92vw;white-space:normal;text-align:center;padding:.9em 1.1em;font-size:.62rem;letter-spacing:.12em}
+  #skip{bottom:calc(env(safe-area-inset-bottom) + 105px);font-size:.55rem}
+}
+
+/* ===== Pantalla panorámica previa al Parapeto ===== */
+#s12.parapet-intro{z-index:15;display:block;overflow:hidden;background:#090b11;color:#efe4cf}
+.parapet-intro-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;filter:brightness(.68) saturate(.78);transform:scale(1.025);animation:parapetPan 28s ease-in-out infinite alternate}
+.parapet-intro-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#05070bb0 0%,transparent 24%,#08090c22 48%,#050609e8 100%),radial-gradient(ellipse at center,transparent 24%,#02030888 100%);pointer-events:none}
+.parapet-intro-heading{position:absolute;top:calc(env(safe-area-inset-top) + 8vh);left:7vw;right:7vw;text-align:center;text-shadow:0 3px 22px #000}
+.parapet-intro-heading small{font:600 .62rem "Cinzel",serif;letter-spacing:.34em;color:#d5b879}
+.parapet-intro-heading h2{margin:.35em 0 .12em;font:500 clamp(2.1rem,5vw,4rem) "Cinzel",serif;letter-spacing:.15em;color:#f0d59a}
+.parapet-intro-heading p{margin:0;font:italic clamp(1rem,2vw,1.3rem) "Cormorant Garamond",serif;color:#e6d9c7;letter-spacing:.07em}
+.parapet-intro-copy{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16vh);transform:translateX(-50%);width:min(780px,82vw);padding:20px 28px;text-align:center;background:linear-gradient(90deg,transparent,#08090df0 8%,#08090df0 92%,transparent);border-top:1px solid #c5a66a66;border-bottom:1px solid #c5a66a66;box-shadow:0 12px 40px #0005;color:#e7dfd1;font:400 clamp(1.05rem,1.8vw,1.35rem)/1.42 "Cormorant Garamond",serif;text-shadow:0 2px 8px #000}
+.parapet-intro-copy p{margin:0 0 .58em}.parapet-intro-copy p:last-child{margin-bottom:0}.parapet-intro-copy strong{color:#f0d49a;font-weight:600}
+.parapet-start{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 4vh);transform:translateX(-50%);min-height:48px;white-space:nowrap}
+.parapet-start:hover,.parapet-start:focus-visible{transform:translate(-50%,-2px)}
+@keyframes parapetPan{from{transform:scale(1.025) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-.6%,.25%,0)}}
+@media(max-width:700px){
+  #s12.parapet-intro{background:#080a0f}
+  .parapet-intro-image{inset:calc(env(safe-area-inset-top) + .5vh) 0 auto;width:100%;height:34vh;object-fit:contain;object-position:center top;filter:brightness(.78) saturate(.8);transform:none;animation:none}
+  .parapet-intro-vignette{background:linear-gradient(180deg,transparent 0%,#080a0f00 22%,#080a0f 42%,#080a0f 100%)}
+  .parapet-intro-heading{top:32vh;left:5vw;right:5vw}
+  .parapet-intro-heading small{font-size:.49rem;letter-spacing:.21em}
+  .parapet-intro-heading h2{font-size:clamp(1.55rem,7vw,2.25rem);letter-spacing:.1em;margin:.25em 0 .05em}
+  .parapet-intro-heading p{font-size:1rem}
+  .parapet-intro-copy{left:5vw;right:5vw;bottom:calc(env(safe-area-inset-bottom) + 10vh);transform:none;width:auto;padding:13px 13px;font-size:clamp(.98rem,3.65vw,1.12rem);line-height:1.34;background:linear-gradient(180deg,#080a0fe8,#080a0ff7);}
+  .parapet-intro-copy p{margin:0 0 .48em}
+  .parapet-start{bottom:calc(env(safe-area-inset-bottom) + 2.3vh);width:min(90vw,360px);font-size:.62rem;letter-spacing:.14em;padding:.9em 1em}
+}
+
+/* ===== Entorno 3D del Parapeto ===== */
+#parapetGame{position:fixed;inset:0;z-index:14;display:none;overflow:hidden;background:#111620;color:#eee2ca;touch-action:none}
+#parapetGame.active{display:block}
+#p3dCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.p3d-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#05070cb0 0%,transparent 26%,transparent 60%,#03050bb0 100%),radial-gradient(ellipse at center,transparent 45%,#02040a80 100%)}
+.p3d-header{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:clamp(16px,4vw,58px);right:clamp(16px,4vw,58px);max-width:640px;margin:auto;text-align:center;text-shadow:0 2px 12px #000;pointer-events:none}
+.p3d-kicker{font:600 .55rem "Cinzel",serif;letter-spacing:.32em;color:#d0b477}.p3d-title{font:600 clamp(1.25rem,3vw,2rem) "Cinzel",serif;letter-spacing:.17em;color:#f0d8a5;margin:.23em 0 .6em}
+.p3d-progress-row{display:flex;align-items:center;gap:10px;font:600 .54rem "Cinzel",serif;letter-spacing:.18em;color:#e3d3b3}.p3d-progress-row b{min-width:35px;text-align:right;color:#f1d394}.p3d-progress-track{height:3px;flex:1;background:#d9d2c455;overflow:hidden}.p3d-progress-track i{display:block;width:0;height:100%;background:#dbb56c;box-shadow:0 0 8px #f7c86f;transition:width .15s linear}
+.p3d-status{margin-top:8px;font:500 .52rem "Cinzel",serif;letter-spacing:.2em;color:#d8c59e}
+.p3d-balance{position:absolute;top:calc(env(safe-area-inset-top) + 120px);left:50%;transform:translateX(-50%);width:min(280px,56vw);text-align:center;text-shadow:0 2px 8px #000;pointer-events:none}
+.p3d-balance>span{display:block;margin-bottom:7px;font:600 .5rem "Cinzel",serif;letter-spacing:.22em;color:#d7c39b}.p3d-balance-track{position:relative;height:6px;border:1px solid #e7d5b466;border-radius:8px;background:linear-gradient(90deg,#8d3d37,#c7a56c 48%,#c7a56c 52%,#8d3d37);box-shadow:0 2px 8px #0008}.p3d-balance-track i{position:absolute;left:50%;top:-3px;width:1px;height:10px;background:#f5e8d0}.p3d-balance-track b{position:absolute;left:50%;top:-5px;transform:translateX(-50%);height:14px;width:5px;border-radius:4px;background:#fff0cf;box-shadow:0 0 8px #fff}.p3d-balance.danger .p3d-balance-track b{background:#ff6258;box-shadow:0 0 12px #ff372f}.p3d-balance small{display:block;margin-top:5px;font:500 .43rem "Cinzel",serif;letter-spacing:.18em;color:#c7bda8}.p3d-balance small em{font-style:normal;padding:0 .6em}
+.p3d-controls{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 30px);display:flex;align-items:flex-end;justify-content:center;gap:clamp(22px,7vw,90px);pointer-events:none}
+.p3d-control{pointer-events:auto;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid #d6b67899;background:linear-gradient(160deg,#292329e8,#090b11ed);color:#f0dfbd;box-shadow:0 8px 24px #000a,inset 0 0 0 3px #0007,inset 0 0 0 4px #d4b16b22;text-shadow:0 2px 5px #000}
+.p3d-left,.p3d-right{width:64px;height:64px;border-radius:50%;font:700 1.2rem "Cinzel",serif}.p3d-forward{width:112px;height:76px;border-radius:5px;font:600 .55rem "Cinzel",serif;letter-spacing:.16em}.p3d-forward span{font-size:1.25rem}.p3d-control.pressed{transform:scale(.94);background:linear-gradient(160deg,#51352b,#171015);box-shadow:0 2px 12px #000a,inset 0 0 15px #d3a55b44}
+.p3d-desktop-help{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);text-align:center;font:600 .52rem "Cinzel",serif;letter-spacing:.17em;color:#d7c7a7;text-shadow:0 2px 8px #000;pointer-events:none}.p3d-desktop-help span{color:#c5a66a;padding:0 .8em}
+.p3d-checkpoint,.p3d-fall-label{position:absolute;left:50%;top:48%;transform:translate(-50%,12px);opacity:0;text-align:center;font:600 .7rem "Cinzel",serif;letter-spacing:.25em;color:#f4d8a1;text-shadow:0 2px 12px #000,0 0 18px #f4b65b;transition:opacity .35s,transform .35s;pointer-events:none;white-space:nowrap}.p3d-checkpoint.visible,.p3d-fall-label.visible{opacity:1;transform:translate(-50%,0)}.p3d-fall-label{font-size:clamp(1rem,3vw,1.8rem);color:#f2e6df;letter-spacing:.2em}
+.p3d-fade{position:absolute;inset:0;background:#03040a;opacity:0;pointer-events:none;transition:opacity .65s}.p3d-fade.visible{opacity:1}
+.p3d-overlay{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:24px;background:#02040ac9;backdrop-filter:blur(8px)}.p3d-overlay[hidden]{display:none}.p3d-overlay-card{width:min(540px,92vw);padding:clamp(24px,5vw,42px);text-align:center;background:linear-gradient(155deg,#211b20f5,#080a0ff7);border:1px solid #b9975e99;box-shadow:0 28px 90px #000d,inset 0 0 0 4px #0008,inset 0 0 0 5px #c6a66a22}.p3d-overlay-card small{font:600 .54rem "Cinzel",serif;letter-spacing:.3em;color:#c7a66a}.p3d-overlay-card h2{margin:14px 0;color:#f0dbac;font:500 clamp(1.4rem,4vw,2rem) "Cinzel",serif;letter-spacing:.07em}.p3d-overlay-card p{margin:0 auto 22px;max-width:38em;color:#e0d5c3;font:400 1.15rem/1.48 "Cormorant Garamond",serif}.p3d-overlay-card .plaque{margin:4px auto 0;font-size:.62rem;letter-spacing:.15em}
+@media(max-width:700px){
+ .p3d-header{top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;max-width:470px}.p3d-kicker{font-size:.43rem;letter-spacing:.2em}.p3d-title{font-size:1.15rem;margin:.25em 0 .5em}.p3d-progress-row{font-size:.47rem;gap:7px}.p3d-status{font-size:.43rem;letter-spacing:.14em;margin-top:6px}
+ .p3d-balance{top:calc(env(safe-area-inset-top) + 112px);width:min(230px,64vw)}
+ .p3d-controls{bottom:calc(env(safe-area-inset-bottom) + 18px);gap:clamp(15px,6vw,28px)}.p3d-left,.p3d-right{width:56px;height:56px;font-size:1rem}.p3d-forward{width:104px;height:68px;font-size:.5rem}.p3d-forward span{font-size:1.1rem}.p3d-desktop-help{display:none}
+ .p3d-checkpoint,.p3d-fall-label{top:54%;max-width:90vw;white-space:normal;font-size:.62rem;line-height:1.5}.p3d-overlay-card{padding:26px 20px}.p3d-overlay-card p{font-size:1.08rem}
+}
+@media(prefers-reduced-motion:reduce){.parapet-intro-image{animation:none}}
