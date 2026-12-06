@@ -17,9 +17,9 @@
   const norm = (a) => { const l=Math.hypot(a[0],a[1],a[2])||1; return [a[0]/l,a[1]/l,a[2]/l]; };
 
   let canvas, gl, program, active=false, raf=0, last=0, t=0, built=false;
-  let staticCount=0, staticBuffers={}, rainBuffers={}, rainCount=190, rainData=[];
-  let u={}, a={}, projection=new Float32Array(16), view=new Float32Array(16);
-  let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, stoneTexture=null;
+  let staticCount=0, staticBuffers={}, rainBuffers={}, rainCount=230, rainData=[];
+  let u={}, a={}, projection=new Float32Array(16), view=new Float32Array(16), backgroundView=new Float32Array(16);
+  let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, destinationBuffer=null, destinationTexture=null, stoneTexture=null;
   let tiltEnabled=false, tiltAxis=0, tiltCalibration=null, lastGamma=null, lastBeta=null, lastOrientationAt=0, swipeFallback=true;
   let player={x:0,z:9,y:1.72,vx:0}, checkpointZ=9, checkpointProgress=0, falls=0, progress=0;
   let state='ready', fallTime=0, fallStart=null, respawnTimer=0;
@@ -72,17 +72,23 @@
       float lighting=0.30+diffuse*0.82+uFlash*0.58;
       vec3 wn=abs(normalize(vWorldNormal));
       wn/=max(wn.x+wn.y+wn.z,0.001);
-      vec3 tx=texture2D(uStone,vWorldPos.zy*0.12).rgb;
-      vec3 ty=texture2D(uStone,vWorldPos.xz*0.12).rgb;
-      vec3 tz=texture2D(uStone,vWorldPos.xy*0.12).rgb;
+      vec3 tx=texture2D(uStone,vWorldPos.zy*0.24).rgb;
+      vec3 ty=texture2D(uStone,vWorldPos.xz*0.24).rgb;
+      vec3 tz=texture2D(uStone,vWorldPos.xy*0.24).rgb;
       vec3 tex=tx*wn.x+ty*wn.y+tz*wn.z;
       float texLum=dot(tex,vec3(.299,.587,.114));
-      float textureDetail=mix(.82,1.24,texLum);
+      // La textura no solo modula el brillo: aporta el albedo cromático de cada
+      // piedra. Los materiales dorados y las llamas conservan su color original.
+      float saturation=max(vColor.r,max(vColor.g,vColor.b))-min(vColor.r,min(vColor.g,vColor.b));
+      float stoneWeight=1.0-smoothstep(.055,.24,saturation);
+      vec3 stoneAlbedo=mix(vColor*.54,tex*1.22,.72);
+      vec3 albedo=mix(vColor,stoneAlbedo,stoneWeight);
+      float textureDetail=mix(.78,1.28,texLum);
       vec3 viewDir=normalize(-vViewPos);
-      float wetSpec=pow(max(dot(reflect(-lightDir,n),viewDir),0.0),24.0)*max(n.y,0.0)*0.32;
-      vec3 color=vColor*lighting*textureDetail + vec3(.30,.36,.43)*wetSpec;
+      float wetSpec=pow(max(dot(reflect(-lightDir,n),viewDir),0.0),18.0)*max(n.y,0.0)*0.52;
+      vec3 color=albedo*lighting*textureDetail + vec3(.30,.36,.43)*wetSpec;
       color += vColor*vEmissive*(0.65+uFlash*2.2);
-      float fog=smoothstep(38.0,160.0,vDistance);
+      float fog=smoothstep(32.0,138.0,vDistance);
       color=mix(color,uFogColor,fog);
       gl_FragColor=vec4(color,1.0);
     }
@@ -119,14 +125,24 @@
     if(!gl.getProgramParameter(envProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(envProgram)||'No se pudo crear el fondo panorámico.');
     envAttrib.position=gl.getAttribLocation(envProgram,'aPosition');envAttrib.uv=gl.getAttribLocation(envProgram,'aUv');
     envUniform.projection=gl.getUniformLocation(envProgram,'uProjection');envUniform.view=gl.getUniformLocation(envProgram,'uView');envUniform.texture=gl.getUniformLocation(envProgram,'uEnvironment');
-    // Un telón panorámico de gran escala queda detrás de la geometría jugable y
-    // acompaña el avance con perspectiva, sin sustituir el puente 3D.
+    // Backplate fotográfico panorámico de Basgiath, sin interfaz incrustada.
+    // Es el horizonte lejano; la pasarela, los bordes y el movimiento siguen siendo 3D.
     const vertices=new Float32Array([
-      -520,-205,-174, 0,1,   520,-205,-174, 1,1,   520,240,-174, 1,0,
-      -520,-205,-174, 0,1,   520,240,-174, 1,0,  -520,240,-174, 0,0
+      -570,-218,-174, 0,1,   570,-218,-174, 1,1,   570,222,-174, 1,0,
+      -570,-218,-174, 0,1,   570,222,-174, 1,0,  -570,222,-174, 0,0
     ]);
     envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
     envTexture=makeTexture('assets/parapet-environment.webp',false);
+
+    // Fachada fotográfica de destino: coloca una fortaleza realista en el punto
+    // donde termina el puente, en lugar de un castillo construido con cajas simples.
+    const dw=142, dh=64, dz=-143.5, dy=29;
+    const destinationVertices=new Float32Array([
+      -dw/2,dy-dh/2,dz, 0,1,  dw/2,dy-dh/2,dz, 1,1,  dw/2,dy+dh/2,dz, 1,0,
+      -dw/2,dy-dh/2,dz, 0,1,  dw/2,dy+dh/2,dz, 1,0, -dw/2,dy+dh/2,dz, 0,0
+    ]);
+    destinationBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,destinationBuffer);gl.bufferData(gl.ARRAY_BUFFER,destinationVertices,gl.STATIC_DRAW);
+    destinationTexture=makeTexture('assets/parapet-destination.webp',false);
     stoneTexture=makeTexture('assets/parapet-stone.webp',true);
   }
   function shader(type,src){
@@ -194,6 +210,32 @@
     tri(a,c,f,norm(cross(sub(c,a),sub(f,a))),col);tri(a,f,d0,norm(cross(sub(f,a),sub(d0,a))),col);
     tri(b,e,f,norm(cross(sub(e,b),sub(f,b))),col);tri(b,f,c,norm(cross(sub(f,b),sub(c,b))),col);
   }
+  function stoneSlab(x,y,z,w,d,h,col){
+    // Losa irregular de ocho lados, con cantos rotos y una superficie facetada.
+    const outline=[[-.48,-.34],[-.28,-.50],[.24,-.49],[.49,-.20],[.47,.28],[.17,.50],[-.34,.46],[-.52,.06]];
+    const top=outline.map(([px,pz],i)=>[
+      x+px*w+rand(-.025,.025),
+      y+rand(-.018,.018)+(i%3===0?.012:0),
+      z+pz*d+rand(-.025,.025)
+    ]);
+    const bottom=top.map(v=>[v[0],v[1]-h+rand(-.025,.012),v[2]]);
+    const center=[x,y+.012,z];
+    for(let i=0;i<top.length;i++){
+      const j=(i+1)%top.length;
+      const tint=(i%3===0)?1.06:(i%3===1)?.96:1.0;
+      const tc=[col[0]*tint,col[1]*tint,col[2]*tint];
+      tri(center,top[i],top[j],[0,1,0],tc);
+      const sideN=norm(cross(sub(top[j],top[i]),sub(bottom[i],top[i])));
+      const sideCol=[col[0]*.60,col[1]*.60,col[2]*.62];
+      quad(bottom[i],bottom[j],top[j],top[i],sideN,sideCol);
+    }
+  }
+  function surfaceCrack(x,z,len,angle){
+    const dx=Math.cos(angle),dz=Math.sin(angle),nx=-dz*.012,nz=dx*.012;
+    const x1=x-dx*len*.5,z1=z-dz*len*.5,x2=x+dx*len*.5,z2=z+dz*len*.5;
+    const a=[x1+nx,.151,z1+nz],b=[x1-nx,.151,z1-nz],c=[x2-nx,.151,z2-nz],d=[x2+nx,.151,z2+nz];
+    quad(a,b,c,d,[0,1,0],[.075,.075,.085]);
+  }
   const stone=[.30,.29,.31],stoneLight=[.39,.37,.36],stoneDark=[.17,.17,.20],edge=[.23,.23,.25],gold=[.49,.32,.13],warm=[.95,.48,.16];
   function tower(x,z,h,w){
     box(x,h/2,z,w,h,w*.92,stone);
@@ -231,48 +273,46 @@
   }
   function buildWorld(){
     world={positions:[],normals:[],colors:[],emissive:[]};
-    // Base de roca suspendida, puente de piedra estrecho y losas independientes.
-    box(0,-.58,-57.5,3.18,.82,139,edge);
-    box(0,-.08,-57.5,2.82,.18,137,stone);
+    // La pasarela tiene apenas 1,1 m de ancho útil. La base queda un poco más
+    // angosta que la losa para que se perciba el vacío a ambos lados.
+    box(0,-.58,-57.5,1.42,.82,139,edge);
+    box(0,-.08,-57.5,1.20,.18,137,stone);
     for(let i=0;i<52;i++){
-      const z=9-i*2.62,w=rand(2.55,2.78),d=rand(2.35,2.58),c=Math.random()<.22?stoneLight:stone;
-      box(rand(-.045,.045),.06,z,w,.13,d,c);
-      if(i%5===0){box(rand(-.85,-.2),.135,z+rand(-.75,.75),rand(.04,.12),.012,rand(.5,1.1),stoneDark);}
+      const z=9-i*2.62,w=rand(1.00,1.14),d=rand(2.28,2.53),c=Math.random()<.24?stoneLight:stone;
+      stoneSlab(rand(-.018,.018),.06,z,w,d,.15,c);
+      if(i%7===2)surfaceCrack(rand(-.23,.23),z+rand(-.58,.58),rand(.34,.78),rand(-.9,.9));
+      if(i%11===5){
+        const side=Math.random()<.5?-1:1;
+        box(side*rand(.24,.40),.145,z+rand(-.5,.5),.018,.012,rand(.22,.46),stoneDark);
+      }
     }
-    // Bordes erosionados y fragmentos sueltos: no son barandas; dejan el vacío expuesto.
-    for(let i=0;i<28;i++){
-      const z=8-i*4.8;
+    // Bordes mordidos y fragmentos que sobresalen levemente: no hay barandas.
+    for(let i=0;i<38;i++){
+      const z=8-i*3.48;
       for(const side of [-1,1]){
-        if(Math.random()<.72){
-          const x=side*rand(1.22,1.52),w=rand(.18,.46),h=rand(.10,.27),d=rand(.38,1.15);
-          box(x,h*.32,z+rand(-.55,.55),w,h,d,Math.random()<.5?stoneDark:edge);
-          if(Math.random()<.34)pyramid(x+side*.05,h*.56,z+rand(-.3,.3),w*.9,h*.7,d*.6,stoneLight);
+        if(Math.random()<.78){
+          const x=side*rand(.58,.78),w=rand(.10,.27),h=rand(.08,.22),d=rand(.30,.92);
+          box(x,h*.30,z+rand(-.48,.48),w,h,d,Math.random()<.5?stoneDark:edge);
+          if(Math.random()<.30)pyramid(x+side*.035,h*.54,z+rand(-.22,.22),w*.88,h*.62,d*.62,stoneLight);
         }
       }
     }
-    // Plataformas de inicio y llegada sin barandillas.
-    box(0,-.18,13,9,.55,13,stoneLight);box(0,-.18,-132,13,.62,15,stoneLight);
-    // Fortalezas enfrentadas.
-    fortress(-142);
-    // Ruinas y almenas laterales que acompañan el horizonte.
-    for(const z of [-50,-84,-112])for(const side of [-1,1]){
-      const x=side*rand(17,25),h=rand(12,23);tower(x,z,h,rand(3.8,5.2));
-      box(x-side*2,h*.18,z+2,rand(6,9),rand(7,12),3,stoneDark);
+    // Plataformas de inicio y llegada más anchas que el paso, todavía sin barandas.
+    box(0,-.18,13,4.8,.55,13,stoneLight);
+    box(0,-.18,-132,5.4,.62,15,stoneLight);
+
+    // Rocas laterales de primer plano para parallax, mientras el paisaje lejano
+    // lo aporta la panorámica fotográfica y no montañas geométricas de baja calidad.
+    for(let i=0;i<12;i++){
+      const side=i%2?1:-1,z=-18-i*8.8,x=side*rand(5.8,9.5),h=rand(5,13),w=rand(3.8,7.5);
+      peak(x,-5,z,w,h,rand(4,8),i%3?stoneDark:edge);
     }
-    // Picos montañosos y paredes rocosas bajo las fortalezas.
-    for(let i=0;i<24;i++){
-      const side=i%2?1:-1,z=-25-(i>>1)*5.2,x=side*rand(18,46),h=rand(9,28),w=rand(10,24);
-      peak(x,-5,z,w,h,rand(9,18),i%3?stoneDark:edge);
-    }
-    for(let i=0;i<34;i++){
-      const x=rand(-36,36),z=rand(-145,18),y=rand(-18,-8);
-      sphere(x,y,z,rand(4,13),rand(1.2,4.2),rand(4,12),[.42,.45,.51],0,5,8);
-    }
-    // Braseros que señalan el comienzo y la llegada.
-    for(const z of [12,-132])for(const x of [-4.1,4.1]){
-      box(x,.35,z,.72,.7,.72,stoneDark);box(x,.77,z,.9,.12,.9,gold,.25);
-      sphere(x,1.25,z,.28,.5,.28,warm,2.3,6,7);
-      sphere(x,1.48,z,.12,.22,.12,[1,.72,.35],2.5,5,6);
+
+    // Braseros de piedra en las dos plataformas. El camino entre ambos queda expuesto.
+    for(const z of [12,-132])for(const x of [-2.25,2.25]){
+      box(x,.30,z,.46,.62,.46,stoneDark);box(x,.64,z,.62,.10,.62,gold,.25);
+      sphere(x,1.04,z,.19,.36,.19,warm,2.3,7,8);
+      sphere(x,1.22,z,.085,.15,.085,[1,.72,.35],2.5,6,7);
     }
     uploadWorld();
     buildRainData();
@@ -326,12 +366,18 @@
   function render(eye,roll,yaw,pitch){
     const dir=[Math.sin(yaw),Math.sin(pitch),-Math.cos(yaw)],target=add(eye,dir),up=[Math.sin(roll),Math.cos(roll),0];
     lookAt(view,eye,target,up);
+    // La panorámica se dibuja desde el origen de la cámara: el horizonte no se
+    // acerca ni pierde resolución cuando Cande avanza, solo acompaña el giro.
+    lookAt(backgroundView,[0,0,0],dir,up);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    // Fondo panorámico fotográfico de alta resolución, siempre detrás del mundo 3D.
     gl.disable(gl.DEPTH_TEST);gl.useProgram(envProgram);
-    gl.uniformMatrix4fv(envUniform.projection,false,projection);gl.uniformMatrix4fv(envUniform.view,false,view);
+    gl.uniformMatrix4fv(envUniform.projection,false,projection);gl.uniformMatrix4fv(envUniform.view,false,backgroundView);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,envTexture);gl.uniform1i(envUniform.texture,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.enableVertexAttribArray(envAttrib.position);gl.vertexAttribPointer(envAttrib.position,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(envAttrib.uv);gl.vertexAttribPointer(envAttrib.uv,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,6);
+    // La fachada sí pertenece al mundo: crece y gana perspectiva al acercarse.
+    gl.uniformMatrix4fv(envUniform.view,false,view);
+    gl.bindTexture(gl.TEXTURE_2D,destinationTexture);
+    gl.bindBuffer(gl.ARRAY_BUFFER,destinationBuffer);gl.vertexAttribPointer(envAttrib.position,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(envAttrib.uv,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,6);
     gl.enable(gl.DEPTH_TEST);gl.useProgram(program);
     gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform3f(u.fog,.43,.47,.55);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,stoneTexture);gl.uniform1i(u.stone,0);
@@ -346,7 +392,7 @@
   }
   function progressUI(){
     const p=clamp(progress,0,1);$('#p3dProgress').style.width=(p*100)+'%';$('#p3dProgressPct').textContent=Math.round(p*100)+'%';
-    $('#p3dBalanceNeedle').style.left=(clamp((player.x+1.35)/2.7,0,1)*100)+'%';
+    $('#p3dBalanceNeedle').style.left=(clamp((player.x+.62)/1.24,0,1)*100)+'%';
     $('#p3dBalance').classList.toggle('danger',Math.abs(player.x)>.82);
     $('#p3dStatus').textContent=state==='falling'?'PERDIENDO EL EQUILIBRIO':gustPower>.35?'RÁFAGA DE VIENTO':'MANTENÉ EL EQUILIBRIO';
   }
@@ -434,15 +480,15 @@
       if(gustTimer<=0){gustTimer=Math.max(2.1,rand(3.4,6)-progress*1.3);gustPower=rand(.46,.72)*(.8+progress*.85);gustDir=Math.random()<.5?-1:1;gustLife=rand(1.45,2.35)+progress*.35;playSound('gust',.16,2,.3+gustPower*.25);}
       gustLife-=dt;if(gustLife<=0)gustPower=Math.max(0,gustPower-dt*.55);
       const steer=(input.right?1:0)-(input.left?1:0)+(tiltEnabled?tiltAxis:0)+swipe.axis;
-      const windForce=gustDir*gustPower*(2.15+progress*1.5);
-      player.vx+=(steer*5.7+windForce)*dt;player.vx*=Math.exp(-2.3*dt);player.x+=player.vx*dt;
+      const windForce=gustDir*gustPower*(1.18+progress*.95);
+      player.vx+=(steer*6.1+windForce)*dt;player.vx*=Math.exp(-2.55*dt);player.x+=player.vx*dt;
       const forward=(input.forward?1:0)-(input.back?1:0);
       if(forward>0){player.z-=4.7*dt;walkTime+=dt*8.7;const step=Math.floor(walkTime/1.08);if(step!==lastFootstep){lastFootstep=step;playSound('step',.12,260)}}
       else if(forward<0){player.z+=1.45*dt;walkTime+=dt*3.6;}
       progress=clamp((startZ-player.z)/totalDistance,0,1);
       if(progress>checkpointProgress+.32&&progress<.99){checkpointProgress=Math.min(.66,checkpointProgress+.33);checkpointZ=player.z;$('#p3dCheckpoint').classList.add('visible');setTimeout(()=>$('#p3dCheckpoint').classList.remove('visible'),1700);playSound('chime',.8)}
       player.y=1.72+(forward?Math.sin(walkTime)*.045:Math.sin(t*1.15)*.012);
-      if(Math.abs(player.x)>1.12)beginFall();
+      if(Math.abs(player.x)>.56)beginFall();
       if(player.z<=endZ){state='won';clearInput();showOverlay('won','Has llegado al otro lado','El puente quedó atrás. Cande alcanzó la fortaleza. El siguiente desafío la espera al otro lado de estas puertas.');}
     } else if(state==='falling'){
       fallTime+=dt;const f=fallTime,dir=fallStart.dir;
