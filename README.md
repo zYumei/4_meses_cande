@@ -1,32 +1,21 @@
-# Basgiath — revisión v9
+# Basgiath — versión v10
 
-Proyecto web estático para GitHub Pages. Los archivos principales (`index.html`, `styles.css`, `carta.js`, `js/` y `assets/`) están directamente en la raíz del ZIP; no hay una carpeta contenedora.
+Proyecto completo para GitHub Pages. Los archivos del sitio se encuentran directamente en la raíz del ZIP.
 
-## Correcciones de esta revisión
+## Ajustes de esta versión
 
-- Los botones de las pantallas de entrada están disponibles para interacción táctil y no quedan bloqueados por la precarga de fotogramas.
-- Los pensamientos de la puerta y del umbral aparecen por encima de la secuencia cinematográfica.
-- En el patio, el diálogo y el botón están en franjas separadas; el texto de los botones está centrado.
-- El botón de la introducción panorámica al Parapeto acepta el toque incluso durante el fundido anterior y pone el inicio en cola hasta que la transición termina.
-- Se añadió un nivel de viento válido para la escena 12 y se protegió el sistema de audio para que un parámetro incorrecto no interrumpa un cambio de escena.
-- El Parapeto usa un renderizador WebGL local, sin Three.js, CDN ni dependencias JavaScript externas. El juego se renderiza en tiempo real; no es una sucesión de imágenes estáticas.
-- Si el navegador no puede crear un contexto WebGL, aparece un diagnóstico legible en lugar de una pantalla negra.
+- Refuerzo de la zona táctil de los botones de avance: toda la superficie visible del botón es interactiva, no solo sus bordes.
+- Las capas decorativas, imágenes, textos y lienzos no interceptan pulsaciones; los controles mantienen eventos táctiles propios. Los botones de escenas apagadas y el panel del patio con atributo `hidden` quedan realmente fuera del hit-testing.
+- Los botones de la entrada y del patio usan una distribución de tres columnas simétricas para centrar el texto aunque tengan ornamentos laterales.
+- Los pensamientos de Cande quedan ligeramente por encima del botón correspondiente.
+- En la entrada al patio, el encuadre cambia suavemente a vertical durante el recorrido en celular, no al terminar.
+- En celulares, los últimos fotogramas panorámicos se funden hacia la fotografía vertical del patio; la fotografía vertical es idéntica al recurso final, evitando el salto de encuadre.
+- En escritorio, la secuencia conserva su versión panorámica y el fotograma final coincide con el fondo panorámico del patio.
 
-## Requisitos
+## Uso
 
-- Navegador moderno con JavaScript y WebGL habilitados.
-- No requiere instalar aplicaciones, plugins ni bibliotecas.
-- Publicar el contenido del ZIP en la raíz de GitHub Pages.
+Subir el contenido completo de este ZIP a la raíz del repositorio publicado con GitHub Pages, reemplazando la versión anterior. No requiere instalar bibliotecas ni extensiones para la interfaz; el juego del Parapeto sigue utilizando el renderizador WebGL local incluido en `js/parapet3d.js`.
 
-## Controles del Parapeto
+## Pruebas estáticas
 
-- **Celular:** mantener `AVANZAR`; tocar izquierda/derecha para corregir el equilibrio; deslizar lateralmente sobre la escena también corrige.
-- **Computadora:** `W` o espacio para avanzar, `A` / `D` para equilibrio y `S` para retroceder.
-
-## Diagnóstico WebGL
-
-No se instala un complemento para WebGL. Si aparece el aviso de entorno no disponible, actualizá Chrome o Brave y el sistema operativo. En una computadora, comprobá que esté activa la aceleración por hardware. En un teléfono, si el aviso persiste con el navegador actualizado, puede existir una limitación de la GPU o de WebGL del dispositivo.
-
-## Verificación de esta revisión
-
-Se comprobaron la sintaxis de los scripts, las referencias a los recursos locales, la integridad del ZIP y la navegación móvil automatizada en viewports de 360×740 y 412×915: los tres pensamientos aparecen, los botones no se superponen, se puede entrar en la introducción panorámica y se alcanza la escena del juego. El entorno de prueba no proporciona un contexto WebGL, por lo que no permite validar la representación gráfica 3D en hardware real; en ese entorno se verificó que se muestre el diagnóstico en lugar de una pantalla negra.
+Se comprobaron sintaxis de JavaScript, referencias locales de recursos, IDs HTML únicos e integridad del archivo ZIP. Se ejecutaron pruebas de hit-testing en Chromium emulado a 360×740, 412×915 y 1365×900: las cuatro esquinas y el centro de los botones visibles reciben el evento correcto; los botones de escenas inactivas no interceptan toques. También se verificaron separaciones entre diálogos y botones (11–14 px en entrada/patio, 8 px en la introducción móvil, 12 px en escritorio). Esto valida la composición DOM/CSS, pero no sustituye la comprobación final en un dispositivo físico.

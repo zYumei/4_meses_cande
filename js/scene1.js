@@ -6,11 +6,16 @@ const frameUrl=n=>`assets/entrada_frames/frame-${String(n).padStart(2,'0')}.webp
 const FRAME_MS={approach:110,opening:110,enter:110};
 let stg,sec,frame,frameCache=new Map(),cachedRange='',pendingRange='',pendingPromise=null,on=false,busy=false,state='approach',resizeFn,runId=0;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-function layout(){
+function layout(animate=false){
  if(!stg)return;
  const vw=innerWidth,vh=innerHeight,portrait=vw<vh;
- if(portrait&&state==='courtyard'){
-  Object.assign(stg.style,{left:'0px',top:'0px',width:vw+'px',height:vh+'px'});
+ if(portrait&&(state==='entering-courtyard'||state==='courtyard')){
+  const target={left:'0px',top:'0px',width:vw+'px',height:vh+'px'};
+  if(animate){
+   stg.style.transition='left .85s cubic-bezier(.2,.7,.2,1),top .85s cubic-bezier(.2,.7,.2,1),width .85s cubic-bezier(.2,.7,.2,1),height .85s cubic-bezier(.2,.7,.2,1)';
+   requestAnimationFrame(()=>Object.assign(stg.style,target));
+   setTimeout(()=>{if(stg)stg.style.transition=''},900);
+  }else{stg.style.transition='';Object.assign(stg.style,target)}
   return;
  }
  let w=Math.max(vw,vh*AR),h=w/AR;
@@ -126,16 +131,26 @@ async function enterCourtyard(){
  if(busy||state!=='threshold')return;
  state='entering-courtyard';
  busy=true;label('Preparando el ingreso…',false);
- try{await preloadRange(25,36)}catch(err){console.error(err);busy=false;state='threshold';label('Reintentar ingreso',true);return}
+ const portrait=innerWidth<innerHeight;
+ // En móviles el encuadre empieza a pasar suavemente al formato vertical
+ // mientras todavía se atraviesa el umbral; ya no cambia de golpe al final.
+ if(portrait)layout(true);
+ const lastFrame=portrait?35:36;
+ try{await preloadRange(25,lastFrame)}catch(err){console.error(err);busy=false;state='threshold';layout();label('Reintentar ingreso',true);return}
  $('#gateThought').classList.remove('visible');
  Aud.play('whoosh',.25,.8);Aud.play('step',.2,240);
- const ok=await playFrames(25,36,FRAME_MS.enter);if(!ok){finishAnimation();state='threshold';label('Reintentar ingreso',true);return;}
+ const ok=await playFrames(25,lastFrame,FRAME_MS.enter);if(!ok){finishAnimation();state='threshold';layout();label('Reintentar ingreso',true);return;}
  stg.classList.remove('sequence-opening');stg.classList.add('sequence-courtyard');
  sec.classList.remove('threshold-mode');sec.classList.add('courtyard-mode');
  state='courtyard';layout();
  const panel=$('#courtyardPanel');panel.hidden=false;
  requestAnimationFrame(()=>panel.classList.add('visible'));
- await settleOnStill();
+ // El fondo estable es exactamente el último fotograma de cada formato.
+ // Se revela con un fundido para evitar que una imagen estática salte encima
+ // de la animación cuando la cámara termina de atravesar el arco.
+ frame.classList.add('frame-soft-out');
+ await wait(portrait?820:520);
+ frame.classList.remove('frame-visible','frame-soft-out');
  finishAnimation();
  Aud.play('bell',.48);
 }
@@ -155,6 +170,18 @@ function init(){
  resizeFn=()=>{if(on)layout()};addEventListener('resize',resizeFn);
  $('#begin').addEventListener('click',begin);
  $('#parapetEnter').addEventListener('click',advanceToParapet);
+ // Respaldo táctil: si alguna capa decorativa intercepta un toque dentro
+ // del rectángulo visible del botón, activa igualmente la acción completa.
+ let pressedAction=null;
+ const activeAction=()=>{
+  if(state==='approach'||state==='gate'||state==='threshold')return $('#begin');
+  if(state==='courtyard')return $('#parapetEnter');
+  return null;
+ };
+ const inside=(el,x,y)=>{if(!el||el.disabled)return false;const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const b=activeAction();pressedAction=inside(b,e.clientX,e.clientY)?{button:b,id:e.pointerId}:null;},true);
+ document.addEventListener('pointerup',e=>{const hit=pressedAction;pressedAction=null;if(!hit||hit.id!==e.pointerId)return;const b=activeAction();if(b!==hit.button||!inside(b,e.clientX,e.clientY))return;const target=document.elementFromPoint(e.clientX,e.clientY);if(target&&!b.contains(target))b.click();},true);
+ document.addEventListener('pointercancel',()=>{pressedAction=null},true);
  // Cargar por etapas: primero la aproximación, luego cada bloque mientras se lee el pensamiento.
  label('Acercarse a Basgiath',true);
  preloadRange(1,12).catch(console.error);
