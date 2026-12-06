@@ -1,4 +1,4 @@
-# Cande: la elegida de Vaerath · Basgiath War College
+# Cande · Colegio de Guerra de Basgiath
 
 Experiencia web interactiva de once pantallas. Sin dependencias ni build: HTML + CSS + JavaScript (la tipografía viene de Google Fonts).
 
@@ -23,4 +23,4 @@ Acceso directo para pruebas: `index.html?escena=N` (N = 1 a 11).
 
 La primera escena ahora sigue cuatro etapas separadas: aproximación a la fortaleza, presentación del portón cerrado, apertura de las dos hojas extraídas del nuevo portón y transición al patio interior. La aproximación permanece visible hasta que se pulsa «Comenzar el recorrido»; después, el botón cambia a «Abrir las puertas». La cámara se restablece a escala normal antes de mostrar el patio.
 
-Los recursos de esta escena están en `assets/entrada-aproximacion.webp`, `assets/porton-cerrado.webp`, `assets/porton-abierto.webp`, `assets/porton-hoja-izq.webp`, `assets/porton-hoja-der.webp` y `assets/patio-interior.webp`.
+La entrada comienza con la vista de aproximación a Basgiath, continúa con el portón cerrado y una apertura por revelado cinematográfico del fondo de puertas abiertas. El patio usa `assets/patio-interior-cadetes.webp`, con cadetes y familiares integrados en el fondo. Cande aún no ha cruzado el Parapeto en esta parte de la historia.

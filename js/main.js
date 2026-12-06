@@ -24,13 +24,15 @@ function boot(){
  $('#to').textContent=$('#to2').textContent=$('#to3').textContent=window.CARTA.destinataria;
  SD.load();Aud.setup();E.init();Scene1.init();Dossier.init();Finale.init();
  E.Scenes[1]={canvas:false,enter:Scene1.enter,leave:Scene1.leave};
- $('#start').addEventListener('click',e=>{if(!e.target.closest('button'))$('#start').classList.add('fast')});
- $('#start button').onclick=()=>{Aud.init();Aud.resume();$('#start').classList.add('off');$('#aud').hidden=false;document.body.classList.add('rev');Flow.first(1);setTimeout(()=>Aud.play('roar',.15),4000)};
+ $('#start').hidden=true;
+ $('#aud').hidden=false;
+ document.body.classList.add('rev');
+ Flow.first(1);
  setInterval(()=>{if(Flow.cur()!==1||document.hidden)return;Aud.play(Math.random()<.55?'bell':'clank')},27000);
  setInterval(()=>{if(Flow.cur()!==1||document.hidden)return;Aud.play('thunder')},13000);
  $('#again').onclick=()=>Flow.go(1,'black');
  // acceso directo para pruebas: ?escena=N
- const q=new URLSearchParams(location.search).get('escena');if(q){$('#start').classList.add('off');$('#aud').hidden=false;document.body.classList.add('rev');Flow.first(+q)}
+ const q=new URLSearchParams(location.search).get('escena');if(q)Flow.first(+q);
 }
 return{spark,whisper,boot}})();
 document.addEventListener('DOMContentLoaded',()=>Main.boot());

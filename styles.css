@@ -401,3 +401,32 @@ body[data-s="11"] .finui{opacity:1}
 @media(prefers-reduced-motion:reduce){#hold:after{animation:none}}
 #txt p:first-child,#txt p:last-child{font-weight:700;text-indent:0!important}
 @media(max-width:700px){#chap{top:calc(env(safe-area-inset-top) + 64px)}#quote{top:calc(env(safe-area-inset-top) + 17vh)}#aud{top:calc(env(safe-area-inset-top) + 10px)}}
+
+
+/* ================= Corrección narrativa y visual de la entrada ================= */
+#start{display:none!important}
+.gate-stage{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform;isolation:isolate;overflow:hidden}
+.gate-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.gate-stage .approach-shot{z-index:0;opacity:0;transform:scale(1.04);transition:opacity 2.4s ease,transform 3.8s cubic-bezier(.18,.68,.22,1),filter 2.4s}
+.gate-stage .stage-img{z-index:1;opacity:0;transform:scale(1.07);transition:opacity 2.8s cubic-bezier(.2,.7,.25,1),transform 3.8s cubic-bezier(.2,.7,.25,1)}
+.gate-stage .open-shot{z-index:2;opacity:0;clip-path:inset(0 50% 0 50%);transform:scale(1.025);transition:clip-path 3.35s cubic-bezier(.42,.02,.24,1),opacity .3s ease,transform 3.8s cubic-bezier(.2,.7,.25,1)}
+.gate-stage .courtyard-shot{z-index:3;opacity:0;transform:scale(1.055);transition:opacity 2s ease,transform 3.6s cubic-bezier(.2,.7,.25,1)}
+.gate-stage.sequence-approach .approach-shot{opacity:1;transform:scale(1.01)}
+.gate-stage.sequence-transition .approach-shot{opacity:0;transform:scale(1.25);filter:blur(2px)}
+.gate-stage.sequence-transition .stage-img{opacity:1;transform:scale(1.035)}
+.gate-stage.sequence-gate .stage-img{opacity:1;transform:scale(1)}
+.gate-stage.sequence-opening .stage-img{opacity:0;transform:scale(1.035);transition:opacity 3.15s ease .2s,transform 3.3s ease}
+.gate-stage.sequence-opening .open-shot{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1.08)}
+.gate-stage.sequence-courtyard .approach-shot,.gate-stage.sequence-courtyard .stage-img,.gate-stage.sequence-courtyard .open-shot{opacity:0;transition:opacity 1.1s ease}
+.gate-stage.sequence-courtyard .courtyard-shot{opacity:1;transform:scale(1)}
+.gate-thought,.courtyard-thought{position:absolute;z-index:8;left:50%;width:min(76%,720px);transform:translate(-50%,14px);opacity:0;pointer-events:none;text-align:center;padding:13px 22px;color:#f1e5cc;font:italic 500 clamp(1.05rem,2.3vw,1.65rem)/1.35 "Cormorant Garamond",serif;letter-spacing:.025em;text-shadow:0 2px 14px #000,0 0 8px #000;background:linear-gradient(90deg,transparent,#08070bd9 18%,#08070bd9 82%,transparent);border-top:1px solid #c7a66a55;border-bottom:1px solid #c7a66a55;transition:opacity 1s ease,transform 1s ease}
+.gate-thought{bottom:13%;max-width:620px}
+.courtyard-thought{top:17%;max-width:760px}
+.gate-thought.visible,.courtyard-thought.visible{opacity:1;transform:translate(-50%,0)}
+#s1.opening .s1-head,#s1.opening .s1-foot{opacity:0;pointer-events:none}
+@media(max-width:700px){
+ .gate-thought{bottom:15%;width:88%;padding:10px 12px}
+ .courtyard-thought{top:15%;width:90%;padding:10px 12px;font-size:clamp(1rem,4.2vw,1.3rem)}
+ .s1-head{top:calc(env(safe-area-inset-top) + 3vh)}
+ .s1-quote{max-width:24em}
+}

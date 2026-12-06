@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080609">
-<title>Cande: la elegida de Vaerath · Basgiath War College</title>
+<title>Cande · Colegio de Guerra de Basgiath</title>
 <meta name="description" content="Una historia original ambientada en el universo de Alas de Sangre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207b">
+<link rel="stylesheet" href="styles.css?v=20261206c">
 </head>
 <body data-s="0">
 
@@ -17,19 +17,7 @@
 <canvas id="fx"></canvas>
 <div class="whisper" id="whisper" aria-live="polite"></div>
 
-<div id="start">
-  <div class="st-bg"></div><div class="st-glow"></div><div class="st-scrim"></div>
-  <div class="st-text">
-    <div class="st-line st-head"><span>Colegio de Guerra de Basgiath</span></div>
-    <h1 class="st-line st-h1">Has sobrevivido al parapeto.</h1>
-    <p class="st-line st-p1">Y eso significa que tu entrenamiento apenas comienza.</p>
-    <p class="st-line st-p2">Entre estas murallas, los secretos pueden ser tan peligrosos como los propios dragones. No todos los documentos llegan a manos de una cadete por casualidad.</p>
-    <p class="st-line st-p3">Por orden del coronel Lewis Markham, se te ha confiado un documento de carácter estrictamente confidencial.</p>
-    <div class="st-line st-go">Prepárate para entrar</div>
-  </div>
-  <button class="st-btn" aria-label="Entrar al Colegio de Guerra de Basgiath">Entrar</button>
-  <div class="st-ins"><span>Algunos secretos merecen ser descubiertos.</span></div>
-</div>
+<div id="start" hidden aria-hidden="true"></div>
 
 <div id="aud" hidden>
   <button id="mu" title="Música" aria-label="Activar o pausar la música">♫</button>
@@ -43,29 +31,16 @@
     <img class="approach-shot" src="assets/entrada-aproximacion.webp" alt="" draggable="false">
     <img class="stage-img" src="assets/porton-cerrado.webp" alt="" draggable="false">
     <img class="open-shot" src="assets/porton-abierto.webp" alt="" draggable="false">
-    <img class="courtyard-shot" src="assets/patio-interior.webp" alt="" draggable="false">
-    <div class="door" id="door" aria-hidden="true">
-      <div class="door-bloom" id="bloom"></div>
-      <div class="leaves" id="leaves">
-        <i class="leaf L" id="leafL"><img src="assets/porton-hoja-izq.webp" alt="" draggable="false"></i>
-        <i class="leaf R" id="leafR"><img src="assets/porton-hoja-der.webp" alt="" draggable="false"></i>
-      </div>
-    </div>
-    <div class="spill" id="spill"></div>
-    <button class="gate" id="gate" aria-label="Abrir las puertas principales de Basgiath"></button>
-    <button class="hot" style="left:30%;top:20%;width:7%;height:27%" data-w="El emblema de Basgiath vigila la entrada." aria-label="Estandarte izquierdo"></button>
-    <button class="hot" style="left:63%;top:20%;width:7%;height:27%" data-w="Cada estandarte recuerda el peso de este lugar." aria-label="Estandarte derecho"></button>
-    <button class="hot torch" style="left:17%;top:62%;width:7%;height:12%" data-w="Las llamas de Basgiath nunca se apagan." aria-label="Brasero izquierdo"></button>
-    <button class="hot torch" style="left:35%;top:64%;width:4%;height:9%" data-w="El fuego ilumina el camino hacia el Colegio." aria-label="Antorcha izquierda"></button>
-    <button class="hot torch" style="left:61%;top:64%;width:4%;height:9%" data-w="Alguien te está esperando adentro." aria-label="Antorcha derecha"></button>
-    <button class="hot torch" style="left:75%;top:62%;width:7%;height:12%" data-w="Las llamas de Basgiath nunca se apagan." aria-label="Brasero derecho"></button>
+    <img class="courtyard-shot" src="assets/patio-interior-cadetes.webp" alt="" draggable="false">
+    <div class="gate-thought" id="gateThought" aria-live="polite">No mires atrás, Cande. Ya llegaste hasta acá. Un paso más.</div>
+    <div class="courtyard-thought" id="courtyardThought" aria-live="polite">Respirá. Ellos tienen miedo por mí… pero yo sé por qué vine. Voy a cruzar ese parapeto.</div>
   </div>
   <canvas id="s1fx" aria-hidden="true"></canvas>
   <div class="entry-shade"></div>
-  <div class="s1-head"><small>Basgiath War College · Una historia original</small><h1>Cande</h1><p>La elegida de Vaerath</p></div>
+  <div class="s1-head"><small>Basgiath War College · Una historia original</small><h1>Cande</h1><p>Una cadete ante el Parapeto</p></div>
   <div class="s1-foot">
-    <p class="s1-quote">«En Basgiath, nadie te promete un futuro. Solamente te ofrecen la posibilidad de luchar por uno».</p>
-    <button id="begin" class="plaque"><i></i><b>Comenzar el recorrido</b><i></i></button>
+    <p class="s1-quote">«La fortaleza parece imposible de alcanzar. Y, sin embargo, estoy acá».</p>
+    <button id="begin" class="plaque"><i></i><b>Acercarse a Basgiath</b><i></i></button>
   </div>
 </section>
 
@@ -167,12 +142,12 @@
 <script src="js/audio.js?v=20261205a"></script>
 <script src="js/engine.js?v=20261205a"></script>
 <script src="js/scenery.js?v=20261205a"></script>
-<script src="js/scene1.js?v=20261207b"></script>
+<script src="js/scene1.js?v=20261206c"></script>
 <script src="js/scenes_a.js?v=20261205a"></script>
 <script src="js/scenes_b.js?v=20261205a"></script>
 <script src="js/scenes_c.js?v=20261205a"></script>
 <script src="js/dossier.js?v=20261205a"></script>
 <script src="js/finale.js?v=20261205a"></script>
-<script src="js/main.js?v=20261205a"></script>
+<script src="js/main.js?v=20261206c"></script>
 </body>
 </html>
