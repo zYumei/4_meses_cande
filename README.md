@@ -19,3 +19,12 @@ Subir el contenido completo de este ZIP a la raíz del repositorio publicado con
 ## Pruebas estáticas
 
 Se comprobaron sintaxis de JavaScript, referencias locales de recursos, IDs HTML únicos e integridad del archivo ZIP. Se ejecutaron pruebas de hit-testing en Chromium emulado a 360×740, 412×915 y 1365×900: las cuatro esquinas y el centro de los botones visibles reciben el evento correcto; los botones de escenas inactivas no interceptan toques. También se verificaron separaciones entre diálogos y botones (11–14 px en entrada/patio, 8 px en la introducción móvil, 12 px en escritorio). Esto valida la composición DOM/CSS, pero no sustituye la comprobación final en un dispositivo físico.
+
+
+## Parapeto — ajustes de movimiento y calidad visual (v11)
+
+- El entorno 3D usa un fondo panorámico local de Basgiath, una textura fotográfica de piedra mojada y sombreado con reflejos, lluvia, niebla y relámpagos. El puente, las plataformas, las fortalezas y el movimiento de cámara siguen siendo geometría 3D interactiva; no es un vídeo de fondo.
+- En celulares hay un único control visible: mantener presionado **AVANZAR** para caminar. El equilibrio lateral se maneja inclinando el teléfono a izquierda/derecha; la calibración toma como referencia la posición neutral al comenzar.
+- La solicitud de acceso al sensor se realiza al pulsar «Comenzar el cruce» para respetar los permisos del navegador. Si el sensor no está disponible o se deniega, se puede deslizar horizontalmente sobre la escena para corregir el equilibrio.
+- En computadora: **W / Espacio** para avanzar y **A / D** para equilibrar.
+- No requiere instalar extensiones ni bibliotecas; el renderizador y las texturas son archivos locales del proyecto.

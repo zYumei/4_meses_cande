@@ -14,10 +14,12 @@
       // termine la transición, en lugar de descartarse como un toque fallido.
       let requested = false;
       button.disabled = false;
-      button.onclick = () => {
+      button.onclick = async () => {
         if (requested) return;
         requested = true;
         button.disabled = true;
+        // En iOS la lectura del giroscopio requiere permiso dentro del toque real.
+        try { await window.Parapet3D?.enableTilt?.(); } catch (_) {}
         const startWhenReady = () => {
           if (Flow.cur() !== 12 || !button.isConnected) return;
           if (Flow.busy()) {

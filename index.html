@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261210a">
+<link rel="stylesheet" href="styles.css?v=20261206v11">
 </head>
 <body data-s="0">
 
@@ -84,15 +84,13 @@
     <div class="p3d-progress-row"><span>CRUCE</span><div class="p3d-progress-track"><i id="p3dProgress"></i></div><b id="p3dProgressPct">0%</b></div>
     <div class="p3d-status" id="p3dStatus">MANTENÉ EL EQUILIBRIO</div>
   </header>
-  <div class="p3d-balance" id="p3dBalance"><span>EQUILIBRIO</span><div class="p3d-balance-track"><i></i><b id="p3dBalanceNeedle"></b></div><small>IZQ. <em>·</em> DER.</small></div>
+  <div class="p3d-balance" id="p3dBalance"><span>EQUILIBRIO</span><div class="p3d-balance-track"><i></i><b id="p3dBalanceNeedle"></b></div><small id="p3dTiltHint">INCLINÁ EL TELÉFONO PARA EQUILIBRARTE</small></div>
   <div id="p3dCheckpoint" class="p3d-checkpoint">PUNTO DE CONTROL ALCANZADO</div>
   <div id="p3dFallLabel" class="p3d-fall-label">EL VACÍO TE TRAGA</div>
   <div class="p3d-controls">
-    <button class="p3d-control p3d-left" data-p3d-input="left" aria-label="Corregir equilibrio hacia la izquierda">◀</button>
-    <button class="p3d-control p3d-forward" data-p3d-input="forward" aria-label="Avanzar por el Parapeto"><span>▲</span><b>AVANZAR</b></button>
-    <button class="p3d-control p3d-right" data-p3d-input="right" aria-label="Corregir equilibrio hacia la derecha">▶</button>
+    <button class="p3d-control p3d-forward" data-p3d-input="forward" aria-label="Mantener presionado para avanzar por el Parapeto"><span>▲</span><b>MANTENER PARA AVANZAR</b></button>
   </div>
-  <div class="p3d-desktop-help">W / ESPACIO · AVANZAR <span>—</span> A / D · EQUILIBRIO <span>—</span> S · RETROCEDER</div>
+  <div class="p3d-desktop-help">W / ESPACIO · AVANZAR <span>—</span> A / D · EQUILIBRIO</div>
   <div id="p3dFade" class="p3d-fade"></div>
   <div id="p3dOverlay" class="p3d-overlay" hidden>
     <div class="p3d-overlay-card"><small>COLEGIO DE GUERRA DE BASGIATH</small><h2 id="p3dOverlayTitle"></h2><p id="p3dOverlayText"></p>
@@ -198,7 +196,7 @@
 <script src="js/dossier.js?v=20261205a"></script>
 <script src="js/finale.js?v=20261205a"></script>
 <script src="js/main.js?v=20261206d"></script>
-<script src="js/parapet_scene.js?v=20261209b"></script>
-<script src="js/parapet3d.js?v=20261209b"></script>
+<script src="js/parapet_scene.js?v=20261206v11"></script>
+<script src="js/parapet3d.js?v=20261206v11"></script>
 </body>
 </html>

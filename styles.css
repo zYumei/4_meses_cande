@@ -890,3 +890,39 @@ body[data-s="11"] .finui{opacity:1}
   #s12 .parapet-intro-copy{bottom:calc(env(safe-area-inset-bottom) + 4vh + 48px + 12px)!important}
   #s12 #parapetStart{bottom:calc(env(safe-area-inset-bottom) + 4vh)!important}
 }
+
+/* ===== Parapeto: mando único + equilibrio por inclinación ===== */
+.p3d-controls{
+  left:0!important;right:0!important;bottom:calc(env(safe-area-inset-bottom) + 22px)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:0!important;pointer-events:none!important;
+}
+.p3d-forward{
+  pointer-events:auto!important;width:min(270px,72vw)!important;height:76px!important;
+  min-width:220px!important;border-radius:7px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-direction:row!important;gap:12px!important;padding:0 22px!important;
+  font:700 .7rem "Cinzel",serif!important;letter-spacing:.2em!important;
+  border:1px solid #e4c27a!important;
+  background:linear-gradient(145deg,#5c4230f2,#1b1518f5 55%,#090a10f7)!important;
+  box-shadow:0 10px 32px #000c,0 0 24px #c18c3c35,inset 0 0 0 3px #0008,inset 0 0 0 4px #d4b16b32!important;
+  -webkit-user-select:none!important;user-select:none!important;
+}
+.p3d-forward span{font-size:1.55rem!important;line-height:1!important;color:#f4d18d!important}
+.p3d-forward b{pointer-events:none!important;white-space:nowrap!important}
+.p3d-forward.pressed{transform:translateY(2px) scale(.985)!important;background:linear-gradient(145deg,#785331,#271d1a 62%,#101018)!important;box-shadow:0 3px 14px #000c,0 0 22px #d7a45755,inset 0 0 18px #d3a55b44!important}
+.p3d-balance small{font-size:.47rem!important;letter-spacing:.12em!important}
+.p3d-desktop-help{bottom:calc(env(safe-area-inset-bottom) + 112px)!important;}
+@media(max-width:700px){
+  .p3d-header{top:calc(env(safe-area-inset-top) + 8px)!important}
+  .p3d-balance{top:calc(env(safe-area-inset-top) + 112px)!important;width:min(250px,66vw)!important}
+  .p3d-controls{bottom:calc(env(safe-area-inset-bottom) + 16px)!important}
+  .p3d-forward{width:min(88vw,280px)!important;min-width:220px!important;height:72px!important;font-size:.58rem!important}
+  .p3d-forward span{font-size:1.4rem!important}
+  .p3d-desktop-help{display:none!important}
+}
+@media(max-height:720px) and (max-width:700px){
+  .p3d-balance{top:calc(env(safe-area-inset-top) + 98px)!important}
+  .p3d-controls{bottom:calc(env(safe-area-inset-bottom) + 10px)!important}
+  .p3d-forward{height:62px!important}
+}

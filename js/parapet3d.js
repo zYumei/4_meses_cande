@@ -19,6 +19,8 @@
   let canvas, gl, program, active=false, raf=0, last=0, t=0, built=false;
   let staticCount=0, staticBuffers={}, rainBuffers={}, rainCount=190, rainData=[];
   let u={}, a={}, projection=new Float32Array(16), view=new Float32Array(16);
+  let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, stoneTexture=null;
+  let tiltEnabled=false, tiltAxis=0, tiltCalibration=null, lastGamma=null, lastBeta=null, lastOrientationAt=0, swipeFallback=true;
   let player={x:0,z:9,y:1.72,vx:0}, checkpointZ=9, checkpointProgress=0, falls=0, progress=0;
   let state='ready', fallTime=0, fallStart=null, respawnTimer=0;
   let gustPower=0, gustDir=1, gustTimer=2.5, gustLife=0, walkTime=0, lastFootstep=-1;
@@ -38,12 +40,16 @@
     uniform mat4 uView;
     varying vec3 vColor;
     varying vec3 vNormal;
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    varying vec3 vViewPos;
     varying float vDistance;
     varying float vEmissive;
     void main(){
       vec4 vp=uView*vec4(aPosition,1.0);
       gl_Position=uProjection*vp;
       vColor=aColor; vNormal=mat3(uView)*aNormal;
+      vWorldNormal=aNormal; vWorldPos=aPosition; vViewPos=vp.xyz;
       vDistance=length(vp.xyz); vEmissive=aEmissive;
     }
   `;
@@ -51,21 +57,78 @@
     precision mediump float;
     uniform float uFlash;
     uniform vec3 uFogColor;
+    uniform sampler2D uStone;
     varying vec3 vColor;
     varying vec3 vNormal;
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    varying vec3 vViewPos;
     varying float vDistance;
     varying float vEmissive;
     void main(){
       vec3 n=normalize(vNormal);
       vec3 lightDir=normalize(vec3(-0.36,0.82,0.43));
       float diffuse=max(dot(n,lightDir),0.0);
-      float lighting=0.28+diffuse*0.78+uFlash*0.58;
-      vec3 color=vColor*lighting + vColor*vEmissive*(0.65+uFlash*2.2);
-      float fog=smoothstep(42.0,155.0,vDistance);
+      float lighting=0.30+diffuse*0.82+uFlash*0.58;
+      vec3 wn=abs(normalize(vWorldNormal));
+      wn/=max(wn.x+wn.y+wn.z,0.001);
+      vec3 tx=texture2D(uStone,vWorldPos.zy*0.12).rgb;
+      vec3 ty=texture2D(uStone,vWorldPos.xz*0.12).rgb;
+      vec3 tz=texture2D(uStone,vWorldPos.xy*0.12).rgb;
+      vec3 tex=tx*wn.x+ty*wn.y+tz*wn.z;
+      float texLum=dot(tex,vec3(.299,.587,.114));
+      float textureDetail=mix(.82,1.24,texLum);
+      vec3 viewDir=normalize(-vViewPos);
+      float wetSpec=pow(max(dot(reflect(-lightDir,n),viewDir),0.0),24.0)*max(n.y,0.0)*0.32;
+      vec3 color=vColor*lighting*textureDetail + vec3(.30,.36,.43)*wetSpec;
+      color += vColor*vEmissive*(0.65+uFlash*2.2);
+      float fog=smoothstep(38.0,160.0,vDistance);
       color=mix(color,uFogColor,fog);
       gl_FragColor=vec4(color,1.0);
     }
   `;
+  const envVertexSource=`
+    attribute vec3 aPosition;
+    attribute vec2 aUv;
+    uniform mat4 uProjection;
+    uniform mat4 uView;
+    varying vec2 vUv;
+    void main(){vUv=aUv;gl_Position=uProjection*uView*vec4(aPosition,1.0);}
+  `;
+  const envFragmentSource=`
+    precision mediump float;
+    uniform sampler2D uEnvironment;
+    varying vec2 vUv;
+    void main(){vec4 tex=texture2D(uEnvironment,vUv);gl_FragColor=vec4(tex.rgb,1.0);}
+  `;
+  function makeTexture(url,repeat=false){
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([86,91,101,255]));
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,repeat?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
+    const img=new Image();img.onload=()=>{
+      try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);if(repeat)gl.generateMipmap(gl.TEXTURE_2D);}
+      catch(err){console.warn('Textura no disponible:',url,err)}
+    };img.onerror=()=>console.warn('No se pudo cargar la textura:',url);img.src=url;return tex;
+  }
+  function setupEnvironment(){
+    const vs=shader(gl.VERTEX_SHADER,envVertexSource),fs=shader(gl.FRAGMENT_SHADER,envFragmentSource);
+    envProgram=gl.createProgram();gl.attachShader(envProgram,vs);gl.attachShader(envProgram,fs);gl.linkProgram(envProgram);
+    if(!gl.getProgramParameter(envProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(envProgram)||'No se pudo crear el fondo panorámico.');
+    envAttrib.position=gl.getAttribLocation(envProgram,'aPosition');envAttrib.uv=gl.getAttribLocation(envProgram,'aUv');
+    envUniform.projection=gl.getUniformLocation(envProgram,'uProjection');envUniform.view=gl.getUniformLocation(envProgram,'uView');envUniform.texture=gl.getUniformLocation(envProgram,'uEnvironment');
+    // Un telón panorámico de gran escala queda detrás de la geometría jugable y
+    // acompaña el avance con perspectiva, sin sustituir el puente 3D.
+    const vertices=new Float32Array([
+      -520,-205,-174, 0,1,   520,-205,-174, 1,1,   520,240,-174, 1,0,
+      -520,-205,-174, 0,1,   520,240,-174, 1,0,  -520,240,-174, 0,0
+    ]);
+    envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+    envTexture=makeTexture('assets/parapet-environment.webp',false);
+    stoneTexture=makeTexture('assets/parapet-stone.webp',true);
+  }
   function shader(type,src){
     const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
     if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const msg=gl.getShaderInfoLog(sh);gl.deleteShader(sh);throw new Error(msg||'No se pudo compilar el shader WebGL.');}
@@ -82,7 +145,8 @@
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||'No se pudo enlazar el renderizador WebGL.');
     gl.useProgram(program);
     a.position=gl.getAttribLocation(program,'aPosition');a.normal=gl.getAttribLocation(program,'aNormal');a.color=gl.getAttribLocation(program,'aColor');a.emissive=gl.getAttribLocation(program,'aEmissive');
-    u.projection=gl.getUniformLocation(program,'uProjection');u.view=gl.getUniformLocation(program,'uView');u.flash=gl.getUniformLocation(program,'uFlash');u.fog=gl.getUniformLocation(program,'uFogColor');
+    u.projection=gl.getUniformLocation(program,'uProjection');u.view=gl.getUniformLocation(program,'uView');u.flash=gl.getUniformLocation(program,'uFlash');u.fog=gl.getUniformLocation(program,'uFogColor');u.stone=gl.getUniformLocation(program,'uStone');
+    setupEnvironment();
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(.20,.23,.29,1);
     resize();
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();active=false;showError(new Error('El navegador perdió el contexto gráfico. Cerrá otras pestañas con video o juegos y volvé a intentar.'));});
@@ -175,6 +239,17 @@
       box(rand(-.045,.045),.06,z,w,.13,d,c);
       if(i%5===0){box(rand(-.85,-.2),.135,z+rand(-.75,.75),rand(.04,.12),.012,rand(.5,1.1),stoneDark);}
     }
+    // Bordes erosionados y fragmentos sueltos: no son barandas; dejan el vacío expuesto.
+    for(let i=0;i<28;i++){
+      const z=8-i*4.8;
+      for(const side of [-1,1]){
+        if(Math.random()<.72){
+          const x=side*rand(1.22,1.52),w=rand(.18,.46),h=rand(.10,.27),d=rand(.38,1.15);
+          box(x,h*.32,z+rand(-.55,.55),w,h,d,Math.random()<.5?stoneDark:edge);
+          if(Math.random()<.34)pyramid(x+side*.05,h*.56,z+rand(-.3,.3),w*.9,h*.7,d*.6,stoneLight);
+        }
+      }
+    }
     // Plataformas de inicio y llegada sin barandillas.
     box(0,-.18,13,9,.55,13,stoneLight);box(0,-.18,-132,13,.62,15,stoneLight);
     // Fortalezas enfrentadas.
@@ -251,8 +326,15 @@
   function render(eye,roll,yaw,pitch){
     const dir=[Math.sin(yaw),Math.sin(pitch),-Math.cos(yaw)],target=add(eye,dir),up=[Math.sin(roll),Math.cos(roll),0];
     lookAt(view,eye,target,up);
-    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    // Fondo panorámico fotográfico de alta resolución, siempre detrás del mundo 3D.
+    gl.disable(gl.DEPTH_TEST);gl.useProgram(envProgram);
+    gl.uniformMatrix4fv(envUniform.projection,false,projection);gl.uniformMatrix4fv(envUniform.view,false,view);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,envTexture);gl.uniform1i(envUniform.texture,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.enableVertexAttribArray(envAttrib.position);gl.vertexAttribPointer(envAttrib.position,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(envAttrib.uv);gl.vertexAttribPointer(envAttrib.uv,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,6);
+    gl.enable(gl.DEPTH_TEST);gl.useProgram(program);
     gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform3f(u.fog,.43,.47,.55);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,stoneTexture);gl.uniform1i(u.stone,0);
     bindBuffers(staticBuffers);gl.drawArrays(gl.TRIANGLES,0,staticCount);
     // Lluvia en movimiento: cada gota ocupa dos vértices en 3D.
     const speed=(15+gustPower*6);
@@ -270,7 +352,39 @@
   }
   function playSound(name,...args){try{window.ParapetSound?.(name,...args)}catch(_){}}
   function setInput(name,value){input[name]=value;}
-  function clearInput(){Object.keys(input).forEach(k=>input[k]=false);swipe.active=false;swipe.axis=0;}
+  function clearInput(){Object.keys(input).forEach(k=>input[k]=false);swipe.active=false;swipe.axis=0;tiltAxis=0;}
+  function orientationValue(e){
+    const angle=Number(window.screen?.orientation?.angle ?? window.orientation ?? 0);
+    if(Math.abs(angle)===90||Math.abs(angle)===270)return Number.isFinite(e.beta)?e.beta:null;
+    return Number.isFinite(e.gamma)?e.gamma:null;
+  }
+  function onDeviceOrientation(e){
+    const value=orientationValue(e);if(value===null)return;
+    lastOrientationAt=performance.now();
+    const angle=Math.abs(window.screen?.orientation?.angle ?? window.orientation ?? 0);
+    if(angle===90||angle===270)lastBeta=value;else lastGamma=value;
+    if(tiltCalibration===null){tiltCalibration=value;return;}
+    let delta=value-tiltCalibration;if(delta>180)delta-=360;if(delta<-180)delta+=360;
+    const dead=2.2,span=17.0;let target=0;
+    if(Math.abs(delta)>dead)target=Math.sign(delta)*clamp((Math.abs(delta)-dead)/span,0,1);
+    // Suavizado de sensor para evitar vibraciones y falsos cambios de equilibrio.
+    tiltAxis+=(target-tiltAxis)*.18;
+  }
+  async function enableTilt(){
+    try{
+      if(!mobile){swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='USÁ A / D PARA EQUILIBRARTE';return false;}
+      if(!('DeviceOrientationEvent' in window)){swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';return false;}
+      if(typeof DeviceOrientationEvent.requestPermission==='function'){
+        const permission=await DeviceOrientationEvent.requestPermission();
+        if(permission!=='granted'){swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';return false;}
+      }
+      window.removeEventListener('deviceorientation',onDeviceOrientation,true);
+      window.addEventListener('deviceorientation',onDeviceOrientation,true);
+      tiltEnabled=true;tiltCalibration=null;tiltAxis=0;lastOrientationAt=performance.now();swipeFallback=false;
+      const hint=$('#p3dTiltHint');if(hint)hint.textContent='INCLINÁ EL TELÉFONO A IZQUIERDA Y DERECHA';
+      return true;
+    }catch(err){console.warn('Sensor de inclinación no disponible:',err);swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';return false;}
+  }
   function bindControls(){
     document.querySelectorAll('[data-p3d-input]').forEach(btn=>{
       if(btn.dataset.bound==='1')return;btn.dataset.bound='1';const name=btn.dataset.p3dInput;
@@ -282,8 +396,8 @@
     canvas.addEventListener('pointerdown',e=>{if(!active||state!=='playing')return;swipe={active:true,id:e.pointerId,startX:e.clientX,x:e.clientX,axis:0};try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
     canvas.addEventListener('pointermove',e=>{if(!swipe.active||swipe.id!==e.pointerId)return;swipe.x=e.clientX;swipe.axis=clamp((swipe.x-swipe.startX)/75,-1,1);});
     ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>{swipe.active=false;swipe.axis=0}));
-    window.addEventListener('keydown',e=>{if(!active||state!=='playing')return;const k=e.key.toLowerCase();if(['w','a','s','d',' '].includes(k))e.preventDefault();if(k==='w'||k===' ')input.forward=true;if(k==='s')input.back=true;if(k==='a')input.left=true;if(k==='d')input.right=true;});
-    window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='w'||k===' ')input.forward=false;if(k==='s')input.back=false;if(k==='a')input.left=false;if(k==='d')input.right=false;});
+    window.addEventListener('keydown',e=>{if(!active||state!=='playing')return;const k=e.key.toLowerCase();if(['w','a','d',' '].includes(k))e.preventDefault();if(k==='w'||k===' ')input.forward=true;if(k==='a')input.left=true;if(k==='d')input.right=true;});
+    window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='w'||k===' ')input.forward=false;if(k==='a')input.left=false;if(k==='d')input.right=false;});
     $('#p3dHelpContinue').addEventListener('click',()=>{helpOpen=false;$('#p3dOverlay').hidden=true;$('#p3dFade').classList.remove('visible');state='playing'});
     $('#p3dContinue').addEventListener('click',()=>{state='won';$('#p3dOverlay').hidden=true;window.ParapetGoNext?.()});
     $('#p3dRetry').addEventListener('click',()=>resetRun());
@@ -300,7 +414,7 @@
     panel.querySelector('[data-error]').textContent=err?.message||'No se pudo iniciar el entorno gráfico.';
   }
   function resetRun(){
-    player={x:0,z:startZ,y:1.72,vx:0};checkpointZ=startZ;checkpointProgress=0;falls=0;progress=0;walkTime=0;lastFootstep=-1;gustPower=0;gustDir=1;gustTimer=2.5;gustLife=0;state='playing';fallTime=0;respawnTimer=0;helpOpen=false;flash=0;clearInput();
+    player={x:0,z:startZ,y:1.72,vx:0};checkpointZ=startZ;checkpointProgress=0;falls=0;progress=0;walkTime=0;tiltAxis=0;lastFootstep=-1;gustPower=0;gustDir=1;gustTimer=2.5;gustLife=0;state='playing';fallTime=0;respawnTimer=0;helpOpen=false;flash=0;clearInput();
     $('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;$('#p3dFade').classList.remove('visible');$('#p3dFallLabel').classList.remove('visible');
   }
   function beginFall(){
@@ -315,10 +429,11 @@
   function update(dt){
     t+=dt;
     if(state==='playing'){
+      if(tiltEnabled&&lastOrientationAt&&performance.now()-lastOrientationAt>2400){tiltEnabled=false;swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';}
       gustTimer-=dt;
       if(gustTimer<=0){gustTimer=Math.max(2.1,rand(3.4,6)-progress*1.3);gustPower=rand(.46,.72)*(.8+progress*.85);gustDir=Math.random()<.5?-1:1;gustLife=rand(1.45,2.35)+progress*.35;playSound('gust',.16,2,.3+gustPower*.25);}
       gustLife-=dt;if(gustLife<=0)gustPower=Math.max(0,gustPower-dt*.55);
-      const steer=(input.right?1:0)-(input.left?1:0)+swipe.axis;
+      const steer=(input.right?1:0)-(input.left?1:0)+(tiltEnabled?tiltAxis:0)+swipe.axis;
       const windForce=gustDir*gustPower*(2.15+progress*1.5);
       player.vx+=(steer*5.7+windForce)*dt;player.vx*=Math.exp(-2.3*dt);player.x+=player.vx*dt;
       const forward=(input.forward?1:0)-(input.back?1:0);
@@ -361,5 +476,5 @@
     }catch(err){showError(err);throw err;}
   }
   function leave(){active=false;clearInput();$('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;}
-  const api={enter,leave};window.Parapet3D=api;window.Parapet3DReady=Promise.resolve(api);
+  const api={enter,leave,enableTilt};window.Parapet3D=api;window.Parapet3DReady=Promise.resolve(api);
 })();
