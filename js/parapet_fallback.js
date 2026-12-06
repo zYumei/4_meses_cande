@@ -1,0 +1,46 @@
+/* Respaldo jugable del Parapeto: perspectiva 3D dibujada en canvas si el módulo WebGL externo no carga. */
+(()=>{
+ const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ let canvas,ctx,raf=0,active=false,controlsBound=false,last=0,t=0,progress=0,x=0,vx=0,wind=0,windDir=1,windTimer=2.5,fall=0,falls=0,checkpoint=0,state='playing',swipe=null;
+ const keys={forward:false,left:false,right:false,back:false};
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function resize(){if(!canvas)return;const d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
+ function poly(points,fill,stroke=null,width=1){ctx.beginPath();points.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+ function mountain(cx,base,w,h,col){poly([[cx-w,base],[cx-w*.58,base-h*.58],[cx-w*.31,base-h*.4],[cx,base-h],[cx+w*.24,base-h*.42],[cx+w*.55,base-h*.62],[cx+w,base]],col)}
+ function tower(cx,base,w,h){poly([[cx-w*.55,base],[cx-w*.55,base-h*.8],[cx-w*.38,base-h*.8],[cx-w*.38,base-h],[cx,base-h*1.16],[cx+w*.38,base-h],[cx+w*.38,base-h*.8],[cx+w*.55,base-h*.8],[cx+w*.55,base]],'#292a31','#77747a',1);for(let y=base-h*.68;y<base-h*.18;y+=h*.23){ctx.fillStyle='#e5a65d';ctx.fillRect(cx-w*.24,y,w*.1,h*.1)}}
+ function drawScene(dt){const w=innerWidth,h=innerHeight, horizon=h*.37, sway=Math.sin(t*1.8)*2+windDir*wind*5, vanX=w*.5-x*30+sway;
+  const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#202630');sky.addColorStop(.42,'#737783');sky.addColorStop(1,'#171a22');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  // Nubes y relámpagos atmosféricos
+  for(let i=0;i<9;i++){let cx=((i*197+t*(i%2?5:-3))%(w+260))-130,cy=h*(.08+(i%4)*.07);let g=ctx.createRadialGradient(cx,cy,5,cx,cy,100+i%3*30);g.addColorStop(0,'rgba(210,215,225,.22)');g.addColorStop(1,'rgba(50,57,69,0)');ctx.fillStyle=g;ctx.fillRect(cx-140,cy-65,280,130)}
+  mountain(w*.18,h*.56,w*.34,h*.42,'#343b47');mountain(w*.78,h*.55,w*.38,h*.48,'#303743');mountain(w*.5,h*.52,w*.3,h*.35,'#424753');
+  // Fortaleza de salida y llegada, con silueta gótica
+  const castleY=horizon+30;for(let s of [-1,1]){let cx=vanX+s*w*.37;poly([[cx-w*.14,castleY+90],[cx-w*.14,castleY-90],[cx-w*.1,castleY-90],[cx-w*.1,castleY-180],[cx-w*.05,castleY-215],[cx,castleY-180],[cx+w*.05,castleY-215],[cx+w*.1,castleY-180],[cx+w*.14,castleY-180],[cx+w*.14,castleY+90]],'#25272f','#65636b',2);tower(cx-s*w*.09,castleY+30,w*.045,h*.3);tower(cx+s*w*.09,castleY+30,w*.045,h*.27)}
+  tower(vanX,castleY+55,w*.065,h*.42);
+  // Abismo y niebla por capas
+  const abyss=ctx.createLinearGradient(0,horizon,0,h);abyss.addColorStop(0,'rgba(205,211,220,.13)');abyss.addColorStop(.3,'rgba(120,130,146,.34)');abyss.addColorStop(1,'rgba(8,12,19,.92)');ctx.fillStyle=abyss;ctx.fillRect(0,horizon,w,h-horizon);
+  for(let i=0;i<5;i++){let yy=horizon+((i*79+t*12)%(h*.55));ctx.fillStyle=`rgba(215,220,228,${.035+i*.009})`;ctx.fillRect(0,yy,w,26+i*8)}
+  // Puente en perspectiva con piedras y bordes sin barandas
+  const topW=w*.018,bottomW=w*.46,nearY=h*1.08,farY=horizon+8,center=vanX;
+  poly([[center-topW,farY],[center+topW,farY],[center+bottomW,nearY],[center-bottomW,nearY]],'#55545a','#9a9692',2);
+  poly([[center-topW,farY],[center-bottomW,nearY],[center-bottomW*.93,nearY],[center-topW*.72,farY]],'#292b32');
+  poly([[center+topW,farY],[center+bottomW,nearY],[center+bottomW*.93,nearY],[center+topW*.72,farY]],'#292b32');
+  for(let i=0;i<19;i++){let f=((i/19+progress*1.6)%1),y=farY+(nearY-farY)*f,ww=topW+(bottomW-topW)*f,hh=1+f*7;ctx.strokeStyle=`rgba(20,20,25,${.35+f*.3})`;ctx.lineWidth=hh;ctx.beginPath();ctx.moveTo(center-ww,y);ctx.lineTo(center+ww,y);ctx.stroke();for(let k=-1;k<=1;k++){let xx=center+k*ww*.55;ctx.fillStyle=`rgba(180,174,166,${.08+f*.12})`;ctx.fillRect(xx-ww*.18,y-hh*.5,ww*.32,hh*.45)}}
+  // lluvia diagonal
+  ctx.strokeStyle='rgba(210,220,235,.25)';ctx.lineWidth=1;for(let i=0;i<70;i++){let xx=(i*83+t*85)%(w+80)-40,yy=(i*137+t*230)%(h+100)-50;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-7,yy+22);ctx.stroke()}
+  // viñeta
+  const vg=ctx.createRadialGradient(w/2,h*.5,h*.2,w/2,h*.5,h*.78);vg.addColorStop(0,'transparent');vg.addColorStop(1,'rgba(0,0,0,.62)');ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
+  if(state==='falling'){const a=clamp(fall/2.8,0,1);ctx.save();ctx.translate(w/2,h/2);ctx.rotate((x>=0?1:-1)*a*.7);ctx.translate(-w/2,-h/2);ctx.fillStyle=`rgba(4,6,12,${a*.42})`;ctx.fillRect(0,0,w,h);ctx.restore();ctx.fillStyle=`rgba(0,0,0,${clamp((fall-1.2)/1.5,0,.7)})`;ctx.fillRect(0,0,w,h)}
+ }
+ function ui(){const p=clamp(progress,0,1);$('#p3dProgress').style.width=(p*100)+'%';$('#p3dProgressPct').textContent=Math.round(p*100)+'%';$('#p3dBalanceNeedle').style.left=(clamp((x+1.15)/2.3,0,1)*100)+'%';$('#p3dBalance').classList.toggle('danger',Math.abs(x)>.78);$('#p3dStatus').textContent=state==='falling'?'PERDIENDO EL EQUILIBRIO':wind>.25?'RÁFAGA DE VIENTO':'MANTENÉ EL EQUILIBRIO'}
+ function showOverlay(kind,title,body){const p=$('#p3dOverlay');p.hidden=false;p.dataset.kind=kind;$('#p3dOverlayTitle').textContent=title;$('#p3dOverlayText').textContent=body;$('#p3dHelpContinue').hidden=kind!=='help';$('#p3dContinue').hidden=kind!=='won';$('#p3dRetry').hidden=kind!=='error'}
+ function reset(){progress=0;x=0;vx=0;fall=0;falls=0;checkpoint=0;state='playing';wind=0;windTimer=2.5;$('#p3dOverlay').hidden=true;$('#p3dFade').classList.remove('visible');$('#p3dFallLabel').classList.remove('visible');Object.keys(keys).forEach(k=>keys[k]=false)}
+ function beginFall(){if(state!=='playing')return;state='falling';fall=0;$('#p3dFallLabel').classList.add('visible');Object.keys(keys).forEach(k=>keys[k]=false)}
+ function bind(){document.querySelectorAll('[data-p3d-input]').forEach(b=>{const n=b.dataset.p3dInput;const down=e=>{e.preventDefault();keys[n]=true;b.classList.add('pressed')},up=()=>{keys[n]=false;b.classList.remove('pressed')};b.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,up))});canvas.addEventListener('pointerdown',e=>{swipe={id:e.pointerId,x:e.clientX};try{canvas.setPointerCapture(e.pointerId)}catch(_){}});canvas.addEventListener('pointermove',e=>{if(swipe&&swipe.id===e.pointerId){const dx=e.clientX-swipe.x;swipe.x=e.clientX;x=clamp(x+dx/innerWidth*1.25,-1.2,1.2)}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>swipe=null));window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='w'||k===' '){keys.forward=true;e.preventDefault()}if(k==='s')keys.back=true;if(k==='a')keys.left=true;if(k==='d')keys.right=true});window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='w'||k===' ')keys.forward=false;if(k==='s')keys.back=false;if(k==='a')keys.left=false;if(k==='d')keys.right=false});$('#p3dHelpContinue').onclick=()=>{$('#p3dOverlay').hidden=true;state='playing'};$('#p3dContinue').onclick=()=>{window.ParapetGoNext?.()};$('#p3dRetry').onclick=reset;window.addEventListener('resize',resize)}
+ function frame(now){if(!active){raf=0;return}const dt=Math.min(.04,(now-last)/1000||.016);last=now;t+=dt;
+  if(state==='playing'){windTimer-=dt;if(windTimer<=0){windTimer=rnd(3,5.5);wind=rnd(.38,.75)*(1+progress*.65);windDir=Math.random()<.5?-1:1}wind=Math.max(0,wind-dt*.22);const steer=(keys.right?1:0)-(keys.left?1:0);vx+=(steer*4.5+windDir*wind*2.2)*dt;vx*=Math.exp(-2.1*dt);x=clamp(x+vx*dt,-1.3,1.3);if(keys.forward)progress=Math.min(1,progress+dt*.055);if(keys.back)progress=Math.max(0,progress-dt*.02);if(progress>checkpoint+.33)checkpoint=Math.min(.66,checkpoint+.33);if(Math.abs(x)>1.04)beginFall();if(progress>=1){state='won';showOverlay('won','Has llegado al otro lado','Cande alcanzó la fortaleza. El siguiente desafío la espera.')}}
+  else if(state==='falling'){fall+=dt;x+=(x<0?-1:1)*dt*.22;if(fall>2.7){falls++;$('#p3dFallLabel').classList.remove('visible');$('#p3dFade').classList.add('visible');progress=checkpoint;x=0;vx=0;if(falls>=3){showOverlay('help','El viento vuelve a intentarlo','Avanzá en tramos cortos y corregí el equilibrio contra las ráfagas. Después de cada caída regresarás al último punto de control.')}state='respawn';setTimeout(()=>{if(active&&state==='respawn'){state='playing';$('#p3dFade').classList.remove('visible')}},950)}}
+  drawScene(dt);ui();raf=requestAnimationFrame(frame)}
+ function enter(){canvas=$('#p3dCanvas');ctx=canvas.getContext('2d');if(!ctx){const replacement=document.createElement('canvas');replacement.id='p3dCanvas';replacement.setAttribute('aria-label','Vista en primera persona del puente del Parapeto');replacement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';canvas.replaceWith(replacement);canvas=replacement;ctx=canvas.getContext('2d')}resize();if(!controlsBound){bind();controlsBound=true}reset();active=true;$('#parapetGame').classList.add('active');$('#p3dOverlay').hidden=true;last=performance.now();if(!raf)raf=requestAnimationFrame(frame)}
+ function leave(){active=false;Object.keys(keys).forEach(k=>keys[k]=false)}
+ window.Parapet3DFallback={enter,leave};
+})();

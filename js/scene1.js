@@ -76,11 +76,10 @@ async function playFrames(first,last,delay){
  return token===runId;
 }
 async function settleOnStill(){
- // El fotograma final de cada tramo es el mismo archivo fuente que queda debajo.
- // El breve fundido elimina la capa de animación sin provocar un salto de imagen.
- await wait(45);
- frame.classList.remove('frame-visible');
- await wait(190);
+ // Mantener el último fotograma como imagen viva de la escena.
+ // No revelar fondos estáticos debajo: evita el salto de encuadre entre etapas.
+ await wait(70);
+ frame.classList.add('frame-visible');
 }
 function finishAnimation(){busy=false;sec.classList.remove('cinematic-playing')}
 function warmNext(first,last,expectedState,buttonText){

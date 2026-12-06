@@ -680,3 +680,43 @@ body[data-s="11"] .finui{opacity:1}
  .p3d-checkpoint,.p3d-fall-label{top:54%;max-width:90vw;white-space:normal;font-size:.62rem;line-height:1.5}.p3d-overlay-card{padding:26px 20px}.p3d-overlay-card p{font-size:1.08rem}
 }
 @media(prefers-reduced-motion:reduce){.parapet-intro-image{animation:none}}
+
+/* ===== Corrección definitiva de composición en móviles ===== */
+@media(max-width:700px){
+  /* El pensamiento de la puerta se eleva para no competir con el botón inferior. */
+  #s1 .gate-thought{bottom:calc(env(safe-area-inset-bottom) + 27vh)!important;width:90vw;max-width:520px;padding:11px 13px;font-size:clamp(1rem,3.8vw,1.2rem);line-height:1.32}
+  /* Patio: dos franjas independientes, texto arriba y acción abajo. */
+  #s1 .courtyard-panel{inset:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;gap:14px!important;padding:calc(env(safe-area-inset-top) + 13vh) 5vw calc(env(safe-area-inset-bottom) + 4vh)!important}
+  #s1 .courtyard-panel .courtyard-thought{position:relative!important;inset:auto!important;flex:0 0 auto;width:92vw!important;max-width:520px!important;margin:0!important;padding:11px 13px!important;font-size:clamp(.98rem,3.75vw,1.18rem)!important;line-height:1.34!important;text-align:center!important}
+  #s1 #parapetEnter{position:relative!important;inset:auto!important;left:auto!important;bottom:auto!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:.65em!important;flex:0 0 auto;width:min(92vw,390px)!important;min-height:54px!important;margin:0 auto!important;padding:12px 14px!important;white-space:normal!important;text-align:center!important;line-height:1.2!important;font-size:clamp(.58rem,2.7vw,.72rem)!important;letter-spacing:.09em!important}
+  #s1 #parapetEnter b{display:block!important;flex:1 1 auto!important;text-align:center!important;line-height:1.25!important}
+  #s1 #parapetEnter i{display:block!important;flex:0 0 7px!important;width:7px!important;height:7px!important}
+  /* Introducción panorámica: la narración nunca ocupa el espacio del botón. */
+  #s12.parapet-intro{height:100dvh;min-height:100svh}
+  .parapet-intro-image{height:31dvh!important;max-height:280px;object-fit:contain!important}
+  .parapet-intro-heading{top:30.5dvh!important;left:5vw;right:5vw}
+  .parapet-intro-heading h2{font-size:clamp(1.45rem,6.5vw,2rem)!important}
+  .parapet-intro-copy{left:5vw!important;right:5vw!important;bottom:calc(env(safe-area-inset-bottom) + 84px)!important;top:auto!important;transform:none!important;width:auto!important;max-height:31dvh!important;overflow:auto!important;padding:11px 12px!important;font-size:clamp(.9rem,3.45vw,1.05rem)!important;line-height:1.28!important}
+  .parapet-intro-copy p{margin:0 0 .38em!important}
+  .parapet-start{left:50%!important;right:auto!important;bottom:calc(env(safe-area-inset-bottom) + 14px)!important;transform:translateX(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;width:min(90vw,370px)!important;min-height:50px!important;white-space:normal!important;text-align:center!important;padding:10px 14px!important;font-size:.61rem!important;letter-spacing:.1em!important}
+  .parapet-start b{flex:1;text-align:center;line-height:1.2}
+  .parapet-start i{flex:0 0 7px}
+}
+@media(max-height:720px) and (max-width:700px){
+  .parapet-intro-image{height:26dvh!important}
+  .parapet-intro-heading{top:26dvh!important}
+  .parapet-intro-copy{max-height:34dvh!important;bottom:calc(env(safe-area-inset-bottom) + 76px)!important;font-size:.88rem!important}
+  #s1 .courtyard-panel{padding-top:calc(env(safe-area-inset-top) + 9vh)!important}
+}
+/* La secuencia cinematográfica es la única capa visual activa durante el recorrido. */
+#s1 .gate-stage.sequence-gate .stage-img,
+#s1 .gate-stage.sequence-opening .stage-img,
+#s1 .gate-stage.sequence-opening .open-shot,
+#s1 .gate-stage.sequence-courtyard .approach-shot,
+#s1 .gate-stage.sequence-courtyard .stage-img,
+#s1 .gate-stage.sequence-courtyard .open-shot,
+#s1 .gate-stage.sequence-courtyard .courtyard-shot{opacity:0!important;visibility:hidden!important;transition:none!important}
+#s1 .gate-stage .cinematic-frame.frame-visible{opacity:1!important;visibility:visible!important}
+#s1 #parapetEnter{display:flex;align-items:center;justify-content:center;text-align:center;gap:.8em}
+#s1 #parapetEnter b{flex:1;text-align:center}
+#s1 #parapetEnter i{flex:0 0 8px}

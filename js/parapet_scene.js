@@ -9,9 +9,13 @@
  }};
  E.Scenes[2]={canvas:false,enter(){
    const game=$('#parapetGame');game.classList.add('active');game.setAttribute('aria-hidden','false');
+   let started=false;
+   const useFallback=()=>{if(started)return;started=true;try{window.Parapet3DFallback?.enter()}catch(err){showError(err)}};
    const ready=window.Parapet3DReady;
-   if(ready)ready.then(api=>api.enter()).catch(err=>showError(err));
-   else showError(new Error('El motor 3D todavía no está disponible.'));
+   if(ready&&typeof ready.then==='function'){
+     ready.then(api=>{if(started)return;try{api.enter();started=true}catch(err){useFallback()}}).catch(useFallback);
+     setTimeout(()=>{if(!started)useFallback()},2400);
+   }else setTimeout(useFallback,900);
  },leave(){
    $('#parapetGame').classList.remove('active');$('#parapetGame').setAttribute('aria-hidden','true');
    if(window.Parapet3D)window.Parapet3D.leave();
