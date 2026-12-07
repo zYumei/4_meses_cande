@@ -1056,3 +1056,20 @@ body[data-s="11"] .finui{opacity:1}
 .p3d-loading i{display:block;width:150px;height:2px;background:linear-gradient(90deg,transparent,#d7b46f,transparent);position:relative;overflow:hidden}
 .p3d-loading i:after{content:"";position:absolute;inset:0;background:#fff0c9;transform:translateX(-100%);animation:p3dLoad 1.1s ease-in-out infinite}
 @keyframes p3dLoad{to{transform:translateX(100%)}}
+
+
+/* ===== v24 · Entrenamiento cinematográfico ===== */
+body[data-s="5"] #quote{
+  top:clamp(112px,14vh,190px);left:0;right:0;max-width:1080px;margin:0 auto;
+  padding:13px 7vw;background:linear-gradient(90deg,transparent,rgba(5,6,10,.58) 12%,rgba(5,6,10,.58) 88%,transparent);
+  border-top:1px solid rgba(205,174,115,.22);border-bottom:1px solid rgba(205,174,115,.22);
+  text-shadow:0 2px 18px #000,0 0 10px #000;z-index:7;
+}
+body[data-s="5"] #prompt{z-index:7;text-shadow:0 2px 14px #000,0 0 8px #000;background:rgba(5,6,10,.34);padding-top:7px;padding-bottom:7px}
+body[data-s="5"] #acts{z-index:8}
+body[data-s="5"] #acts button{background:linear-gradient(180deg,rgba(45,27,29,.96),rgba(12,8,12,.97));backdrop-filter:blur(5px)}
+@media(max-width:700px){
+  body[data-s="5"] #quote{top:calc(env(safe-area-inset-top) + 17vh);max-height:21vh;overflow:hidden;padding:10px 6vw;font-size:clamp(1rem,3.8vw,1.22rem);line-height:1.32}
+  body[data-s="5"] #prompt{bottom:calc(env(safe-area-inset-bottom) + 112px);max-height:9vh;overflow:hidden;font-size:.55rem;letter-spacing:.14em}
+  body[data-s="5"] #acts button{font-size:.59rem;letter-spacing:.08em;padding:.9em .35em}
+}

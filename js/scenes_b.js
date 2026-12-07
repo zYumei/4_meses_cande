@@ -76,59 +76,120 @@ Scenes[4]={canvas:true,enter,update,draw,pd};
 
 /* ================= PANTALLA 5 · EL ENTRENAMIENTO ================= */
 const S5=(()=>{
-const WW=2600,GY=800,CX=1160,OX=1420;let L={},R=[{need:'block',lab:'Bloqueá el golpe',btn:'Bloquear'},{need:'dodge',lab:'Esquivá el barrido',btn:'Esquivar'},{need:'strike',lab:'Contraatacá: ¡ahora!',btn:'Golpear'}];
-let rd=0,ph='wait',pt=0,tries=0,anim='',at=0,cdx=0,odx=0,shake=0,zoomK=0,done=0,okPress=false,rows=[],spars=[];
-function bake(){Sc.initTex();
- L.back=E.bake(WW+600,1200,(x,w,h)=>{x.drawImage(G.ridge(w,h*.4,{base:.8,amp:.5,seed:77,f:1.5,top:[96,66,70],bot:[40,30,40],rim:[255,176,120],o:5}),0,h*.18,w,h*.4);
-  Sc.wall(x,0,500,w,300,{base:[68,64,74],seed:6,cren:1,bw:70,bh:32});for(let X=140;X<w;X+=420)Sc.tower(x,X,360,110,170,{seed:X,win:2,base:[62,58,70]});
-  for(let X=60;X<w;X+=240){x.fillStyle='#07060a';x.beginPath();x.roundRect(X,650,58,150,[29,29,0,0]);x.fill()}
-  // valla de madera
-  x.fillStyle='#3a2a1c';x.fillRect(0,GY-120,w,10);for(let X=0;X<w;X+=130){x.fillRect(X,GY-160,12,160)}x.fillRect(0,GY-60,w,8)},.7);
- L.ground=E.bake(WW+600,320,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#6a5640');g.addColorStop(1,'#241a14');x.fillStyle=g;x.fillRect(0,0,w,h);const r=rng(12);for(let i=0;i<900;i++){x.fillStyle=`rgba(${r()<.5?'0,0,0':'200,170,120'},${.04+r()*.07})`;x.beginPath();x.ellipse(r()*w,r()*h,6+r()*40,2+r()*8,0,0,6.28);x.fill()}},.7)}
-function enter(){cam.z=E.portrait?1.2:1;Sc.initTex();if(!L.back)bake();rd=0;ph='wait';pt=0;tries=0;anim='';cdx=0;odx=0;done=0;shake=0;zoomK=0;
- const Rr=rng(8);spars=[0,1,2,3].map(i=>({x:240+i*480+Rr()*60,ph:Rr()*6,s:140}));
- UI.quote('«La fuerza puede ganar una pelea. La voluntad puede hacerte sobrevivir a una guerra».',1800);UI.prompt('');
- UI.acts([['block','Bloquear',()=>press('block')],['dodge','Esquivar',()=>press('dodge')],['strike','Golpear',()=>press('strike')]]);UI.skipAfter(70,()=>{done=1;finish()});cam.x=CX+130}
-function press(a){if(done||ph==='res'||ph==='hit')return;if(ph==='wind'&&pt>.25){const need=R[rd].need,ok=a===need,late=pt>R[rd].T+.22;if(ok&&!late)succeed(a);else fail()}else if(ph==='wait'||ph==='wind'){/* demasiado pronto: nada */}}
-function succeed(a){ph='res';pt=0;anim=a;at=0;tries=0;Aud.play(a==='block'?'block':a==='dodge'?'whoosh':'hit');if(a==='strike'){shake=.6}else shake=.25;zoomK=1;
- setTimeout(()=>{rd++;if(rd>=3){done=1;finish()}else{ph='wait';pt=0;anim=''}},1500)}
-function fail(){ph='hit';pt=0;anim='hit';at=0;tries++;Aud.play('hit',.45);Aud.play('grunt');shake=.6;setTimeout(()=>{ph='wait';pt=0;anim='';if(tries>=2){/* se asiste: la lección se aprende */tries=0}},1300)}
-function finish(){ph='fin';UI.acts(null);UI.prompt('');setTimeout(()=>UI.next('Hacia el Gauntlet',()=>Flow.go(6,'black')),1500)}
-function update(dt,t){pt+=dt;at+=dt;
- if(ph==='wait'&&pt>(tries>=2?.6:1.1)&&!done){ph='wind';pt=0;R[rd].T=tries>=2?1.6:1.05;UI.prompt(R[rd].lab);document.querySelectorAll('#acts button').forEach(b=>b.classList.toggle('want',b.dataset.id===R[rd].need));
-  if(tries>=2){/* asistencia: la reacción llega sola, tarde pero llega */setTimeout(()=>{if(ph==='wind')succeed(R[rd].need)},900)}}
- if(ph==='wind'&&pt>R[rd].T+.3){fail()}
- if(ph!=='wind'){document.querySelectorAll('#acts button').forEach(b=>b.classList.remove('want'))}
- shake=Math.max(0,shake-dt*1.6);zoomK=Math.max(0,zoomK-dt*.9);
- cam.z=lerp(E.portrait?1.22:1,E.portrait?1.34:1.07,ease(zoomK));cam.x+=((CX+OX)/2-cam.x)*Math.min(1,dt*3);cam.y=700-(E.portrait?20:0);cam.shx=Math.sin(t*60)*7*shake;cam.shy=Math.cos(t*47)*5*shake;
- // polvo al moverse
- if(ph==='res'||ph==='hit'){if(Math.random()<.8)E.spawn({x:CX+120+(Math.random()-.5)*160,y:GY+80,vx:(Math.random()-.5)*90,vy:-30-Math.random()*40,life:1.4,r:4+Math.random()*5,col:[196,170,130],a:.45,drag:.8,grow:5})}
- if(Math.random()<.4)E.spawn({x:cam.x-E.vw/2,y:GY+Math.random()*200,vx:30,vy:-6,life:4,r:1.6,col:[230,200,150],a:.3})}
+const R=[
+ {need:'block',lab:'Bloqueá el golpe',btn:'Bloquear',ok:'El primer golpe te sacude los brazos. No retrocedés.'},
+ {need:'dodge',lab:'Esquivá el barrido',btn:'Esquivar',ok:'El barrido pasa a centímetros. Reaccionaste justo a tiempo.'},
+ {need:'strike',lab:'Contraatacá: ¡ahora!',btn:'Golpear',ok:'Encontrás un hueco y contraatacás. Tu oponente pierde el ritmo.'}
+];
+let wide=new Image(),mobile=new Image(),wideReady=false,mobileReady=false;
+wide.decoding='async';mobile.decoding='async';
+wide.onload=()=>{wideReady=true};wide.onerror=()=>console.error('No se pudo cargar el fondo del entrenamiento.');
+mobile.onload=()=>{mobileReady=true};mobile.onerror=()=>console.warn('No se pudo cargar el recorte móvil del entrenamiento; se usará el fondo horizontal.');
+wide.src='assets/patio-entrenamiento-v24.webp';
+mobile.src='assets/patio-entrenamiento-movil-v24.webp';
+let ph='intro',pt=0,introStep=0,rd=0,tries=0,anim='',at=0,shake=0,flash=0,done=0,ambientAt=2.1,ambientIndex=0;
+function enter(){
+ ph='intro';pt=0;introStep=0;rd=0;tries=0;anim='';at=0;shake=0;flash=0;done=0;ambientAt=2.1;ambientIndex=0;
+ cam.z=1;cam.x=960;cam.y=540;cam.shx=0;cam.shy=0;
+ UI.acts(null);UI.hideNext();UI.hideSkip();
+ UI.quote('El sonido de los golpes resuena bajo las bóvedas. Cada impacto hace vibrar el suelo de piedra. Nadie quiere ser el siguiente.',850);
+ UI.prompt('EL ENTRENAMIENTO · LOS CADETES ESPERAN SU TURNO');
+}
+function beginBout(){
+ if(done)return;
+ ph='wait';pt=0;rd=0;tries=0;anim='';at=0;
+ UI.quote('«Cande. Al centro». El ruido del patio parece alejarse mientras tu oponente levanta la guardia.',350);
+ UI.prompt('TU COMBATE ESTÁ POR COMENZAR');
+ UI.acts([['block','Bloquear',()=>press('block')],['dodge','Esquivar',()=>press('dodge')],['strike','Golpear',()=>press('strike')]]);
+ Aud.play('bell');
+}
+function press(a){
+ if(done||ph==='res'||ph==='hit'||ph==='intro'||ph==='call'||ph==='fin')return;
+ if(ph==='wind'&&pt>.22){const need=R[rd].need,ok=a===need,late=pt>R[rd].T+.2;if(ok&&!late)succeed(a);else fail()}
+}
+function succeed(a){
+ const current=rd;ph='res';pt=0;anim=a;at=0;tries=0;shake=a==='strike'?.65:.32;flash=.16;
+ UI.quote(R[current].ok,180);UI.prompt(current===2?'EL CONTRAATAQUE CONECTA':'MANTENÉ LA GUARDIA');
+ Aud.play(a==='block'?'block':a==='dodge'?'whoosh':'hit');
+ setTimeout(()=>{if(ph!=='res'||rd!==current)return;rd++;if(rd>=R.length)finish();else{ph='wait';pt=0;anim='';}},1450);
+}
+function fail(){
+ if(ph==='hit'||done)return;
+ ph='hit';pt=0;anim='hit';at=0;tries++;shake=.72;flash=-.2;
+ UI.quote('El golpe te alcanza. El dolor arde, pero no bajás la mirada.',160);
+ UI.prompt('RECUPERÁ LA GUARDIA');Aud.play('hit',.42);Aud.play('grunt');
+ setTimeout(()=>{if(ph!=='hit')return;ph='wait';pt=0;anim='';},1200);
+}
+function finish(){
+ if(done)return;done=1;ph='fin';UI.acts(null);UI.prompt('');
+ UI.quote('No sabés hasta dónde vas a llegar. Pero ya no estás esperando que el miedo desaparezca: estás aprendiendo a avanzar con él.',250);
+ Aud.play('chime',1);
+ setTimeout(()=>{if(ph==='fin')UI.next('Prepararme para el Gauntlet',()=>Flow.go(6,'black'))},1700);
+}
+function ambient(t){
+ if(t<ambientAt)return;
+ const fx=['clank','hit','whoosh','grunt','block'];
+ const name=fx[ambientIndex++%fx.length];
+ if(name==='hit')Aud.play(name,.16);else if(name==='whoosh')Aud.play(name,.12,.42);else if(name==='grunt')Aud.play(name);else if(name==='block')Aud.play(name);else Aud.play(name);
+ ambientAt=t+2.7+Math.random()*2.4;
+}
+function update(dt,t){
+ ambient(t);
+ if(ph==='intro'){
+  pt+=dt;
+  if(introStep===0&&pt>=2.6){introStep=1;UI.quote('«¡Siguiente pareja! ¡Al centro!»',220);UI.prompt('VOZ DEL INSTRUCTOR');Aud.play('bell')}
+  if(introStep===1&&pt>=5.3){introStep=2;UI.quote('«Respirá. Mirá sus hombros, no sus puños. Vas a ver venir el golpe».',220);UI.prompt('UNA CADETE A TU LADO TE HABLA EN VOZ BAJA')}
+  if(introStep===2&&pt>=8.2){introStep=3;UI.quote('Tengo miedo. No voy a fingir que no. Pero crucé el Parapeto para llegar hasta acá. No necesito estar segura de ganar; necesito confiar en mí y dar el primer paso.',220);UI.prompt('PENSAMIENTO DE CANDE')}
+  if(introStep===3&&pt>=11.1){introStep=4;ph='call';UI.quote('«¡Cande! ¡Te toca!»',220);UI.prompt('EL INSTRUCTOR TE LLAMA AL CÍRCULO');UI.next('Acercarme al círculo',beginBout)}
+  return;
+ }
+ if(ph==='call'||ph==='fin')return;
+ pt+=dt;at+=dt;
+ if(ph==='wait'&&pt>(tries>=2?.62:1.15)){
+  ph='wind';pt=0;R[rd].T=tries>=2?1.7:1.18;UI.prompt(R[rd].lab);
+  document.querySelectorAll('#acts button').forEach(b=>b.classList.toggle('want',b.dataset.id===R[rd].need));
+  if(tries>=2){setTimeout(()=>{if(ph==='wind')succeed(R[rd].need)},900)}
+ }
+ if(ph==='wind'&&pt>R[rd].T+.34)fail();
+ if(ph!=='wind')document.querySelectorAll('#acts button').forEach(b=>b.classList.remove('want'));
+ shake=Math.max(0,shake-dt*1.9);if(flash>0)flash=Math.max(0,flash-dt*.75);else if(flash<0)flash=Math.min(0,flash+dt*.75);
+}
+function drawBackground(x,W,H,t){
+ const img=E.portrait&&mobileReady?mobile:(wideReady?wide:mobile);
+ const ready=img&&(img===mobile?mobileReady:wideReady);
+ x.fillStyle='#080a10';x.fillRect(0,0,W,H);
+ if(!ready)return;
+ const aspect=W/H,srcAspect=img.width/img.height;
+ let sw,sh,sx,sy;
+ if(srcAspect>aspect){sh=img.height;sw=sh*aspect;sx=(img.width-sw)*.5;sy=0}
+ else{sw=img.width;sh=sw/aspect;sx=0;sy=(img.height-sh)*.5}
+ const zoom=ph==='intro'?1.025+.018*(.5+.5*Math.sin(t*.13)):1.045+.012*Math.sin(t*.18);
+ sw/=zoom;sh/=zoom;
+ const drift=E.portrait?Math.sin(t*.08)*img.width*.006:Math.sin(t*.06)*img.width*.003;
+ if(srcAspect>aspect)sx=clamp((img.width-sw)*.5+drift,0,img.width-sw);
+ else sy=clamp((img.height-sh)*.5,0,img.height-sh);
+ x.drawImage(img,sx,sy,sw,sh,0,0,W,H);
+}
 function draw(x,dt,t){
- Sc.skyGrad(x,[[0,[28,22,44]],[.25,[110,70,80]],[.5,[220,140,96]],[1,[40,26,30]]]);Sc.clouds(x,Sc.tex.warm,{y:.02,h:.45,speed:5,alpha:.6,cam:.03,t,blend:'screen'});
- E.tf(.7,1);x.drawImage(L.back,-300,0,L.back.lw,L.back.lh);
- E.tf(1,1);x.drawImage(L.ground,-300,GY-30,L.ground.lw,L.ground.lh);
- // cadetes entrenando al fondo
- spars.forEach((s,i)=>{const k=Math.sin(t*(1.8+i*.3)+s.ph),Pa=Human.lerpPose(Human.pose('stance',t),Human.pose(k>.5?'punch':k<-.5?'block':'stance',t),.9);person(x,dk(Human.LOOK.cadet,.7),s.x,GY-30,s.s,Pa,{t,dir:1,rim:[255,180,110]});const Pb=Human.pose(k>.5?'hit':'stance',t);if(k>.5)Pb.lean=-.2;person(x,dk(Human.LOOK.asp,.7),s.x+105,GY-30,s.s,Pb,{t,dir:-1,rim:[255,180,110]})});
- // muñecos y armas
- [[300],[2260]].forEach(([wx])=>{x.fillStyle='#5a4426';x.fillRect(wx,GY-150,12,170);x.fillStyle='#7a6038';x.beginPath();x.ellipse(wx+6,GY-130,26,46,0,0,6.28);x.fill();x.fillRect(wx-30,GY-142,72,10);x.fillStyle='#b69a62';x.beginPath();x.arc(wx+6,GY-188,16,0,6.28);x.fill()});
- // luchadores
- const y=GY+90;let Pc=Human.pose('stance',t),Po=Human.pose('stance',t);let cx=CX,ox=OX;
- if(ph==='wind'){const u=clamp(pt/R[rd].T,0,1);const need=R[rd].need;Po=Human.lerpPose(Human.pose('stance',t),Human.P_('punch'),0);Po.na=[lerp(.9,-1.1,ease(Math.min(1,u*1.2))),1.4];Po.lean=lerp(.1,-.25,u);if(need==='dodge'){Po.nl=[.9,.5];Po.fl=[-.5,.4];Po.na=[lerp(.2,-.6,u),.5];Po.lean=lerp(.2,.5,u)}if(need==='strike'){Po=Human.pose('slump',t);Po.lean=-.1;Po.na=[1.6,.2];ox=OX+lerp(0,90,ease(u))}
-  if(need==='block')ox=OX+lerp(0,-40,u*u)}
- if(ph==='res'){const u=clamp(at/.5,0,1);
-  if(anim==='block'){Pc=Human.pose('block',t);Po=Human.lerpPose(Human.P_('stance'),Human.P_('punch'),1);Po.lean=.35;ox=OX-70;cx=CX-10*(1-u);at<.2&&Math.random()<.5&&E.spawn({x:CX+90,y:GY-60,vx:(Math.random()-.5)*400,vy:-Math.random()*300,ay:900,life:.5,r:2.4,col:[255,230,150],a:1,add:1})}
-  if(anim==='dodge'){Pc=Human.pose('dodge',t);cx=CX-60*ease(u);Po=Human.pose('punch',t);Po.lean=.6;Po.na=[1.2,.4];ox=OX-130*ease(u)}
-  if(anim==='strike'){const k=at<.25?at/.25:1;Pc=Human.lerpPose(Human.pose('stance',t),Human.pose('punch',t),k);cx=CX+80*ease(Math.min(1,at/.25));Po=Human.pose('hit',t);if(at>.2)ox=OX+40*Math.min(1,(at-.2)*3)}}
- if(ph==='hit'){Pc=Human.pose('hit',t);cx=CX-50*ease(clamp(at/.4,0,1));Po=Human.pose('punch',t);ox=OX-90}
- if(ph==='fin'||done){Pc=Human.pose('slump',t);Pc.lean=.4;Po=Human.pose('idle',t);Po.na=[.5,2]}
- const wob=Math.sin(t*3)*.01;Pc.lean+=wob;
- person(x,dk(Human.LOOK.cadet,.95),ox,y+10,200*1.08,Po,{t,wind:.05,dir:-1,rim:[255,190,120]});
- person(x,'candeCadet',cx,y,200,Pc,{t,wind:.05,rim:[255,190,120]});
- // aviso de ataque
- if(ph==='wind'){const u=clamp(pt/R[rd].T,0,1);x.save();x.globalCompositeOperation='lighter';const px=ox,py=y-230;G.glow(x,px,py,60+40*u,[255,160,70],.35*u);x.strokeStyle=`rgba(255,220,150,${.4+.5*u})`;x.lineWidth=4;x.beginPath();x.arc(px,py,30*(1.6-u*.9),0,6.28);x.stroke();x.fillStyle='rgba(255,230,170,.95)';x.font='700 34px Cinzel,serif';x.textAlign='center';x.fillText('!',px,py+12);x.restore()}
- E.drawParts(1);E.tf(1.2,1);x.save();Sc.fogBand(x,Sc.tex.dust,-400,GY+160,3600,220,t,-10,.25);x.restore();E.finish(1,0)}
-Scenes[5]={canvas:true,enter,update,draw,kd(e){if(e.key==='1'||e.key==='a')press('block');if(e.key==='2'||e.key==='s')press('dodge');if(e.key==='3'||e.key==='d')press('strike')},leave(){UI.acts(null)}};
+ const W=E.vw,H=E.vh;E.tfScreen();x.save();
+ drawBackground(x,W,H,t);
+ // Viñeta superior e inferior para integrar la fotografía con el HUD sin tapar la acción.
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(3,4,8,.58)');g.addColorStop(.17,'rgba(3,4,8,.18)');g.addColorStop(.48,'rgba(3,4,8,.02)');g.addColorStop(.76,'rgba(3,4,8,.12)');g.addColorStop(1,'rgba(3,4,8,.64)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const v=x.createRadialGradient(W*.5,H*.53,Math.min(W,H)*.18,W*.5,H*.53,Math.max(W,H)*.78);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.38)');x.fillStyle=v;x.fillRect(0,0,W,H);
+ // Brasas y polvo suspendido: movimiento fino, sin convertir el interior en una tormenta.
+ x.save();x.globalCompositeOperation='screen';
+ for(let i=0;i<24;i++){const px=(i*97+t*(8+(i%4)*3))%(W+20)-10;const py=(i*173+Math.sin(t*.7+i)*24)%(H*.82);const a=.12+.13*(.5+.5*Math.sin(t*1.4+i));x.fillStyle=`rgba(255,174,91,${a})`;x.beginPath();x.arc(px,py,1+(i%3)*.45,0,Math.PI*2);x.fill()}
+ x.restore();
+ // Destello de impacto muy breve y cálido/frío al resolver cada movimiento.
+ if(flash!==0){x.fillStyle=flash>0?`rgba(255,215,150,${Math.min(.11,flash)})`:`rgba(150,25,28,${Math.min(.12,-flash)})`;x.fillRect(0,0,W,H)}
+ // Durante la señal de reacción, una luz suave concentra la mirada en los combatientes centrales.
+ if(ph==='wind'||ph==='res'||ph==='hit'){
+  const cx=W*(E.portrait?.52:.53),cy=H*(E.portrait?.66:.68),r=Math.min(W,H)*.34;
+  const halo=x.createRadialGradient(cx,cy,0,cx,cy,r);halo.addColorStop(0,ph==='hit'?'rgba(180,32,35,.14)':'rgba(255,190,105,.12)');halo.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=halo;x.fillRect(0,0,W,H);
+ }
+ x.restore();E.finish(.85,0);
+}
+Scenes[5]={canvas:true,enter,update,draw,kd(e){if(e.key==='1'||e.key==='a')press('block');if(e.key==='2'||e.key==='s')press('dodge');if(e.key==='3'||e.key==='d')press('strike')},leave(){UI.acts(null);UI.prompt('');UI.hideNext()}};
 })();
 
 /* ================= PANTALLA 6 · EL GAUNTLET ================= */

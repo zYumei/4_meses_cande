@@ -34,3 +34,9 @@
 - Botón de avance, controles de equilibrio y sensor.
 - Viento, caídas, puntos de control y victoria.
 - No se agregó el Gauntlet ni ninguna etapa posterior.
+
+
+## v24 — El entrenamiento cinematográfico
+- La pantalla 5 ahora utiliza la imagen de la sala de entrenamiento elegida, con versiones panorámica y vertical.
+- Se añadió la llamada del instructor, un consejo de otra cadete y un pensamiento de Cande antes de entrar al combate.
+- Se conserva el minijuego de tres respuestas: bloquear, esquivar y contraatacar.

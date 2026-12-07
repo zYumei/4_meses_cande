@@ -18,3 +18,11 @@
 ## Alcance de la evidencia
 
 Las verificaciones anteriores cubren sintaxis, rutas, recursos y estructura del renderizador. No equivalen a una captura del juego en ejecución. No se certifican todavía 60 FPS, calidad visual final en navegador ni comportamiento en hardware móvil.
+
+
+## v24 — El entrenamiento
+- JavaScript de la escena 5 y scripts del proyecto revisados con `node --check`.
+- Imagen horizontal y recorte móvil decodificados y comprobados.
+- Rutas nuevas de recursos comprobadas.
+- Los tres controles de combate y la transición hacia la pantalla 6 siguen presentes.
+- No se pudo hacer una prueba visual en un teléfono físico desde este entorno.

@@ -38,3 +38,7 @@ El código contempla GPUs móviles con límites de textura menores y ausencia de
 ## v23 — Llegada al patio de supervivientes
 
 La pantalla «Los que lograron cruzar» utiliza la imagen cinematográfica elegida para el patio, con encuadre proporcional adaptable a móvil y escritorio. Incluye diálogos breves de los cadetes y pensamientos de Cande antes de continuar hacia la siguiente etapa.
+
+
+## v24 — El entrenamiento
+La pantalla «El entrenamiento» utiliza la imagen cinematográfica seleccionada para el patio de combate, con variantes horizontal y vertical para escritorio y móvil. La secuencia presenta a cadetes practicando, el llamado del instructor, el consejo de una compañera y los pensamientos de Cande antes de iniciar el desafío de bloquear, esquivar y contraatacar.
