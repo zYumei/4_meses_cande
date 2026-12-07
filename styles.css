@@ -1073,3 +1073,15 @@ body[data-s="5"] #acts button{background:linear-gradient(180deg,rgba(45,27,29,.9
   body[data-s="5"] #prompt{bottom:calc(env(safe-area-inset-bottom) + 112px);max-height:9vh;overflow:hidden;font-size:.55rem;letter-spacing:.14em}
   body[data-s="5"] #acts button{font-size:.59rem;letter-spacing:.08em;padding:.9em .35em}
 }
+
+/* --- PANTALLA 4 · CUADRANTE DE JINETES (v25) --- */
+body[data-s="4"] #quote{top:calc(env(safe-area-inset-top) + 13vh);max-width:none;z-index:22;text-shadow:0 2px 18px #000,0 0 10px #000}
+body[data-s="4"] #quote span{max-width:36em}
+body[data-s="4"] #prompt{z-index:22;text-shadow:0 2px 14px #000,0 0 9px #000}
+body[data-s="4"] #next{z-index:23}
+@media(max-width:700px){
+  body[data-s="4"] #quote{top:calc(env(safe-area-inset-top) + 19vh);left:5vw;right:5vw;max-height:30vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 12px;background:linear-gradient(180deg,rgba(5,7,12,.64),rgba(5,7,12,.78));border-top:1px solid rgba(205,174,115,.34);border-bottom:1px solid rgba(205,174,115,.34);font-size:clamp(.96rem,3.7vw,1.18rem);line-height:1.35}
+  body[data-s="4"] #quote span{max-width:none}
+  body[data-s="4"] #prompt{bottom:calc(env(safe-area-inset-bottom) + 94px);padding:0 7vw;font-size:.56rem;line-height:1.5;letter-spacing:.15em}
+  body[data-s="4"] #next{bottom:calc(env(safe-area-inset-bottom) + 15px);max-width:92vw;white-space:normal;text-align:center;padding:.9em 1.15em;font-size:.62rem;letter-spacing:.12em}
+}

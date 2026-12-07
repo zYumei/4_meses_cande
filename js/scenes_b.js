@@ -1,77 +1,58 @@
 /* scenes_b.js — PANTALLA 4 (Cuadrante de Jinetes), 5 (El entrenamiento), 6 (El Gauntlet) */
 (()=>{
 const {clamp,lerp,ease,rng,mix,rgb}=G,{Scenes,cam}=E;
-const dk=(L,k)=>Object.assign({},L,{top:mix([0,0,0],L.top,k),trim:mix([0,0,0],L.trim,k),pants:mix([0,0,0],L.pants,k),boots:mix([0,0,0],L.boots,k),hair:mix([0,0,0],L.hair,k),skin:mix([0,0,0],L.skin,k),cloak:L.cloak?mix([0,0,0],L.cloak,k):null,belt:L.belt?mix([0,0,0],L.belt,k):null});
 const person=(x,look,px,py,h,P,o)=>{x.save();x.translate(px,py);x.scale(h,h);const r=Human.draw(x,look,P,o);x.restore();return r};
 const ALLY=Object.assign({},Human.LOOK.cadet,{hair:[120,70,40],style:'braid',skin:[214,170,138],trim:[96,170,116]}),RIVAL=Object.assign({},Human.LOOK.cadet,{hair:[200,190,170],style:'short',skin:[230,190,160],trim:[190,60,60],h:1.06});
-function pointerWorld(e){return E.s2w(e.clientX,e.clientY)}
-
 /* ================= PANTALLA 4 · EL CUADRANTE DE JINETES ================= */
 const S4=(()=>{
-const WW=3600,GY=860;let L={},cs,ally,rival,cad=[],done=0,hots=[];
-function bake(){Sc.initTex();
- L.back=E.bake(WW+400,1200,(x,w,h)=>{
-  // muro interior de tres niveles con arcadas, galería y ventanas iluminadas
-  G.stone(x,0,230,w,720,{base:[60,57,66],bw:70,bh:34,seed:2,light:.95});
-  const g=x.createLinearGradient(0,230,0,950);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.4,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.4)');x.fillStyle=g;x.fillRect(0,230,w,720);
-  L.win=[];L.doors=[];
-  // planta baja: arcos con puertas pesadas (dormitorios)
-  for(let X=140;X<w-100;X+=330){x.fillStyle='#050408';x.beginPath();x.moveTo(X,GY);x.lineTo(X,720);x.quadraticCurveTo(X,640,X+60,640);x.quadraticCurveTo(X+120,640,X+120,720);x.lineTo(X+120,GY);x.closePath();x.fill();x.strokeStyle='#2a2630';x.lineWidth=10;x.stroke();
-   x.fillStyle='#1b1620';x.fillRect(X+8,722,104,GY-722);x.strokeStyle='#0a080c';x.lineWidth=2;for(let Y=750;Y<GY;Y+=44){x.beginPath();x.moveTo(X+8,Y);x.lineTo(X+112,Y);x.stroke()}x.fillStyle='#8a6a3a';x.fillRect(X+84,800,8,26)}
-  // galería superior con barandilla y puertas de aula
-  G.stone(x,0,470,w,46,{base:[78,74,84],bw:90,bh:22,seed:5});x.fillStyle='#16121a';x.fillRect(0,420,w,50);for(let X=0;X<w;X+=44){x.fillRect(X,400,8,72)}x.fillRect(0,396,w,10);
-  const cls=[['HISTORIA',560],['ESTRATEGIA',1560],['DRAGONES',2560]];
-  for(let X=140;X<w-100;X+=330){const cl=cls.find(c=>Math.abs(c[1]-X)<200);x.fillStyle='#050408';x.beginPath();x.moveTo(X+10,470);x.lineTo(X+10,300);x.quadraticCurveTo(X+10,260,X+60,260);x.quadraticCurveTo(X+110,260,X+110,300);x.lineTo(X+110,470);x.closePath();x.fill();
-   x.fillStyle='rgba(255,170,80,.55)';x.beginPath();x.moveTo(X+18,470);x.lineTo(X+18,304);x.quadraticCurveTo(X+18,270,X+60,270);x.quadraticCurveTo(X+102,270,X+102,304);x.lineTo(X+102,470);x.closePath();x.fill();L.win.push([X+60,380]);}
-  cls.forEach(([n,X0])=>{const X=140+Math.round((X0-140)/330)*330;x.fillStyle='#2a1c14';x.fillRect(X+12,230,96,26);x.strokeStyle='#b18b4b';x.lineWidth=2;x.strokeRect(X+12,230,96,26);x.fillStyle='#e0c58a';x.font='600 14px Cinzel,serif';x.textAlign='center';x.fillText(n,X+60,248);L.doors.push({x:X+60,y:360,n})});
-  // contrafuertes
-  for(let X=60;X<w;X+=660){G.stone(x,X,230,40,720,{base:[52,49,58],bw:40,bh:26,seed:X})}
-  // alero / tejado y cielo recortado
-  x.fillStyle='#17131a';x.fillRect(0,196,w,40);x.strokeStyle='rgba(255,190,120,.16)';x.lineWidth=2;x.beginPath();x.moveTo(0,236);x.lineTo(w,236);x.stroke()},.7);
- L.ground=E.bake(WW+400,260,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#4c4540');g.addColorStop(1,'#181417');x.fillStyle=g;x.fillRect(0,0,w,h);const r=rng(9);x.strokeStyle='rgba(0,0,0,.4)';x.lineWidth=2;for(let Y=36;Y<h;Y+=52){x.beginPath();x.moveTo(0,Y);x.lineTo(w,Y);x.stroke()}for(let i=0;i<500;i++){x.fillStyle=`rgba(${r()<.5?'0,0,0':'210,195,170'},${.04+r()*.07})`;x.beginPath();x.ellipse(r()*w,r()*h,20+r()*60,6+r()*10,0,0,6.28);x.fill()}},.7)}
-function mk(){const R=rng(4),A=Human.LOOK.cadet,looks=[A,Human.LOOK.asp];cad=[];
- const spec=[[700,'dummy'],[900,'talk'],[960,'talk'],[1280,'walk'],[1450,'read'],[2150,'spar'],[2250,'spar'],[2700,'walk'],[2900,'talk'],[2960,'talk'],[3250,'dummy'],[420,'walk'],[1900,'walk']];
- spec.forEach(([x,m],i)=>cad.push({x,y:GY+10+R()*60,m,ph:R()*6,look:dk(looks[i%2],.8),dir:i%2?1:-1,s:176+R()*16}));
- cad.sort((a,b)=>a.y-b.y);cs={x:140};ally={x:2250,state:0};rival={x:2820}}
-function enter(){cam.z=1;Sc.initTex();if(!L.back)bake();mk();done=0;cam.x=700;cam.y=700;UI.quote('«No estás aquí para domesticar a un dragón. Estás aquí para demostrar que merecés que uno te elija».',2600);UI.prompt('Tocá a los cadetes y las puertas del patio');UI.skipAfter(45,()=>{cs.x=1900})}
-function update(dt,t){const tgt=1880;if(cs.x<tgt)cs.x+=Math.min(150,60+(tgt-cs.x)*.3)*dt*.7+30*dt;
- if(cs.x>1600&&ally.x>2020)ally.x-=70*dt;
- const tx=clamp(Math.min(cs.x+(E.portrait?60:300),2400),E.vw/2,WW-E.vw/2);cam.x+=(tx-cam.x)*Math.min(1,dt*1.3);cam.y=700;
- if(!done&&cs.x>=tgt-4&&ally.x<=2030){done=1;UI.next('Al patio de entrenamiento',()=>Flow.go(5,'black'))}
- if(Math.random()<.2)for(const bx of [100,1400,2700])E.spawn({x:bx+Math.random()*100,y:430,vx:(Math.random()-.4)*10,vy:-(20+Math.random()*30),life:2,r:1.5,col:[255,170,70],a:.8,add:1})}
-function fig(x,f,t){let P,dx=0,look=f.look;switch(f.m){
- case'dummy':{const k=Math.max(0,Math.sin(t*3.4+f.ph));P=G.lerp?Human.lerpPose(Human.pose('stance',t),Human.pose('punch',t),k):Human.pose('stance',t);x.fillStyle='#5a4426';x.fillRect(f.x+90,f.y-150,10,150);x.fillStyle='#7a6038';x.beginPath();x.ellipse(f.x+95,f.y-150,24,44,0,0,6.28);x.fill();x.fillRect(f.x+60,f.y-132,70,10);x.fillStyle='#b69a62';x.beginPath();x.arc(f.x+95,f.y-206,15,0,6.28);x.fill();break}
- case'talk':P=Human.pose('idle',t);P.head=Math.sin(t*.8+f.ph)*.2;P.na=[.5+Math.sin(t*1.7+f.ph)*.25,1.2];break;
- case'read':P=Human.pose('slump',t);P.lean=.15;P.na=[.9,1.7];P.fa=[.8,1.7];P.head=.5;break;
- case'spar':{const k=(Math.sin(t*2.2+f.ph)+1)/2;P=Human.lerpPose(Human.pose('stance',t),Human.pose(f.dir>0?'punch':'block',t),k>.6?1:0);break}
- case'walk':P=Human.walk(t*2.1+f.ph,.5);dx=Math.sin(t*.3+f.ph)*90;f.dir=Math.cos(t*.3+f.ph)>0?1:-1;break;default:P=Human.pose('idle',t)}
- person(x,look,f.x+dx,f.y,f.s,P,{t:t+f.ph,wind:.05,dir:f.dir,rim:[255,170,90],capeLen:.5})}
+const bg=new Image();let bgReady=false,bgFailed=false,elapsed=0,stage=0,done=0;
+bg.decoding='async';
+bg.onload=()=>{bgReady=true};
+bg.onerror=()=>{bgFailed=true;console.error('No se pudo cargar el patio del Cuadrante de Jinetes.')};
+bg.src='assets/cuadrante-jinetes-patio-v25.webp';
+const dialogue=[
+ {at:5.2,text:'Una voz a tu lado rompe el silencio: «Conseguir que un dragón te elija no va a ser tu único problema. Tus compañeros también pueden volverse contra vos. Algunos serían capaces de matarte por una oportunidad».',prompt:'La advertencia queda resonando entre las torres.'},
+ {at:11.8,text:'La frase te recorre como un escalofrío. Alrededor, algunos cadetes conversan en grupos; otros observan en silencio, midiendo a quienes podrían convertirse en sus rivales.',prompt:'En el Cuadrante, no todos van a estar de tu lado.'},
+ {at:18.4,text:'Me preocupa. No voy a fingir que no. Tendré que aprender en quién puedo confiar y no voy a subestimar a nadie. Pero tampoco voy a entrar sintiéndome menos que ellos: crucé el Parapeto. Me gané mi lugar. Puedo tener miedo y aun así confiar en mí.',prompt:'Los golpes del patio de entrenamiento retumban a lo lejos. Pronto van a llamarte.'}
+];
+function enter(){
+ elapsed=0;stage=0;done=0;cam.z=1;cam.x=960;cam.y=540;cam.shx=cam.shy=0;
+ UI.quote('El Parapeto quedó atrás. La explanada del Cuadrante de Jinetes se abre ante vos: cadetes reunidos bajo las torres, antorchas encendidas y piedra mojada bajo tus pasos.',700);
+ UI.prompt('Caminás entre los grupos de cadetes.');
+}
+function update(dt,t){
+ elapsed+=dt;
+ while(stage<dialogue.length&&elapsed>=dialogue[stage].at){const d=dialogue[stage++];UI.quote(d.text,250);UI.prompt(d.prompt)}
+ if(!done&&stage===dialogue.length&&elapsed>=23.2){done=1;UI.next('Acercarme al patio de entrenamiento',()=>Flow.go(5,'black'))}
+}
 function draw(x,dt,t){
- Sc.skyGrad(x,[[0,[20,18,34]],[.2,[74,52,70]],[.4,[176,112,84]],[1,[26,20,26]]]);Sc.clouds(x,Sc.tex.warm,{y:0,h:.4,speed:6,alpha:.6,cam:.03,t,blend:'screen'});
- E.tf(1,1);x.drawImage(L.back,-200,0,L.back.lw,L.back.lh);Sc.litWindows(x,L.win.map(w=>[w[0]-200,w[1]]),t,.7);
- // estandartes y antorchas
- for(const bx of [260,900,1500,2160,2760,3320])Sc.banner(x,bx,250,92,260,t,bx,[80,18,30]);
- for(const bx of [460,1220,1860,2480,3080]){Sc.brazier(x,bx,GY-6,.95);Sc.flame(x,bx,GY-104,.95,t,bx)}
- x.drawImage(L.ground,-200,GY-14,L.ground.lw,L.ground.lh);
- // escalera, estantes de armas
- x.fillStyle='#403a42';for(let i=0;i<6;i++)x.fillRect(1000+i*40,GY-14-i*0,180-i*0,14);
- [[1760],[3000]].forEach(([wx])=>{x.fillStyle='#3a2a1c';x.fillRect(wx,GY-100,170,8);x.fillRect(wx,GY-100,8,100);x.fillRect(wx+162,GY-100,8,100);x.strokeStyle='#9a9aa6';x.lineWidth=5;for(let i=0;i<5;i++){x.beginPath();x.moveTo(wx+18+i*30,GY-96);x.lineTo(wx+10+i*30+i*4,GY-170-i*4);x.stroke()}});
- cad.forEach(f=>fig(x,f,t));
- // compañera aliada y cadete rival
- {const near=cs.x>1600&&ally.x<2100;let P=near?Human.pose('salute',t):Human.walk(t*2,.45);if(near){P=Human.pose('idle',t);P.na=[.9,.5+Math.sin(t*3)*.2];P.head=-.1}else if(ally.x>2030){P=Human.pose('idle',t)}
-  person(x,ALLY,ally.x,GY+50,184,P,{t,wind:.05,dir:-1,rim:[255,170,90],capeLen:.5});
-  const Pr=Human.pose('idle',t);Pr.na=[.55,2.3];Pr.fa=[.5,2.3];Pr.lean=-.04;Pr.head=Math.sin(t*.5)*.05;person(x,RIVAL,rival.x,GY+70,196,Pr,{t,wind:.05,dir:-1,rim:[255,170,90]})}
- // Cande (cadete)
- {const moving=cs.x<1876;const P=moving?Human.walk(t*2.0,.6):Human.pose('idle',t);if(!moving)P.head=.08;person(x,'candeCadet',cs.x,GY+40,196,P,{t,wind:.05,rim:[255,170,90]})}
- // marcas sobre ally/rival
- x.save();x.globalCompositeOperation='lighter';[[ally.x,GY-190,[130,220,150]],[rival.x,GY-190,[230,90,90]]].forEach(([px,py,c])=>{G.glow(x,px,py,34,c,.22+.12*Math.sin(t*3))});x.restore();
- E.drawParts(1);E.tf(1.2,1);x.save();Sc.fogBand(x,Sc.tex.dust,-400,GY+130,4400,240,t,-14,.2);x.restore();E.finish(1,0)}
-function pd(e){const[wx,wy]=pointerWorld(e);const[sx,sy]=[e.clientX,e.clientY];
- const hit=(px,py,r)=>Math.hypot(wx-px,wy-py)<r;
- if(hit(ally.x,GY-90,120)){Aud.play('chime',2);Main.whisper('Una compañera que se convierte en su aliada.',sx,sy);Main.spark(sx,sy,'150,230,170',14);return}
- if(hit(rival.x,GY-90,120)){Aud.play('clank');Main.whisper('Un cadete competitivo que la considera una rival.',sx,sy);Main.spark(sx,sy,'230,110,110',14);return}
- for(const d of L.doors)if(hit(d.x-200,d.y,90)){Aud.play('bell');Main.whisper({HISTORIA:'Clase de historia.',ESTRATEGIA:'Clase de estrategia.',DRAGONES:'Clase de conocimiento de dragones.'}[d.n],sx,sy);Main.spark(sx,sy,'255,200,120',12);return}}
-Scenes[4]={canvas:true,enter,update,draw,pd};
+ const W=E.vw,H=1080;
+ x.save();E.tfScreen();
+ // Imagen fotográfica principal: se conserva la proporción y se usa un recorte
+ // centrado en móviles para mantener visibles la torre central y los grupos.
+ const iw=bgReady?bg.naturalWidth:1672,ih=bgReady?bg.naturalHeight:941;
+ const cover=Math.max(W/iw,H/ih),zoom=1.018+Math.min(.028,elapsed*.00125),scale=cover*zoom;
+ const dw=iw*scale,dh=ih*scale;
+ const extraX=Math.max(0,dw-W),extraY=Math.max(0,dh-H);
+ const panX=Math.sin(t*.075)*Math.min(extraX*.18,Math.min(115,W*.12));
+ const panY=Math.sin(t*.045)*Math.min(extraY*.12,24);
+ const dx=(W-dw)*.5+panX,dy=(H-dh)*.5+panY;
+ if(bgReady){x.drawImage(bg,dx,dy,dw,dh)}
+ else{
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#151923');g.addColorStop(.55,'#34313a');g.addColorStop(1,'#111014');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(220,190,140,.08)';x.fillRect(0,H*.72,W,H*.28);
+ }
+ // Integración cinematográfica del fondo con el HUD y el clima húmedo.
+ let shade=x.createLinearGradient(0,0,0,H);shade.addColorStop(0,'rgba(3,5,10,.58)');shade.addColorStop(.18,'rgba(4,6,11,.12)');shade.addColorStop(.66,'rgba(4,5,9,.08)');shade.addColorStop(1,'rgba(3,4,8,.58)');x.fillStyle=shade;x.fillRect(0,0,W,H);
+ const vignette=x.createRadialGradient(W*.5,H*.47,Math.min(W,H)*.18,W*.5,H*.48,Math.max(W,H)*.78);vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.38)');x.fillStyle=vignette;x.fillRect(0,0,W,H);
+ // Llovizna residual muy fina y pocas motas de brasa, sin tapar a los cadetes.
+ x.save();x.lineWidth=1;x.strokeStyle='rgba(205,216,230,.16)';
+ for(let i=0;i<42;i++){const sx=(i*137.5+t*(22+(i%5)*4))%W,sy=(i*83+t*(70+(i%7)*9))%H;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-3,sy+12+(i%4)*3);x.stroke()}
+ x.fillStyle='rgba(255,174,91,.42)';for(let i=0;i<12;i++){const sx=(i*223+t*(3+(i%3)))%W,sy=H*.43+(i*67+t*7)% (H*.42);x.globalAlpha=.28+.22*Math.sin(t*2+i);x.beginPath();x.arc(sx,sy,1+(i%2)*.5,0,Math.PI*2);x.fill()}x.restore();
+ x.restore();
+ E.finish(.8,0);
+}
+Scenes[4]={canvas:true,enter,update,draw,pd(){},leave(){UI.hideQuote();UI.hideNext();UI.prompt('')}};
 })();
 
 /* ================= PANTALLA 5 · EL ENTRENAMIENTO ================= */

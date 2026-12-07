@@ -42,3 +42,7 @@ La pantalla «Los que lograron cruzar» utiliza la imagen cinematográfica elegi
 
 ## v24 — El entrenamiento
 La pantalla «El entrenamiento» utiliza la imagen cinematográfica seleccionada para el patio de combate, con variantes horizontal y vertical para escritorio y móvil. La secuencia presenta a cadetes practicando, el llamado del instructor, el consejo de una compañera y los pensamientos de Cande antes de iniciar el desafío de bloquear, esquivar y contraatacar.
+
+
+## Pantalla 4 · El Cuadrante de Jinetes (v25)
+La escena del recorrido por el Cuadrante utiliza ahora la fotografía panorámica suministrada del patio gótico de Basgiath. Se retiró el pasillo lateral ilustrado y se reemplazó por una composición cinematográfica a pantalla completa, con movimiento de cámara lento, llovizna residual y partículas discretas. La secuencia narrativa presenta la advertencia sobre el peligro de los propios compañeros y el pensamiento de Cande: reconoce el riesgo, no subestima a nadie y recuerda que ya se ganó su lugar al superar el Parapeto. El botón final conduce a la pantalla de entrenamiento existente.
