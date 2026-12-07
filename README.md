@@ -46,3 +46,6 @@ La pantalla «El entrenamiento» utiliza la imagen cinematográfica seleccionada
 
 ## Pantalla 4 · El Cuadrante de Jinetes (v25)
 La escena del recorrido por el Cuadrante utiliza ahora la fotografía panorámica suministrada del patio gótico de Basgiath. Se retiró el pasillo lateral ilustrado y se reemplazó por una composición cinematográfica a pantalla completa, con movimiento de cámara lento, llovizna residual y partículas discretas. La secuencia narrativa presenta la advertencia sobre el peligro de los propios compañeros y el pensamiento de Cande: reconoce el riesgo, no subestima a nadie y recuerda que ya se ganó su lugar al superar el Parapeto. El botón final conduce a la pantalla de entrenamiento existente.
+
+## Pantalla 4 · Diálogos manuales (v26)
+Los textos del Cuadrante ahora permanecen visibles hasta que el usuario avance con el botón centrado «Siguiente diálogo». El botón cambia a «Acercarme al patio de entrenamiento» únicamente en la última intervención. Se aumentó ligeramente la tipografía y se ajustaron el botón y los márgenes para móviles.

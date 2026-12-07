@@ -5,54 +5,79 @@ const person=(x,look,px,py,h,P,o)=>{x.save();x.translate(px,py);x.scale(h,h);con
 const ALLY=Object.assign({},Human.LOOK.cadet,{hair:[120,70,40],style:'braid',skin:[214,170,138],trim:[96,170,116]}),RIVAL=Object.assign({},Human.LOOK.cadet,{hair:[200,190,170],style:'short',skin:[230,190,160],trim:[190,60,60],h:1.06});
 /* ================= PANTALLA 4 · EL CUADRANTE DE JINETES ================= */
 const S4=(()=>{
-const bg=new Image();let bgReady=false,bgFailed=false,elapsed=0,stage=0,done=0;
+const bg=new Image();let bgReady=false,bgFailed=false,elapsed=0,stage=-1,active=false,nextTimer=0;
 bg.decoding='async';
 bg.onload=()=>{bgReady=true};
 bg.onerror=()=>{bgFailed=true;console.error('No se pudo cargar el patio del Cuadrante de Jinetes.')};
 bg.src='assets/cuadrante-jinetes-patio-v25.webp';
+// Los diálogos quedan en pantalla hasta que la persona pulse el botón.
+// Así Cande puede recorrer la escena y leer a su ritmo, sin que el texto desaparezca solo.
 const dialogue=[
- {at:5.2,text:'Una voz a tu lado rompe el silencio: «Conseguir que un dragón te elija no va a ser tu único problema. Tus compañeros también pueden volverse contra vos. Algunos serían capaces de matarte por una oportunidad».',prompt:'La advertencia queda resonando entre las torres.'},
- {at:11.8,text:'La frase te recorre como un escalofrío. Alrededor, algunos cadetes conversan en grupos; otros observan en silencio, midiendo a quienes podrían convertirse en sus rivales.',prompt:'En el Cuadrante, no todos van a estar de tu lado.'},
- {at:18.4,text:'Me preocupa. No voy a fingir que no. Tendré que aprender en quién puedo confiar y no voy a subestimar a nadie. Pero tampoco voy a entrar sintiéndome menos que ellos: crucé el Parapeto. Me gané mi lugar. Puedo tener miedo y aun así confiar en mí.',prompt:'Los golpes del patio de entrenamiento retumban a lo lejos. Pronto van a llamarte.'}
+ {text:'El Parapeto quedó atrás. La explanada del Cuadrante de Jinetes se abre ante vos: una fortaleza inmensa, antorchas encendidas y cadetes reunidos sobre la piedra todavía húmeda.',prompt:'CAMINÁS ENTRE LOS GRUPOS DE CADETES.'},
+ {text:'Una voz a tu lado rompe el silencio: «Conseguir que un dragón te elija no va a ser tu único problema. Tus compañeros también pueden volverse contra vos. Algunos serían capaces de matarte por una oportunidad».',prompt:'UN CADETE TE HABLA EN VOZ BAJA.'},
+ {text:'La advertencia te tensa los hombros. Mirás alrededor: algunos conversan como si nada; otros observan en silencio, midiendo a quienes podrían convertirse en rivales. No todos van a estar de tu lado.',prompt:'EN EL CUADRANTE, NO TODOS SON ALIADOS.'},
+ {text:'Me preocupa. Sería absurdo pensar que no. Tendré que aprender en quién puedo confiar y no voy a subestimar a nadie. Pero tampoco voy a entrar sintiéndome menos que ellos: crucé el Parapeto. Me gané mi lugar. Puedo tener miedo y aun así confiar en mí.',prompt:'LOS GOLPES DEL PATIO DE ENTRENAMIENTO RETUMBAN A LO LEJOS.'}
 ];
+function showDialogue(index){
+ clearTimeout(nextTimer);
+ stage=index;
+ const d=dialogue[index];
+ UI.hideNext();
+ UI.quote(d.text,360);
+ UI.prompt(d.prompt);
+ // Se deja un breve margen para que termine la entrada visual del texto.
+ // El diálogo permanece indefinidamente hasta la interacción del usuario.
+ nextTimer=setTimeout(()=>{
+  if(!active||stage!==index)return;
+  if(index<dialogue.length-1){
+   UI.next('Siguiente diálogo',()=>{
+    Aud.play('chime',.28);
+    showDialogue(index+1);
+   });
+  }else{
+   UI.next('Acercarme al patio de entrenamiento',()=>{
+    active=false;
+    clearTimeout(nextTimer);
+    Flow.go(5,'black');
+   });
+  }
+ },1450);
+}
 function enter(){
- elapsed=0;stage=0;done=0;cam.z=1;cam.x=960;cam.y=540;cam.shx=cam.shy=0;
- UI.quote('El Parapeto quedó atrás. La explanada del Cuadrante de Jinetes se abre ante vos: cadetes reunidos bajo las torres, antorchas encendidas y piedra mojada bajo tus pasos.',700);
- UI.prompt('Caminás entre los grupos de cadetes.');
+ clearTimeout(nextTimer);
+ active=true;elapsed=0;stage=-1;
+ cam.z=1;cam.x=960;cam.y=540;cam.shx=cam.shy=0;
+ UI.hideNext();
+ showDialogue(0);
 }
-function update(dt,t){
- elapsed+=dt;
- while(stage<dialogue.length&&elapsed>=dialogue[stage].at){const d=dialogue[stage++];UI.quote(d.text,250);UI.prompt(d.prompt)}
- if(!done&&stage===dialogue.length&&elapsed>=23.2){done=1;UI.next('Acercarme al patio de entrenamiento',()=>Flow.go(5,'black'))}
-}
+function update(dt,t){elapsed+=dt;}
 function draw(x,dt,t){
  const W=E.vw,H=1080;
  x.save();E.tfScreen();
- // Imagen fotográfica principal: se conserva la proporción y se usa un recorte
- // centrado en móviles para mantener visibles la torre central y los grupos.
+ // Fondo fotográfico del Cuadrante: recorte cover sin deformar la arquitectura.
  const iw=bgReady?bg.naturalWidth:1672,ih=bgReady?bg.naturalHeight:941;
- const cover=Math.max(W/iw,H/ih),zoom=1.018+Math.min(.028,elapsed*.00125),scale=cover*zoom;
+ const cover=Math.max(W/iw,H/ih),zoom=1.018+Math.min(.028,elapsed*.0008),scale=cover*zoom;
  const dw=iw*scale,dh=ih*scale;
  const extraX=Math.max(0,dw-W),extraY=Math.max(0,dh-H);
- const panX=Math.sin(t*.075)*Math.min(extraX*.18,Math.min(115,W*.12));
- const panY=Math.sin(t*.045)*Math.min(extraY*.12,24);
+ const panX=Math.sin(t*.055)*Math.min(extraX*.13,Math.min(90,W*.09));
+ const panY=Math.sin(t*.035)*Math.min(extraY*.08,18);
  const dx=(W-dw)*.5+panX,dy=(H-dh)*.5+panY;
  if(bgReady){x.drawImage(bg,dx,dy,dw,dh)}
  else{
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#151923');g.addColorStop(.55,'#34313a');g.addColorStop(1,'#111014');x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle='rgba(220,190,140,.08)';x.fillRect(0,H*.72,W,H*.28);
  }
- // Integración cinematográfica del fondo con el HUD y el clima húmedo.
- let shade=x.createLinearGradient(0,0,0,H);shade.addColorStop(0,'rgba(3,5,10,.58)');shade.addColorStop(.18,'rgba(4,6,11,.12)');shade.addColorStop(.66,'rgba(4,5,9,.08)');shade.addColorStop(1,'rgba(3,4,8,.58)');x.fillStyle=shade;x.fillRect(0,0,W,H);
- const vignette=x.createRadialGradient(W*.5,H*.47,Math.min(W,H)*.18,W*.5,H*.48,Math.max(W,H)*.78);vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.38)');x.fillStyle=vignette;x.fillRect(0,0,W,H);
- // Llovizna residual muy fina y pocas motas de brasa, sin tapar a los cadetes.
- x.save();x.lineWidth=1;x.strokeStyle='rgba(205,216,230,.16)';
- for(let i=0;i<42;i++){const sx=(i*137.5+t*(22+(i%5)*4))%W,sy=(i*83+t*(70+(i%7)*9))%H;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-3,sy+12+(i%4)*3);x.stroke()}
- x.fillStyle='rgba(255,174,91,.42)';for(let i=0;i<12;i++){const sx=(i*223+t*(3+(i%3)))%W,sy=H*.43+(i*67+t*7)% (H*.42);x.globalAlpha=.28+.22*Math.sin(t*2+i);x.beginPath();x.arc(sx,sy,1+(i%2)*.5,0,Math.PI*2);x.fill()}x.restore();
+ // Integración cinematográfica, sin oscurecer los grupos del patio.
+ let shade=x.createLinearGradient(0,0,0,H);shade.addColorStop(0,'rgba(3,5,10,.48)');shade.addColorStop(.18,'rgba(4,6,11,.07)');shade.addColorStop(.66,'rgba(4,5,9,.04)');shade.addColorStop(1,'rgba(3,4,8,.46)');x.fillStyle=shade;x.fillRect(0,0,W,H);
+ const vignette=x.createRadialGradient(W*.5,H*.47,Math.min(W,H)*.18,W*.5,H*.48,Math.max(W,H)*.78);vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.34)');x.fillStyle=vignette;x.fillRect(0,0,W,H);
+ // Llovizna residual muy fina y partículas cálidas discretas.
+ x.save();x.lineWidth=1;x.strokeStyle='rgba(205,216,230,.14)';
+ for(let i=0;i<38;i++){const sx=(i*137.5+t*(20+(i%5)*4))%W,sy=(i*83+t*(66+(i%7)*8))%H;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-3,sy+11+(i%4)*3);x.stroke()}
+ x.fillStyle='rgba(255,174,91,.4)';for(let i=0;i<10;i++){const sx=(i*223+t*(3+(i%3)))%W,sy=H*.43+(i*67+t*7)%(H*.42);x.globalAlpha=.25+.2*Math.sin(t*1.8+i);x.beginPath();x.arc(sx,sy,1+(i%2)*.5,0,Math.PI*2);x.fill()}x.restore();
  x.restore();
- E.finish(.8,0);
+ E.finish(.78,0);
 }
-Scenes[4]={canvas:true,enter,update,draw,pd(){},leave(){UI.hideQuote();UI.hideNext();UI.prompt('')}};
+Scenes[4]={canvas:true,enter,update,draw,pd(){},leave(){active=false;clearTimeout(nextTimer);UI.hideQuote();UI.hideNext();UI.prompt('')}};
 })();
 
 /* ================= PANTALLA 5 · EL ENTRENAMIENTO ================= */
