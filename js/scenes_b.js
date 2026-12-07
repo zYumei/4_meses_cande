@@ -82,6 +82,7 @@ wide.onload=()=>{wideReady=true};wide.onerror=()=>console.error('No se pudo carg
 mobile.onload=()=>{mobileReady=true};mobile.onerror=()=>console.warn('No se pudo cargar el recorte móvil del entrenamiento; se usará el fondo horizontal.');
 wide.src='assets/patio-entrenamiento-v24.webp';
 mobile.src='assets/patio-entrenamiento-movil-v24.webp';
+const guard=new Image();guard.decoding='async';guard.src='assets/combate-guardia-v28.webp';
 let ph='intro',pt=0,introStep=0,rd=0,tries=0,anim='',at=0,shake=0,flash=0,done=0,ambientAt=2.1,ambientIndex=0;
 const introDialogue=[
  ['El sonido de los golpes resuena bajo las bóvedas. Cada impacto hace vibrar el suelo de piedra. Nadie quiere ser el siguiente.','EL ENTRENAMIENTO · LOS CADETES ESPERAN SU TURNO'],
@@ -103,6 +104,7 @@ function enter(){
 }
 function beginBout(){
  if(done)return;
+ UI.hideNext();
  ph='wait';pt=0;rd=0;tries=0;anim='';at=0;
  UI.quote('«Cande. Al centro». El ruido del patio parece alejarse mientras tu oponente levanta la guardia.',350);
  UI.prompt('TU COMBATE ESTÁ POR COMENZAR');
@@ -154,17 +156,18 @@ function update(dt,t){
  shake=Math.max(0,shake-dt*1.9);if(flash>0)flash=Math.max(0,flash-dt*.75);else if(flash<0)flash=Math.min(0,flash+dt*.75);
 }
 function drawBackground(x,W,H,t){
- const img=E.portrait&&mobileReady?mobile:(wideReady?wide:mobile);
- const ready=img&&(img===mobile?mobileReady:wideReady);
+ const inBout=ph!=='intro'&&ph!=='call';
+ const img=inBout&&guard.complete&&guard.naturalWidth?guard:(E.portrait&&mobileReady?mobile:(wideReady?wide:mobile));
+ const ready=img&&(img===guard?guard.naturalWidth>0:img===mobile?mobileReady:wideReady);
  x.fillStyle='#080a10';x.fillRect(0,0,W,H);
  if(!ready)return;
  const aspect=W/H,srcAspect=img.width/img.height;
  let sw,sh,sx,sy;
  if(srcAspect>aspect){sh=img.height;sw=sh*aspect;sx=(img.width-sw)*.5;sy=0}
  else{sw=img.width;sh=sw/aspect;sx=0;sy=(img.height-sh)*.5}
- const zoom=ph==='intro'?1.025+.018*(.5+.5*Math.sin(t*.13)):1.045+.012*Math.sin(t*.18);
+ const zoom=!inBout?1.025+.018*(.5+.5*Math.sin(t*.13)):1.045+.012*Math.sin(t*.18);
  sw/=zoom;sh/=zoom;
- const drift=E.portrait?Math.sin(t*.08)*img.width*.006:Math.sin(t*.06)*img.width*.003;
+ const drift=inBout?0:E.portrait?Math.sin(t*.08)*img.width*.006:Math.sin(t*.06)*img.width*.003;
  if(srcAspect>aspect)sx=clamp((img.width-sw)*.5+drift,0,img.width-sw);
  else sy=clamp((img.height-sh)*.5,0,img.height-sh);
  x.drawImage(img,sx,sy,sw,sh,0,0,W,H);
@@ -183,7 +186,7 @@ function draw(x,dt,t){
  if(flash!==0){x.fillStyle=flash>0?`rgba(255,215,150,${Math.min(.11,flash)})`:`rgba(150,25,28,${Math.min(.12,-flash)})`;x.fillRect(0,0,W,H)}
  // Durante la señal de reacción, una luz suave concentra la mirada en los combatientes centrales.
  if(ph==='wind'||ph==='res'||ph==='hit'){
-  const cx=W*(E.portrait?.52:.53),cy=H*(E.portrait?.66:.68),r=Math.min(W,H)*.34;
+  const cx=W*.5,cy=H*.48,r=Math.min(W,H)*.34;
   const halo=x.createRadialGradient(cx,cy,0,cx,cy,r);halo.addColorStop(0,ph==='hit'?'rgba(180,32,35,.14)':'rgba(255,190,105,.12)');halo.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=halo;x.fillRect(0,0,W,H);
  }
  x.restore();E.finish(.85,0);
