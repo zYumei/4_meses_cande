@@ -26,7 +26,8 @@
   let gustPower=0, gustDir=1, gustTimer=2.5, gustLife=0, walkTime=0, lastFootstep=-1;
   let flash=0, lightningTimer=7, helpOpen=false;
   const input={forward:false,left:false,right:false,back:false};
-  let swipe={active:false,id:null,startX:0,x:0,axis:0};
+  let swipe={active:false,id:null,startX:0,startY:0,x:0,y:0,axis:0};
+  let lookPitch=-.035, lookYaw=0, lookDrag=false;
   const startZ=9,endZ=-124,totalDistance=startZ-endZ;
   let world={positions:[],normals:[],colors:[],emissive:[]};
   let mobile=innerWidth<700;
@@ -229,6 +230,71 @@
     quad(a,b,c,d,[0,1,0],[.075,.075,.085]);
   }
   const stone=[.30,.29,.31],stoneLight=[.39,.37,.36],stoneDark=[.17,.17,.20],edge=[.23,.23,.25],gold=[.49,.32,.13],warm=[.95,.48,.16];
+  function buildCliffsAndKeeps(){
+    // Acantilados 3D escalonados: superficies rocosas con relieve real,
+    // no simples siluetas superpuestas al horizonte.
+    for(const side of [-1,1]){
+      const rows=13,cols=54,z0=18,z1=-151;
+      const grid=[];
+      for(let r=0;r<=rows;r++){
+        const row=[],v=r/rows,y=2-v*61;
+        for(let c=0;c<=cols;c++){
+          const u=c/cols,z=z0+(z1-z0)*u;
+          const ridge=Math.sin(u*18+side*1.7)*1.8+Math.sin(u*39+r*.7)*.72;
+          const ledge=(Math.sin(u*9+1.2)>0.72?1.8:0);
+          const x=side*(9.5+v*7.8+ridge+ledge+rand(-.28,.28));
+          row.push([x,y+Math.sin(u*22+r*1.4)*.48,z]);
+        }
+        grid.push(row);
+      }
+      for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+        const a=grid[r][c],b=grid[r][c+1],d=grid[r+1][c],e=grid[r+1][c+1];
+        const shade=rand(.78,1.12);
+        const col=[.20*shade,.22*shade,.26*shade];
+        quad(a,b,e,d,[-side*.94,.12,0],col);
+        // Estratos y cornisas fracturadas.
+        if(r%3===1&&c%4===0){
+          const mid=[(a[0]+d[0])*.5+side*.18,(a[1]+d[1])*.5,(a[2]+d[2])*.5];
+          const tip=[mid[0]+side*rand(.15,.65),mid[1]-rand(.1,.7),mid[2]+rand(-.35,.35)];
+          tri(a,mid,tip,[-side,.15,0],[.27,.28,.31]);
+        }
+      }
+      // Espolones rocosos y agujas naturales que rompen el perfil del abismo.
+      for(let i=0;i<18;i++){
+        const z=rand(-145,8),x=side*rand(12,23),h=rand(5,19),w=rand(2.5,7);
+        pyramid(x,-rand(2,15),z,w,h,w*rand(.7,1.6),[.19,.21,.25]);
+        if(i%3===0)box(x-side*.8,-rand(1,8),z,w*.75,.65,w*1.4,[.25,.26,.29]);
+      }
+      // Fortines y torres de vigilancia asentados sobre repisas del acantilado.
+      for(let i=0;i<7;i++){
+        const z=-12-i*21+rand(-3,3),x=side*rand(13,18),base=-rand(1,5),scale=rand(.72,1.22);
+        box(x,base+2.0*scale,z,3.8*scale,4*scale,4.4*scale,[.23,.22,.23]);
+        box(x,base+4.5*scale,z,4.3*scale,.65*scale,4.8*scale,[.30,.28,.27]);
+        for(const dx of [-1.35,1.35]){
+          box(x+dx*scale,base+6.4*scale,z,1.0*scale,4.4*scale,1.1*scale,[.20,.20,.23]);
+          pyramid(x+dx*scale,base+8.6*scale,z,1.3*scale,2.2*scale,1.4*scale,[.25,.23,.24]);
+        }
+        // Ventanas cálidas visibles a través de la lluvia.
+        for(const dx of [-.8,.8])box(x+dx*scale,base+2.6*scale,z+2.22*scale,.22*scale,.62*scale,.035,[.95,.48,.20],1.7);
+      }
+    }
+    // Puentes secundarios que conectan las repisas y se pierden en la niebla.
+    for(const z of [-34,-82,-126]){
+      box(0,-10,z,30,.48,1.25,[.25,.24,.25]);
+      for(const side of [-1,1]){
+        for(let i=0;i<8;i++)box(side*(2+i*1.8),-9.55,z,.16,.8,1.35,[.31,.29,.28]);
+      }
+    }
+    // Agujas y torres lejanas alrededor del destino.
+    for(const side of [-1,1]){
+      for(let i=0;i<5;i++){
+        const x=side*(5.5+i*2.7),z=-137-rand(0,9),h=rand(9,18);
+        box(x,h*.32,z,2.2, h*.64,2.5,[.24,.23,.25]);
+        pyramid(x,h*.64,z,2.8,h*.45,3.0,[.28,.25,.25]);
+        box(x,h*.20,z+1.27,.22,.72,.05,[.96,.48,.18],1.6);
+      }
+    }
+  }
   function buildWorld(){
     world={positions:[],normals:[],colors:[],emissive:[]};
     // La pasarela tiene apenas 1,1 m de ancho útil. La base queda un poco más
@@ -255,6 +321,8 @@
         }
       }
     }
+    // Entorno geológico y arquitectónico tridimensional alrededor del abismo.
+    buildCliffsAndKeeps();
     // Plataformas de inicio y llegada más anchas que el paso, todavía sin barandas.
     box(0,-.18,13,4.8,.55,13,stoneLight);
     box(0,-.18,-132,5.4,.62,15,stoneLight);
@@ -391,9 +459,22 @@
       btn.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,up));
       btn.addEventListener('contextmenu',e=>e.preventDefault());
     });
-    canvas.addEventListener('pointerdown',e=>{if(!active||state!=='playing')return;swipe={active:true,id:e.pointerId,startX:e.clientX,x:e.clientX,axis:0};try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
-    canvas.addEventListener('pointermove',e=>{if(!swipe.active||swipe.id!==e.pointerId)return;swipe.x=e.clientX;swipe.axis=clamp((swipe.x-swipe.startX)/75,-1,1);});
-    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>{swipe.active=false;swipe.axis=0}));
+    canvas.addEventListener('pointerdown',e=>{
+      if(!active||state!=='playing')return;
+      if(e.pointerType==='mouse'&&e.button===2){lookDrag=true;swipe={active:true,id:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,axis:0};}
+      else swipe={active:true,id:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,axis:0};
+      try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+    });
+    canvas.addEventListener('pointermove',e=>{
+      if(!swipe.active||swipe.id!==e.pointerId)return;
+      const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+      swipe.x=e.clientX;swipe.y=e.clientY;
+      if(lookDrag){lookYaw=clamp(lookYaw-dx*.004,-3.05,3.05);lookPitch=clamp(lookPitch-dy*.004,-.95,.48);}
+      else if(tiltEnabled){lookYaw=clamp(lookYaw-dx*.004,-3.05,3.05);lookPitch=clamp(lookPitch-dy*.002,-.82,.35);swipe.axis=0;}
+      else {swipe.axis=clamp((e.clientX-swipe.startX)/75,-1,1);lookPitch=clamp(lookPitch-dy*.002,-.82,.35);}
+    });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>{swipe.active=false;swipe.axis=0;lookDrag=false}));
+    canvas.addEventListener('contextmenu',e=>e.preventDefault());
     window.addEventListener('keydown',e=>{if(!active||state!=='playing')return;const k=e.key.toLowerCase();if(['w','a','d',' '].includes(k))e.preventDefault();if(k==='w'||k===' ')input.forward=true;if(k==='a')input.left=true;if(k==='d')input.right=true;});
     window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='w'||k===' ')input.forward=false;if(k==='a')input.left=false;if(k==='d')input.right=false;});
     $('#p3dHelpContinue').addEventListener('click',()=>{helpOpen=false;$('#p3dOverlay').hidden=true;$('#p3dFade').classList.remove('visible');state='playing'});
@@ -412,7 +493,7 @@
     panel.querySelector('[data-error]').textContent=err?.message||'No se pudo iniciar el entorno gráfico.';
   }
   function resetRun(){
-    player={x:0,z:startZ,y:1.72,vx:0};checkpointZ=startZ;checkpointProgress=0;falls=0;progress=0;walkTime=0;tiltAxis=0;lastFootstep=-1;gustPower=0;gustDir=1;gustTimer=2.5;gustLife=0;state='playing';fallTime=0;respawnTimer=0;helpOpen=false;flash=0;clearInput();
+    player={x:0,z:startZ,y:1.72,vx:0};checkpointZ=startZ;checkpointProgress=0;falls=0;progress=0;walkTime=0;tiltAxis=0;lastFootstep=-1;gustPower=0;gustDir=1;gustTimer=2.5;gustLife=0;state='playing';fallTime=0;respawnTimer=0;helpOpen=false;flash=0;lookPitch=-.035;lookYaw=0;lookDrag=false;clearInput();
     $('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;$('#p3dFade').classList.remove('visible');$('#p3dFallLabel').classList.remove('visible');
   }
   function beginFall(){
@@ -460,7 +541,7 @@
     const now=performance.now(),dt=Math.min(.035,Math.max(.001,(now-last)/1000));last=now;
     update(dt);
     const falling=state==='falling',roll=falling?Math.sign(fallStart.dir)*clamp(fallTime*.62,0,.95):(Math.sin(t*2.1)*.012+gustDir*gustPower*.035+player.vx*.18);
-    const yaw=player.vx*.045,pitch=falling?-.2-fallTime*.38:-.035+gustPower*.014;
+    const yaw=lookYaw+player.vx*.045,pitch=falling?lookPitch-.2-fallTime*.38:lookPitch+gustPower*.014;
     const eye=[player.x,player.y,player.z];
     try{render(eye,roll,yaw,pitch);}catch(err){showError(err);return;}
     raf=requestAnimationFrame(frame);
