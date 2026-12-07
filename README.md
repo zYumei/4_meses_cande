@@ -36,3 +36,8 @@ Subir el contenido completo del ZIP a la raíz del repositorio de GitHub Pages, 
 - Se verifica que la textura del prado sea tileable en sus cuatro bordes.
 - Se verifica la integridad del ZIP.
 - Se intentó una captura con Chromium y WebGL bajo Xvfb/SwiftShader, pero el proceso gráfico no terminó correctamente en este entorno. Por tanto, **no se declara validación WebGL real ni prueba física en celular**. La proyección debe confirmarse en tu navegador y teléfono antes de publicar en producción.
+
+
+## Versión 18 — Introducción móvil del Parapeto
+
+La pantalla panorámica previa al cruce ahora usa una ilustración vertical dedicada en teléfonos, cubriendo el alto completo del viewport. El texto se superpone en un panel translúcido y el botón permanece separado en la zona inferior segura. En escritorio se mantiene la panorámica horizontal original. Ver `CAMBIOS_V18.md` y `PRUEBAS_V18.md`.
