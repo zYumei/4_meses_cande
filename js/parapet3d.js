@@ -21,7 +21,7 @@
   let u={}, a={}, projection=new Float32Array(16), view=new Float32Array(16), backgroundView=new Float32Array(16);
   let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, skyTexture=null, stoneTexture=null, meadowTexture=null, meadowDetailTexture=null, envVertexCount=0;
   const textureLoadPromises=[], textureStatus={}; let maxTextureSize=4096, anisotropyExt=null; let enterPending=false, enterToken=0;
-  let tiltEnabled=false, tiltAxis=0, tiltCalibration=null, tiltCalibrationSamples=[], tiltCalibrationResolve=null, tiltCalibrationTimer=0, lastOrientationAt=0, swipeFallback=true;
+  let tiltEnabled=false, tiltAxis=0, tiltCalibration=null, tiltCalibrationSamples=[], tiltCalibrationResolve=null, tiltCalibrationTimer=0, lastOrientationAt=0, swipeFallback=true, neutralFrames=0;
   let player={x:0,z:9,y:1.72,vx:0}, checkpointZ=9, checkpointProgress=0, falls=0, progress=0;
   let state='ready', fallTime=0, fallStart=null, respawnTimer=0;
   let gustPower=0, gustDir=1, gustTimer=2.5, gustLife=0, walkTime=0, lastFootstep=-1;
@@ -667,14 +667,24 @@
     }
     let delta=value-tiltCalibration;
     if(delta>180)delta-=360;else if(delta<-180)delta+=360;
-    // Zona muerta alrededor del teléfono vertical: elimina deriva y vibración.
-    const dead=3.5,span=22.0;
+    // Si el teléfono vuelve a quedar prácticamente vertical, arrastramos despacio
+    // la calibración hacia ese centro real para compensar offsets del sensor.
+    if(Math.abs(delta)<2.1){
+      neutralFrames=Math.min(90,neutralFrames+1);
+      if(neutralFrames>8){
+        tiltCalibration+=delta*0.08;
+        delta=value-tiltCalibration;
+        if(delta>180)delta-=360;else if(delta<-180)delta+=360;
+      }
+    }else neutralFrames=0;
+    // Zona muerta más amplia alrededor del vertical real: evita inclinaciones fantasma.
+    const dead=5.2,span=24.0;
     let target=0;
     if(Math.abs(delta)>dead)target=Math.sign(delta)*clamp((Math.abs(delta)-dead)/span,0,1);
-    // Filtrado estable; al volver a vertical, recentra sin saltos.
-    const smoothing=target===0?.24:.20;
+    // Al volver al centro, recentra con más decisión.
+    const smoothing=target===0?.34:.18;
     tiltAxis+=(target-tiltAxis)*smoothing;
-    if(Math.abs(tiltAxis)<.008)tiltAxis=0;
+    if(Math.abs(tiltAxis)<.012)tiltAxis=0;
   }
   async function enableTilt(){
     const hint=$('#p3dTiltHint');
@@ -695,7 +705,7 @@
       }
       window.removeEventListener('deviceorientation',onDeviceOrientation,true);
       window.addEventListener('deviceorientation',onDeviceOrientation,true);
-      tiltEnabled=true;tiltCalibration=null;tiltCalibrationSamples.length=0;tiltAxis=0;
+      tiltEnabled=true;tiltCalibration=null;tiltCalibrationSamples.length=0;tiltAxis=0;neutralFrames=0;
       lastOrientationAt=performance.now();swipeFallback=false;
       if(hint)hint.textContent='MANTENÉ EL CELULAR VERTICAL · CALIBRANDO';
       // La calibración se completa con 12 muestras (o 4 tras el tiempo máximo).
@@ -757,7 +767,7 @@
     panel.querySelector('[data-error]').textContent=err?.message||'No se pudo iniciar el entorno gráfico.';
   }
   function resetRun(){
-    player={x:0,z:startZ,y:1.72,vx:0};checkpointZ=startZ;checkpointProgress=0;falls=0;progress=0;walkTime=0;tiltAxis=0;lastFootstep=-1;gustPower=0;gustDir=1;gustTimer=2.5;gustLife=0;state='playing';fallTime=0;respawnTimer=0;helpOpen=false;flash=0;lookPitch=-.005;lookYaw=0;lookDrag=false;clearInput();
+    player={x:0,z:startZ,y:1.72,vx:0};checkpointZ=startZ;checkpointProgress=0;falls=0;progress=0;walkTime=0;tiltAxis=0;neutralFrames=0;lastFootstep=-1;gustPower=0;gustDir=1;gustTimer=2.5;gustLife=0;state='playing';fallTime=0;respawnTimer=0;helpOpen=false;flash=0;lookPitch=-.005;lookYaw=0;lookDrag=false;clearInput();
     $('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;$('#p3dFade').classList.remove('visible');$('#p3dFallLabel').classList.remove('visible');
   }
   function beginFall(){

@@ -84,6 +84,8 @@ wide.src='assets/patio-entrenamiento-v24.webp';
 mobile.src='assets/patio-entrenamiento-movil-v24.webp';
 const guard=new Image();guard.decoding='async';guard.src='assets/combate-guardia-v28.webp';
 const blockSuccess=new Image();blockSuccess.decoding='async';blockSuccess.src='assets/combate-bloqueo-exitoso-v29.webp';
+const guardMobile=new Image();guardMobile.decoding='async';guardMobile.src='assets/combate-guardia-movil-v32.webp';
+const blockSuccessMobile=new Image();blockSuccessMobile.decoding='async';blockSuccessMobile.src='assets/combate-bloqueo-exitoso-movil-v32.webp';
 let ph='intro',pt=0,introStep=0,rd=0,tries=0,anim='',at=0,shake=0,flash=0,done=0,ambientAt=2.1,ambientIndex=0;
 const introDialogue=[
  ['El sonido de los golpes resuena bajo las bóvedas. Cada impacto hace vibrar el suelo de piedra. Nadie quiere ser el siguiente.','EL ENTRENAMIENTO · LOS CADETES ESPERAN SU TURNO'],
@@ -173,38 +175,29 @@ function drawBackground(x,W,H,t){
  const inBout=ph!=='intro'&&ph!=='call';
  let img;
  if(inBout){
-  const showBlockSuccess=ph==='res'&&anim==='block'&&blockSuccess.complete&&blockSuccess.naturalWidth;
-  img=showBlockSuccess?blockSuccess:(guard.complete&&guard.naturalWidth?guard:(E.portrait&&mobileReady?mobile:(wideReady?wide:mobile)));
+  const showBlockSuccess=ph==='res'&&anim==='block';
+  if(E.portrait){
+   img=showBlockSuccess&&blockSuccessMobile.complete&&blockSuccessMobile.naturalWidth?blockSuccessMobile:
+       guardMobile.complete&&guardMobile.naturalWidth?guardMobile:
+       showBlockSuccess&&blockSuccess.complete&&blockSuccess.naturalWidth?blockSuccess:
+       guard.complete&&guard.naturalWidth?guard:
+       (mobileReady?mobile:(wideReady?wide:mobile));
+  }else{
+   img=showBlockSuccess&&blockSuccess.complete&&blockSuccess.naturalWidth?blockSuccess:
+       guard.complete&&guard.naturalWidth?guard:
+       (wideReady?wide:mobile);
+  }
  }else{
   img=E.portrait&&mobileReady?mobile:(wideReady?wide:mobile);
  }
- const ready=img&&(img===guard?guard.naturalWidth>0:img===blockSuccess?blockSuccess.naturalWidth>0:img===mobile?mobileReady:wideReady);
+ const ready=img&&((img.naturalWidth||0)>0||img===mobile&&mobileReady||img===wide&&wideReady);
  x.fillStyle='#080a10';x.fillRect(0,0,W,H);
  if(!ready)return;
- // En vertical, no recortar la imagen horizontal hasta convertirla en un primerísimo plano.
- // El salón desenfocado rellena el espacio superior/inferior; la acción conserva su escala.
- if(inBout&&E.portrait&&(img===guard||img===blockSuccess)){
-  const hall=wideReady?wide:img;
-  const bw=hall.naturalWidth||hall.width,bh=hall.naturalHeight||hall.height;
-  const bs=Math.max(W/bw,H/bh)*1.08;
-  x.save();x.filter='blur(18px) brightness(0.44)';
-  x.drawImage(hall,(W-bw*bs)/2,(H-bh*bs)/2,bw*bs,bh*bs);x.restore();
-  const iw=img.naturalWidth,ih=img.naturalHeight;
-  const scale=Math.min(W*1.08/iw,H*.62/ih);
-  const dw=iw*scale,dh=ih*scale,dx=(W-dw)/2,dy=H*.50-dh/2;
-  // Fundir únicamente los bordes de la imagen, sin afectar el rostro ni el bloqueo.
-  x.save();x.beginPath();x.rect(0,dy,W,dh);x.clip();
-  x.drawImage(img,dx,dy,dw,dh);x.restore();
-  const edge=Math.min(24,dh*.08);
-  let top=x.createLinearGradient(0,dy,0,dy+edge);top.addColorStop(0,'rgba(8,10,16,.78)');top.addColorStop(1,'rgba(8,10,16,0)');x.fillStyle=top;x.fillRect(0,dy,W,edge);
-  let bottom=x.createLinearGradient(0,dy+dh-edge,0,dy+dh);bottom.addColorStop(0,'rgba(8,10,16,0)');bottom.addColorStop(1,'rgba(8,10,16,.78)');x.fillStyle=bottom;x.fillRect(0,dy+dh-edge,W,edge);
-  return;
- }
  const aspect=W/H,srcAspect=img.width/img.height;
  let sw,sh,sx,sy;
  if(srcAspect>aspect){sh=img.height;sw=sh*aspect;sx=(img.width-sw)*.5;sy=0}
  else{sw=img.width;sh=sw/aspect;sx=0;sy=(img.height-sh)*.5}
- const zoom=!inBout?1.025+.018*(.5+.5*Math.sin(t*.13)):1.045+.012*Math.sin(t*.18);
+ const zoom=!inBout?1.025+.018*(.5+.5*Math.sin(t*.13)):(E.portrait?1.015+.006*Math.sin(t*.18):1.045+.012*Math.sin(t*.18));
  sw/=zoom;sh/=zoom;
  const drift=inBout?0:E.portrait?Math.sin(t*.08)*img.width*.006:Math.sin(t*.06)*img.width*.003;
  if(srcAspect>aspect)sx=clamp((img.width-sw)*.5+drift,0,img.width-sw);
