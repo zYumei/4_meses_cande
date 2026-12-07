@@ -1,37 +1,30 @@
-# Basgiath — v14 · Parapeto envolvente
+# Basgiath — v15 · Parapeto abierto y tormenta cinematográfica
 
-Proyecto completo para GitHub Pages. Todos los archivos están directamente en la raíz del ZIP.
+Proyecto web interactivo para GitHub Pages. Los archivos están directamente en la raíz del ZIP.
 
-## Alcance de esta versión
+## Cambios de esta versión
 
-Esta entrega trabaja exclusivamente sobre el Parapeto. No incorpora el Gauntlet ni modifica deliberadamente la secuencia de entrada a Basgiath, sus escenas narrativas o sus diálogos.
+- Se conserva la llegada a Basgiath y la introducción narrativa del Parapeto.
+- Se corrigió la navegación que podía volver a abrir la panorámica mientras el jugador ya estaba en el cruce. La ruta de entrada al Parapeto ahora está protegida por escena activa y por un bloqueo de una sola entrada; la repetición completa solo se habilita al reiniciar explícitamente la experiencia.
+- Se corrigió el renderizado del horizonte 360°: antes el draw call enviaba 6 vértices de los 960 disponibles, por lo que casi toda la panorámica nunca se dibujaba.
+- Se eliminó la geometría 3D que formaba muros, fortines y torres pegados a ambos lados de la pasarela.
+- El puente vuelve a estar visualmente suspendido entre dos extremos montañosos, sin paredes ni barandas laterales.
+- Se incorporó una nueva panorámica de alta calidad con Basgiath como destino frontal, montañas abruptas, asentamientos lejanos, cascadas, llanuras y niebla.
+- Se añadieron macizos rocosos únicamente en los extremos del cruce, una estructura 3D de llegada y una llanura herbosa muy por debajo del puente.
+- Se reforzó la niebla de valle para ocultar progresivamente la profundidad del terreno inferior.
+- Se reemplazó la lluvia de líneas simples por gotas 3D en múltiples profundidades, con estelas suaves, transparencia, deriva por viento y oclusión respecto del puente.
+- Se intensificaron los reflejos especulares y el brillo húmedo de las losas.
+- Se conserva el ancho útil de aproximadamente 1,1 m, el avance mantenido, el equilibrio por inclinación, el control alternativo, el viento, las caídas y los checkpoints.
+- Se actualizaron las referencias de caché de los archivos críticos para evitar que GitHub Pages siga sirviendo scripts anteriores.
 
-## Cambios de v14
+## Publicación
 
-- Se conserva la panorámica cinematográfica envolvente de 360° ya incluida en v13 como horizonte lejano.
-- Se añadió un conjunto de acantilados tridimensionales alrededor del puente, con relieve irregular, estratos, espolones rocosos y profundidad vertical.
-- Se incorporaron fortines, torres, ventanas cálidas y puentes secundarios en geometría 3D para que el paisaje no dependa exclusivamente de la panorámica.
-- Se conserva la pasarela estrecha de aproximadamente 1,1 m, sus losas irregulares, la textura húmeda y la ausencia de barandas.
-- Se mantiene el recorrido WebGL en primera persona, avance sostenido, equilibrio por inclinación, alternativa de deslizamiento, controles de teclado, viento, lluvia, caída y puntos de control.
-- Se incorporó control de mirada vertical mediante arrastre sobre la escena; en escritorio, el botón derecho permite girar la vista horizontal y verticalmente; en celular, con el sensor activo el arrastre permite mirar y la inclinación sigue controlando el equilibrio.
-- La cámara vuelve a su orientación inicial al reiniciar explícitamente la partida.
+Subir el contenido completo del ZIP a la raíz del repositorio publicado con GitHub Pages, reemplazando la versión anterior. No subir una carpeta contenedora adicional.
 
-## Recursos reutilizados
+La lectura del giroscopio requiere HTTPS y permiso del navegador. En computadora se mantienen W/espacio para avanzar y A/D para equilibrarse.
 
-Se mantienen los fondos cinematográficos y las texturas existentes, incluidos `assets/parapet-environment-wrap.webp`, `assets/parapet-stone.webp` y `assets/fortalezas-abismo-brumoso.png`. No se reemplazaron por nuevas imágenes ni se modificó la secuencia de entrada.
+## Verificación
 
-## Uso
+Se revisó la causa de la reentrada a la panorámica y se añadieron guardas en la navegación y en el respaldo táctil. Todos los archivos JavaScript pasan `node --check`; se verificaron referencias, estructura, recursos y la integridad del ZIP.
 
-Subir el contenido completo del ZIP a la raíz del repositorio publicado con GitHub Pages, reemplazando los archivos anteriores. No requiere instalación de dependencias. Para utilizar la inclinación del teléfono, abrir el sitio mediante HTTPS y conceder el permiso de orientación si el navegador lo solicita.
-
-## Verificación realizada
-
-- Sintaxis de los 18 archivos JavaScript comprobada con `node --check`: sin errores.
-- Se verificó la presencia de las texturas panorámica y de piedra utilizadas por el renderizador.
-- Se verificó que el ZIP conserva los archivos en la raíz y mantiene los recursos locales.
-- Se intentó una captura de navegador Chromium en este entorno, pero el proceso headless no terminó correctamente. Por eso **no se declara validación visual WebGL ni certificación de 60 FPS**.
-- No se pudieron validar aquí, en un dispositivo físico, los giros de cámara, la lluvia, los puntos de control ni las vistas de 360°. Esas comprobaciones siguen pendientes de una prueba en Chrome/Brave con aceleración gráfica real y en el celular objetivo.
-
-## Limitación técnica conocida
-
-La panorámica de 360° es una textura de horizonte y, por sí sola, no genera paralaje real. En v14 se complementa con geometría 3D para añadir relieve y profundidad en el entorno cercano y medio, pero no equivale a un mundo escaneado ni a una escena PBR con iluminación global. La apariencia final y el rendimiento deben comprobarse en hardware real.
+La prueba visual WebGL en Chromium no pudo completarse en el entorno de creación: la inicialización de ANGLE/SwiftShader y la navegación local fueron bloqueadas por el entorno. Por eso esta entrega no afirma una validación visual real en navegador ni en teléfono. La geometría, la composición panorámica y los shaders están implementados, pero deben probarse en el navegador y dispositivo de publicación.

@@ -17,9 +17,9 @@
   const norm = (a) => { const l=Math.hypot(a[0],a[1],a[2])||1; return [a[0]/l,a[1]/l,a[2]/l]; };
 
   let canvas, gl, program, active=false, raf=0, last=0, t=0, built=false;
-  let staticCount=0, staticBuffers={}, rainBuffers={}, rainCount=230, rainData=[];
+  let staticCount=0, staticBuffers={}, rainProgram=null, rainAttrib={}, rainUniform={}, rainBuffer=null, rainCount=560, rainData=null, rainDrops=[];
   let u={}, a={}, projection=new Float32Array(16), view=new Float32Array(16), backgroundView=new Float32Array(16);
-  let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, stoneTexture=null;
+  let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, stoneTexture=null, envVertexCount=0;
   let tiltEnabled=false, tiltAxis=0, tiltCalibration=null, lastGamma=null, lastBeta=null, lastOrientationAt=0, swipeFallback=true;
   let player={x:0,z:9,y:1.72,vx:0}, checkpointZ=9, checkpointProgress=0, falls=0, progress=0;
   let state='ready', fallTime=0, fallStart=null, respawnTimer=0;
@@ -68,7 +68,7 @@
     varying float vEmissive;
     void main(){
       vec3 n=normalize(vNormal);
-      vec3 lightDir=normalize(vec3(-0.36,0.82,0.43));
+      vec3 lightDir=normalize(vec3(-0.18,0.66,-0.73));
       float diffuse=max(dot(n,lightDir),0.0);
       float lighting=0.30+diffuse*0.82+uFlash*0.58;
       vec3 wn=abs(normalize(vWorldNormal));
@@ -86,10 +86,14 @@
       vec3 albedo=mix(vColor,stoneAlbedo,stoneWeight);
       float textureDetail=mix(.78,1.28,texLum);
       vec3 viewDir=normalize(-vViewPos);
-      float wetSpec=pow(max(dot(reflect(-lightDir,n),viewDir),0.0),18.0)*max(n.y,0.0)*0.52;
-      vec3 color=albedo*lighting*textureDetail + vec3(.30,.36,.43)*wetSpec;
+      float reflectedToEye=max(dot(reflect(-lightDir,n),viewDir),0.0);
+      float wetSpec=pow(reflectedToEye,14.0)*max(n.y,0.0)*0.88;
+      float wetSheen=pow(reflectedToEye,3.2)*max(n.y,0.0)*0.16;
+      vec3 color=albedo*lighting*textureDetail + vec3(.34,.40,.48)*wetSpec + vec3(.18,.22,.27)*wetSheen;
       color += vColor*vEmissive*(0.65+uFlash*2.2);
-      float fog=smoothstep(32.0,138.0,vDistance);
+      float distanceFog=smoothstep(26.0,132.0,vDistance);
+      float valleyFog=smoothstep(12.0,82.0,max(0.0,-vWorldPos.y))*.56;
+      float fog=1.0-(1.0-distanceFog)*(1.0-valleyFog);
       color=mix(color,uFogColor,fog);
       gl_FragColor=vec4(color,1.0);
     }
@@ -107,6 +111,30 @@
     uniform sampler2D uEnvironment;
     varying vec2 vUv;
     void main(){vec4 tex=texture2D(uEnvironment,vUv);gl_FragColor=vec4(tex.rgb,1.0);}
+  `;
+  const rainVertexSource=`
+    attribute vec3 aPosition;
+    attribute float aAlpha;
+    attribute vec2 aUv;
+    uniform mat4 uProjection;
+    uniform mat4 uView;
+    varying float vAlpha;
+    varying float vDistance;
+    varying vec2 vUv;
+    void main(){vec4 vp=uView*vec4(aPosition,1.0);gl_Position=uProjection*vp;vAlpha=aAlpha;vDistance=length(vp.xyz);vUv=aUv;}
+  `;
+  const rainFragmentSource=`
+    precision mediump float;
+    varying float vAlpha;
+    varying float vDistance;
+    varying vec2 vUv;
+    void main(){
+      float edge=1.0-smoothstep(.22,.50,abs(vUv.x-.5));
+      float tail=smoothstep(0.0,.10,vUv.y)*(1.0-smoothstep(.94,1.0,vUv.y)*.22);
+      float haze=smoothstep(48.0,156.0,vDistance);
+      float alpha=vAlpha*edge*tail*(1.0-haze*.68);
+      gl_FragColor=vec4(.72,.81,.94,alpha);
+    }
   `;
   function makeTexture(url,repeat=false){
     const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
@@ -140,9 +168,17 @@
       vertices.push(x0,bottom,z0,u0,1, x1,bottom,z1,u1,1, x1,top,z1,u1,0);
       vertices.push(x0,bottom,z0,u0,1, x1,top,z1,u1,0, x0,top,z0,u0,0);
     }
+    envVertexCount=vertices.length/5;
     envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
-    envTexture=makeTexture('assets/parapet-environment-wrap.webp',false);
-    stoneTexture=makeTexture('assets/parapet-stone.webp',true);
+    envTexture=makeTexture('assets/parapet-environment-wrap.webp?v=15',false);
+    stoneTexture=makeTexture('assets/parapet-stone.webp?v=15',true);
+  }
+  function setupRain(){
+    const vs=shader(gl.VERTEX_SHADER,rainVertexSource),fs=shader(gl.FRAGMENT_SHADER,rainFragmentSource);
+    rainProgram=gl.createProgram();gl.attachShader(rainProgram,vs);gl.attachShader(rainProgram,fs);gl.linkProgram(rainProgram);
+    if(!gl.getProgramParameter(rainProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(rainProgram)||'No se pudo crear el sistema de lluvia.');
+    rainAttrib.position=gl.getAttribLocation(rainProgram,'aPosition');rainAttrib.alpha=gl.getAttribLocation(rainProgram,'aAlpha');rainAttrib.uv=gl.getAttribLocation(rainProgram,'aUv');
+    rainUniform.projection=gl.getUniformLocation(rainProgram,'uProjection');rainUniform.view=gl.getUniformLocation(rainProgram,'uView');
   }
   function shader(type,src){
     const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
@@ -161,7 +197,7 @@
     gl.useProgram(program);
     a.position=gl.getAttribLocation(program,'aPosition');a.normal=gl.getAttribLocation(program,'aNormal');a.color=gl.getAttribLocation(program,'aColor');a.emissive=gl.getAttribLocation(program,'aEmissive');
     u.projection=gl.getUniformLocation(program,'uProjection');u.view=gl.getUniformLocation(program,'uView');u.flash=gl.getUniformLocation(program,'uFlash');u.fog=gl.getUniformLocation(program,'uFogColor');u.stone=gl.getUniformLocation(program,'uStone');
-    setupEnvironment();
+    setupEnvironment();setupRain();
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(.20,.23,.29,1);
     resize();
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();active=false;showError(new Error('El navegador perdió el contexto gráfico. Cerrá otras pestañas con video o juegos y volvé a intentar.'));});
@@ -230,69 +266,67 @@
     quad(a,b,c,d,[0,1,0],[.075,.075,.085]);
   }
   const stone=[.30,.29,.31],stoneLight=[.39,.37,.36],stoneDark=[.17,.17,.20],edge=[.23,.23,.25],gold=[.49,.32,.13],warm=[.95,.48,.16];
-  function buildCliffsAndKeeps(){
-    // Acantilados 3D escalonados: superficies rocosas con relieve real,
-    // no simples siluetas superpuestas al horizonte.
+  function buildMountainAtEnd(z,seed=1){
+    // Macizos naturales únicamente en los dos extremos del puente. No hay
+    // paredes, murallas ni torres pegadas a los costados de la pasarela.
+    const peaks=[-31,-22,-12,0,13,24,34];
+    peaks.forEach((x,i)=>{
+      const h=rand(15,34)*(i===3?1.18:1),w=rand(15,25),d=rand(20,30);
+      const shade=rand(.86,1.12);
+      const c=[.20*shade,.22*shade,.25*shade];
+      pyramid(x,-7,z+rand(-5,5),w,h,d,c);
+      // Lajas y cornisas fracturadas en la base rocosa, lejos del camino.
+      for(let k=0;k<3;k++){
+        const xx=x+rand(-w*.32,w*.32),yy=-8+k*2.1,zz=z+rand(-d*.24,d*.24);
+        box(xx,yy,zz,w*rand(.42,.78),.65,d*rand(.35,.7),[c[0]*1.18,c[1]*1.16,c[2]*1.12]);
+      }
+    });
+  }
+  function buildDestinationKeep(){
+    // El Cuadrante de Jinetes queda modelado como destino 3D: el horizonte
+    // fotográfico aporta detalle lejano y estas masas ganan escala al avanzar.
+    const z=-151;
+    box(0,1.35,z,16,4.2,8,[.20,.20,.22]);
+    box(0,3.45,z-1.6,8.2,4.5,5.4,[.24,.23,.24]);
+    // Alas laterales y contrafuertes, integrados en el macizo de llegada.
     for(const side of [-1,1]){
-      const rows=13,cols=54,z0=18,z1=-151;
-      const grid=[];
-      for(let r=0;r<=rows;r++){
-        const row=[],v=r/rows,y=2-v*61;
-        for(let c=0;c<=cols;c++){
-          const u=c/cols,z=z0+(z1-z0)*u;
-          const ridge=Math.sin(u*18+side*1.7)*1.8+Math.sin(u*39+r*.7)*.72;
-          const ledge=(Math.sin(u*9+1.2)>0.72?1.8:0);
-          const x=side*(9.5+v*7.8+ridge+ledge+rand(-.28,.28));
-          row.push([x,y+Math.sin(u*22+r*1.4)*.48,z]);
-        }
-        grid.push(row);
-      }
-      for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-        const a=grid[r][c],b=grid[r][c+1],d=grid[r+1][c],e=grid[r+1][c+1];
-        const shade=rand(.78,1.12);
-        const col=[.20*shade,.22*shade,.26*shade];
-        quad(a,b,e,d,[-side*.94,.12,0],col);
-        // Estratos y cornisas fracturadas.
-        if(r%3===1&&c%4===0){
-          const mid=[(a[0]+d[0])*.5+side*.18,(a[1]+d[1])*.5,(a[2]+d[2])*.5];
-          const tip=[mid[0]+side*rand(.15,.65),mid[1]-rand(.1,.7),mid[2]+rand(-.35,.35)];
-          tri(a,mid,tip,[-side,.15,0],[.27,.28,.31]);
-        }
-      }
-      // Espolones rocosos y agujas naturales que rompen el perfil del abismo.
-      for(let i=0;i<18;i++){
-        const z=rand(-145,8),x=side*rand(12,23),h=rand(5,19),w=rand(2.5,7);
-        pyramid(x,-rand(2,15),z,w,h,w*rand(.7,1.6),[.19,.21,.25]);
-        if(i%3===0)box(x-side*.8,-rand(1,8),z,w*.75,.65,w*1.4,[.25,.26,.29]);
-      }
-      // Fortines y torres de vigilancia asentados sobre repisas del acantilado.
-      for(let i=0;i<7;i++){
-        const z=-12-i*21+rand(-3,3),x=side*rand(13,18),base=-rand(1,5),scale=rand(.72,1.22);
-        box(x,base+2.0*scale,z,3.8*scale,4*scale,4.4*scale,[.23,.22,.23]);
-        box(x,base+4.5*scale,z,4.3*scale,.65*scale,4.8*scale,[.30,.28,.27]);
-        for(const dx of [-1.35,1.35]){
-          box(x+dx*scale,base+6.4*scale,z,1.0*scale,4.4*scale,1.1*scale,[.20,.20,.23]);
-          pyramid(x+dx*scale,base+8.6*scale,z,1.3*scale,2.2*scale,1.4*scale,[.25,.23,.24]);
-        }
-        // Ventanas cálidas visibles a través de la lluvia.
-        for(const dx of [-.8,.8])box(x+dx*scale,base+2.6*scale,z+2.22*scale,.22*scale,.62*scale,.035,[.95,.48,.20],1.7);
+      box(side*6.2,2.1,z+1.1,3.2,5.8,5.2,[.19,.19,.21]);
+      box(side*9.1,.9,z+2.2,2.5,3.8,4.2,[.21,.20,.22]);
+      for(const h of [6.8,10.2]){
+        const x=side*(5.8+(h===10.2?2.8:0));
+        box(x,h*.42,z-1.0,1.65,h*.84,2.1,[.18,.18,.20]);
+        pyramid(x,h*.84,z-1.0,2.15,2.8,2.7,[.25,.23,.23]);
+        box(x,.95,z+.09,.24,.95,.05,[.98,.53,.23],1.8);
       }
     }
-    // Puentes secundarios que conectan las repisas y se pierden en la niebla.
-    for(const z of [-34,-82,-126]){
-      box(0,-10,z,30,.48,1.25,[.25,.24,.25]);
-      for(const side of [-1,1]){
-        for(let i=0;i<8;i++)box(side*(2+i*1.8),-9.55,z,.16,.8,1.35,[.31,.29,.28]);
+    // Portal de acceso profundo, no una imagen plana pegada al final.
+    box(0,1.7,z-4.16,3.6,3.4,.24,[.055,.06,.075]);
+    for(const x of [-2.2,2.2])box(x,2.0,z-4.0,.34,4.1,.48,[.36,.31,.27]);
+    box(0,4.15,z-4.0,5.0,.46,.55,[.34,.29,.25]);
+    box(0,1.55,z-4.29,2.65,2.8,.06,[.08,.075,.08]);
+    box(0,4.9,z-2.1,1.0,2.6,1.2,[.20,.19,.21]);
+    pyramid(0,6.2,z-2.1,1.8,3.6,1.9,[.27,.24,.23]);
+    for(const x of [-1.1,1.1])box(x,2.25,z-4.36,.12,.7,.04,[1,.60,.28],2.0);
+  }
+  function buildValleyFloor(){
+    // Llanura herbosa muy por debajo del puente. La niebla del shader la vela
+    // progresivamente para conservar la sensación de altura y profundidad.
+    const cols=34,rows=32,x0=-180,x1=180,z0=90,z1=-220;
+    const grid=[];
+    for(let r=0;r<=rows;r++){
+      const row=[],v=r/rows,z=z0+(z1-z0)*v;
+      for(let c=0;c<=cols;c++){
+        const u=c/cols,x=x0+(x1-x0)*u;
+        const y=-83+Math.sin(x*.025+z*.018)*2.2+Math.cos(z*.031-x*.014)*1.7+rand(-.22,.22);
+        row.push([x,y,z]);
       }
+      grid.push(row);
     }
-    // Agujas y torres lejanas alrededor del destino.
-    for(const side of [-1,1]){
-      for(let i=0;i<5;i++){
-        const x=side*(5.5+i*2.7),z=-137-rand(0,9),h=rand(9,18);
-        box(x,h*.32,z,2.2, h*.64,2.5,[.24,.23,.25]);
-        pyramid(x,h*.64,z,2.8,h*.45,3.0,[.28,.25,.25]);
-        box(x,h*.20,z+1.27,.22,.72,.05,[.96,.48,.18],1.6);
-      }
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const a=grid[r][c],b=grid[r][c+1],d=grid[r+1][c],e=grid[r+1][c+1];
+      const shade=rand(.84,1.12),green=rand(.24,.34)*shade;
+      const grass=[.055*shade,green,.045*shade];
+      quad(a,b,e,d,[0,1,0],grass);
     }
   }
   function buildWorld(){
@@ -321,14 +355,13 @@
         }
       }
     }
-    // Entorno geológico y arquitectónico tridimensional alrededor del abismo.
-    buildCliffsAndKeeps();
+    // Dos macizos montañosos, uno en cada extremo; los costados quedan abiertos.
+    buildMountainAtEnd(38,11);buildMountainAtEnd(-164,23);
+    buildDestinationKeep();buildValleyFloor();
     // Plataformas de inicio y llegada más anchas que el paso, todavía sin barandas.
     box(0,-.18,13,4.8,.55,13,stoneLight);
     box(0,-.18,-132,5.4,.62,15,stoneLight);
 
-    // Se eliminaron las montañas low-poly laterales: el abismo y las fortalezas
-    // se muestran exclusivamente mediante la panorámica fotográfica envolvente.
 
     // Braseros de piedra en las dos plataformas. El camino entre ambos queda expuesto.
     for(const z of [12,-132])for(const x of [-2.25,2.25]){
@@ -348,18 +381,38 @@
     staticBuffers.em=buffer(new Float32Array(world.emissive));
     world={positions:[],normals:[],colors:[],emissive:[]};
   }
+  function rainVertex(drop,offset){
+    const x=drop.x,y=drop.y,z=drop.z,len=drop.len,w=drop.width;
+    const slant=len*(.13+gustPower*.075)*(gustDir<0?-1:1);
+    const p0=[x,y,z],p1=[x+w,y,z],p2=[x+w+slant,y-len,z+.10],p3=[x+slant,y-len,z+.10];
+    const verts=[
+      [...p0,drop.alpha,0,0],[...p1,drop.alpha,1,0],[...p2,drop.alpha,1,1],
+      [...p0,drop.alpha,0,0],[...p2,drop.alpha,1,1],[...p3,drop.alpha,0,1]
+    ];
+    for(const v of verts){rainData[offset++]=v[0];rainData[offset++]=v[1];rainData[offset++]=v[2];rainData[offset++]=v[3];rainData[offset++]=v[4];rainData[offset++]=v[5];}
+    return offset;
+  }
+  function resetDrop(d){
+    d.x=player.x+rand(-20,20);d.y=rand(4,23);d.z=player.z+rand(-150,24);
+    const depth=clamp((d.z-player.z+150)/174,0,1);
+    d.len=rand(.42,1.16)*(0.72+depth*.58);d.width=rand(.008,.022)*(0.7+depth*.7);
+    d.alpha=rand(.12,.32)*(0.65+depth*.55);d.speed=rand(.82,1.25);
+  }
   function buildRainData(){
-    rainData=new Float32Array(rainCount*6);
-    for(let i=0;i<rainCount;i++){
-      const j=i*6,x=rand(-22,22),y=rand(3,25),z=rand(-142,18);
-      rainData[j]=x;rainData[j+1]=y;rainData[j+2]=z;
-      rainData[j+3]=x-.16;rainData[j+4]=y-.8;rainData[j+5]=z+.12;
+    rainDrops=Array.from({length:rainCount},()=>{const d={};resetDrop(d);return d;});
+    rainData=new Float32Array(rainCount*6*6);let off=0;
+    for(const d of rainDrops)off=rainVertex(d,off);
+    rainBuffer=buffer(rainData,gl.DYNAMIC_DRAW);
+  }
+  function advanceRain(dt){
+    const vx=-2.4-gustDir*gustPower*7.2,vy=-(16.5+gustPower*6.5);
+    let off=0;
+    for(const d of rainDrops){
+      d.x+=vx*dt*d.speed;d.y+=vy*dt*d.speed;
+      if(d.y<-5||d.x<player.x-24||d.x>player.x+24||d.z<player.z-160||d.z>player.z+28)resetDrop(d);
+      off=rainVertex(d,off);
     }
-    rainBuffers.pos=buffer(rainData,gl.DYNAMIC_DRAW);
-    const normals=new Float32Array(rainCount*6);for(let i=0;i<normals.length;i+=3)normals.set([0,1,0],i);
-    const colors=new Float32Array(rainCount*6);for(let i=0;i<colors.length;i+=3)colors.set([.55,.62,.74],i);
-    const em=new Float32Array(rainCount*2);em.fill(.28);
-    rainBuffers.norm=buffer(normals);rainBuffers.color=buffer(colors);rainBuffers.em=buffer(em);
+    gl.bindBuffer(gl.ARRAY_BUFFER,rainBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,rainData);
   }
   function bindBuffers(b){
     gl.bindBuffer(gl.ARRAY_BUFFER,b.pos);gl.enableVertexAttribArray(a.position);gl.vertexAttribPointer(a.position,3,gl.FLOAT,false,0,0);
@@ -395,20 +448,22 @@
     gl.disable(gl.DEPTH_TEST);gl.useProgram(envProgram);
     gl.uniformMatrix4fv(envUniform.projection,false,projection);gl.uniformMatrix4fv(envUniform.view,false,backgroundView);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,envTexture);gl.uniform1i(envUniform.texture,0);
-    gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.enableVertexAttribArray(envAttrib.position);gl.vertexAttribPointer(envAttrib.position,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(envAttrib.uv);gl.vertexAttribPointer(envAttrib.uv,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,6);
+    gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.enableVertexAttribArray(envAttrib.position);gl.vertexAttribPointer(envAttrib.position,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(envAttrib.uv);gl.vertexAttribPointer(envAttrib.uv,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,envVertexCount);
     // No hay una imagen de destino pegada al final del recorrido: Basgiath forma
     // parte del horizonte envolvente y permanece orientada correctamente al girar.
     gl.enable(gl.DEPTH_TEST);gl.useProgram(program);
-    gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform3f(u.fog,.43,.47,.55);
+    gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform3f(u.fog,.39,.46,.45);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,stoneTexture);gl.uniform1i(u.stone,0);
     bindBuffers(staticBuffers);gl.drawArrays(gl.TRIANGLES,0,staticCount);
-    // Lluvia en movimiento: cada gota ocupa dos vértices en 3D.
-    const speed=(15+gustPower*6);
-    for(let i=0;i<rainCount;i++){
-      const j=i*6;rainData[j]-=.16*speed*.04;rainData[j+1]-=speed*.055;rainData[j+2]+=.18;
-      if(rainData[j+1]<-22||rainData[j+2]>24){const x=rand(-22,22),y=rand(5,28),z=rand(-145,15);rainData[j]=x;rainData[j+1]=y;rainData[j+2]=z;rainData[j+3]=x-.16;rainData[j+4]=y-.8;rainData[j+5]=z+.12;}
-    }
-    gl.bindBuffer(gl.ARRAY_BUFFER,rainBuffers.pos);gl.bufferSubData(gl.ARRAY_BUFFER,0,rainData);bindBuffers(rainBuffers);gl.drawArrays(gl.LINES,0,rainCount*2);
+    // Lluvia volumétrica en varias profundidades, con estelas suaves y deriva
+    // lateral por viento. Se compone con alfa y respeta la oclusión del puente.
+    gl.useProgram(rainProgram);gl.uniformMatrix4fv(rainUniform.projection,false,projection);gl.uniformMatrix4fv(rainUniform.view,false,view);
+    gl.bindBuffer(gl.ARRAY_BUFFER,rainBuffer);
+    gl.enableVertexAttribArray(rainAttrib.position);gl.vertexAttribPointer(rainAttrib.position,3,gl.FLOAT,false,24,0);
+    gl.enableVertexAttribArray(rainAttrib.alpha);gl.vertexAttribPointer(rainAttrib.alpha,1,gl.FLOAT,false,24,12);
+    gl.enableVertexAttribArray(rainAttrib.uv);gl.vertexAttribPointer(rainAttrib.uv,2,gl.FLOAT,false,24,16);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+    gl.drawArrays(gl.TRIANGLES,0,rainCount*6);gl.depthMask(true);gl.disable(gl.BLEND);
   }
   function progressUI(){
     const p=clamp(progress,0,1);$('#p3dProgress').style.width=(p*100)+'%';$('#p3dProgressPct').textContent=Math.round(p*100)+'%';
@@ -506,7 +561,7 @@
     if(falls>=3){helpOpen=true;showOverlay('help','El viento vuelve a intentarlo','Avanzá en tramos cortos y corregí el equilibrio contra las ráfagas. Los bordes no perdonan.');}
   }
   function update(dt){
-    t+=dt;
+    t+=dt;advanceRain(dt);
     if(state==='playing'){
       if(tiltEnabled&&lastOrientationAt&&performance.now()-lastOrientationAt>2400){tiltEnabled=false;swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';}
       gustTimer-=dt;
@@ -547,6 +602,7 @@
     raf=requestAnimationFrame(frame);
   }
   function enter(){
+    if(active){console.warn('Se ignoró una segunda entrada al Parapeto para preservar el progreso actual.');return;}
     try{
       if(!built){initGL();buildWorld();bindControls();built=true;}
       else{resize();}
@@ -554,6 +610,6 @@
       $('#p3dError').hidden=true;last=performance.now();if(!raf)raf=requestAnimationFrame(frame);
     }catch(err){showError(err);throw err;}
   }
-  function leave(){active=false;clearInput();$('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;}
+  function leave(){active=false;state='paused';clearInput();$('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;}
   const api={enter,leave,enableTilt};window.Parapet3D=api;window.Parapet3DReady=Promise.resolve(api);
 })();

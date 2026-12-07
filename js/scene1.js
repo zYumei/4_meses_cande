@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s);
 const AR=1672/941;
 const frameUrl=n=>`assets/entrada_frames/frame-${String(n).padStart(2,'0')}.webp`;
 const FRAME_MS={approach:110,opening:110,enter:110};
-let stg,sec,frame,frameCache=new Map(),cachedRange='',pendingRange='',pendingPromise=null,on=false,busy=false,state='approach',resizeFn,runId=0;
+let stg,sec,frame,frameCache=new Map(),cachedRange='',pendingRange='',pendingPromise=null,on=false,busy=false,state='approach',resizeFn,runId=0,pressedAction=null;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function layout(animate=false){
  if(!stg)return;
@@ -160,9 +160,10 @@ function begin(){
  if(state==='threshold')return enterCourtyard();
 }
 function advanceToParapet(){
- if(state!=='courtyard'||busy)return;
+ // Ignorar eventos residuales: solo la pantalla del patio visible puede abrir la intro.
+ if(!on||Flow.cur()!==1||state!=='courtyard'||busy)return;
  busy=true;Aud.play('step',.35,180);
- Flow.go(12,'fog',()=>{busy=false});
+ const started=Flow.go(12,'fog',()=>{busy=false});if(!started)busy=false;
 }
 function init(){
  stg=$('#stage');sec=$('#s1');frame=$('#cinematicFrame');
@@ -172,15 +173,15 @@ function init(){
  $('#parapetEnter').addEventListener('click',advanceToParapet);
  // Respaldo táctil: si alguna capa decorativa intercepta un toque dentro
  // del rectángulo visible del botón, activa igualmente la acción completa.
- let pressedAction=null;
  const activeAction=()=>{
+  if(!on||Flow.cur()!==1)return null;
   if(state==='approach'||state==='gate'||state==='threshold')return $('#begin');
   if(state==='courtyard')return $('#parapetEnter');
   return null;
  };
  const inside=(el,x,y)=>{if(!el||el.disabled)return false;const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
- document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const b=activeAction();pressedAction=inside(b,e.clientX,e.clientY)?{button:b,id:e.pointerId}:null;},true);
- document.addEventListener('pointerup',e=>{const hit=pressedAction;pressedAction=null;if(!hit||hit.id!==e.pointerId)return;const b=activeAction();if(b!==hit.button||!inside(b,e.clientX,e.clientY))return;const target=document.elementFromPoint(e.clientX,e.clientY);if(target&&!b.contains(target))b.click();},true);
+ document.addEventListener('pointerdown',e=>{if(!on||Flow.cur()!==1||e.pointerType!=='touch')return;const b=activeAction();pressedAction=inside(b,e.clientX,e.clientY)?{button:b,id:e.pointerId}:null;},true);
+ document.addEventListener('pointerup',e=>{const hit=pressedAction;pressedAction=null;if(!on||Flow.cur()!==1||!hit||hit.id!==e.pointerId)return;const b=activeAction();if(b!==hit.button||!inside(b,e.clientX,e.clientY))return;const target=document.elementFromPoint(e.clientX,e.clientY);if(target&&!b.contains(target))b.click();},true);
  document.addEventListener('pointercancel',()=>{pressedAction=null},true);
  // Cargar por etapas: primero la aproximación, luego cada bloque mientras se lee el pensamiento.
  label('Acercarse a Basgiath',true);
@@ -199,5 +200,5 @@ function enter(){
  preloadRange(1,12).catch(console.error);
  layout();
 }
-function leave(){on=false;runId++;busy=false}
+function leave(){on=false;runId++;busy=false;pressedAction=null}
 return{init,enter,leave,layout,get on(){return on}}})();
