@@ -21,7 +21,7 @@
   let u={}, a={}, projection=new Float32Array(16), view=new Float32Array(16), backgroundView=new Float32Array(16);
   let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, skyTexture=null, stoneTexture=null, meadowTexture=null, meadowDetailTexture=null, envVertexCount=0;
   const textureLoadPromises=[], textureStatus={}; let maxTextureSize=4096, anisotropyExt=null; let enterPending=false, enterToken=0;
-  let tiltEnabled=false, tiltAxis=0, tiltCalibration=null, lastGamma=null, lastBeta=null, lastOrientationAt=0, swipeFallback=true;
+  let tiltEnabled=false, tiltAxis=0, tiltCalibration=null, tiltCalibrationSamples=[], tiltCalibrationResolve=null, tiltCalibrationTimer=0, lastOrientationAt=0, swipeFallback=true;
   let player={x:0,z:9,y:1.72,vx:0}, checkpointZ=9, checkpointProgress=0, falls=0, progress=0;
   let state='ready', fallTime=0, fallStart=null, respawnTimer=0;
   let gustPower=0, gustDir=1, gustTimer=2.5, gustLife=0, walkTime=0, lastFootstep=-1;
@@ -629,36 +629,90 @@
   function setInput(name,value){input[name]=value;}
   function clearInput(){Object.keys(input).forEach(k=>input[k]=false);swipe.active=false;swipe.axis=0;tiltAxis=0;}
   function orientationValue(e){
-    const angle=Number(window.screen?.orientation?.angle ?? window.orientation ?? 0);
-    if(Math.abs(angle)===90||Math.abs(angle)===270)return Number.isFinite(e.beta)?e.beta:null;
+    // En vertical usamos gamma (inclinación lateral); en horizontal beta.
+    // La referencia neutral NO se presupone igual a cero: cada teléfono tiene
+    // un pequeño offset de sensor y por eso se calibra manteniéndolo vertical.
+    const rawAngle=window.screen?.orientation?.angle ?? window.orientation ?? 0;
+    const angle=((Number(rawAngle)%360)+360)%360;
+    if(angle===90||angle===270)return Number.isFinite(e.beta)?e.beta:null;
     return Number.isFinite(e.gamma)?e.gamma:null;
   }
+  function circularMeanDegrees(values){
+    if(!values.length)return 0;
+    let sx=0,sy=0;
+    for(const value of values){const r=value*Math.PI/180;sx+=Math.cos(r);sy+=Math.sin(r);}
+    return Math.atan2(sy,sx)*180/Math.PI;
+  }
+  function finishTiltCalibration(allowPartial=false){
+    const needed=allowPartial?4:12;
+    if(tiltCalibration!==null||tiltCalibrationSamples.length<needed)return false;
+    tiltCalibration=circularMeanDegrees(tiltCalibrationSamples);
+    tiltCalibrationSamples.length=0;
+    tiltAxis=0;
+    if(tiltCalibrationTimer){clearTimeout(tiltCalibrationTimer);tiltCalibrationTimer=0;}
+    const hint=$('#p3dTiltHint');if(hint)hint.textContent='CENTRO CALIBRADO · INCLINÁ A IZQUIERDA Y DERECHA';
+    const resolve=tiltCalibrationResolve;tiltCalibrationResolve=null;if(resolve)resolve(true);
+    return true;
+  }
   function onDeviceOrientation(e){
-    const value=orientationValue(e);if(value===null)return;
+    if(!tiltEnabled)return;
+    const value=orientationValue(e);if(value===null||!Number.isFinite(value))return;
     lastOrientationAt=performance.now();
-    const angle=Math.abs(window.screen?.orientation?.angle ?? window.orientation ?? 0);
-    if(angle===90||angle===270)lastBeta=value;else lastGamma=value;
-    if(tiltCalibration===null){tiltCalibration=value;return;}
-    let delta=value-tiltCalibration;if(delta>180)delta-=360;if(delta<-180)delta+=360;
-    const dead=2.2,span=17.0;let target=0;
+    // Toma varias lecturas para que un primer evento inestable no desplace el
+    // punto cero. Durante esta fase el usuario mantiene el teléfono vertical.
+    if(tiltCalibration===null){
+      tiltCalibrationSamples.push(value);
+      if(tiltCalibrationSamples.length>=12)finishTiltCalibration(false);
+      return;
+    }
+    let delta=value-tiltCalibration;
+    if(delta>180)delta-=360;else if(delta<-180)delta+=360;
+    // Zona muerta alrededor del teléfono vertical: elimina deriva y vibración.
+    const dead=3.5,span=22.0;
+    let target=0;
     if(Math.abs(delta)>dead)target=Math.sign(delta)*clamp((Math.abs(delta)-dead)/span,0,1);
-    // Suavizado de sensor para evitar vibraciones y falsos cambios de equilibrio.
-    tiltAxis+=(target-tiltAxis)*.18;
+    // Filtrado estable; al volver a vertical, recentra sin saltos.
+    const smoothing=target===0?.24:.20;
+    tiltAxis+=(target-tiltAxis)*smoothing;
+    if(Math.abs(tiltAxis)<.008)tiltAxis=0;
   }
   async function enableTilt(){
+    const hint=$('#p3dTiltHint');
+    const useFallback=(message='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE')=>{
+      tiltEnabled=false;swipeFallback=true;tiltCalibration=null;tiltCalibrationSamples.length=0;
+      window.removeEventListener('deviceorientation',onDeviceOrientation,true);
+      if(tiltCalibrationTimer){clearTimeout(tiltCalibrationTimer);tiltCalibrationTimer=0;}
+      const resolve=tiltCalibrationResolve;tiltCalibrationResolve=null;if(resolve)resolve(false);
+      if(hint)hint.textContent=message;
+      return false;
+    };
     try{
-      if(!mobile){swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='USÁ A / D PARA EQUILIBRARTE';return false;}
-      if(!('DeviceOrientationEvent' in window)){swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';return false;}
+      if(!mobile)return useFallback('USÁ A / D PARA EQUILIBRARTE');
+      if(!('DeviceOrientationEvent' in window))return useFallback();
       if(typeof DeviceOrientationEvent.requestPermission==='function'){
         const permission=await DeviceOrientationEvent.requestPermission();
-        if(permission!=='granted'){swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';return false;}
+        if(permission!=='granted')return useFallback();
       }
       window.removeEventListener('deviceorientation',onDeviceOrientation,true);
       window.addEventListener('deviceorientation',onDeviceOrientation,true);
-      tiltEnabled=true;tiltCalibration=null;tiltAxis=0;lastOrientationAt=performance.now();swipeFallback=false;
-      const hint=$('#p3dTiltHint');if(hint)hint.textContent='INCLINÁ EL TELÉFONO A IZQUIERDA Y DERECHA';
+      tiltEnabled=true;tiltCalibration=null;tiltCalibrationSamples.length=0;tiltAxis=0;
+      lastOrientationAt=performance.now();swipeFallback=false;
+      if(hint)hint.textContent='MANTENÉ EL CELULAR VERTICAL · CALIBRANDO';
+      // La calibración se completa con 12 muestras (o 4 tras el tiempo máximo).
+      const calibrated=await new Promise(resolve=>{
+        tiltCalibrationResolve=resolve;
+        tiltCalibrationTimer=window.setTimeout(()=>{
+          tiltCalibrationTimer=0;
+          if(!finishTiltCalibration(true)){
+            tiltCalibrationResolve=null;
+            resolve(false);
+          }
+        },1200);
+      });
+      if(!calibrated)return useFallback();
+      if(hint)hint.textContent='CENTRO 0 · INCLINÁ A IZQUIERDA Y DERECHA';
       return true;
-    }catch(err){console.warn('Sensor de inclinación no disponible:',err);swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';return false;}
+    }catch(err){console.warn('Sensor de inclinación no disponible:',err);return useFallback();}
   }
   function bindControls(){
     document.querySelectorAll('[data-p3d-input]').forEach(btn=>{
@@ -780,5 +834,5 @@
     finally{if(token===enterToken)enterPending=false;}
   }
   function leave(){enterToken++;enterPending=false;active=false;state='paused';clearInput();$('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;const loading=$('#p3dLoading');if(loading)loading.hidden=true;}
-  const api={enter,leave,enableTilt,get diagnostics(){return{maxTextureSize,textureStatus,active,enterPending}}};window.Parapet3D=api;window.Parapet3DReady=Promise.resolve(api);
+  const api={enter,leave,enableTilt,get diagnostics(){return{maxTextureSize,textureStatus,active,enterPending,tiltEnabled,tiltCalibration,tiltAxis,tiltCalibrationSamples:tiltCalibrationSamples.length}}};window.Parapet3D=api;window.Parapet3DReady=Promise.resolve(api);
 })();

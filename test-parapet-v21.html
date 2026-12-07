@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080609">
+<title>Prueba del Parapeto v22 — Cande · Colegio de Guerra de Basgiath</title>
+<meta name="description" content="Una historia original ambientada en el universo de Alas de Sangre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261207v21">
+<style id="parapet-intro-mobile-v19">
+  @media (max-width:700px){
+    html,body{width:100%;height:100%;overflow:hidden}
+    #s12.parapet-intro{position:fixed!important;inset:0!important;display:block!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100svh!important;max-height:none!important;box-sizing:border-box!important;padding:0!important;margin:0!important;overflow:hidden!important;background:#070a11 url("assets/parapet-intro-mobile-v19.webp") center/cover no-repeat!important;isolation:isolate!important}
+    #s12 .parapet-intro-image{display:none!important}
+    #s12 .parapet-intro-image-mobile{display:block!important;position:absolute!important;inset:0!important;z-index:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:50% 44%!important;transform:none!important;animation:none!important;filter:brightness(.72) saturate(.84) contrast(1.06)!important;pointer-events:none!important}
+    #s12 .parapet-intro-vignette{position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(180deg,rgba(2,4,9,.45) 0%,rgba(2,4,9,.08) 30%,rgba(2,4,9,.18) 48%,rgba(2,4,9,.58) 65%,rgba(2,4,9,.87) 84%,rgba(2,4,9,.96) 100%)!important;pointer-events:none!important}
+    #s12 .parapet-intro-heading{position:absolute!important;z-index:3!important;top:calc(env(safe-area-inset-top) + 5.5dvh)!important;left:4vw!important;right:4vw!important;text-align:center!important;padding:0!important}
+    #s12 .parapet-intro-heading small{font-size:clamp(.48rem,2.3vw,.6rem)!important;letter-spacing:.2em!important}
+    #s12 .parapet-intro-heading h2{margin:.18em 0 .05em!important;font-size:clamp(1.7rem,7.2vw,2.25rem)!important;line-height:1.08!important;letter-spacing:.1em!important}
+    #s12 .parapet-intro-heading p{font-size:clamp(.88rem,3.8vw,1.05rem)!important;line-height:1.18!important}
+    #s12 .parapet-intro-copy{position:absolute!important;z-index:4!important;left:4vw!important;right:4vw!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 68px + 2.4dvh)!important;transform:none!important;width:auto!important;max-height:34dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;box-sizing:border-box!important;padding:10px 12px!important;border:1px solid rgba(205,174,115,.42)!important;border-left:0!important;border-right:0!important;background:linear-gradient(180deg,rgba(5,7,12,.72),rgba(5,7,12,.89))!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important;box-shadow:0 8px 26px rgba(0,0,0,.3)!important;font-size:clamp(.88rem,3.45vw,1rem)!important;line-height:1.24!important;text-align:center!important;color:#eee4d4!important}
+    #s12 .parapet-intro-copy p{margin:0 0 .38em!important}
+    #s12 .parapet-intro-copy p:last-child{margin-bottom:0!important}
+    #s12 #parapetStart{position:absolute!important;z-index:5!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important;transform:translateX(-50%)!important;width:min(91vw,390px)!important;min-height:52px!important;padding:10px 14px!important;box-sizing:border-box!important;white-space:normal!important;display:grid!important;grid-template-columns:8px minmax(0,1fr) 8px!important;align-items:center!important;justify-items:center!important}
+    #s12 #parapetStart b{display:block!important;width:100%!important;min-width:0!important;text-align:center!important;line-height:1.2!important}
+    #s12 #parapetStart i{display:block!important;width:7px!important;height:7px!important}
+  }
+  @media (max-width:700px) and (max-height:700px){
+    #s12 .parapet-intro-heading{top:calc(env(safe-area-inset-top) + 4.5dvh)!important}
+    #s12 .parapet-intro-copy{max-height:31dvh!important;font-size:.86rem!important;line-height:1.18!important;padding:8px 10px!important}
+    #s12 #parapetStart{min-height:48px!important}
+  }
+</style>
+</head>
+<body data-s="0">
+
+<canvas id="cv" aria-label="Escena de la historia"></canvas>
+<canvas id="fx"></canvas>
+<div class="whisper" id="whisper" aria-live="polite"></div>
+
+<div id="start" hidden aria-hidden="true"></div>
+
+<div id="aud" hidden>
+  <button id="mu" title="Música" aria-label="Activar o pausar la música">♫</button>
+  <button id="mt" title="Silenciar" aria-label="Silenciar todo el sonido">🔊</button>
+  <input id="vol" type="range" min="0" max="1" step=".05" value=".6" aria-label="Volumen">
+</div>
+
+<!-- ===== PANTALLA 1 · El Día de Conscripción ===== -->
+<section id="s1" class="sc">
+  <div class="gate-stage sequence-approach" id="stage">
+    <img class="approach-shot" src="assets/entrada-aproximacion.webp" alt="" draggable="false">
+    <img class="stage-img" src="assets/porton-cerrado.webp" alt="" draggable="false">
+    <img class="open-shot" src="assets/porton-abierto.webp" alt="" draggable="false">
+    <img class="courtyard-shot courtyard-wide" src="assets/patio-cadetes-panoramico.webp" alt="" draggable="false">
+    <img class="courtyard-shot courtyard-vertical" src="assets/patio-cadetes-vertical.webp" alt="" draggable="false">
+    <img class="cinematic-frame" id="cinematicFrame" src="assets/entrada_frames/frame-01.webp" alt="" draggable="false">
+  </div>
+  <div class="gate-thought" id="gateThought" aria-live="polite">No mires atrás, Cande. Ya llegaste hasta acá. Un paso más.</div>
+  <div class="courtyard-panel" id="courtyardPanel" aria-live="polite" hidden>
+    <p class="courtyard-thought" id="courtyardThought">Ellos tienen miedo por mí. Yo tengo que mantener la calma. El Parapeto está delante… y estoy lista para cruzarlo.</p>
+    <button id="parapetEnter" class="plaque"><i></i><b>Prepararme para el Parapeto</b><i></i></button>
+  </div>
+  <canvas id="s1fx" aria-hidden="true"></canvas>
+  <div class="entry-shade"></div>
+  <div class="s1-head"><small>Basgiath War College · Una historia original</small><h1>Cande</h1><p>Una cadete ante el Parapeto</p></div>
+  <div class="s1-foot">
+    <p class="s1-quote">«La fortaleza parece imposible de alcanzar. Y, sin embargo, estoy acá».</p>
+    <button id="begin" class="plaque"><i></i><b>Acercarse a Basgiath</b><i></i></button>
+  </div>
+</section>
+
+<!-- ===== HUD común a las pantallas 2 a 11 ===== -->
+<div id="hud" class="off">
+  <div id="chap"><span class="act"></span><span class="ttl"></span><div class="pips"><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></div></div>
+  <p id="quote" aria-live="polite"></p>
+  <p id="prompt"></p>
+  <button id="hold" aria-label="Mantener presionado"><span></span></button>
+  <div id="acts"></div>
+  <button id="next" class="plaque" disabled><i></i><b>Continuar</b><i></i></button>
+  <button id="skip" class="ghost">Saltar la prueba</button>
+</div>
+
+
+<!-- ===== INTRODUCCIÓN PANORÁMICA AL PARAPETO ===== -->
+<section id="s12" class="sc parapet-intro" aria-label="Vista exterior del Parapeto">
+  <img class="parapet-intro-image" src="assets/fortalezas-abismo-brumoso.png" alt="Dos fortalezas unidas por un puente de piedra sobre un abismo cubierto de niebla">
+  <img class="parapet-intro-image-mobile" src="assets/parapet-intro-mobile-v19.webp" alt="Dos fortalezas de Basgiath conectadas por un puente sobre un abismo cubierto de niebla" aria-hidden="true" fetchpriority="high">
+  <div class="parapet-intro-vignette"></div>
+  <div class="parapet-intro-heading"><small>COLEGIO DE GUERRA DE BASGIATH</small><h2>El Parapeto</h2><p>Una prueba. Un abismo. Ninguna baranda.</p></div>
+  <article class="parapet-intro-copy">
+    <p>Desde aquí arriba, el Parapeto parece apenas un puente entre dos fortalezas. La niebla oculta el vacío, pero no lo vuelve menos profundo.</p>
+    <p><strong>Cada año, el 15 % de los cadetes que intenta cruzarlo muere antes de alcanzar el otro lado.</strong> El viento no distingue entre valientes y temerosos. Un paso en falso puede ser el último.</p>
+    <p>No hay barandas. No hay rescate. Solo queda avanzar.</p>
+  </article>
+  <button id="parapetStart" class="plaque parapet-start"><i></i><b>Comenzar el cruce</b><i></i></button>
+</section>
+
+<!-- ===== PARAPETO JUGABLE · MOTOR 3D EN PRIMERA PERSONA ===== -->
+<div id="parapetGame" aria-hidden="true">
+  <canvas id="p3dCanvas" aria-label="Vista en primera persona del puente del Parapeto"></canvas>
+  <div id="p3dLoading" class="p3d-loading" hidden><span>PREPARANDO EL PAISAJE DE BASGIATH</span><i></i></div>
+  <div class="p3d-vignette" aria-hidden="true"></div>
+  <header class="p3d-header">
+    <div class="p3d-kicker">COLEGIO DE GUERRA DE BASGIATH</div>
+    <div class="p3d-title">EL PARAPETO</div>
+    <div class="p3d-progress-row"><span>CRUCE</span><div class="p3d-progress-track"><i id="p3dProgress"></i></div><b id="p3dProgressPct">0%</b></div>
+    <div class="p3d-status" id="p3dStatus">MANTENÉ EL EQUILIBRIO</div>
+  </header>
+  <div class="p3d-balance" id="p3dBalance"><span>EQUILIBRIO</span><div class="p3d-balance-track"><i></i><b id="p3dBalanceNeedle"></b></div><small id="p3dTiltHint">INCLINÁ EL TELÉFONO PARA EQUILIBRARTE</small></div>
+  <div id="p3dCheckpoint" class="p3d-checkpoint">PUNTO DE CONTROL ALCANZADO</div>
+  <div id="p3dFallLabel" class="p3d-fall-label">EL VACÍO TE TRAGA</div>
+  <div class="p3d-controls">
+    <button class="p3d-control p3d-forward" data-p3d-input="forward" aria-label="Mantener presionado para avanzar por el Parapeto"><span>▲</span><b>MANTENER PARA AVANZAR</b></button>
+  </div>
+  <div class="p3d-desktop-help">W / ESPACIO · AVANZAR <span>—</span> A / D · EQUILIBRIO</div>
+  <div id="p3dFade" class="p3d-fade"></div>
+  <div id="p3dOverlay" class="p3d-overlay" hidden>
+    <div class="p3d-overlay-card"><small>COLEGIO DE GUERRA DE BASGIATH</small><h2 id="p3dOverlayTitle"></h2><p id="p3dOverlayText"></p>
+      <button id="p3dHelpContinue" class="plaque" hidden><i></i><b>Entendido</b><i></i></button>
+      <button id="p3dContinue" class="plaque" hidden><i></i><b>Continuar</b><i></i></button>
+      <button id="p3dRetry" class="plaque" hidden><i></i><b>Reintentar</b><i></i></button>
+    </div>
+  </div>
+  <div id="p3dError" class="p3d-overlay" hidden><div class="p3d-overlay-card"><small>ENTORNO NO DISPONIBLE</small><h2>El Parapeto no pudo cargarse</h2><p data-error></p><button class="plaque" onclick="location.reload()"><i></i><b>Reintentar</b><i></i></button></div></div>
+</div>
+
+<!-- ===== PANTALLA 9 · El expediente confidencial ===== -->
+<section id="s9" class="sc">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"/></filter>
+    <filter id="stamp"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="7" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.3" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+  </defs></svg>
+  <div class="dossier" id="dossier">
+    <article class="doc" id="doc">
+      <div class="doc-body">
+        <p class="doc-kicker">Colegio de Guerra de Basgiath</p>
+        <p class="doc-sub">Cuadrante de Escribas</p>
+        <h2>Expediente confidencial</h2>
+        <p class="doc-class">Clasificación: <b>Confidencial</b></p>
+        <div class="doc-rule"></div>
+        <dl class="rv">
+          <dt>Para</dt><dd id="to"></dd>
+          <dt>De</dt><dd>Coronel Lewis Markham<small>Jefe del Cuadrante de Escribas</small></dd>
+          <dt>Asunto</dt><dd>Registro de vinculación</dd>
+        </dl>
+        <div class="rec rv">
+          <h3>Vinculación registrada</h3>
+          <p><b>Cadete</b><span>Cande · Cuadrante de Jinetes</span></p>
+          <p><b>Dragón</b><span>Vaerath · guarida Verde · cola maza</span></p>
+          <p><b>Perfil</b><span>Elegida por su determinación, sin arrogancia. Un vínculo de elección mutua, no inmediato.</span></p>
+          <p><b>Signet</b><span>Dominio gravitatorio: compresión, levitación, impacto gravitacional, dominio del campo y colapso. Exige concentración y consume energía; el colapso no puede repetirse sin consecuencias.</span></p>
+          <p><b>Observaciones</b><span>Se registra el potencial de la jinete y de su dragón. Se recomienda observación atenta.</span></p>
+        </div>
+        <p class="stmt rv">Este documento está dirigido exclusivamente a <strong id="to2"></strong>. Ninguna otra persona está autorizada a abrirlo.</p>
+      </div>
+      <div class="doc-water" aria-hidden="true">Confidencial</div>
+      <p class="doc-file">Archivo: E-J / 001</p>
+    </article>
+    <div class="folder" id="folder">
+      <div class="fcover">
+        <div class="fgrain"></div>
+        <div class="fframe"></div>
+        <p class="f-kick">Colegio de Guerra de Basgiath</p>
+        <h2>Expediente</h2>
+        <p class="f-cls">Confidencial</p>
+        <p class="f-id">Archivo: E-J / 001</p>
+        <p class="f-to">Destinataria<br><b id="to3"></b></p>
+        <p class="f-from">Coronel Lewis Markham</p>
+        <button id="seal" aria-label="Romper el sello de lacre">
+          <img class="sh sh1" src="assets/sello-lacre.webp" alt="" draggable="false"><img class="sh sh2" src="assets/sello-lacre.webp" alt="" draggable="false"><span class="seal-ej">E · J</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <p class="seal-caption" id="sealcap">Tocá el sello para abrir</p>
+</section>
+
+<!-- ===== PANTALLA 10 · La carta ===== -->
+<section id="s10" class="sc">
+  <div class="scroll">
+    <article class="parch" id="parch">
+      <h2 id="salu"></h2>
+      <div id="txt"></div>
+      <p id="firma"></p>
+      <svg class="quill" id="quill" viewBox="0 0 44 44" aria-hidden="true"><path d="M3 41C9 28 19 11 40 3C36 17 26 30 11 37Z" fill="#efe4c8" stroke="#6b4a2c" stroke-width="1.2"/><path d="M3 41C14 27 24 15 40 3" fill="none" stroke="#6b4a2c" stroke-width="1"/></svg>
+      <i class="ej hid" data-w="E · J">E · J</i>
+      <span class="hid note" data-w="Shhh… que nadie más lo lea.">(esto es solo para vos)</span>
+      <svg class="hid sym" viewBox="0 0 30 24" data-w="El vínculo permanece." aria-label="Símbolo"><path d="M2 14C6 6 11 4 15 8C19 4 24 6 28 14C24 11 21 11 19 14C17 11 13 11 11 14C9 11 6 11 2 14Z M15 8V21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="hid heart" viewBox="0 0 40 36" data-w="Dibujado a mano, solo para vos." aria-label="Corazón dibujado a mano"><path d="M20 33C7 23 2 15 6 8.5C10 2.5 17.5 4.5 20 11C22.5 4 30 2.5 34 8C38.5 14.5 33 23 20 33Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button id="sealend" aria-label="Cerrar la carta"><img src="assets/sello-lacre.webp" alt="" draggable="false"></button>
+      <span class="sealhint">Tocá el sello</span>
+    </article>
+    <div class="roll" id="roll" hidden><i class="cap l"></i><i class="cap r"></i><div class="rib"><i class="rb"></i><i class="tl l"></i><i class="tl r"></i><i class="lp l"></i><i class="lp r"></i><i class="kn"></i></div></div>
+  </div>
+  <p class="letter-hint" id="lhint">Tocá la carta para leerla completa</p>
+</section>
+
+<!-- ===== PANTALLA 11 · El cielo de Basgiath (la escena se dibuja en #cv) ===== -->
+<div id="fin-ui" class="finui">
+  <div class="fin-text"><p class="fin-t1">Sin importar el lugar</p><p class="fin-t2">Sin importar la época</p><h2 class="fin-t3">Haceme el amor y no la guerra</h2></div>
+  <button id="again" class="plaque"><i></i><b>Volver a vivirlo</b><i></i></button>
+</div>
+
+<div id="veil"></div>
+
+<script src="carta.js?v=20261205a"></script>
+<script src="js/gfx.js?v=20261205a"></script>
+<script src="js/rig.js?v=20261205a"></script>
+<script src="js/dragon_meta.js?v=20261207a"></script>
+<script src="js/sprites.js?v=20261207a"></script>
+<script src="js/audio.js?v=20261209b"></script>
+<script src="js/engine.js?v=20261207v15"></script>
+<script src="js/scenery.js?v=20261205a"></script>
+<script src="js/scene1.js?v=20261207v15"></script>
+<script src="js/scenes_a.js?v=20261205a"></script>
+<script src="js/scenes_b.js?v=20261205a"></script>
+<script src="js/scenes_c.js?v=20261205a"></script>
+<script src="js/dossier.js?v=20261205a"></script>
+<script src="js/finale.js?v=20261205a"></script>
+<script src="js/main.js?v=20261206d"></script>
+<script src="js/parapet_scene.js?v=20261207v22"></script>
+<script src="js/parapet3d.js?v=20261207v22"></script>
+<script>window.addEventListener("load",()=>setTimeout(()=>{const g=document.getElementById("parapetGame");g.classList.add("active");g.setAttribute("aria-hidden","false");window.Parapet3D.enter();},1200));</script>
+</body>
+</html>

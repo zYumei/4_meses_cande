@@ -18,8 +18,13 @@
         if (requested) return;
         requested = true;
         button.disabled = true;
+        const buttonLabel = button.querySelector('b');
+        const originalLabel = buttonLabel?.textContent || 'Comenzar el cruce';
+        if (buttonLabel) buttonLabel.textContent = 'MANTENÉ EL CELULAR VERTICAL';
         // En iOS la lectura del giroscopio requiere permiso dentro del toque real.
+        // La espera también permite promediar lecturas con el teléfono vertical.
         try { await window.Parapet3D?.enableTilt?.(); } catch (_) {}
+        if (buttonLabel) buttonLabel.textContent = originalLabel;
         const startWhenReady = () => {
           if (Flow.cur() !== 12 || !button.isConnected) return;
           if (Flow.busy()) {

@@ -24,3 +24,12 @@ Después de entrar al Parapeto, la consola expone `window.Parapet3DDiagnostics` 
 ## Compatibilidad
 
 El código contempla GPUs móviles con límites de textura menores y ausencia de `highp` en fragment shaders. La validación de sintaxis, referencias y recursos no sustituye una prueba en el Android físico ni en la GPU de escritorio.
+
+
+## v22 — Calibración del equilibrio móvil
+
+- El teléfono sostenido en vertical durante el inicio establece el punto neutro (0) del sensor.
+- La referencia se obtiene promediando varias lecturas circulares, en lugar de tomar un único evento inicial.
+- Se añadió una zona muerta de 3,5° y suavizado progresivo para reducir vibraciones y deriva.
+- Si el sensor no proporciona lecturas suficientes, se activa el control alternativo por deslizamiento.
+- El diagnóstico `Parapet3D.diagnostics` expone el estado y la referencia de calibración.
