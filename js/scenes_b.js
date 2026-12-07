@@ -83,6 +83,7 @@ mobile.onload=()=>{mobileReady=true};mobile.onerror=()=>console.warn('No se pudo
 wide.src='assets/patio-entrenamiento-v24.webp';
 mobile.src='assets/patio-entrenamiento-movil-v24.webp';
 const guard=new Image();guard.decoding='async';guard.src='assets/combate-guardia-v28.webp';
+const blockSuccess=new Image();blockSuccess.decoding='async';blockSuccess.src='assets/combate-bloqueo-exitoso-v29.webp';
 let ph='intro',pt=0,introStep=0,rd=0,tries=0,anim='',at=0,shake=0,flash=0,done=0,ambientAt=2.1,ambientIndex=0;
 const introDialogue=[
  ['El sonido de los golpes resuena bajo las bóvedas. Cada impacto hace vibrar el suelo de piedra. Nadie quiere ser el siguiente.','EL ENTRENAMIENTO · LOS CADETES ESPERAN SU TURNO'],
@@ -124,8 +125,21 @@ function succeed(a){
 function fail(){
  if(ph==='hit'||done)return;
  ph='hit';pt=0;anim='hit';at=0;tries++;shake=.72;flash=-.2;
- UI.quote('El golpe te alcanza. El dolor arde, pero no bajás la mirada.',160);
- UI.prompt('RECUPERÁ LA GUARDIA');Aud.play('hit',.42);Aud.play('grunt');
+ const failedNeed=R[rd]?.need;
+ if(failedNeed==='block'){
+  UI.quote('No bloqueaste correctamente. El impacto te atraviesa la guardia, pero conseguís recomponerte.',180);
+  UI.prompt('NO BLOQUEASTE BIEN · VOLVÉ A LA POSE DE PELEA');
+ }else if(failedNeed==='dodge'){
+  UI.quote('No esquivaste a tiempo. El golpe te roza y te obliga a recuperar la distancia.',170);
+  UI.prompt('RECUPERÁ LA GUARDIA');
+ }else if(failedNeed==='strike'){
+  UI.quote('Dudaste un instante y la oportunidad se cerró. Tenés que volver a plantarte.',170);
+  UI.prompt('RECUPERÁ LA GUARDIA');
+ }else{
+  UI.quote('El golpe te alcanza. El dolor arde, pero no bajás la mirada.',160);
+  UI.prompt('RECUPERÁ LA GUARDIA');
+ }
+ Aud.play('hit',.42);Aud.play('grunt');
  setTimeout(()=>{if(ph!=='hit')return;ph='wait';pt=0;anim='';},1200);
 }
 function finish(){
@@ -157,8 +171,14 @@ function update(dt,t){
 }
 function drawBackground(x,W,H,t){
  const inBout=ph!=='intro'&&ph!=='call';
- const img=inBout&&guard.complete&&guard.naturalWidth?guard:(E.portrait&&mobileReady?mobile:(wideReady?wide:mobile));
- const ready=img&&(img===guard?guard.naturalWidth>0:img===mobile?mobileReady:wideReady);
+ let img;
+ if(inBout){
+  const showBlockSuccess=ph==='res'&&anim==='block'&&blockSuccess.complete&&blockSuccess.naturalWidth;
+  img=showBlockSuccess?blockSuccess:(guard.complete&&guard.naturalWidth?guard:(E.portrait&&mobileReady?mobile:(wideReady?wide:mobile)));
+ }else{
+  img=E.portrait&&mobileReady?mobile:(wideReady?wide:mobile);
+ }
+ const ready=img&&(img===guard?guard.naturalWidth>0:img===blockSuccess?blockSuccess.naturalWidth>0:img===mobile?mobileReady:wideReady);
  x.fillStyle='#080a10';x.fillRect(0,0,W,H);
  if(!ready)return;
  const aspect=W/H,srcAspect=img.width/img.height;
