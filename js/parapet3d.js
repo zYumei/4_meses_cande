@@ -19,7 +19,8 @@
   let canvas, gl, program, active=false, raf=0, last=0, t=0, built=false;
   let staticCount=0, staticBuffers={}, rainProgram=null, rainAttrib={}, rainUniform={}, rainBuffer=null, rainCount=560, rainData=null, rainDrops=[];
   let u={}, a={}, projection=new Float32Array(16), view=new Float32Array(16), backgroundView=new Float32Array(16);
-  let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, stoneTexture=null, meadowTexture=null, envVertexCount=0;
+  let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, skyTexture=null, stoneTexture=null, meadowTexture=null, meadowDetailTexture=null, envVertexCount=0;
+  const textureLoadPromises=[], textureStatus={}; let maxTextureSize=4096, anisotropyExt=null; let enterPending=false, enterToken=0;
   let tiltEnabled=false, tiltAxis=0, tiltCalibration=null, lastGamma=null, lastBeta=null, lastOrientationAt=0, swipeFallback=true;
   let player={x:0,z:9,y:1.72,vx:0}, checkpointZ=9, checkpointProgress=0, falls=0, progress=0;
   let state='ready', fallTime=0, fallStart=null, respawnTimer=0;
@@ -68,6 +69,7 @@
     uniform vec3 uFogColor;
     uniform sampler2D uStone;
     uniform sampler2D uMeadow;
+    uniform sampler2D uMeadowDetail;
     varying vec3 vColor;
     varying vec3 vNormal;
     varying vec3 vWorldNormal;
@@ -108,7 +110,10 @@
       // suelo expuesto y pequeños bosques. UV normalizadas para GPUs móviles.
       vec3 meadow=texture2D(uMeadow,clamp(vMeadowUv,vec2(0.0),vec2(1.0))).rgb;
       float grassVariation=.965+.035*sin(vMeadowUv.x*71.0+vMeadowUv.y*53.0);
-      vec3 meadowAlbedo=meadow*vec3(.94,1.02,.96)*grassVariation;
+      vec3 meadowDetail=texture2D(uMeadowDetail,fract(vMeadowUv*vec2(48.0,48.0))).rgb;
+      float fineDetail=dot(meadowDetail,vec3(.299,.587,.114));
+      float detailRelief=mix(.78,1.22,fineDetail);
+      vec3 meadowAlbedo=meadow*vec3(.94,1.02,.96)*grassVariation*detailRelief;
       float grassWet=pow(max(dot(reflect(-lightDir,n),viewDir),0.0),10.0)*.22;
       vec3 meadowColor=meadowAlbedo*(.88+diffuse*.30)+vec3(.15,.19,.22)*grassWet;
       // El río ya forma parte de la textura aérea; el shader solo añade
@@ -141,6 +146,8 @@
   const envFragmentSource=`
     precision highp float;
     uniform sampler2D uEnvironment;
+    uniform sampler2D uSky;
+    uniform sampler2D uMeadow;
     uniform float uTime;
     uniform float uFlash;
     uniform float uAspect;
@@ -174,26 +181,30 @@
         float v=clamp(.5-elev/(2.0*halfAngle),0.0,1.0);
         color=texture2D(uEnvironment,vec2(u,v)).rgb;
       }else if(elev>halfAngle){
-        float h=clamp((elev-halfAngle)/(80.0*PI/180.0-halfAngle),0.0,1.0);
-        vec2 p=vec2(u*24.0,h*5.2+uTime*.012);
-        float n=cloudFbm(p);
-        float billow=smoothstep(.37,.76,n+.12*(1.0-h));
-        float streak=periodicNoise(p*vec2(1.0,2.7),24.0)*.18;
+        // El cielo usa una textura fotográfica independiente. No se estira la
+        // última fila del panorama ni se inventan columnas verticales de ruido.
+        float h=clamp((elev-halfAngle)/(88.0*PI/180.0-halfAngle),0.0,1.0);
         vec3 edge=texture2D(uEnvironment,vec2(u,.003)).rgb;
-        vec3 base=mix(vec3(.16,.19,.24),vec3(.022,.03,.047),smoothstep(0.0,1.0,h));
-        vec3 clouds=mix(base,vec3(.34,.39,.46),clamp(billow*.76+streak,0.0,.84));
-        color=mix(edge,clouds,smoothstep(.015,.20,h));
-        float glow=uFlash*exp(-pow((u-.72)*9.0,2.0))*exp(-h*2.0);
+        vec3 sky=texture2D(uSky,vec2(u,1.0-h)).rgb;
+        float drift=periodicNoise(vec2(u*24.0+uTime*.008,h*5.0-uTime*.003),24.0);
+        sky*=.94+(drift-.5)*.10;
+        color=mix(edge,sky,smoothstep(.008,.17,h));
+        float glow=uFlash*exp(-pow((u-.72)*9.0,2.0))*exp(-h*1.8);
         color+=vec3(.30,.35,.44)*glow*.42;
       }else{
+        // Al mirar hacia abajo aparece el valle real como fondo distante:
+        // río, pastizales, roquedales y manchas de bosque, velados por capas
+        // continuas de niebla. La malla 3D aporta el relieve en primer plano.
         float d=clamp((-elev-halfAngle)/(88.0*PI/180.0-halfAngle),0.0,1.0);
-        vec2 p=vec2(u*24.0,d*4.5+uTime*.004);
+        vec3 valley=texture2D(uMeadow,vec2(u,d)).rgb;
+        vec2 p=vec2(u*24.0+uTime*.003,d*5.0+uTime*.002);
         float mist=cloudFbm(p);
-        float layers=smoothstep(.43,.76,mist);
-        vec3 deep=mix(vec3(.13,.17,.22),vec3(.035,.052,.075),smoothstep(0.0,1.0,d));
-        vec3 fog=mix(deep,vec3(.26,.31,.37),layers*.34);
+        float fogAmount=mix(.66,.17,smoothstep(0.0,1.0,d));
+        fogAmount=clamp(fogAmount+(mist-.5)*.14,0.10,.74);
+        vec3 fogTint=mix(vec3(.42,.47,.54),vec3(.22,.28,.35),d*.72);
+        color=mix(valley,fogTint,fogAmount);
         vec3 edge=texture2D(uEnvironment,vec2(u,.997)).rgb;
-        color=mix(edge,fog,smoothstep(.015,.24,d));
+        color=mix(edge,color,smoothstep(.008,.22,d));
       }
       gl_FragColor=vec4(color,1.0);
     }
@@ -222,40 +233,95 @@
       gl_FragColor=vec4(.72,.81,.94,alpha);
     }
   `;
-  function makeTexture(url,unit,repeat=false,flipY=true,useMipmaps=repeat){
-    // El callback de Image es asíncrono: siempre vuelve a la unidad que le
-    // corresponde. Sin esto, una carga tardía podía reemplazar la textura del
-    // valle por la panorámica (o viceversa) según el orden de carga en Android.
+  function makeTexture(name,url,unit,repeat=false,flipY=true,useMipmaps=repeat){
     const tex=gl.createTexture();
     gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([42,48,55,255]));
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([88,92,98,255]));
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,useMipmaps?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
-    const img=new Image();img.onload=()=>{
-      try{gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flipY);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);if(useMipmaps)gl.generateMipmap(gl.TEXTURE_2D);}
-      catch(err){console.warn('Textura no disponible:',url,err)}
-      finally{gl.activeTexture(gl.TEXTURE0);}
-    };img.onerror=()=>console.warn('No se pudo cargar la textura:',url);img.src=url;
-    gl.activeTexture(gl.TEXTURE0);return tex;
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    const promise=new Promise(resolve=>{
+      const img=new Image();
+      img.onload=()=>{
+        let width=img.naturalWidth||img.width,height=img.naturalHeight||img.height;
+        try{
+          // Algunos móviles exponen un MAX_TEXTURE_SIZE inferior al de escritorio.
+          // Reducimos la imagen ANTES de subirla para evitar INVALID_VALUE/OUT_OF_MEMORY.
+          const cap=Math.max(256,Math.min(maxTextureSize,mobile?2048:4096));
+          const scale=Math.min(1,cap/Math.max(width,height));
+          width=Math.max(1,Math.round(width*scale));height=Math.max(1,Math.round(height*scale));
+          const canvas2d=document.createElement('canvas');canvas2d.width=width;canvas2d.height=height;
+          const ctx=canvas2d.getContext('2d',{alpha:false});
+          if(!ctx)throw new Error('No se pudo convertir la imagen '+name+' para WebGL.');
+          ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,width,height);
+          // Drenar errores anteriores: el código registra el resultado de esta subida.
+          for(let k=0;k<4&&gl.getError()!==gl.NO_ERROR;k++){}
+          let uploaded=false,lastError=gl.NO_ERROR;
+          for(let attempt=0;attempt<4&&!uploaded;attempt++){
+            gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,!!flipY);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+            try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas2d);}
+            catch(uploadErr){lastError=uploadErr;}
+            if(!lastError||typeof lastError==='number')lastError=gl.getError();
+            if(lastError===gl.NO_ERROR){uploaded=true;break;}
+            width=Math.max(128,Math.floor(width*.5));height=Math.max(128,Math.floor(height*.5));
+            canvas2d.width=width;canvas2d.height=height;ctx.drawImage(img,0,0,width,height);lastError=gl.NO_ERROR;
+          }
+          if(!uploaded)throw new Error('WebGL rechazó la textura '+name+' (error '+lastError+').');
+          const pot=(n)=>(n&(n-1))===0;
+          const canMip=!!useMipmaps&&pot(width)&&pot(height);
+          const canRepeat=!!repeat&&pot(width)&&pot(height);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,canMip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,canRepeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,canRepeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
+          let mipmapsReady=false;
+          if(canMip){
+            for(let k=0;k<4;k++){if(gl.getError()===gl.NO_ERROR)break;}
+            gl.generateMipmap(gl.TEXTURE_2D);
+            const mipError=gl.getError();
+            mipmapsReady=mipError===gl.NO_ERROR;
+            if(!mipmapsReady)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+          }
+          if(anisotropyExt){
+            const maxAniso=gl.getParameter(anisotropyExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT)||1;
+            gl.texParameterf(gl.TEXTURE_2D,anisotropyExt.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(mobile?4:8,maxAniso));
+          }
+          textureStatus[name]={ok:true,width,height,unit:unit-gl.TEXTURE0,mipmaps:mipmapsReady};
+        }catch(err){
+          textureStatus[name]={ok:false,error:String(err?.message||err)};
+          console.warn('No se pudo subir la textura '+name+':',err);
+        }finally{gl.activeTexture(gl.TEXTURE0);resolve(textureStatus[name]?.ok===true);}
+      };
+      img.onerror=()=>{textureStatus[name]={ok:false,error:'No se pudo descargar o decodificar '+url};console.warn(textureStatus[name].error);resolve(false);};
+      img.decoding='async';img.src=url;
+    });
+    textureLoadPromises.push(promise);
+    gl.activeTexture(gl.TEXTURE0);
+    return tex;
   }
   function setupEnvironment(){
-    if(gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)<3)throw new Error('Este navegador no ofrece suficientes unidades de textura para cargar el paisaje del Parapeto.');
+    maxTextureSize=gl.getParameter(gl.MAX_TEXTURE_SIZE)||1024;
+    if(gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)<5)throw new Error('Este navegador no ofrece suficientes unidades de textura para cargar el paisaje del Parapeto.');
+    anisotropyExt=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic')||gl.getExtension('MOZ_EXT_texture_filter_anisotropic');
     const vs=shader(gl.VERTEX_SHADER,envVertexSource),fs=shader(gl.FRAGMENT_SHADER,envFragmentSource);
     envProgram=gl.createProgram();gl.attachShader(envProgram,vs);gl.attachShader(envProgram,fs);gl.linkProgram(envProgram);
     if(!gl.getProgramParameter(envProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(envProgram)||'No se pudo crear el fondo panorámico.');
     envAttrib.position=gl.getAttribLocation(envProgram,'aPosition');
-    envUniform.texture=gl.getUniformLocation(envProgram,'uEnvironment');envUniform.time=gl.getUniformLocation(envProgram,'uTime');envUniform.flash=gl.getUniformLocation(envProgram,'uFlash');
+    envUniform.texture=gl.getUniformLocation(envProgram,'uEnvironment');envUniform.sky=gl.getUniformLocation(envProgram,'uSky');envUniform.meadow=gl.getUniformLocation(envProgram,'uMeadow');envUniform.time=gl.getUniformLocation(envProgram,'uTime');envUniform.flash=gl.getUniformLocation(envProgram,'uFlash');
     envUniform.aspect=gl.getUniformLocation(envProgram,'uAspect');envUniform.tanHalfFov=gl.getUniformLocation(envProgram,'uTanHalfFov');
     envUniform.forward=gl.getUniformLocation(envProgram,'uForward');envUniform.right=gl.getUniformLocation(envProgram,'uRight');envUniform.up=gl.getUniformLocation(envProgram,'uUp');
     // Un único cuadrilátero a pantalla completa. Cada píxel genera su propio
     // rayo de cámara, por lo que no hay triángulos panorámicos ni estiramiento.
     const quad=new Float32Array([-1,-1, 1,-1, 1,1, -1,-1, 1,1, -1,1]);
     envVertexCount=6;envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,quad,gl.STATIC_DRAW);
-    envTexture=makeTexture('assets/parapet-environment-wrap.webp?v=20261207v20',gl.TEXTURE0,false,false,false);
-    stoneTexture=makeTexture('assets/parapet-stone.webp?v=20261207v20',gl.TEXTURE1,true,true,true);
-    meadowTexture=makeTexture('assets/parapet-valley-v20.webp?v=20261207v20',gl.TEXTURE2,false,false,false);
+    envTexture=makeTexture('panorama','assets/parapet-environment-wrap.webp?v=20261207v21',gl.TEXTURE0,false,false,false);
+    stoneTexture=makeTexture('piedra','assets/parapet-stone.webp?v=20261207v21',gl.TEXTURE1,true,true,true);
+    meadowTexture=makeTexture('valle','assets/parapet-valley-v21.webp?v=20261207v21',gl.TEXTURE2,false,false,true);
+    skyTexture=makeTexture('cielo','assets/parapet-sky-v21.webp?v=20261207v21',gl.TEXTURE3,false,false,false);
+    meadowDetailTexture=makeTexture('detalle-del-terreno','assets/parapet-ground-detail-v21.webp?v=20261207v21',gl.TEXTURE4,true,true,true);
   }
   function setupRain(){
     const vs=shader(gl.VERTEX_SHADER,rainVertexSource),fs=shader(gl.FRAGMENT_SHADER,rainFragmentSource);
@@ -265,6 +331,7 @@
     rainUniform.projection=gl.getUniformLocation(rainProgram,'uProjection');rainUniform.view=gl.getUniformLocation(rainProgram,'uView');
   }
   function shader(type,src){
+    if(type===gl.FRAGMENT_SHADER){const hp=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);if(!hp||!hp.precision)src=src.replace(/precision highp float;/g,'precision mediump float;');}
     const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
     if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const msg=gl.getShaderInfoLog(sh);gl.deleteShader(sh);throw new Error(msg||'No se pudo compilar el shader WebGL.');}
     return sh;
@@ -280,7 +347,7 @@
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||'No se pudo enlazar el renderizador WebGL.');
     gl.useProgram(program);
     a.position=gl.getAttribLocation(program,'aPosition');a.normal=gl.getAttribLocation(program,'aNormal');a.color=gl.getAttribLocation(program,'aColor');a.emissive=gl.getAttribLocation(program,'aEmissive');
-    u.projection=gl.getUniformLocation(program,'uProjection');u.view=gl.getUniformLocation(program,'uView');u.flash=gl.getUniformLocation(program,'uFlash');u.time=gl.getUniformLocation(program,'uTime');u.fog=gl.getUniformLocation(program,'uFogColor');u.stone=gl.getUniformLocation(program,'uStone');u.meadow=gl.getUniformLocation(program,'uMeadow');
+    u.projection=gl.getUniformLocation(program,'uProjection');u.view=gl.getUniformLocation(program,'uView');u.flash=gl.getUniformLocation(program,'uFlash');u.time=gl.getUniformLocation(program,'uTime');u.fog=gl.getUniformLocation(program,'uFogColor');u.stone=gl.getUniformLocation(program,'uStone');u.meadow=gl.getUniformLocation(program,'uMeadow');u.meadowDetail=gl.getUniformLocation(program,'uMeadowDetail');
     a.meadowUv=gl.getAttribLocation(program,'aMeadowUv');a.material=gl.getAttribLocation(program,'aMaterial');
     setupEnvironment();setupRain();
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(.035,.048,.066,1);
@@ -354,17 +421,26 @@
   function buildValleyFloor(){
     // Valle real en una escala de 16 x 9 km. La malla usa normales suavizadas
     // calculadas a partir del relieve, no normales planas por triángulo.
-    const cols=240,rows=135,x0=-8000,x1=8000,z0=4000,z1=-5000;
-    const meadowCol=[.055,.205,.045];
+    const cols=mobile?168:320,rows=mobile?96:180,x0=-8000,x1=8000,z0=4000,z1=-5000;
+    const meadowCol=[.06,.22,.055];
     const riverU=(v)=>.075+.84*v+.045*Math.sin(v*Math.PI*2)-.018*Math.sin(v*Math.PI*6);
     const uvFrom=(x,z)=>[(x-x0)/(x1-x0),(z0-z)/(z0-z1)];
     const heightAt=(x,z)=>{
       const u=(x-x0)/(x1-x0),v=(z0-z)/(z0-z1);
-      const rolling=24*Math.sin(x*.00048+z*.00042)+16*Math.cos(z*.00062-x*.00037)+
-        8*Math.sin((x+z)*.00135)+4.5*Math.cos((x-z)*.0031)+2.2*Math.sin(x*.008+z*.006);
+      // Formas amplias de colinas y lomadas, con ondulación media y grano fino.
+      // La amplitud está deliberadamente aumentada para que el relieve sobreviva
+      // a la perspectiva desde el puente incluso en pantallas de escritorio.
+      const broad=58*Math.sin(u*Math.PI*2.15+v*1.3)*Math.cos(v*Math.PI*1.55)+
+        43*Math.cos(u*Math.PI*3.1-v*Math.PI*1.9)+
+        23*Math.sin((u*1.6+v*.8)*Math.PI*4.0);
+      const hillA=64*Math.exp(-Math.pow((u-.24)/.17,2)-Math.pow((v-.36)/.20,2));
+      const hillB=49*Math.exp(-Math.pow((u-.76)/.20,2)-Math.pow((v-.68)/.18,2));
+      const hillC=34*Math.exp(-Math.pow((u-.49)/.24,2)-Math.pow((v-.84)/.12,2));
+      const detail=7.5*Math.sin(x*.0034+z*.0021)+4.2*Math.cos(x*.0062-z*.0048);
+      const rolling=broad+hillA+hillB+hillC+detail;
       const riverDelta=Math.abs(u-riverU(v));
-      const channel=-9.5*Math.exp(-Math.pow(riverDelta/.0105,2));
-      const bank=3.2*Math.exp(-Math.pow((riverDelta-.016)/.006,2));
+      const channel=-22.0*Math.exp(-Math.pow(riverDelta/.0115,2));
+      const bank=8.0*Math.exp(-Math.pow((riverDelta-.017)/.0065,2));
       return rolling+channel+bank;
     };
     const normalAt=(x,z)=>{
@@ -521,6 +597,8 @@
     gl.uniform3f(envUniform.up,backgroundView[1],backgroundView[5],backgroundView[9]);
     gl.uniform3f(envUniform.forward,-backgroundView[2],-backgroundView[6],-backgroundView[10]);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,envTexture);gl.uniform1i(envUniform.texture,0);
+    gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,skyTexture);gl.uniform1i(envUniform.sky,3);
+    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,meadowTexture);gl.uniform1i(envUniform.meadow,2);
     gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.enableVertexAttribArray(envAttrib.position);gl.vertexAttribPointer(envAttrib.position,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,envVertexCount);
     // No hay una imagen de destino pegada al final del recorrido: Basgiath forma
     // parte del horizonte envolvente y permanece orientada correctamente al girar.
@@ -528,6 +606,7 @@
     gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform1f(u.time,t);gl.uniform3f(u.fog,.25,.30,.36);
     gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,stoneTexture);gl.uniform1i(u.stone,1);
     gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,meadowTexture);gl.uniform1i(u.meadow,2);
+    gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,meadowDetailTexture);gl.uniform1i(u.meadowDetail,4);
     gl.activeTexture(gl.TEXTURE0);
     bindBuffers(staticBuffers);gl.drawArrays(gl.TRIANGLES,0,staticCount);gl.disable(gl.BLEND);
     // Lluvia volumétrica en varias profundidades, con estelas suaves y deriva
@@ -619,6 +698,7 @@
   }
   function showError(err){
     console.error('Parapeto WebGL:',err);active=false;cancelAnimationFrame(raf);raf=0;
+    const loading=$('#p3dLoading');if(loading)loading.hidden=true;
     const panel=$('#p3dError');panel.hidden=false;
     panel.querySelector('[data-error]').textContent=err?.message||'No se pudo iniciar el entorno gráfico.';
   }
@@ -676,15 +756,29 @@
     try{render(eye,roll,yaw,pitch);}catch(err){showError(err);return;}
     raf=requestAnimationFrame(frame);
   }
-  function enter(){
-    if(active){console.warn('Se ignoró una segunda entrada al Parapeto para preservar el progreso actual.');return;}
+  async function enter(){
+    if(active||enterPending){console.warn('Se ignoró una segunda entrada al Parapeto para preservar la partida y sus texturas.');return;}
+    const token=++enterToken;enterPending=true;
     try{
       if(!built){initGL();buildWorld();bindControls();built=true;}
       else{resize();}
-      resetRun();active=true;$('#parapetGame').classList.add('active');$('#parapetGame').setAttribute('aria-hidden','false');
-      $('#p3dError').hidden=true;last=performance.now();if(!raf)raf=requestAnimationFrame(frame);
-    }catch(err){showError(err);throw err;}
+      $('#parapetGame').classList.add('active');$('#parapetGame').setAttribute('aria-hidden','false');
+      $('#p3dError').hidden=true;
+      const loading=$('#p3dLoading');if(loading)loading.hidden=false;
+      // No se inicia el recorrido con las texturas placeholder de 1x1: Android
+      // espera a que las cinco imágenes hayan sido convertidas y subidas a la GPU.
+      await Promise.all(textureLoadPromises);
+      if(token!==enterToken)return;
+      if(loading)loading.hidden=true;
+      const failed=Object.entries(textureStatus).filter(([,v])=>!v.ok);
+      window.Parapet3DDiagnostics={maxTextureSize,textureStatus,fragmentHighp:!!(gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)?.precision),maxTextureUnits:gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)};
+      const required=['panorama','piedra','valle','cielo'].filter(name=>!textureStatus[name]?.ok);
+      if(required.length)throw new Error('No se pudieron preparar estas texturas del Parapeto: '+required.join(', ')+'. Revisá la conexión y recargá la página.');
+      if(failed.length)console.warn('Texturas opcionales con fallback:',failed);
+      resetRun();active=true;last=performance.now();if(!raf)raf=requestAnimationFrame(frame);
+    }catch(err){if(token===enterToken)showError(err);return false;}
+    finally{if(token===enterToken)enterPending=false;}
   }
-  function leave(){active=false;state='paused';clearInput();$('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;}
-  const api={enter,leave,enableTilt};window.Parapet3D=api;window.Parapet3DReady=Promise.resolve(api);
+  function leave(){enterToken++;enterPending=false;active=false;state='paused';clearInput();$('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;const loading=$('#p3dLoading');if(loading)loading.hidden=true;}
+  const api={enter,leave,enableTilt,get diagnostics(){return{maxTextureSize,textureStatus,active,enterPending}}};window.Parapet3D=api;window.Parapet3DReady=Promise.resolve(api);
 })();

@@ -1,19 +1,26 @@
-# Basgiath — Parapeto v20
+# Basgiath — Parapeto v21
 
-Proyecto web estático listo para GitHub Pages. Mantiene la historia de Basgiath, la introducción y el recorrido jugable 3D en primera persona.
+Versión de trabajo del proyecto interactivo para GitHub Pages. Esta entrega se concentra en compatibilidad de texturas WebGL en móviles, mayor definición del terreno y una extensión fotográfica independiente para el cielo.
 
 ## Publicación
 
-Extraer el contenido completo del ZIP directamente en la raíz de la rama publicada, conservando `assets/`, `js/`, `index.html` y `styles.css`. No publicar dentro de una carpeta contenedora adicional.
+El ZIP contiene los archivos directamente en la raíz. Extraer su contenido sobre la raíz del repositorio de GitHub Pages, conservando `assets/` y `js/`.
 
-## Correcciones v20
+## Cambios v21
 
-- Se corrige la carga asíncrona de texturas con unidades WebGL fijas para impedir que panorámica, piedra y valle se reemplacen entre sí.
-- Se reemplaza la envolvente panorámica de triángulos por un fondo fullscreen calculado con rayos de cámara por píxel; el cielo ya no estira filas ni genera deformaciones triangulares.
-- La llanura transmite UV y material mediante atributos propios, con mapa de alta resolución, río, campos, colinas, roquedales y tierra expuesta.
-- La malla del valle utiliza normales suavizadas y niebla por fragmento, sin planos de niebla poligonales.
-- Se mantienen los controles, viento, equilibrio, caída, checkpoints y progreso del Parapeto.
+- Carga de imágenes convertida a Canvas 2D antes de subirlas a WebGL, con reducción automática según `MAX_TEXTURE_SIZE` del dispositivo.
+- Cada textura mantiene su unidad WebGL reservada y la carga termina antes de iniciar la partida.
+- Pantalla de preparación mientras se descargan y preparan los recursos; se informa un error explícito si falta una textura esencial.
+- Textura aérea del valle con mipmaps en dimensiones POT, filtrado anisotrópico cuando está disponible y textura de detalle de pasto repetible.
+- Relieve del valle ampliado con colinas de varias escalas, cauce fluvial deprimido y bancos elevados.
+- Cielo superior separado del panorama principal: evita estirar la última franja de la imagen al mirar hacia arriba.
+- La vista inferior del fondo usa el mapa del valle, mezclado con niebla atmosférica.
+- Shader con alternativa `mediump` cuando el dispositivo no ofrece `highp` en fragmentos.
 
-Consulte `AUDITORIA_PARAPETO_V20.md`, `CAMBIOS_V20.md` y `PRUEBAS_V20.md`.
+## Diagnóstico en el navegador
 
-Requiere un navegador con WebGL habilitado.
+Después de entrar al Parapeto, la consola expone `window.Parapet3DDiagnostics` con `MAX_TEXTURE_SIZE`, unidades disponibles y el estado/dimensiones de cada textura. También queda disponible `test-webgl.html` para iniciar el renderizador de forma directa.
+
+## Compatibilidad
+
+El código contempla GPUs móviles con límites de textura menores y ausencia de `highp` en fragment shaders. La validación de sintaxis, referencias y recursos no sustituye una prueba en el Android físico ni en la GPU de escritorio.
