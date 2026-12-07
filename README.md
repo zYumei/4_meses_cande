@@ -1,4 +1,4 @@
-# Basgiath — Parapeto v21
+# Basgiath — Etapa posterior al Parapeto v23
 
 Versión de trabajo del proyecto interactivo para GitHub Pages. Esta entrega se concentra en compatibilidad de texturas WebGL en móviles, mayor definición del terreno y una extensión fotográfica independiente para el cielo.
 
@@ -33,3 +33,8 @@ El código contempla GPUs móviles con límites de textura menores y ausencia de
 - Se añadió una zona muerta de 3,5° y suavizado progresivo para reducir vibraciones y deriva.
 - Si el sensor no proporciona lecturas suficientes, se activa el control alternativo por deslizamiento.
 - El diagnóstico `Parapet3D.diagnostics` expone el estado y la referencia de calibración.
+
+
+## v23 — Llegada al patio de supervivientes
+
+La pantalla «Los que lograron cruzar» utiliza la imagen cinematográfica elegida para el patio, con encuadre proporcional adaptable a móvil y escritorio. Incluye diálogos breves de los cadetes y pensamientos de Cande antes de continuar hacia la siguiente etapa.

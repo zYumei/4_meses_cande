@@ -91,74 +91,40 @@ Scenes[2]={canvas:true,enter,update,draw,leave(){setHold(false)},hold:setHold,pd
 
 /* ================= PANTALLA 3 · LOS QUE LOGRARON CRUZAR ================= */
 const S3=(()=>{
-const WW=3200,GY=820;let L={},crowd=[],insts=[],cande,t0=0,arrived=0,R=rng(7),fig=[];
-function bake(){Sc.initTex();
- L.back=E.bake(WW*.5+2400,1200,(x,w,h)=>{x.drawImage(G.ridge(w,h*.5,{base:.7,amp:.55,seed:31,f:1.4,top:[84,60,64],bot:[30,24,34],rim:[255,170,110],o:5}),0,h*.18,w,h*.5)},.5);
- L.wall=E.bake(WW+400,1200,(x,w,h)=>{Sc.wall(x,0,520,w,360,{base:[70,66,76],seed:3,cren:1,bw:70,bh:32});
-  // torres, contrafuertes y ventanas
-  L.win=[];[[200,150],[780,200],[1500,120],[2800,180],[3150,230]].forEach(([X,Hh],i)=>L.win.push(...Sc.tower(x,X,520-Hh-120,130+i%2*40,Hh+130,{seed:i+10,win:4+i%2,base:[66,62,74]}).map(p=>p)));
-  for(let X=120;X<w;X+=300){x.fillStyle='#07060a';x.beginPath();x.roundRect(X+60,640,60,150,[30,30,0,0]);x.fill()}
-  for(let X=250;X<w;X+=420){G.stone(x,X,500,46,380,{base:[58,54,64],bw:46,bh:24,seed:X})}},.7);
- L.ground=E.bake(WW+400,300,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#4a443f');g.addColorStop(1,'#1a1618');x.fillStyle=g;x.fillRect(0,0,w,h);const r=rng(4);for(let i=0;i<260;i++){x.fillStyle=`rgba(${r()<.5?'0,0,0':'200,190,170'},${.05+r()*.07})`;const X=r()*w,Y=r()*h,Ww=30+r()*80;x.beginPath();x.ellipse(X,Y,Ww,Ww*.18,0,0,6.28);x.fill()}
-  x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=2;for(let X=0;X<w;X+=90){x.beginPath();x.moveTo(X,0);x.lineTo(X-30,h);x.stroke()}for(let Y=40;Y<h;Y+=60){x.beginPath();x.moveTo(0,Y);x.lineTo(w,Y);x.stroke()}},.7);
- // portón del Cuadrante de Jinetes
- L.gate=E.bake(560,700,(x,w,h)=>{Sc.wall(x,0,60,w,640,{base:[74,70,82],seed:19,cren:1,bw:64,bh:30});x.fillStyle='#050408';x.beginPath();x.moveTo(110,700);x.lineTo(110,300);x.quadraticCurveTo(110,150,280,150);x.quadraticCurveTo(450,150,450,300);x.lineTo(450,700);x.closePath();x.fill();
-  x.strokeStyle='#2c2630';x.lineWidth=14;x.beginPath();x.moveTo(104,700);x.lineTo(104,300);x.quadraticCurveTo(104,140,280,140);x.quadraticCurveTo(456,140,456,300);x.lineTo(456,700);x.stroke();x.strokeStyle='rgba(255,190,120,.18)';x.lineWidth=3;x.stroke();
-  const g=x.createRadialGradient(280,540,10,280,520,260);g.addColorStop(0,'rgba(255,170,90,.75)');g.addColorStop(1,'rgba(255,120,40,0)');x.fillStyle=g;x.beginPath();x.moveTo(125,700);x.lineTo(125,300);x.quadraticCurveTo(125,165,280,165);x.quadraticCurveTo(435,165,435,300);x.lineTo(435,700);x.closePath();x.fill();
-  // hojas entreabiertas
-  x.fillStyle='#1c1820';x.fillRect(120,300,34,400);x.fillRect(406,300,34,400);x.strokeStyle='#0a080c';x.lineWidth=3;for(let Y=330;Y<700;Y+=60){x.beginPath();x.moveTo(120,Y);x.lineTo(154,Y);x.moveTo(406,Y);x.lineTo(440,Y);x.stroke()}
-  // lema encima
-  x.fillStyle='rgba(210,180,120,.6)';x.font='600 22px Cinzel,serif';x.textAlign='center';x.fillText('CUADRANTE DE JINETES',280,118)},.8)}
-function mkCrowd(){const A=Human.LOOK.asp,C=Human.LOOK.cadet;fig=[];crowd=[];
- const spec=[ // [x, mode]
-  [1150,'slump'],[1260,'knees'],[1330,'slump'],[1480,'talk'],[1560,'talk'],[1700,'walk'],[1790,'walk'],[1880,'lean'],[1980,'slump'],[2080,'talk'],[2150,'talk'],[2280,'walk'],[2360,'help'],[2430,'help'],[1000,'walk'],[900,'lean'],[1620,'knees']];
- spec.forEach(([x,m],i)=>{const k=.62+R()*.2;crowd.push({x,y:GY+14+R()*60,m,ph:R()*6,look:dk(i%3?A:C,k),dir:i%3==0?-1:1,s:170+R()*16,sp:30+R()*14,x0:x})});
- crowd.sort((a,b)=>a.y-b.y);
- insts=[1760,1900,2020,2150].map((x,i)=>({x,look:Human.LOOK.inst,ph:i,dir:-1}));
- cande={x:260,sp:128}}
-function enter(){cam.z=1;Sc.initTex();if(!L.back)bake();mkCrowd();arrived=0;cam.x=480;cam.y=560;UI.quote('«El parapeto solo fue la primera prueba».',2200);UI.prompt('');UI.skipAfter(40,()=>{cande.x=2290})}
+const photo=new Image();let ready=false,elapsed=0,phase=0,nextShown=false;
+photo.decoding='async';photo.onload=()=>{ready=true};photo.onerror=()=>console.error('No se pudo cargar la imagen del patio de supervivientes.');
+photo.src='assets/patio-supervivientes-v23.webp';
+function enter(){
+ cam.z=1;cam.x=960;cam.y=540;cam.shx=0;cam.shy=0;elapsed=0;phase=0;nextShown=false;
+ UI.hideNext();UI.prompt('');
+ UI.quote('«¡Lo logramos! ¡Estamos del otro lado!»',650);
+ Aud.play('chime',.34);
+}
 function update(dt,t){
- // Cande avanza lentamente, agotada; la cámara descubre el patio y el acceso
- if(!arrived){const slow=cande.x>2000?.6:1;cande.x+=cande.sp*slow*dt*(1-ease(clamp((cande.x-2150)/200,0,1))*.9);if(cande.x>=2290){arrived=1;UI.next('Seguir a Cande',()=>Flow.go(4,'black'));UI.prompt('')}}
- const tx=clamp(cande.x+(E.portrait?80:360),E.vw/2,WW-E.vw/2);cam.x+=(tx-cam.x)*Math.min(1,dt*1.6);cam.y=660;cam.shx=0;cam.shy=0;
- if(Math.random()<.35)E.spawn({x:cam.x+(Math.random()-.5)*E.vw,y:GY+Math.random()*180,vx:20+Math.random()*30,vy:-10,life:3,r:1.6,col:[210,190,160],a:.35,drag:.1});
- if(Math.random()<.12)for(const bx of [1090,2500])E.spawn({x:bx+(Math.random()-.5)*10,y:640,vx:(Math.random()-.4)*14,vy:-(30+Math.random()*40),life:1.8,r:1.6,col:[255,170,70],a:.9,add:1})}
-function drawFig(x,f,t,i){const y=f.y,h=f.s;let P,dx=0;
- switch(f.m){case'slump':P=Human.pose('slump',t+f.ph);P.lean+=Math.sin(t*1.5+f.ph)*.02;break;
-  case'knees':P=Human.pose('crouch',t+f.ph);P.lean=.4+Math.sin(t*1.4+f.ph)*.04;P.nl=[1.1,1.6];P.fl=[.7,1.5];break;
-  case'lean':P=Human.pose('slump',t);P.lean=.12;P.na=[.35,.5];break;
-  case'talk':P=Human.pose('idle',t);P.head=Math.sin(t*.8+f.ph)*.2;P.na=[.5+Math.sin(t*1.7+f.ph)*.25,1.2];break;
-  case'walk':P=Human.walk(t*2.2+f.ph,.45);P.lean=.16;P.head=.15;dx=Math.sin(t*.2+f.ph)*60+(t*f.sp*.2)%400*0;break;
-  case'help':P=Human.pose('reach',t);P.na=[.9,.9];break}
- person(x,f.look,f.x+dx,y,h,P,{t:t+f.ph,wind:.1,dir:f.dir,rim:[255,160,80],capeLen:.5})}
+ elapsed+=dt;
+ if(elapsed>4.8&&phase<1){phase=1;UI.quote('«Pensé que no iba a volver a verte», murmura una cadete, aferrándose a su compañero.',0);Aud.play('step',.16,220)}
+ if(elapsed>9.6&&phase<2){phase=2;UI.quote('Estoy viva. El Parapeto quedó atrás… pero Basgiath apenas empieza.',0)}
+ if(elapsed>14.2&&!nextShown){nextShown=true;UI.next('Adentrarme en Basgiath',()=>Flow.go(4,'black'))}
+ // Chispas cálidas muy discretas: braseros y lluvia residual en el patio.
+ if(Math.random()<.16&&E.parts.length<100){E.spawn({x:cam.x+(Math.random()-.5)*E.vw*.9,y:cam.y+(Math.random()-.5)*E.vh*.65,vx:(Math.random()-.5)*7,vy:-8-Math.random()*12,life:2.4,r:1+Math.random()*1.4,col:[255,184,105],a:.34,add:1})}
+}
 function draw(x,dt,t){
- Sc.skyGrad(x,[[0,[22,20,34]],[.3,[70,52,70]],[.55,[168,110,86]],[.75,[96,66,70]],[1,[26,20,26]]]);
- Sc.clouds(x,Sc.tex.warm,{y:.05,h:.45,speed:8,alpha:.55,cam:.04,t,blend:'screen'});Sc.clouds(x,Sc.tex.cloud,{y:0,h:.4,speed:14,alpha:.55,cam:.05,t,tilew:1.7});
- E.tf(.25,1);x.drawImage(L.back,-1200,-30,L.back.lw,L.back.lh);
- E.tf(.6,1);Sc.fogBand(x,Sc.tex.fog,-400,700,3400,260,t,10,.4);
- E.tf(1);x.drawImage(L.wall,-200,0,L.wall.lw,L.wall.lh);
- // luces y banderas del patio
- Sc.litWindows(x,L.win.map(w=>[w[0]-200,w[1]]),t,.8);
- for(const bx of [820,1900,2750])Sc.banner(x,bx,420,90,240,t,bx,[84,20,30]);
- // fin del parapeto (extremo del puente) a la izquierda
- x.fillStyle='#3a3640';x.fillRect(-300,GY-18,560,20);x.fillStyle='#1a171e';x.fillRect(-300,GY+2,560,50);x.strokeStyle='rgba(220,225,240,.35)';x.lineWidth=2;x.beginPath();x.moveTo(-300,GY-18);x.lineTo(260,GY-18);x.stroke();
- x.drawImage(L.ground,-200,GY-20,L.ground.lw,L.ground.lh);
- // portón y escalinata con instructores
- x.drawImage(L.gate,2180,100,560,700*1.0);
- x.fillStyle='#38343a';x.fillRect(1700,GY-40,540,40);x.fillRect(1740,GY-80,470,40);x.fillStyle='rgba(255,230,200,.12)';x.fillRect(1700,GY-40,540,3);x.fillRect(1740,GY-80,470,3);
- Sc.brazier(x,1100,GY-30,1);Sc.flame(x,1100,GY-130,1,t,2);Sc.brazier(x,2480,GY+10,1.1);Sc.flame(x,2480,GY-110,1.1,t,5);Sc.brazier(x,2440,GY+10,1.1);Sc.flame(x,2440,GY-110,1.1,t,9);
- // luz del portón sobre el suelo
- x.save();x.globalCompositeOperation='lighter';const gg=x.createRadialGradient(2460,GY+30,10,2460,GY+30,420);gg.addColorStop(0,'rgba(255,170,90,.4)');gg.addColorStop(1,'rgba(255,120,40,0)');x.fillStyle=gg;x.fillRect(1900,GY-200,1100,600);x.restore();
- // instructores
- insts.forEach((f,i)=>{const P=Human.pose('idle',t+i);P.na=[-.25,.25];P.fa=[-.3,.3];P.head=Math.sin(t*.4+i)*.12;person(x,f.look,f.x,GY-80,196*1.04,P,{t:t+i,wind:.15,dir:-1,rim:[255,160,80],capeLen:.75})});
- // supervivientes
- crowd.forEach((f,i)=>drawFig(x,f,t,i));
- // Cande
- const P=cande.x<2280?Human.walk(t*1.9,.5):Human.pose('slump',t);if(cande.x<2280){P.lean=.2;P.head=.12;P.na=[.15,.3]}
- person(x,'cande',cande.x,GY+60,206,P,{t,wind:.15,rim:[255,170,90],capeLen:.62});
- E.drawParts(1);
- E.tf(1.2,1);x.save();Sc.fogBand(x,Sc.tex.fog,-400,GY+120,3600,260,t,-18,.32);x.restore();
- E.finish(1,0)}
+ E.tfScreen();const W=E.vw,H=E.vh;
+ x.fillStyle='#080a10';x.fillRect(0,0,W,H);
+ if(ready&&photo.naturalWidth){
+  // Recorte tipo cover, nunca estira la fotografía. El movimiento es casi imperceptible.
+  const scale=Math.max(W/photo.naturalWidth,H/photo.naturalHeight)*(1.025+Math.sin(t*.11)*.004);
+  const dw=photo.naturalWidth*scale,dh=photo.naturalHeight*scale;
+  const dx=(W-dw)*.5+Math.sin(t*.09)*W*.003,dy=(H-dh)*.5;
+  x.drawImage(photo,dx,dy,dw,dh);
+ }else{
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#111521');g.addColorStop(1,'#090a10');x.fillStyle=g;x.fillRect(0,0,W,H);
+ }
+ // Integración cromática con el Parapeto: sombras frías, luces cálidas y lectura clara del HUD.
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(4,6,12,.48)');g.addColorStop(.22,'rgba(4,6,12,.04)');g.addColorStop(.62,'rgba(4,6,12,.02)');g.addColorStop(1,'rgba(4,6,12,.56)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const v=x.createRadialGradient(W*.5,H*.48,Math.min(W,H)*.28,W*.5,H*.48,Math.max(W,H)*.78);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.42)');x.fillStyle=v;x.fillRect(0,0,W,H);
+ E.drawParts(1);E.finish(.16,0);
+}
 Scenes[3]={canvas:true,enter,update,draw};
 })();
 })();
