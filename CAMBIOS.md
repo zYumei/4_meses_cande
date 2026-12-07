@@ -1,26 +1,36 @@
-# Registro de cambios
+# Registro de cambios — v16
 
-## v15 — 2026-12-07
+## Correcciones respecto de v15
 
-- Corregida la ruta que podía reabrir la panorámica del Parapeto desde un callback residual del patio.
-- `Flow.go(12)` ahora solo acepta la entrada inicial cuando la escena actual es el patio y la introducción todavía no fue consumida.
-- `advanceToParapet()` y el respaldo táctil comprueban que la escena 1 sigue activa y visible; los eventos táctiles pendientes se limpian al salir.
-- `Parapet3D.enter()` ignora llamadas duplicadas mientras la partida ya está activa, evitando reiniciar posición y progreso.
-- Se eliminaron acantilados cercanos, paredes, fortines y torres laterales agregados en v14.
-- La geometría próxima quedó limitada al puente y sus dos extremos montañosos. El destino recibe una fortaleza 3D para reforzar el acercamiento.
-- Incorporada nueva panorámica cinematográfica de Basgiath con montañas, valle, asentamientos, cascadas, llanura y niebla.
-- Añadida llanura herbosa a gran profundidad y niebla dependiente de la distancia y la altura.
-- Rehecho el sistema de lluvia como partículas 3D de múltiples profundidades, con estelas alfa suaves y deriva por ráfagas.
-- Reforzado el brillo especular de la piedra mojada.
-- Actualizados parámetros de caché en `index.html`.
+### 1. Orientación de la panorámica
+- Se añadió el parámetro `flipY` a `makeTexture()` para controlar cada recurso por separado.
+- La panorámica `parapet-environment-wrap.webp` se carga con `flipY=false`, coherente con la asignación UV que utiliza `v=0` arriba y `v=1` abajo.
+- La textura de piedra mantiene `flipY=true`.
 
-## v14 — 2026-12-07
+### 2. Proyección y encuadre
+- Se sustituyó el cilindro vertical lineal y desproporcionado por una envolvente de mayor cobertura.
+- Se añadieron cuatro bandas verticales UV para la panorámica ultraancha: cielo, horizonte, fortaleza y valle quedan distribuidos respecto de la altura de la cámara.
+- La panorámica continúa envolviendo 360° y responde a la rotación de cámara.
 
-- Añadida geometría 3D de acantilados, repisas, espolones, fortines, torres y puentes secundarios.
-- Añadida mirada vertical y giro de cámara.
+### 3. Retirada de geometría que tapaba el destino
+- Se eliminó del armado del mundo la llamada a `buildMountainAtEnd()`.
+- Se eliminó la llamada a `buildDestinationKeep()`.
+- Se retiró la generación de picos piramidales cercanos y del castillo cúbico de baja complejidad. El destino visible vuelve a ser la fortaleza cinematográfica del panorama, sin siluetas triangulares superpuestas.
 
-## v13 — base recibida
+### 4. Llanura inferior
+- Se amplió la malla de terreno a 54 × 52 celdas, con límites mucho más lejanos.
+- Se agregaron ondulaciones suaves de escala amplia.
+- Se incorporó variación procedural de pasto en el shader.
+- Se ajustó la niebla de distancia y profundidad para reducir la apariencia de una lámina verde y mantener la llanura parcialmente visible a través de la bruma.
 
-- Puente de piedra estrecho y húmedo.
-- Entorno panorámico envolvente y texturas de piedra.
-- Mecánicas de avance, equilibrio, viento, caída y recuperación.
+### 5. Caché
+- Se actualizó la referencia del motor en `index.html` a `parapet3d.js?v=20261207v16`.
+- Se actualizó la referencia de los recursos WebGL a `v=16`.
+
+## Sin cambios intencionales
+
+- Secuencias previas a Basgiath.
+- Narración de introducción al Parapeto.
+- Controles de avance y equilibrio.
+- Sistema de viento, caída, checkpoints y victoria.
+- Ancho y textura base del puente.

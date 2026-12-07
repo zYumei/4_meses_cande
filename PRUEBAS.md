@@ -1,19 +1,19 @@
-# Pruebas y verificaciones — v15
+# Pruebas — v16
 
-## Comprobaciones completadas
+| Comprobación | Resultado | Alcance |
+|---|---|---|
+| `node --check` en JavaScript | Correcto (18 archivos) | Sintaxis de scripts |
+| Rutas locales HTML/CSS/JS | Correcto | No se encontraron rutas faltantes |
+| Referencia de caché del motor | Correcta | `parapet3d.js?v=20261207v16` |
+| Carga vertical del panorama | Corregida en código | `flipY=false` para el horizonte |
+| Bandas UV del horizonte | Verificadas matemáticamente | Castillo a la altura de la mirada |
+| Geometría triangular de montañas | Retirada del armado | Ya no se invoca `buildMountainAtEnd()` |
+| Castillo cúbico low-poly | Retirado del armado | Ya no se invoca `buildDestinationKeep()` |
+| Llanura inferior | Ampliada | Malla extensa, ondulada y con niebla |
+| ZIP | Verificado | Integridad del archivo |
+| Captura WebGL real | No completada | Chromium no inicializó EGL/ANGLE en este entorno |
+| Prueba en teléfono físico | Pendiente | Requiere dispositivo real |
 
-- `node --check` sobre todos los archivos JavaScript de `js/`: correcto.
-- Estructura de carpetas y referencias de scripts: revisadas.
-- Recurso panorámico final: WebP RGB, 4038 × 779 px.
-- Integridad del ZIP: se verificó después de generarlo.
-- Confirmado que el renderizador ya no contiene la rutina `buildCliffsAndKeeps()` ni el dibujo de lluvia con `gl.LINES`.
-- Confirmado por inspección que la geometría panorámica contiene 960 vértices y el draw call utiliza ese total, no 6.
-- Confirmado que el único origen de navegación normal hacia `Flow.go(12)` es el botón de entrada al Parapeto desde el patio, ahora protegido por comprobaciones de escena activa y entrada única.
+## Evidencia visual disponible
 
-## Pruebas no completadas
-
-No se pudo completar una prueba visual WebGL real en Chromium dentro del entorno de creación. El proceso de navegador devolvió errores de inicialización de ANGLE/SwiftShader y bloqueo administrativo al abrir la página local. Por esa razón no se adjuntan capturas del juego ejecutándose ni se declara validado el renderizado en hardware real.
-
-Quedan pendientes en un navegador/dispositivo de publicación: vistas frontal, laterales, trasera y hacia abajo; recorrido y aproximación al destino; lluvia y reflejos; equilibrio, ráfagas, caída, checkpoints y recuperación; prueba vertical móvil y escritorio.
-
-La imagen panorámica incluida en el ZIP es un recurso ambiental, no una captura del juego en ejecución.
+`PREVISUALIZACION_PANORAMICA_V16.png` es una proyección matemática del recurso panorámico en la cámara frontal con el mapeo UV actualizado. Permite revisar que la fortaleza está derecha y centrada, pero no muestra el puente, el HUD ni el shader WebGL completo; no debe confundirse con una captura del juego ejecutándose.
