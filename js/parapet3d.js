@@ -29,7 +29,7 @@
   let swipe={active:false,id:null,startX:0,startY:0,x:0,y:0,axis:0};
   let lookPitch=-.005, lookYaw=0, lookDrag=false;
   const startZ=9,endZ=-124,totalDistance=startZ-endZ;
-  let world={positions:[],normals:[],colors:[],emissive:[]};
+  let world={positions:[],normals:[],colors:[],emissive:[],meadowUvs:[],materials:[]};
   let mobile=innerWidth<700;
 
   const vertexSource=`
@@ -37,6 +37,8 @@
     attribute vec3 aNormal;
     attribute vec3 aColor;
     attribute float aEmissive;
+    attribute vec2 aMeadowUv;
+    attribute float aMaterial;
     uniform mat4 uProjection;
     uniform mat4 uView;
     varying vec3 vColor;
@@ -47,20 +49,22 @@
     varying vec3 vViewPos;
     varying float vDistance;
     varying float vEmissive;
+    varying float vMaterial;
     void main(){
       vec4 vp=uView*vec4(aPosition,1.0);
       gl_Position=uProjection*vp;
       vColor=aColor; vNormal=mat3(uView)*aNormal;
       vWorldNormal=aNormal; vWorldPos=aPosition; vViewPos=vp.xyz;
-      // UV normalizadas: las coordenadas del valle son grandes y mediump
-      // perdía precisión al calcular texturas en algunos móviles.
-      vMeadowUv=vec2((aPosition.x+8000.0)/16000.0,(4000.0-aPosition.z)/9000.0);
+      // Las UV y el tipo de material llegan como atributos explícitos.
+      // Nunca se reconstruyen desde coordenadas grandes en la GPU móvil.
+      vMeadowUv=aMeadowUv; vMaterial=aMaterial;
       vDistance=length(vp.xyz); vEmissive=aEmissive;
     }
   `;
   const fragmentSource=`
-    precision mediump float;
+    precision highp float;
     uniform float uFlash;
+    uniform float uTime;
     uniform vec3 uFogColor;
     uniform sampler2D uStone;
     uniform sampler2D uMeadow;
@@ -72,6 +76,9 @@
     varying vec3 vViewPos;
     varying float vDistance;
     varying float vEmissive;
+    varying float vMaterial;
+    float hashFog(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float noiseFog(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hashFog(i),hashFog(i+vec2(1.0,0.0)),f.x),mix(hashFog(i+vec2(0.0,1.0)),hashFog(i+vec2(1.0,1.0)),f.x),f.y);}
     void main(){
       vec3 n=normalize(vNormal);
       vec3 lightDir=normalize(vec3(-0.18,0.66,-0.73));
@@ -87,7 +94,7 @@
       // La textura no solo modula el brillo: aporta el albedo cromático de cada
       // piedra. Los materiales dorados y las llamas conservan su color original.
       float saturation=max(vColor.r,max(vColor.g,vColor.b))-min(vColor.r,min(vColor.g,vColor.b));
-      float grassMask=step(.105,vColor.g-vColor.r)*step(.07,vColor.g-vColor.b)*step(40.0,-vWorldPos.y);
+      float grassMask=step(.5,vMaterial);
       float stoneWeight=(1.0-smoothstep(.055,.24,saturation))*(1.0-grassMask);
       vec3 stoneAlbedo=mix(vColor*.54,tex*1.22,.72);
       vec3 albedo=mix(vColor,stoneAlbedo,stoneWeight);
@@ -100,91 +107,92 @@
       // La llanura usa un mapa aéreo completo, con río, praderas, roquedales,
       // suelo expuesto y pequeños bosques. UV normalizadas para GPUs móviles.
       vec3 meadow=texture2D(uMeadow,clamp(vMeadowUv,vec2(0.0),vec2(1.0))).rgb;
-      float grassVariation=.96+.04*sin(vWorldPos.x*.0017+vWorldPos.z*.0011);
+      float grassVariation=.965+.035*sin(vMeadowUv.x*71.0+vMeadowUv.y*53.0);
       vec3 meadowAlbedo=meadow*vec3(.94,1.02,.96)*grassVariation;
       float grassWet=pow(max(dot(reflect(-lightDir,n),viewDir),0.0),10.0)*.22;
       vec3 meadowColor=meadowAlbedo*(.88+diffuse*.30)+vec3(.15,.19,.22)*grassWet;
-      // Un cauce ancho y sinuoso, integrado con el mapa: agua oscura, reflejos
-      // fríos y ondulaciones sutiles para que el río se lea desde gran altura.
-      float valleyV=clamp(vMeadowUv.y,0.0,1.0);
-      float riverCenter=clamp(.075+.84*valleyV+.045*sin(valleyV*6.28318)-.018*sin(valleyV*18.8495),0.0,1.0);
-      float riverDistance=abs(vMeadowUv.x-riverCenter);
-      float riverMask=1.0-smoothstep(.0095,.0155,riverDistance);
-      float riverWave=.5+.5*sin(vWorldPos.x*.018+vWorldPos.z*.011+sin(vWorldPos.z*.004)*2.0);
-      float riverGlint=pow(max(riverWave-.58,0.0)*2.38,5.0);
-      vec3 riverColor=vec3(.045,.075,.095)+vec3(.19,.24,.27)*riverGlint+vec3(.10,.13,.16)*uFlash*.28;
-      meadowColor=mix(meadowColor,riverColor,riverMask*.94);
+      // El río ya forma parte de la textura aérea; el shader solo añade
+      // destellos donde el propio mapa identifica agua, sin dibujar una franja
+      // matemática que pueda desalinearse del cauce fotográfico.
+      float waterMask=smoothstep(.018,.085,meadow.b-meadow.g);
+      float riverWave=.5+.5*sin((vMeadowUv.x*.73+vMeadowUv.y)*820.0+uTime*1.35);
+      float riverGlint=pow(max(riverWave-.82,0.0)*5.4,4.0)*waterMask;
+      meadowColor+=vec3(.08,.12,.16)*riverGlint+vec3(.06,.08,.11)*uFlash*waterMask*.08;
       color=mix(color,meadowColor,grassMask);
       color += vColor*vEmissive*(0.65+uFlash*2.2);
-      float distanceFog=smoothstep(620.0,2450.0,vDistance);
-      float valleyFog=smoothstep(40.0,330.0,max(0.0,-vWorldPos.y))*.31;
-      float fog=1.0-(1.0-distanceFog)*(1.0-valleyFog);
+      // Niebla continua calculada por fragmento: sin láminas ni polígonos de niebla.
+      // El ruido solo modula densidad y jamás altera la geometría ni el color del suelo.
+      vec2 fogUv=vWorldPos.xz*.00115+vec2(uTime*.006,-uTime*.004);
+      float fogNoise=noiseFog(fogUv*2.2)*.55+noiseFog(fogUv*5.1)*.28+noiseFog(fogUv*11.0)*.17;
+      float distanceFog=smoothstep(1050.0,4400.0,vDistance)*(.22+.15*fogNoise);
+      float valleyFog=smoothstep(75.0,330.0,max(0.0,-vWorldPos.y))*(.09+.075*fogNoise);
+      float fog=clamp(distanceFog+valleyFog,0.0,.38);
       color=mix(color,uFogColor,fog);
-      // El terreno se pierde en bancos de niebla, pero conserva detalle en primer plano.
-      float terrainOpacity=mix(1.0,1.0-smoothstep(1350.0,3000.0,vDistance),grassMask);
+      // Desaparición atmosférica suave en la lejanía, sin borde rectangular.
+      float terrainOpacity=mix(1.0,1.0-smoothstep(2800.0,5200.0,vDistance)*.42,grassMask);
       gl_FragColor=vec4(color,terrainOpacity);
     }
   `;
   const envVertexSource=`
-    attribute vec3 aPosition;
-    attribute vec2 aUv;
-    uniform mat4 uProjection;
-    uniform mat4 uView;
-    varying vec2 vUv;
-    void main(){vUv=aUv;gl_Position=uProjection*uView*vec4(aPosition,1.0);}
+    attribute vec2 aPosition;
+    varying vec2 vScreen;
+    void main(){vScreen=aPosition;gl_Position=vec4(aPosition,0.0,1.0);}
   `;
   const envFragmentSource=`
-    precision mediump float;
+    precision highp float;
     uniform sampler2D uEnvironment;
     uniform float uTime;
     uniform float uFlash;
-    varying vec2 vUv;
+    uniform float uAspect;
+    uniform float uTanHalfFov;
+    uniform vec3 uForward;
+    uniform vec3 uRight;
+    uniform vec3 uUp;
+    varying vec2 vScreen;
+    const float PI=3.141592653589793;
     float hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float periodicNoise(vec2 p,float period){
       vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
       float x0=mod(i.x,period),x1=mod(i.x+1.0,period);
-      float a=hash21(vec2(x0,i.y));
-      float b=hash21(vec2(x1,i.y));
-      float c=hash21(vec2(x0,i.y+1.0));
-      float d=hash21(vec2(x1,i.y+1.0));
-      return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+      return mix(mix(hash21(vec2(x0,i.y)),hash21(vec2(x1,i.y)),f.x),mix(hash21(vec2(x0,i.y+1.0)),hash21(vec2(x1,i.y+1.0)),f.x),f.y);
     }
     float cloudFbm(vec2 p){
       float sum=0.0,amp=.55,period=24.0;
-      for(int i=0;i<4;i++){
-        sum+=periodicNoise(p,period)*amp;
-        p*=2.0;period*=2.0;amp*=.5;
-      }
+      for(int i=0;i<4;i++){sum+=periodicNoise(p,period)*amp;p*=2.0;period*=2.0;amp*=.5;}
       return sum;
     }
     void main(){
+      // Rayo de cámara por píxel: evita las deformaciones y facetas de una
+      // envolvente cilíndrica triangulada al mirar al cenit o durante la caída.
+      vec3 ray=normalize(uForward+uRight*(vScreen.x*uAspect*uTanHalfFov)+uUp*(vScreen.y*uTanHalfFov));
+      float elev=asin(clamp(ray.y,-1.0,1.0));
+      float heading=atan(ray.x,-ray.z);
+      float u=fract(heading/(2.0*PI)+.5);
+      float halfAngle=34.8*PI/180.0;
       vec3 color;
-      if(vUv.y>=0.0 && vUv.y<=1.0){
-        color=texture2D(uEnvironment,vUv).rgb;
-      }else if(vUv.y<0.0){
-        // Extensión cenital: nubes generadas en shader, sin estirar la última
-        // fila del panorama cuando la cámara mira por encima del horizonte.
-        float h=clamp(-vUv.y,0.0,1.0);
-        vec2 p=vec2(vUv.x*24.0,h*5.2+uTime*.012);
+      if(abs(elev)<=halfAngle){
+        float v=clamp(.5-elev/(2.0*halfAngle),0.0,1.0);
+        color=texture2D(uEnvironment,vec2(u,v)).rgb;
+      }else if(elev>halfAngle){
+        float h=clamp((elev-halfAngle)/(80.0*PI/180.0-halfAngle),0.0,1.0);
+        vec2 p=vec2(u*24.0,h*5.2+uTime*.012);
         float n=cloudFbm(p);
         float billow=smoothstep(.37,.76,n+.12*(1.0-h));
-        float streak=periodicNoise(p*vec2(1.0,2.7),24.0)*.22;
-        vec3 base=mix(vec3(.17,.20,.25),vec3(.025,.034,.052),smoothstep(.0,1.0,h));
-        vec3 clouds=mix(base,vec3(.38,.42,.48),clamp(billow*.78+streak,0.0,.88));
-        vec3 edge=texture2D(uEnvironment,vec2(vUv.x,.003)).rgb;
-        color=mix(edge,clouds,smoothstep(.015,.22,h));
-        float lightningGlow=uFlash*exp(-pow((vUv.x-.72)*9.0,2.0))*exp(-h*2.0);
-        color+=vec3(.34,.38,.47)*lightningGlow*.55;
+        float streak=periodicNoise(p*vec2(1.0,2.7),24.0)*.18;
+        vec3 edge=texture2D(uEnvironment,vec2(u,.003)).rgb;
+        vec3 base=mix(vec3(.16,.19,.24),vec3(.022,.03,.047),smoothstep(0.0,1.0,h));
+        vec3 clouds=mix(base,vec3(.34,.39,.46),clamp(billow*.76+streak,0.0,.84));
+        color=mix(edge,clouds,smoothstep(.015,.20,h));
+        float glow=uFlash*exp(-pow((u-.72)*9.0,2.0))*exp(-h*2.0);
+        color+=vec3(.30,.35,.44)*glow*.42;
       }else{
-        // Debajo del horizonte, el panorama se funde con bancos de niebla
-        // atmosférica. La llanura 3D texturizada ocupa el primer plano lejano.
-        float d=clamp(vUv.y-1.0,0.0,1.0);
-        vec2 p=vec2(vUv.x*24.0,d*4.5+uTime*.004);
+        float d=clamp((-elev-halfAngle)/(88.0*PI/180.0-halfAngle),0.0,1.0);
+        vec2 p=vec2(u*24.0,d*4.5+uTime*.004);
         float mist=cloudFbm(p);
         float layers=smoothstep(.43,.76,mist);
-        vec3 deep=mix(vec3(.14,.18,.23),vec3(.055,.078,.11),smoothstep(.0,1.0,d));
-        vec3 fog=mix(deep,vec3(.32,.37,.43),layers*.48);
-        vec3 edge=texture2D(uEnvironment,vec2(vUv.x,.997)).rgb;
+        vec3 deep=mix(vec3(.13,.17,.22),vec3(.035,.052,.075),smoothstep(0.0,1.0,d));
+        vec3 fog=mix(deep,vec3(.26,.31,.37),layers*.34);
+        vec3 edge=texture2D(uEnvironment,vec2(u,.997)).rgb;
         color=mix(edge,fog,smoothstep(.015,.24,d));
       }
       gl_FragColor=vec4(color,1.0);
@@ -214,56 +222,40 @@
       gl_FragColor=vec4(.72,.81,.94,alpha);
     }
   `;
-  function makeTexture(url,repeat=false,flipY=true,useMipmaps=repeat){
-    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([86,91,101,255]));
+  function makeTexture(url,unit,repeat=false,flipY=true,useMipmaps=repeat){
+    // El callback de Image es asíncrono: siempre vuelve a la unidad que le
+    // corresponde. Sin esto, una carga tardía podía reemplazar la textura del
+    // valle por la panorámica (o viceversa) según el orden de carga en Android.
+    const tex=gl.createTexture();
+    gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([42,48,55,255]));
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,useMipmaps?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
     const img=new Image();img.onload=()=>{
-      try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flipY);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);if(useMipmaps)gl.generateMipmap(gl.TEXTURE_2D);}
+      try{gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flipY);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);if(useMipmaps)gl.generateMipmap(gl.TEXTURE_2D);}
       catch(err){console.warn('Textura no disponible:',url,err)}
-    };img.onerror=()=>console.warn('No se pudo cargar la textura:',url);img.src=url;return tex;
+      finally{gl.activeTexture(gl.TEXTURE0);}
+    };img.onerror=()=>console.warn('No se pudo cargar la textura:',url);img.src=url;
+    gl.activeTexture(gl.TEXTURE0);return tex;
   }
   function setupEnvironment(){
+    if(gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)<3)throw new Error('Este navegador no ofrece suficientes unidades de textura para cargar el paisaje del Parapeto.');
     const vs=shader(gl.VERTEX_SHADER,envVertexSource),fs=shader(gl.FRAGMENT_SHADER,envFragmentSource);
     envProgram=gl.createProgram();gl.attachShader(envProgram,vs);gl.attachShader(envProgram,fs);gl.linkProgram(envProgram);
     if(!gl.getProgramParameter(envProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(envProgram)||'No se pudo crear el fondo panorámico.');
-    envAttrib.position=gl.getAttribLocation(envProgram,'aPosition');envAttrib.uv=gl.getAttribLocation(envProgram,'aUv');
-    envUniform.projection=gl.getUniformLocation(envProgram,'uProjection');envUniform.view=gl.getUniformLocation(envProgram,'uView');envUniform.texture=gl.getUniformLocation(envProgram,'uEnvironment');envUniform.time=gl.getUniformLocation(envProgram,'uTime');envUniform.flash=gl.getUniformLocation(envProgram,'uFlash');
-    // Envolvente de 360° con una banda central de 69,6° que conserva
-    // la proporción original del panorama (4038x779). El cielo cenital y la
-    // zona inferior se prolongan mediante shaders atmosféricos, nunca repitiendo
-    // una fila de píxeles ni deformando torres/fortalezas.
-    const radius=190,segments=144,vertices=[];
-    const addBand=(angleStart,angleEnd,vStart,vEnd,rows)=>{
-      for(let i=0;i<segments;i++){
-        const a0=-Math.PI+(i/segments)*Math.PI*2;
-        const a1=-Math.PI+((i+1)/segments)*Math.PI*2;
-        const u0=i/segments,u1=(i+1)/segments;
-        const x0=Math.sin(a0)*radius,z0=-Math.cos(a0)*radius;
-        const x1=Math.sin(a1)*radius,z1=-Math.cos(a1)*radius;
-        for(let j=0;j<rows;j++){
-          const t0=j/rows,t1=(j+1)/rows;
-          const e0=angleStart+(angleEnd-angleStart)*t0;
-          const e1=angleStart+(angleEnd-angleStart)*t1;
-          const y0=radius*Math.tan(e0),y1=radius*Math.tan(e1);
-          const v0=vStart+(vEnd-vStart)*t0,v1=vStart+(vEnd-vStart)*t1;
-          vertices.push(x0,y0,z0,u0,v0, x1,y0,z1,u1,v0, x1,y1,z1,u1,v1);
-          vertices.push(x0,y0,z0,u0,v0, x1,y1,z1,u1,v1, x0,y1,z0,u0,v1);
-        }
-      }
-    };
-    const half=34.8*Math.PI/180;
-    addBand(-half,half,1,0,56);                 // horizonte fotográfico
-    addBand(half,80*Math.PI/180,0,-1,28);      // cielo de tormenta cenital
-    addBand(-88*Math.PI/180,-half,2,1,36);    // niebla inferior del abismo
-    envVertexCount=vertices.length/5;
-    envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
-    envTexture=makeTexture('assets/parapet-environment-wrap.webp?v=17',false,false);
-    stoneTexture=makeTexture('assets/parapet-stone.webp?v=17',true,true);
-    meadowTexture=makeTexture('assets/parapet-valley-v19.webp?v=20261207v19',false,false,false);
+    envAttrib.position=gl.getAttribLocation(envProgram,'aPosition');
+    envUniform.texture=gl.getUniformLocation(envProgram,'uEnvironment');envUniform.time=gl.getUniformLocation(envProgram,'uTime');envUniform.flash=gl.getUniformLocation(envProgram,'uFlash');
+    envUniform.aspect=gl.getUniformLocation(envProgram,'uAspect');envUniform.tanHalfFov=gl.getUniformLocation(envProgram,'uTanHalfFov');
+    envUniform.forward=gl.getUniformLocation(envProgram,'uForward');envUniform.right=gl.getUniformLocation(envProgram,'uRight');envUniform.up=gl.getUniformLocation(envProgram,'uUp');
+    // Un único cuadrilátero a pantalla completa. Cada píxel genera su propio
+    // rayo de cámara, por lo que no hay triángulos panorámicos ni estiramiento.
+    const quad=new Float32Array([-1,-1, 1,-1, 1,1, -1,-1, 1,1, -1,1]);
+    envVertexCount=6;envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,quad,gl.STATIC_DRAW);
+    envTexture=makeTexture('assets/parapet-environment-wrap.webp?v=20261207v20',gl.TEXTURE0,false,false,false);
+    stoneTexture=makeTexture('assets/parapet-stone.webp?v=20261207v20',gl.TEXTURE1,true,true,true);
+    meadowTexture=makeTexture('assets/parapet-valley-v20.webp?v=20261207v20',gl.TEXTURE2,false,false,false);
   }
   function setupRain(){
     const vs=shader(gl.VERTEX_SHADER,rainVertexSource),fs=shader(gl.FRAGMENT_SHADER,rainFragmentSource);
@@ -288,13 +280,14 @@
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||'No se pudo enlazar el renderizador WebGL.');
     gl.useProgram(program);
     a.position=gl.getAttribLocation(program,'aPosition');a.normal=gl.getAttribLocation(program,'aNormal');a.color=gl.getAttribLocation(program,'aColor');a.emissive=gl.getAttribLocation(program,'aEmissive');
-    u.projection=gl.getUniformLocation(program,'uProjection');u.view=gl.getUniformLocation(program,'uView');u.flash=gl.getUniformLocation(program,'uFlash');u.fog=gl.getUniformLocation(program,'uFogColor');u.stone=gl.getUniformLocation(program,'uStone');u.meadow=gl.getUniformLocation(program,'uMeadow');
+    u.projection=gl.getUniformLocation(program,'uProjection');u.view=gl.getUniformLocation(program,'uView');u.flash=gl.getUniformLocation(program,'uFlash');u.time=gl.getUniformLocation(program,'uTime');u.fog=gl.getUniformLocation(program,'uFogColor');u.stone=gl.getUniformLocation(program,'uStone');u.meadow=gl.getUniformLocation(program,'uMeadow');
+    a.meadowUv=gl.getAttribLocation(program,'aMeadowUv');a.material=gl.getAttribLocation(program,'aMaterial');
     setupEnvironment();setupRain();
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(.035,.048,.066,1);
     resize();
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();active=false;showError(new Error('El navegador perdió el contexto gráfico. Cerrá otras pestañas con video o juegos y volvé a intentar.'));});
   }
-  function pushVertex(p,n,c,e=0){world.positions.push(...p);world.normals.push(...n);world.colors.push(...c);world.emissive.push(e);}
+  function pushVertex(p,n,c,e=0,uv=[0,0],material=0){world.positions.push(...p);world.normals.push(...n);world.colors.push(...c);world.emissive.push(e);world.meadowUvs.push(...uv);world.materials.push(material);}
   function tri(a,b,c,n,col,e=0){pushVertex(a,n,col,e);pushVertex(b,n,col,e);pushVertex(c,n,col,e);}
   function quad(a,b,c,d,n,col,e=0){tri(a,b,c,n,col,e);tri(a,c,d,n,col,e);}
   function box(x,y,z,w,h,d,col,e=0){
@@ -359,11 +352,14 @@
   }
   const stone=[.30,.29,.31],stoneLight=[.39,.37,.36],stoneDark=[.17,.17,.20],edge=[.23,.23,.25],gold=[.49,.32,.13],warm=[.95,.48,.16];
   function buildValleyFloor(){
-    // Llanura extensa muy por debajo del puente. La escala coincide con el mapa aéreo 16:9.
-    const cols=176,rows=99,x0=-8000,x1=8000,z0=4000,z1=-5000;
-    const grid=[];
+    // Valle real en una escala de 16 x 9 km. La malla usa normales suavizadas
+    // calculadas a partir del relieve, no normales planas por triángulo.
+    const cols=240,rows=135,x0=-8000,x1=8000,z0=4000,z1=-5000;
+    const meadowCol=[.055,.205,.045];
     const riverU=(v)=>.075+.84*v+.045*Math.sin(v*Math.PI*2)-.018*Math.sin(v*Math.PI*6);
-    const hill=(x,z,u,v)=>{
+    const uvFrom=(x,z)=>[(x-x0)/(x1-x0),(z0-z)/(z0-z1)];
+    const heightAt=(x,z)=>{
+      const u=(x-x0)/(x1-x0),v=(z0-z)/(z0-z1);
       const rolling=24*Math.sin(x*.00048+z*.00042)+16*Math.cos(z*.00062-x*.00037)+
         8*Math.sin((x+z)*.00135)+4.5*Math.cos((x-z)*.0031)+2.2*Math.sin(x*.008+z*.006);
       const riverDelta=Math.abs(u-riverU(v));
@@ -371,23 +367,33 @@
       const bank=3.2*Math.exp(-Math.pow((riverDelta-.016)/.006,2));
       return rolling+channel+bank;
     };
+    const normalAt=(x,z)=>{
+      const e=12;
+      const dx=(heightAt(x+e,z)-heightAt(x-e,z))/(2*e);
+      const dz=(heightAt(x,z+e)-heightAt(x,z-e))/(2*e);
+      return norm([-dx,1,-dz]);
+    };
+    const grid=[];
     for(let r=0;r<=rows;r++){
       const row=[],v=r/rows,z=z0+(z1-z0)*v;
       for(let c=0;c<=cols;c++){
         const u=c/cols,x=x0+(x1-x0)*u;
-        const y=-225+hill(x,z,u,v)+rand(-.22,.22);
-        row.push([x,y,z]);
+        row.push({p:[x,-225+heightAt(x,z),z],uv:[u,v],n:normalAt(x,z)});
       }
       grid.push(row);
     }
+    const terrainTri=(A,B,C)=>{
+      pushVertex(A.p,A.n,meadowCol,0,A.uv,1);
+      pushVertex(B.p,B.n,meadowCol,0,B.uv,1);
+      pushVertex(C.p,C.n,meadowCol,0,C.uv,1);
+    };
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-      const a=grid[r][c],b=grid[r][c+1],d=grid[r+1][c],e=grid[r+1][c+1];
-      const normal=norm(cross(sub(b,a),sub(d,a)));
-      quad(a,b,e,d,normal,[.055,.205,.045]);
+      const A=grid[r][c],B=grid[r][c+1],D=grid[r+1][c],E=grid[r+1][c+1];
+      terrainTri(A,B,E);terrainTri(A,E,D);
     }
   }
   function buildWorld(){
-    world={positions:[],normals:[],colors:[],emissive:[]};
+    world={positions:[],normals:[],colors:[],emissive:[],meadowUvs:[],materials:[]};
     // La pasarela tiene apenas 1,1 m de ancho útil. La base queda un poco más
     // angosta que la losa para que se perciba el vacío a ambos lados.
     box(0,-.58,-57.5,1.42,.82,139,edge);
@@ -436,7 +442,9 @@
     staticBuffers.norm=buffer(new Float32Array(world.normals));
     staticBuffers.color=buffer(new Float32Array(world.colors));
     staticBuffers.em=buffer(new Float32Array(world.emissive));
-    world={positions:[],normals:[],colors:[],emissive:[]};
+    staticBuffers.uv=buffer(new Float32Array(world.meadowUvs));
+    staticBuffers.mat=buffer(new Float32Array(world.materials));
+    world={positions:[],normals:[],colors:[],emissive:[],meadowUvs:[],materials:[]};
   }
   function rainVertex(drop,offset){
     const x=drop.x,y=drop.y,z=drop.z,len=drop.len,w=drop.width;
@@ -476,6 +484,8 @@
     gl.bindBuffer(gl.ARRAY_BUFFER,b.norm);gl.enableVertexAttribArray(a.normal);gl.vertexAttribPointer(a.normal,3,gl.FLOAT,false,0,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,b.color);gl.enableVertexAttribArray(a.color);gl.vertexAttribPointer(a.color,3,gl.FLOAT,false,0,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,b.em);gl.enableVertexAttribArray(a.emissive);gl.vertexAttribPointer(a.emissive,1,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,b.uv);gl.enableVertexAttribArray(a.meadowUv);gl.vertexAttribPointer(a.meadowUv,2,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,b.mat);gl.enableVertexAttribArray(a.material);gl.vertexAttribPointer(a.material,1,gl.FLOAT,false,0,0);
   }
   function perspective(out,fovy,aspect,near,far){
     const f=1/Math.tan(fovy/2),nf=1/(near-far);out.fill(0);
@@ -502,16 +512,23 @@
     // acerca ni pierde resolución cuando Cande avanza, solo acompaña el giro.
     lookAt(backgroundView,[0,0,0],dir,up);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.disable(gl.DEPTH_TEST);gl.useProgram(envProgram);
-    gl.uniformMatrix4fv(envUniform.projection,false,projection);gl.uniformMatrix4fv(envUniform.view,false,backgroundView);gl.uniform1f(envUniform.time,t);gl.uniform1f(envUniform.flash,flash);
+    gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.useProgram(envProgram);
+    gl.uniform1f(envUniform.time,t);gl.uniform1f(envUniform.flash,flash);
+    gl.uniform1f(envUniform.aspect,canvas.width/canvas.height);
+    gl.uniform1f(envUniform.tanHalfFov,Math.tan((mobile?82:74)*Math.PI/360));
+    // Extrae los ejes de cámara en coordenadas de mundo desde la vista rotacional.
+    gl.uniform3f(envUniform.right,backgroundView[0],backgroundView[4],backgroundView[8]);
+    gl.uniform3f(envUniform.up,backgroundView[1],backgroundView[5],backgroundView[9]);
+    gl.uniform3f(envUniform.forward,-backgroundView[2],-backgroundView[6],-backgroundView[10]);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,envTexture);gl.uniform1i(envUniform.texture,0);
-    gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.enableVertexAttribArray(envAttrib.position);gl.vertexAttribPointer(envAttrib.position,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(envAttrib.uv);gl.vertexAttribPointer(envAttrib.uv,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,envVertexCount);
+    gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.enableVertexAttribArray(envAttrib.position);gl.vertexAttribPointer(envAttrib.position,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,envVertexCount);
     // No hay una imagen de destino pegada al final del recorrido: Basgiath forma
     // parte del horizonte envolvente y permanece orientada correctamente al girar.
     gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(program);
-    gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform3f(u.fog,.27,.33,.39);
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,stoneTexture);gl.uniform1i(u.stone,0);
-    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,meadowTexture);gl.uniform1i(u.meadow,1);
+    gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform1f(u.time,t);gl.uniform3f(u.fog,.25,.30,.36);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,stoneTexture);gl.uniform1i(u.stone,1);
+    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,meadowTexture);gl.uniform1i(u.meadow,2);
+    gl.activeTexture(gl.TEXTURE0);
     bindBuffers(staticBuffers);gl.drawArrays(gl.TRIANGLES,0,staticCount);gl.disable(gl.BLEND);
     // Lluvia volumétrica en varias profundidades, con estelas suaves y deriva
     // lateral por viento. Se compone con alfa y respeta la oclusión del puente.
