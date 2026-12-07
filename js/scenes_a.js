@@ -94,17 +94,24 @@ const S3=(()=>{
 const photo=new Image();let ready=false,elapsed=0,phase=0,nextShown=false;
 photo.decoding='async';photo.onload=()=>{ready=true};photo.onerror=()=>console.error('No se pudo cargar la imagen del patio de supervivientes.');
 photo.src='assets/patio-supervivientes-v23.webp';
+const dialogue=[
+ '«¡Lo logramos! ¡Estamos del otro lado!»',
+ '«Pensé que no iba a volver a verte», murmura una cadete, aferrándose a su compañero.',
+ 'Estoy viva. El Parapeto quedó atrás… pero Basgiath apenas empieza.'
+];
+function showDialogue(i){
+ phase=i;UI.quote(dialogue[i],0);
+ if(i===1)Aud.play('step',.16,220);
+ UI.next(i<dialogue.length-1?'Siguiente diálogo':'Adentrarme en Basgiath',()=>{
+  if(i<dialogue.length-1)showDialogue(i+1);else Flow.go(4,'black');
+ });
+}
 function enter(){
- cam.z=1;cam.x=960;cam.y=540;cam.shx=0;cam.shy=0;elapsed=0;phase=0;nextShown=false;
- UI.hideNext();UI.prompt('');
- UI.quote('«¡Lo logramos! ¡Estamos del otro lado!»',650);
- Aud.play('chime',.34);
+ cam.z=1;cam.x=960;cam.y=540;cam.shx=cam.shy=0;elapsed=0;phase=0;nextShown=false;
+ UI.hideNext();UI.prompt('');showDialogue(0);Aud.play('chime',.34);
 }
 function update(dt,t){
  elapsed+=dt;
- if(elapsed>4.8&&phase<1){phase=1;UI.quote('«Pensé que no iba a volver a verte», murmura una cadete, aferrándose a su compañero.',0);Aud.play('step',.16,220)}
- if(elapsed>9.6&&phase<2){phase=2;UI.quote('Estoy viva. El Parapeto quedó atrás… pero Basgiath apenas empieza.',0)}
- if(elapsed>14.2&&!nextShown){nextShown=true;UI.next('Adentrarme en Basgiath',()=>Flow.go(4,'black'))}
  // Chispas cálidas muy discretas: braseros y lluvia residual en el patio.
  if(Math.random()<.16&&E.parts.length<100){E.spawn({x:cam.x+(Math.random()-.5)*E.vw*.9,y:cam.y+(Math.random()-.5)*E.vh*.65,vx:(Math.random()-.5)*7,vy:-8-Math.random()*12,life:2.4,r:1+Math.random()*1.4,col:[255,184,105],a:.34,add:1})}
 }

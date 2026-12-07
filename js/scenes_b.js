@@ -23,26 +23,15 @@ function showDialogue(index){
  stage=index;
  const d=dialogue[index];
  UI.hideNext();
- UI.quote(d.text,360);
+ UI.quote(d.text,0);
  UI.prompt(d.prompt);
- // Se deja un breve margen para que termine la entrada visual del texto.
- // El diálogo permanece indefinidamente hasta la interacción del usuario.
- nextTimer=setTimeout(()=>{
-  if(!active||stage!==index)return;
-  if(index<dialogue.length-1){
-   UI.next('Siguiente diálogo',()=>{
-    Aud.play('chime',.28);
-    showDialogue(index+1);
-   });
-  }else{
-   UI.next('Acercarme al patio de entrenamiento',()=>{
-    active=false;
-    clearTimeout(nextTimer);
-    Flow.go(5,'black');
-   });
-  }
- },1450);
+ if(index<dialogue.length-1){
+  UI.next('Siguiente diálogo',()=>{Aud.play('chime',.28);showDialogue(index+1)});
+ }else{
+  UI.next('Acercarme al patio de entrenamiento',()=>{active=false;Flow.go(5,'black')});
+ }
 }
+
 function enter(){
  clearTimeout(nextTimer);
  active=true;elapsed=0;stage=-1;
@@ -94,12 +83,23 @@ mobile.onload=()=>{mobileReady=true};mobile.onerror=()=>console.warn('No se pudo
 wide.src='assets/patio-entrenamiento-v24.webp';
 mobile.src='assets/patio-entrenamiento-movil-v24.webp';
 let ph='intro',pt=0,introStep=0,rd=0,tries=0,anim='',at=0,shake=0,flash=0,done=0,ambientAt=2.1,ambientIndex=0;
+const introDialogue=[
+ ['El sonido de los golpes resuena bajo las bóvedas. Cada impacto hace vibrar el suelo de piedra. Nadie quiere ser el siguiente.','EL ENTRENAMIENTO · LOS CADETES ESPERAN SU TURNO'],
+ ['«¡Siguiente pareja! ¡Al centro!»','VOZ DEL INSTRUCTOR'],
+ ['«Respirá. Mirá sus hombros, no sus puños. Vas a ver venir el golpe».','UNA CADETE A TU LADO TE HABLA EN VOZ BAJA'],
+ ['Tengo miedo. No voy a fingir que no. Pero crucé el Parapeto para llegar hasta acá. No necesito estar segura de ganar; necesito confiar en mí y dar el primer paso.','PENSAMIENTO DE CANDE'],
+ ['«¡Cande! ¡Te toca!»','EL INSTRUCTOR TE LLAMA AL CÍRCULO']
+];
+function showIntro(i){
+ introStep=i;UI.quote(introDialogue[i][0],0);UI.prompt(introDialogue[i][1]);
+ if(i===1)Aud.play('bell');
+ if(i<introDialogue.length-1)UI.next('Siguiente diálogo',()=>showIntro(i+1));
+ else{ph='call';UI.next('Acercarme al círculo',beginBout)}
+}
 function enter(){
  ph='intro';pt=0;introStep=0;rd=0;tries=0;anim='';at=0;shake=0;flash=0;done=0;ambientAt=2.1;ambientIndex=0;
- cam.z=1;cam.x=960;cam.y=540;cam.shx=0;cam.shy=0;
- UI.acts(null);UI.hideNext();UI.hideSkip();
- UI.quote('El sonido de los golpes resuena bajo las bóvedas. Cada impacto hace vibrar el suelo de piedra. Nadie quiere ser el siguiente.',850);
- UI.prompt('EL ENTRENAMIENTO · LOS CADETES ESPERAN SU TURNO');
+ cam.z=1;cam.x=960;cam.y=540;cam.shx=cam.shy=0;
+ UI.acts(null);UI.hideNext();UI.hideSkip();showIntro(0);
 }
 function beginBout(){
  if(done)return;
@@ -141,14 +141,7 @@ function ambient(t){
 }
 function update(dt,t){
  ambient(t);
- if(ph==='intro'){
-  pt+=dt;
-  if(introStep===0&&pt>=2.6){introStep=1;UI.quote('«¡Siguiente pareja! ¡Al centro!»',220);UI.prompt('VOZ DEL INSTRUCTOR');Aud.play('bell')}
-  if(introStep===1&&pt>=5.3){introStep=2;UI.quote('«Respirá. Mirá sus hombros, no sus puños. Vas a ver venir el golpe».',220);UI.prompt('UNA CADETE A TU LADO TE HABLA EN VOZ BAJA')}
-  if(introStep===2&&pt>=8.2){introStep=3;UI.quote('Tengo miedo. No voy a fingir que no. Pero crucé el Parapeto para llegar hasta acá. No necesito estar segura de ganar; necesito confiar en mí y dar el primer paso.',220);UI.prompt('PENSAMIENTO DE CANDE')}
-  if(introStep===3&&pt>=11.1){introStep=4;ph='call';UI.quote('«¡Cande! ¡Te toca!»',220);UI.prompt('EL INSTRUCTOR TE LLAMA AL CÍRCULO');UI.next('Acercarme al círculo',beginBout)}
-  return;
- }
+ if(ph==='intro')return;
  if(ph==='call'||ph==='fin')return;
  pt+=dt;at+=dt;
  if(ph==='wait'&&pt>(tries>=2?.62:1.15)){
