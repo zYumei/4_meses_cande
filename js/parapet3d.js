@@ -43,6 +43,7 @@
     varying vec3 vNormal;
     varying vec3 vWorldNormal;
     varying vec3 vWorldPos;
+    varying vec2 vMeadowUv;
     varying vec3 vViewPos;
     varying float vDistance;
     varying float vEmissive;
@@ -51,6 +52,9 @@
       gl_Position=uProjection*vp;
       vColor=aColor; vNormal=mat3(uView)*aNormal;
       vWorldNormal=aNormal; vWorldPos=aPosition; vViewPos=vp.xyz;
+      // UV normalizadas: las coordenadas del valle son grandes y mediump
+      // perdía precisión al calcular texturas en algunos móviles.
+      vMeadowUv=vec2((aPosition.x+8000.0)/16000.0,(4000.0-aPosition.z)/9000.0);
       vDistance=length(vp.xyz); vEmissive=aEmissive;
     }
   `;
@@ -64,6 +68,7 @@
     varying vec3 vNormal;
     varying vec3 vWorldNormal;
     varying vec3 vWorldPos;
+    varying vec2 vMeadowUv;
     varying vec3 vViewPos;
     varying float vDistance;
     varying float vEmissive;
@@ -82,7 +87,8 @@
       // La textura no solo modula el brillo: aporta el albedo cromático de cada
       // piedra. Los materiales dorados y las llamas conservan su color original.
       float saturation=max(vColor.r,max(vColor.g,vColor.b))-min(vColor.r,min(vColor.g,vColor.b));
-      float stoneWeight=1.0-smoothstep(.055,.24,saturation);
+      float grassMask=step(.105,vColor.g-vColor.r)*step(.07,vColor.g-vColor.b)*step(40.0,-vWorldPos.y);
+      float stoneWeight=(1.0-smoothstep(.055,.24,saturation))*(1.0-grassMask);
       vec3 stoneAlbedo=mix(vColor*.54,tex*1.22,.72);
       vec3 albedo=mix(vColor,stoneAlbedo,stoneWeight);
       float textureDetail=mix(.78,1.28,texLum);
@@ -91,23 +97,31 @@
       float wetSpec=pow(reflectedToEye,14.0)*max(n.y,0.0)*0.88;
       float wetSheen=pow(reflectedToEye,3.2)*max(n.y,0.0)*0.16;
       vec3 color=albedo*lighting*textureDetail + vec3(.34,.40,.48)*wetSpec + vec3(.18,.22,.27)*wetSheen;
-      // La llanura utiliza una textura fotográfica de pasto húmedo y suelo,
-      // proyectada en coordenadas del mundo para evitar una superficie verde lisa.
-      float grassMask=step(.105,vColor.g-vColor.r)*step(.07,vColor.g-vColor.b)*step(40.0,-vWorldPos.y);
-      vec3 meadow=texture2D(uMeadow,vWorldPos.xz*.026).rgb;
-      float grassVariation=.91+0.09*sin(vWorldPos.x*.021+vWorldPos.z*.014);
-      vec3 meadowAlbedo=meadow*vec3(.76,.88,.70)*grassVariation;
-      float grassWet=pow(max(dot(reflect(-lightDir,n),viewDir),0.0),10.0)*.18;
-      vec3 meadowColor=meadowAlbedo*(.62+diffuse*.60)+vec3(.26,.31,.32)*grassWet;
+      // La llanura usa un mapa aéreo completo, con río, praderas, roquedales,
+      // suelo expuesto y pequeños bosques. UV normalizadas para GPUs móviles.
+      vec3 meadow=texture2D(uMeadow,clamp(vMeadowUv,vec2(0.0),vec2(1.0))).rgb;
+      float grassVariation=.96+.04*sin(vWorldPos.x*.0017+vWorldPos.z*.0011);
+      vec3 meadowAlbedo=meadow*vec3(.94,1.02,.96)*grassVariation;
+      float grassWet=pow(max(dot(reflect(-lightDir,n),viewDir),0.0),10.0)*.22;
+      vec3 meadowColor=meadowAlbedo*(.88+diffuse*.30)+vec3(.15,.19,.22)*grassWet;
+      // Un cauce ancho y sinuoso, integrado con el mapa: agua oscura, reflejos
+      // fríos y ondulaciones sutiles para que el río se lea desde gran altura.
+      float valleyV=clamp(vMeadowUv.y,0.0,1.0);
+      float riverCenter=clamp(.075+.84*valleyV+.045*sin(valleyV*6.28318)-.018*sin(valleyV*18.8495),0.0,1.0);
+      float riverDistance=abs(vMeadowUv.x-riverCenter);
+      float riverMask=1.0-smoothstep(.0095,.0155,riverDistance);
+      float riverWave=.5+.5*sin(vWorldPos.x*.018+vWorldPos.z*.011+sin(vWorldPos.z*.004)*2.0);
+      float riverGlint=pow(max(riverWave-.58,0.0)*2.38,5.0);
+      vec3 riverColor=vec3(.045,.075,.095)+vec3(.19,.24,.27)*riverGlint+vec3(.10,.13,.16)*uFlash*.28;
+      meadowColor=mix(meadowColor,riverColor,riverMask*.94);
       color=mix(color,meadowColor,grassMask);
       color += vColor*vEmissive*(0.65+uFlash*2.2);
-      float distanceFog=smoothstep(260.0,1350.0,vDistance);
-      float valleyFog=smoothstep(40.0,300.0,max(0.0,-vWorldPos.y))*.48;
+      float distanceFog=smoothstep(620.0,2450.0,vDistance);
+      float valleyFog=smoothstep(40.0,330.0,max(0.0,-vWorldPos.y))*.31;
       float fog=1.0-(1.0-distanceFog)*(1.0-valleyFog);
       color=mix(color,uFogColor,fog);
-      // El campo se desvanece gradualmente hacia la niebla y deja ver el valle
-      // panorámico debajo: evita una línea recta entre una malla y el horizonte.
-      float terrainOpacity=mix(1.0,1.0-smoothstep(350.0,1400.0,vDistance),grassMask);
+      // El terreno se pierde en bancos de niebla, pero conserva detalle en primer plano.
+      float terrainOpacity=mix(1.0,1.0-smoothstep(1350.0,3000.0,vDistance),grassMask);
       gl_FragColor=vec4(color,terrainOpacity);
     }
   `;
@@ -168,8 +182,8 @@
         vec2 p=vec2(vUv.x*24.0,d*4.5+uTime*.004);
         float mist=cloudFbm(p);
         float layers=smoothstep(.43,.76,mist);
-        vec3 deep=mix(vec3(.23,.28,.32),vec3(.075,.105,.14),smoothstep(.0,1.0,d));
-        vec3 fog=mix(deep,vec3(.49,.54,.58),layers*.68);
+        vec3 deep=mix(vec3(.14,.18,.23),vec3(.055,.078,.11),smoothstep(.0,1.0,d));
+        vec3 fog=mix(deep,vec3(.32,.37,.43),layers*.48);
         vec3 edge=texture2D(uEnvironment,vec2(vUv.x,.997)).rgb;
         color=mix(edge,fog,smoothstep(.015,.24,d));
       }
@@ -200,15 +214,15 @@
       gl_FragColor=vec4(.72,.81,.94,alpha);
     }
   `;
-  function makeTexture(url,repeat=false,flipY=true){
+  function makeTexture(url,repeat=false,flipY=true,useMipmaps=repeat){
     const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([86,91,101,255]));
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,repeat?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,useMipmaps?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
     const img=new Image();img.onload=()=>{
-      try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flipY);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);if(repeat)gl.generateMipmap(gl.TEXTURE_2D);}
+      try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flipY);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);if(useMipmaps)gl.generateMipmap(gl.TEXTURE_2D);}
       catch(err){console.warn('Textura no disponible:',url,err)}
     };img.onerror=()=>console.warn('No se pudo cargar la textura:',url);img.src=url;return tex;
   }
@@ -249,7 +263,7 @@
     envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
     envTexture=makeTexture('assets/parapet-environment-wrap.webp?v=17',false,false);
     stoneTexture=makeTexture('assets/parapet-stone.webp?v=17',true,true);
-    meadowTexture=makeTexture('assets/parapet-meadow.webp?v=17',true,true);
+    meadowTexture=makeTexture('assets/parapet-valley-v19.webp?v=20261207v19',false,false,false);
   }
   function setupRain(){
     const vs=shader(gl.VERTEX_SHADER,rainVertexSource),fs=shader(gl.FRAGMENT_SHADER,rainFragmentSource);
@@ -345,18 +359,23 @@
   }
   const stone=[.30,.29,.31],stoneLight=[.39,.37,.36],stoneDark=[.17,.17,.20],edge=[.23,.23,.25],gold=[.49,.32,.13],warm=[.95,.48,.16];
   function buildValleyFloor(){
-    // Llanura montañosa muy por debajo del Parapeto: malla extensa, suavemente
-    // ondulada, con textura de pasto húmedo y niebla que oculta su profundidad.
-    // Los límites quedan fuera del campo visible para que no aparezca un borde.
-    const cols=88,rows=88,x0=-2100,x1=2100,z0=1900,z1=-2750;
+    // Llanura extensa muy por debajo del puente. La escala coincide con el mapa aéreo 16:9.
+    const cols=176,rows=99,x0=-8000,x1=8000,z0=4000,z1=-5000;
     const grid=[];
-    const hill=(x,z)=>Math.sin(x*.0022+z*.0015)*9.0+Math.cos(z*.0025-x*.0012)*7.0+
-      Math.sin((x+z)*.0045)*2.4+Math.cos((x-z)*.008)*1.05;
+    const riverU=(v)=>.075+.84*v+.045*Math.sin(v*Math.PI*2)-.018*Math.sin(v*Math.PI*6);
+    const hill=(x,z,u,v)=>{
+      const rolling=24*Math.sin(x*.00048+z*.00042)+16*Math.cos(z*.00062-x*.00037)+
+        8*Math.sin((x+z)*.00135)+4.5*Math.cos((x-z)*.0031)+2.2*Math.sin(x*.008+z*.006);
+      const riverDelta=Math.abs(u-riverU(v));
+      const channel=-9.5*Math.exp(-Math.pow(riverDelta/.0105,2));
+      const bank=3.2*Math.exp(-Math.pow((riverDelta-.016)/.006,2));
+      return rolling+channel+bank;
+    };
     for(let r=0;r<=rows;r++){
       const row=[],v=r/rows,z=z0+(z1-z0)*v;
       for(let c=0;c<=cols;c++){
         const u=c/cols,x=x0+(x1-x0)*u;
-        const y=-210+hill(x,z)+rand(-.18,.18);
+        const y=-225+hill(x,z,u,v)+rand(-.22,.22);
         row.push([x,y,z]);
       }
       grid.push(row);
@@ -364,8 +383,7 @@
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
       const a=grid[r][c],b=grid[r][c+1],d=grid[r+1][c],e=grid[r+1][c+1];
       const normal=norm(cross(sub(b,a),sub(d,a)));
-      const grass=[.055,.205,.045];
-      quad(a,b,e,d,normal,grass);
+      quad(a,b,e,d,normal,[.055,.205,.045]);
     }
   }
   function buildWorld(){
@@ -491,7 +509,7 @@
     // No hay una imagen de destino pegada al final del recorrido: Basgiath forma
     // parte del horizonte envolvente y permanece orientada correctamente al girar.
     gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(program);
-    gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform3f(u.fog,.37,.43,.46);
+    gl.uniformMatrix4fv(u.projection,false,projection);gl.uniformMatrix4fv(u.view,false,view);gl.uniform1f(u.flash,flash);gl.uniform3f(u.fog,.27,.33,.39);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,stoneTexture);gl.uniform1i(u.stone,0);
     gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,meadowTexture);gl.uniform1i(u.meadow,1);
     bindBuffers(staticBuffers);gl.drawArrays(gl.TRIANGLES,0,staticCount);gl.disable(gl.BLEND);

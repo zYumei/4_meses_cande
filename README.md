@@ -41,3 +41,8 @@ Subir el contenido completo del ZIP a la raíz del repositorio de GitHub Pages, 
 ## Versión 18 — Introducción móvil del Parapeto
 
 La pantalla panorámica previa al cruce ahora usa una ilustración vertical dedicada en teléfonos, cubriendo el alto completo del viewport. El texto se superpone en un panel translúcido y el botón permanece separado en la zona inferior segura. En escritorio se mantiene la panorámica horizontal original. Ver `CAMBIOS_V18.md` y `PRUEBAS_V18.md`.
+
+
+## v19 — Introducción móvil y valle inferior
+
+La introducción del Parapeto en móviles fuerza ahora la composición a pantalla completa desde el `index.html` y usa una imagen con nombre versionado para evitar caché anterior. El valle 3D utiliza un mapa aéreo de gran tamaño con río sinuoso, praderas, suelo expuesto, roquedales y colinas. El muestreo usa UV normalizadas aptas para precisión móvil. Ver `CAMBIOS_V19.md` y `PRUEBAS_V19.md`.
