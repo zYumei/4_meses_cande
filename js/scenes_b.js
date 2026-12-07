@@ -181,6 +181,25 @@ function drawBackground(x,W,H,t){
  const ready=img&&(img===guard?guard.naturalWidth>0:img===blockSuccess?blockSuccess.naturalWidth>0:img===mobile?mobileReady:wideReady);
  x.fillStyle='#080a10';x.fillRect(0,0,W,H);
  if(!ready)return;
+ // En vertical, no recortar la imagen horizontal hasta convertirla en un primerísimo plano.
+ // El salón desenfocado rellena el espacio superior/inferior; la acción conserva su escala.
+ if(inBout&&E.portrait&&(img===guard||img===blockSuccess)){
+  const hall=wideReady?wide:img;
+  const bw=hall.naturalWidth||hall.width,bh=hall.naturalHeight||hall.height;
+  const bs=Math.max(W/bw,H/bh)*1.08;
+  x.save();x.filter='blur(18px) brightness(0.44)';
+  x.drawImage(hall,(W-bw*bs)/2,(H-bh*bs)/2,bw*bs,bh*bs);x.restore();
+  const iw=img.naturalWidth,ih=img.naturalHeight;
+  const scale=Math.min(W*1.08/iw,H*.62/ih);
+  const dw=iw*scale,dh=ih*scale,dx=(W-dw)/2,dy=H*.50-dh/2;
+  // Fundir únicamente los bordes de la imagen, sin afectar el rostro ni el bloqueo.
+  x.save();x.beginPath();x.rect(0,dy,W,dh);x.clip();
+  x.drawImage(img,dx,dy,dw,dh);x.restore();
+  const edge=Math.min(24,dh*.08);
+  let top=x.createLinearGradient(0,dy,0,dy+edge);top.addColorStop(0,'rgba(8,10,16,.78)');top.addColorStop(1,'rgba(8,10,16,0)');x.fillStyle=top;x.fillRect(0,dy,W,edge);
+  let bottom=x.createLinearGradient(0,dy+dh-edge,0,dy+dh);bottom.addColorStop(0,'rgba(8,10,16,0)');bottom.addColorStop(1,'rgba(8,10,16,.78)');x.fillStyle=bottom;x.fillRect(0,dy+dh-edge,W,edge);
+  return;
+ }
  const aspect=W/H,srcAspect=img.width/img.height;
  let sw,sh,sx,sy;
  if(srcAspect>aspect){sh=img.height;sw=sh*aspect;sx=(img.width-sw)*.5;sy=0}
