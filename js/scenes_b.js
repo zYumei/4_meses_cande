@@ -73,7 +73,7 @@ Scenes[4]={canvas:true,enter,update,draw,pd(){},leave(){active=false;clearTimeou
 const S5=(()=>{
 const R=[
  {need:'block',lab:'Bloqueá el golpe',btn:'Bloquear',ok:'El primer golpe te sacude los brazos. No retrocedés.'},
- {need:'dodge',lab:'Esquivá el barrido',btn:'Esquivar',ok:'El barrido pasa a centímetros. Reaccionaste justo a tiempo.'},
+ {need:'dodge',lab:'Esquivá el puñetazo',btn:'Esquivar',ok:'Su puño pasa a centímetros de tu rostro. Esquivaste a tiempo.'},
  {need:'strike',lab:'Contraatacá: ¡ahora!',btn:'Golpear',ok:'Encontrás un hueco y contraatacás. Tu oponente pierde el ritmo.'}
 ];
 let wide=new Image(),mobile=new Image(),wideReady=false,mobileReady=false;
@@ -86,6 +86,9 @@ const guard=new Image();guard.decoding='async';guard.src='assets/combate-guardia
 const blockSuccess=new Image();blockSuccess.decoding='async';blockSuccess.src='assets/combate-bloqueo-exitoso-v29.webp';
 const guardMobile=new Image();guardMobile.decoding='async';guardMobile.src='assets/combate-guardia-movil-v32.webp';
 const blockSuccessMobile=new Image();blockSuccessMobile.decoding='async';blockSuccessMobile.src='assets/combate-bloqueo-exitoso-movil-v32.webp';
+const dodgeSuccess=new Image();dodgeSuccess.decoding='async';dodgeSuccess.src='assets/combate-esquive-v33.webp';
+const receivedHit=new Image();receivedHit.decoding='async';receivedHit.src='assets/combate-golpe-recibido-v33.webp';
+const loaded=img=>img.complete&&img.naturalWidth>0;
 let ph='intro',pt=0,introStep=0,rd=0,tries=0,anim='',at=0,shake=0,flash=0,done=0,ambientAt=2.1,ambientIndex=0;
 const introDialogue=[
  ['El sonido de los golpes resuena bajo las bóvedas. Cada impacto hace vibrar el suelo de piedra. Nadie quiere ser el siguiente.','EL ENTRENAMIENTO · LOS CADETES ESPERAN SU TURNO'],
@@ -126,23 +129,13 @@ function succeed(a){
 }
 function fail(){
  if(ph==='hit'||done)return;
- ph='hit';pt=0;anim='hit';at=0;tries++;shake=.72;flash=-.2;
+ ph='hit';pt=0;anim='hit';at=0;tries++;shake=.72;flash=0;
  const failedNeed=R[rd]?.need;
- if(failedNeed==='block'){
-  UI.quote('No bloqueaste correctamente. El impacto te atraviesa la guardia, pero conseguís recomponerte.',180);
-  UI.prompt('NO BLOQUEASTE BIEN · VOLVÉ A LA POSE DE PELEA');
- }else if(failedNeed==='dodge'){
-  UI.quote('No esquivaste a tiempo. El golpe te roza y te obliga a recuperar la distancia.',170);
-  UI.prompt('RECUPERÁ LA GUARDIA');
- }else if(failedNeed==='strike'){
-  UI.quote('Dudaste un instante y la oportunidad se cerró. Tenés que volver a plantarte.',170);
-  UI.prompt('RECUPERÁ LA GUARDIA');
- }else{
-  UI.quote('El golpe te alcanza. El dolor arde, pero no bajás la mirada.',160);
-  UI.prompt('RECUPERÁ LA GUARDIA');
- }
+ const message=failedNeed==='block'?'No bloqueaste a tiempo.':failedNeed==='dodge'?'No esquivaste a tiempo.':'El rival aprovechó tu error.';
+ UI.quote('Recibiste un golpe. '+message+' Recuperá la guardia.',0);
+ UI.prompt('GOLPE RECIBIDO · RECUPERÁ LA GUARDIA');
  Aud.play('hit',.42);Aud.play('grunt');
- setTimeout(()=>{if(ph!=='hit')return;ph='wait';pt=0;anim='';},1200);
+ setTimeout(()=>{if(ph!=='hit')return;ph='wait';pt=0;anim='';UI.quote('',0);UI.prompt('MANTENÉ LA GUARDIA');},1450);
 }
 function finish(){
  if(done)return;done=1;ph='fin';UI.acts(null);UI.prompt('');
@@ -165,9 +158,8 @@ function update(dt,t){
  if(ph==='wait'&&pt>(tries>=2?.62:1.15)){
   ph='wind';pt=0;R[rd].T=tries>=2?1.7:1.18;UI.prompt(R[rd].lab);
   document.querySelectorAll('#acts button').forEach(b=>b.classList.toggle('want',b.dataset.id===R[rd].need));
-  if(tries>=2){setTimeout(()=>{if(ph==='wind')succeed(R[rd].need)},900)}
  }
- if(ph==='wind'&&pt>R[rd].T+.34)fail();
+ if(ph==='wind'&&pt>R[rd].T+.2)fail();
  if(ph!=='wind')document.querySelectorAll('#acts button').forEach(b=>b.classList.remove('want'));
  shake=Math.max(0,shake-dt*1.9);if(flash>0)flash=Math.max(0,flash-dt*.75);else if(flash<0)flash=Math.min(0,flash+dt*.75);
 }
@@ -176,7 +168,9 @@ function drawBackground(x,W,H,t){
  let img;
  if(inBout){
   const showBlockSuccess=ph==='res'&&anim==='block';
-  if(E.portrait){
+  if(ph==='hit'&&loaded(receivedHit))img=receivedHit;
+  else if(ph==='res'&&anim==='dodge'&&loaded(dodgeSuccess))img=dodgeSuccess;
+  else if(E.portrait){
    img=showBlockSuccess&&blockSuccessMobile.complete&&blockSuccessMobile.naturalWidth?blockSuccessMobile:
        guardMobile.complete&&guardMobile.naturalWidth?guardMobile:
        showBlockSuccess&&blockSuccess.complete&&blockSuccess.naturalWidth?blockSuccess:
@@ -197,7 +191,8 @@ function drawBackground(x,W,H,t){
  let sw,sh,sx,sy;
  if(srcAspect>aspect){sh=img.height;sw=sh*aspect;sx=(img.width-sw)*.5;sy=0}
  else{sw=img.width;sh=sw/aspect;sx=0;sy=(img.height-sh)*.5}
- const zoom=!inBout?1.025+.018*(.5+.5*Math.sin(t*.13)):(E.portrait?1.015+.006*Math.sin(t*.18):1.045+.012*Math.sin(t*.18));
+ const newCombatFrame=img===dodgeSuccess||img===receivedHit;
+ const zoom=newCombatFrame?1:!inBout?1.025+.018*(.5+.5*Math.sin(t*.13)):(E.portrait?1.015+.006*Math.sin(t*.18):1.045+.012*Math.sin(t*.18));
  sw/=zoom;sh/=zoom;
  const drift=inBout?0:E.portrait?Math.sin(t*.08)*img.width*.006:Math.sin(t*.06)*img.width*.003;
  if(srcAspect>aspect)sx=clamp((img.width-sw)*.5+drift,0,img.width-sw);
@@ -214,12 +209,12 @@ function draw(x,dt,t){
  x.save();x.globalCompositeOperation='screen';
  for(let i=0;i<24;i++){const px=(i*97+t*(8+(i%4)*3))%(W+20)-10;const py=(i*173+Math.sin(t*.7+i)*24)%(H*.82);const a=.12+.13*(.5+.5*Math.sin(t*1.4+i));x.fillStyle=`rgba(255,174,91,${a})`;x.beginPath();x.arc(px,py,1+(i%3)*.45,0,Math.PI*2);x.fill()}
  x.restore();
- // Destello de impacto muy breve y cálido/frío al resolver cada movimiento.
- if(flash!==0){x.fillStyle=flash>0?`rgba(255,215,150,${Math.min(.11,flash)})`:`rgba(150,25,28,${Math.min(.12,-flash)})`;x.fillRect(0,0,W,H)}
+ // Solo los aciertos conservan el destello cálido; el golpe se comunica con su imagen.
+ if(flash>0&&ph!=='hit'){x.fillStyle=`rgba(255,215,150,${Math.min(.11,flash)})`;x.fillRect(0,0,W,H)}
  // Durante la señal de reacción, una luz suave concentra la mirada en los combatientes centrales.
- if(ph==='wind'||ph==='res'||ph==='hit'){
+ if(ph==='wind'||ph==='res'){
   const cx=W*.5,cy=H*.48,r=Math.min(W,H)*.34;
-  const halo=x.createRadialGradient(cx,cy,0,cx,cy,r);halo.addColorStop(0,ph==='hit'?'rgba(180,32,35,.14)':'rgba(255,190,105,.12)');halo.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=halo;x.fillRect(0,0,W,H);
+  const halo=x.createRadialGradient(cx,cy,0,cx,cy,r);halo.addColorStop(0,'rgba(255,190,105,.12)');halo.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=halo;x.fillRect(0,0,W,H);
  }
  x.restore();E.finish(.85,0);
 }
