@@ -1,38 +1,38 @@
-# Basgiath — v16 · Parapeto corregido y horizonte alineado
+# Basgiath — v17 · Proyección atmosférica y valle integrado
 
 Proyecto web interactivo para GitHub Pages. Los archivos están directamente en la raíz del ZIP.
 
 ## Qué corrige esta versión
 
-La captura de la v15 mostraba tres errores visuales distintos:
+La captura de la v16 mostraba dos defectos de proyección:
 
-1. **Panorámica invertida verticalmente.** El cargador aplicaba `UNPACK_FLIP_Y_WEBGL=true`, mientras el cilindro asignaba `v=0` a los vértices superiores. Esa combinación invertía el contenido del fondo. La textura panorámica ahora se carga sin volteo vertical; la textura de piedra conserva su propio ajuste.
-2. **Picos triangulares delante del destino.** `buildMountainAtEnd()` construía una fila de pirámides low-poly a ambos extremos y `buildDestinationKeep()` añadía un castillo cúbico. Esas geometrías tapaban la panorámica y parecían montañas artificiales. Se retiraron del mundo renderizado.
-3. **Llanura como plataforma verde rectangular.** La malla del valle era pequeña y plana, por lo que sus límites entraban en el campo visual. Ahora se extiende mucho más allá del área visible, tiene ondulaciones suaves, variación procedural de pasto y niebla progresiva.
+1. **Estiramiento en el cielo.** La panorámica ocupaba una franja vertical y las bandas superiores reutilizaban la misma fila de píxeles para cubrir todo el cenit. Al mirar hacia arriba, las nubes y las torres se alargaban hasta formar columnas. Ahora la banda fotográfica se proyecta en un rango vertical equivalente a su proporción original (aprox. 69,6°), y el cielo que queda fuera de ese rango se genera con un shader atmosférico animado.
+2. **Llanura inferior lisa y con borde visible.** El valle era una malla opaca de color verde casi uniforme. Ahora usa una textura de pasto húmedo y suelo, relieve suave, niebla por altura y distancia y transparencia gradual para fundirse con el paisaje lejano.
 
-## Cambios visuales
+## Cambios visuales y técnicos
 
-- El panorama de 360° conserva su resolución original (4038 × 779) y ahora está orientado correctamente.
-- El horizonte se mapea por bandas verticales: Basgiath queda centrado a la altura de la mirada, el cielo arriba y el valle debajo. Esto evita estirar la altura completa de la imagen sobre un cilindro desproporcionado.
-- Se mantiene el giro horizontal de cámara para mirar alrededor.
-- Se retiraron las pirámides rocosas repetidas y el castillo de bloques que generaban la silueta triangular de la captura.
-- El valle inferior se extiende entre x = −620 y 620 y z = −980 y 520, con lomas suaves y bruma que oculta progresivamente la distancia.
-- Se mantiene el puente 3D de losas irregulares y el ancho útil aproximado de 1,1 m.
-- Se conserva la lluvia 3D, el viento, el avance mantenido, el equilibrio, las caídas y los checkpoints de la versión anterior.
+- Se conserva el panorama de 360° `assets/parapet-environment-wrap.webp` (4038 × 779) y su orientación ya corregida en v16.
+- Se reemplaza la proyección vertical por tres zonas coherentes: horizonte fotográfico central, extensión superior de nubes de tormenta y extensión inferior de niebla.
+- El cielo superior ya no estira la última fila de la imagen. El shader genera nubes volumétricas estilizadas con ruido periódico, movimiento sutil y respuesta a los destellos.
+- La zona inferior de la envolvente usa niebla azul grisácea, no una franja verdosa uniforme.
+- Se incorpora `assets/parapet-meadow.webp`, textura tileable 1024 × 1024 de pasto húmedo, musgo, suelo y piedras.
+- La llanura se amplía a una malla de 88 × 88 celdas, con ondulaciones amplias y límites fuera del campo visible.
+- El terreno se desvanece progresivamente entre 350 y 1400 unidades de distancia, dejando que el panorama y la niebla se integren detrás de él.
+- Se amplía el plano de recorte de cámara para incluir la extensión inferior del entorno sin cortar el paisaje.
+- El puente mantiene su ancho, losas irregulares y textura mojada. No se modifican intencionalmente los controles, el viento, el equilibrio, las caídas ni los checkpoints.
 
-## Alcance técnico y limitación conocida
+## Alcance
 
-El puente, las plataformas y la llanura son geometría 3D en tiempo real. El paisaje montañoso y la arquitectura lejana de Basgiath siguen funcionando como una envolvente panorámica de 360° para el horizonte. Esta corrección los alinea y orienta correctamente, pero **no convierte el horizonte en una ciudad completamente modelada con parallax 3D**. Para que la fortaleza se acerque con parallax real hacen falta modelos y capas de profundidad independientes.
+El puente y la llanura son geometría 3D en tiempo real. Basgiath y las montañas lejanas siguen siendo una envolvente panorámica de 360°, con extensión atmosférica generada por shader. Esta versión corrige su proyección vertical y la transición hacia el terreno, pero no convierte la fortaleza lejana en un modelo 3D con parallax arquitectónico completo.
 
 ## Publicación
 
-Subir el contenido completo del ZIP a la raíz del repositorio de GitHub Pages, reemplazando los archivos anteriores. No subir una carpeta contenedora adicional.
-
-El archivo `index.html` referencia el motor del Parapeto con una versión de caché `v16`. Después de publicar, hacer una recarga forzada del navegador para descartar recursos antiguos en caché.
+Subir el contenido completo del ZIP a la raíz del repositorio de GitHub Pages, reemplazando los archivos anteriores. No subir una carpeta contenedora adicional. El motor se referencia con caché `parapet3d.js?v=20261207v17`; hacer una recarga forzada después de publicar.
 
 ## Verificación
 
 - Los archivos JavaScript se validan con `node --check`.
-- Se verifican las referencias locales y la integridad del ZIP.
-- Se generó `PREVISUALIZACION_PANORAMICA_V16.png`, una proyección matemática del panorama desde la cámara frontal para comprobar orientación y ubicación del horizonte. **No es una captura del juego ni sustituye una prueba WebGL real.**
-- El intento de captura mediante Chromium no pudo inicializar WebGL en el entorno de creación (fallo EGL/ANGLE por `xcb_connect`). Por eso esta versión no declara pruebas visuales reales en navegador ni en teléfono.
+- Se comprueban las referencias locales de HTML, CSS, JS y recursos del proyecto.
+- Se verifica que la textura del prado sea tileable en sus cuatro bordes.
+- Se verifica la integridad del ZIP.
+- Se intentó una captura con Chromium y WebGL bajo Xvfb/SwiftShader, pero el proceso gráfico no terminó correctamente en este entorno. Por tanto, **no se declara validación WebGL real ni prueba física en celular**. La proyección debe confirmarse en tu navegador y teléfono antes de publicar en producción.

@@ -1,19 +1,20 @@
-# Pruebas — v16
+# Pruebas — v17
 
 | Comprobación | Resultado | Alcance |
 |---|---|---|
-| `node --check` en JavaScript | Correcto (18 archivos) | Sintaxis de scripts |
-| Rutas locales HTML/CSS/JS | Correcto | No se encontraron rutas faltantes |
-| Referencia de caché del motor | Correcta | `parapet3d.js?v=20261207v16` |
-| Carga vertical del panorama | Corregida en código | `flipY=false` para el horizonte |
-| Bandas UV del horizonte | Verificadas matemáticamente | Castillo a la altura de la mirada |
-| Geometría triangular de montañas | Retirada del armado | Ya no se invoca `buildMountainAtEnd()` |
-| Castillo cúbico low-poly | Retirado del armado | Ya no se invoca `buildDestinationKeep()` |
-| Llanura inferior | Ampliada | Malla extensa, ondulada y con niebla |
-| ZIP | Verificado | Integridad del archivo |
-| Captura WebGL real | No completada | Chromium no inicializó EGL/ANGLE en este entorno |
+| `node --check` en JavaScript | Correcto | Sintaxis de todos los scripts |
+| Referencias locales | Correcto | HTML, CSS, JS y recursos presentes |
+| Referencia de caché del motor | Correcta | `parapet3d.js?v=20261207v17` |
+| Proyección panorámica | Corregida en código | Banda central por elevación angular, sin filas UV estiradas |
+| Extensión superior | Implementada | Nubes procedurales y destellos en shader |
+| Extensión inferior | Implementada | Niebla azul grisácea hasta −88° |
+| Textura de prado | Verificada | 1024 × 1024; diferencias medias de borde inferiores a 1,3 niveles RGB |
+| Malla de valle | Verificada en código | 88 × 88 celdas, lomas suaves y terreno extendido |
+| Fundido del terreno | Implementado | Alfa gradual entre 350 y 1400 unidades |
+| Integridad del ZIP | Verificada | `unzip -t` sin errores |
+| Renderizado WebGL en Chromium | No completado | El proceso EGL/ANGLE/SwiftShader no finalizó correctamente aun con Xvfb |
 | Prueba en teléfono físico | Pendiente | Requiere dispositivo real |
 
-## Evidencia visual disponible
+## Alcance de la evidencia
 
-`PREVISUALIZACION_PANORAMICA_V16.png` es una proyección matemática del recurso panorámico en la cámara frontal con el mapeo UV actualizado. Permite revisar que la fortaleza está derecha y centrada, pero no muestra el puente, el HUD ni el shader WebGL completo; no debe confundirse con una captura del juego ejecutándose.
+Las verificaciones anteriores cubren sintaxis, rutas, recursos y estructura del renderizador. No equivalen a una captura del juego en ejecución. No se certifican todavía 60 FPS, calidad visual final en navegador ni comportamiento en hardware móvil.
