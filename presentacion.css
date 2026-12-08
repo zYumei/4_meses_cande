@@ -25,3 +25,7 @@ body[data-s="13"] #hud{display:none!important}
 
 /* v38: no advance button, cinematic subtitle area. */
 #pWalk[hidden]{display:none!important}#presentationUI[data-mode="walk"] .p-footer{bottom:calc(env(safe-area-inset-bottom) + 20px)}#presentationUI[data-mode="walk"] #pHint:empty{display:none}#presentationUI[data-mode="loading"] .p-head h2{opacity:.9}
+
+/* v39: el cielo y la formación conservan más área visible. */
+#presentationUI:before{height:21%;background:linear-gradient(#080a0bb0,#080a0b36 55%,transparent)}
+#presentationUI:after{height:31%;background:linear-gradient(0deg,#090a0dda,#090a0d72 32%,transparent)}

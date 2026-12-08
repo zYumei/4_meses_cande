@@ -1,24 +1,82 @@
-/* v38 — presentation scene. Automatic 30 second real-time first person traversal. */
+/* v39 — recorrido automático de 70 segundos y conversaciones originales pausadas. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),root=$('presentationUI'),button=$('pWalk'),speaker=$('pSpeaker'),line=$('pLine'),fill=$('pFill'),pct=$('pPercent'),hint=$('pHint');
+const DURATION=70;
 const cues=[
- [0,'Instructor','Mantengan la fila. Conversen con naturalidad. Los dragones están escuchando.'],
- [4.3,'Cadete de adelante','Cande, ¿vos también sentís que nos están midiendo?'],
- [8.4,'Cadete de atrás','No te ilusiones. No todos merecen que un dragón los elija.'],
- [12.6,'Cande','No vine a convencerte a vos.'],
- [16.4,'Cadete de adelante','Dejalo. Mirá esos dragones… son impresionantes.'],
- [20.6,'Cande','Sigamos. No les demos motivos para desconfiar.'],
- [24.0,'Cadete de atrás','¿Ese dorado? Es diminuto. ¿Quién querría vincularse con él?'],
- [27.0,'Cande','Son ellos los que eligen, no nosotros.']
+  [
+    0,
+    "Jefa de escuadrón",
+    "Dejen espacio entre ustedes. Sigan caminando y hablen; los dragones quieren conocerlos."
+  ],
+  [
+    6.9,
+    "Cadete de adelante",
+    "Nunca había visto tantos juntos. Desde las aulas parecían mucho menos intimidantes."
+  ],
+  [
+    12.8,
+    "Cande",
+    "No te quedes mirando sus ojos. Especialmente los de los rojos."
+  ],
+  [
+    18.4,
+    "Otra cadete",
+    "Mi hermano decía que podía reconocer un dragón por el sonido de sus alas."
+  ],
+  [
+    24.0,
+    "Cadete de adelante",
+    "¿Y también te explicó cómo hacer para que no te calcine?"
+  ],
+  [
+    29.4,
+    "Cadete de atrás",
+    "Cande, no te hagas la valiente. Ningún dragón va a elegir a alguien como vos."
+  ],
+  [
+    35.5,
+    "Otra cadete",
+    "Qué fácil hablar después de ver cuántos no llegaron a la cima."
+  ],
+  [
+    41.0,
+    "Cande",
+    "Ninguno de nosotros tiene un vínculo todavía. No somos mejores que los demás."
+  ],
+  [
+    47.0,
+    "Cadete de adelante",
+    "Bajá la voz. Ese marrón está demasiado cerca como para no escucharnos."
+  ],
+  [
+    52.3,
+    "Cadete de atrás",
+    "¿Ven ese dorado al fondo? Apenas podría llevar a un jinete."
+  ],
+  [
+    57.5,
+    "Otra cadete",
+    "Nunca había visto una cola así. Parece hecha de plumas."
+  ],
+  [
+    62.2,
+    "Cande",
+    "No conocemos su fuerza. Y no somos nosotros quienes decidimos si es digno."
+  ],
+  [
+    67.7,
+    "Cadete de adelante",
+    "Sigamos. Ya casi llegamos."
+  ]
 ];
 let active=false,token=0,world=null,mode='loading',time=0,last=0,spoken=-1,nextStep=.45,step=0;
 function setMode(m,message=''){mode=m;root.dataset.mode=m;button.hidden=m!=='error';button.disabled=m!=='error';button.textContent='Reintentar carga';hint.textContent=message;root.querySelector('.p-dialogue').style.visibility=m==='loading'?'hidden':'visible';}
-function hud(){let i=0;while(i+1<cues.length&&time>=cues[i+1][0])i++;if(i!==spoken){spoken=i;speaker.textContent=cues[i][1];line.textContent='«'+cues[i][2]+'»';}let n=Math.min(100,Math.floor(time/30*100));fill.style.width=n+'%';pct.textContent=n+'%';$('pProgress').setAttribute('aria-valuenow',String(n));}
+function hud(){let i=0;while(i+1<cues.length&&time>=cues[i+1][0])i++;if(i!==spoken){spoken=i;speaker.textContent=cues[i][1];line.textContent='«'+cues[i][2]+'»';line.animate?.([{opacity:.28,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});}let n=Math.min(100,Math.floor(time/DURATION*100));fill.style.width=n+'%';pct.textContent=n+'%';$('pProgress').setAttribute('aria-valuenow',String(n));}
 async function load(){
  let stamp=++token;setMode('loading','Preparando el valle tridimensional…');speaker.textContent='';line.textContent='';
  try{
-  const mod=await import('./presentacion3d.mjs?v=38');
+  const mod=await import('./presentacion3d.mjs?v=39');
   const w=await mod.createPresentation(msg=>{if(active&&stamp===token)hint.textContent=msg});
   if(!active||stamp!==token){w.dispose();return;}
   world=w;world.show();time=0;last=performance.now();spoken=-1;nextStep=.45;step=0;setMode('walk','');hud();
@@ -29,10 +87,10 @@ function leave(){active=false;++token;root.hidden=true;if(world){world.dispose()
 button.addEventListener('click',()=>{if(active&&mode==='error')load()});
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
 function update(dt){if(!active||!world||mode!=='walk')return;const now=performance.now();let d=Math.max(0,Math.min(.20,(now-last)/1000));last=now;if(document.hidden||Flow.busy())return;
- time=Math.min(30,time+d);world.update(d,time);hud();
- if(time>=nextStep){nextStep+=.49;Aud.play('step',.12,310);}
- if(Math.floor(time/6)>step){step=Math.floor(time/6);Aud.play('growl',.08,350);}
- if(time>=30){setMode('end','PRESENTACIÓN SUPERADA');Aud.play('chime',0);if(!Flow.go(7,'fog'))setMode('end','PRESENTACIÓN SUPERADA');}}
+ time=Math.min(DURATION,time+d);world.update(d,time);hud();
+ if(time>=nextStep){nextStep+=.57;Aud.play('step',.12,310);}
+ if(Math.floor(time/11)>step){step=Math.floor(time/11);Aud.play('growl',.08,350);}
+ if(time>=DURATION){setMode('end','PRESENTACIÓN SUPERADA');Aud.play('chime',0);if(!Flow.go(7,'fog'))setMode('end','PRESENTACIÓN SUPERADA');}}
 function draw(x){x.setTransform(1,0,0,1,0,0);x.fillStyle='#101817';x.fillRect(0,0,E.W,E.H);if(mode==='end'&&!Flow.busy()&&active)Flow.go(7,'fog');}
 E.Scenes[13]={canvas:true,enter,leave,update,draw};
 })();
