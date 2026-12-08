@@ -74,7 +74,7 @@ const S5=(()=>{
 const R=[
  {need:'block',lab:'Bloqueá el golpe',btn:'Bloquear',ok:'El primer golpe te sacude los brazos. No retrocedés.'},
  {need:'dodge',lab:'Esquivá el puñetazo',btn:'Esquivar',ok:'Su puño pasa a centímetros de tu rostro. Esquivaste a tiempo.'},
- {need:'strike',lab:'Contraatacá: ¡ahora!',btn:'Golpear',ok:'Encontrás un hueco y contraatacás. Tu oponente pierde el ritmo.'}
+ {need:'strike',lab:'Contraatacá: ¡ahora!',btn:'Golpear',ok:'Tu contraataque conecta. El rival pierde el equilibrio y cae sobre la estera.'}
 ];
 let wide=new Image(),mobile=new Image(),wideReady=false,mobileReady=false;
 wide.decoding='async';mobile.decoding='async';
@@ -88,6 +88,8 @@ const guardMobile=new Image();guardMobile.decoding='async';guardMobile.src='asse
 const blockSuccessMobile=new Image();blockSuccessMobile.decoding='async';blockSuccessMobile.src='assets/combate-bloqueo-exitoso-movil-v32.webp';
 const dodgeSuccess=new Image();dodgeSuccess.decoding='async';dodgeSuccess.src='assets/combate-esquive-v33.webp';
 const receivedHit=new Image();receivedHit.decoding='async';receivedHit.src='assets/combate-golpe-recibido-v33.webp';
+const strikeSuccess=new Image();strikeSuccess.decoding='async';strikeSuccess.src='assets/combate-contraataque-v34.webp';
+const helpRival=new Image();helpRival.decoding='async';helpRival.src='assets/combate-ayudar-rival-v34.webp';
 const loaded=img=>img.complete&&img.naturalWidth>0;
 let ph='intro',pt=0,introStep=0,rd=0,tries=0,anim='',at=0,shake=0,flash=0,done=0,ambientAt=2.1,ambientIndex=0;
 const introDialogue=[
@@ -137,11 +139,22 @@ function fail(){
  Aud.play('hit',.42);Aud.play('grunt');
  setTimeout(()=>{if(ph!=='hit')return;ph='wait';pt=0;anim='';UI.quote('',0);UI.prompt('MANTENÉ LA GUARDIA');},1450);
 }
+const postBoutDialogue=[
+ ['«¡Fin del combate!», ordena el instructor. Tu rival queda sentado sobre la estera. Te acercás y le ofrecés la mano. «¿Estás bien?»','CANDE · LE OFRECÉS LA MANO'],
+ ['«Sí… No esperaba que me ganaras», admite. Acepta tu mano. «Buen combate, Cande».','EL RIVAL · ACEPTA TU AYUDA'],
+ ['«Igualmente. No hace falta que seamos enemigos por estar en el mismo cuadrante». Lo ayudás a ponerse de pie.','CANDE'],
+ ['Crucé el Parapeto y sobreviví a mi primer combate. Puedo confiar en mí sin dejar de ser quien soy.','PENSAMIENTO DE CANDE']
+];
+function showPostBout(i){
+ if(ph!=='fin')return;
+ const [line,speaker]=postBoutDialogue[i];
+ UI.quote(line,0);UI.prompt(speaker);
+ if(i<postBoutDialogue.length-1)UI.next('Siguiente diálogo',()=>showPostBout(i+1));
+ else UI.next('Prepararme para el Gauntlet',()=>Flow.go(6,'black'));
+}
 function finish(){
- if(done)return;done=1;ph='fin';UI.acts(null);UI.prompt('');
- UI.quote('No sabés hasta dónde vas a llegar. Pero ya no estás esperando que el miedo desaparezca: estás aprendiendo a avanzar con él.',250);
- Aud.play('chime',1);
- setTimeout(()=>{if(ph==='fin')UI.next('Prepararme para el Gauntlet',()=>Flow.go(6,'black'))},1700);
+ if(done)return;done=1;ph='fin';UI.acts(null);UI.hideNext();flash=0;shake=0;
+ Aud.play('bell');Aud.play('chime',1);showPostBout(0);
 }
 function ambient(t){
  if(t<ambientAt)return;
@@ -168,7 +181,9 @@ function drawBackground(x,W,H,t){
  let img;
  if(inBout){
   const showBlockSuccess=ph==='res'&&anim==='block';
-  if(ph==='hit'&&loaded(receivedHit))img=receivedHit;
+  if(ph==='fin'&&loaded(helpRival))img=helpRival;
+  else if(ph==='res'&&anim==='strike'&&loaded(strikeSuccess))img=strikeSuccess;
+  else if(ph==='hit'&&loaded(receivedHit))img=receivedHit;
   else if(ph==='res'&&anim==='dodge'&&loaded(dodgeSuccess))img=dodgeSuccess;
   else if(E.portrait){
    img=showBlockSuccess&&blockSuccessMobile.complete&&blockSuccessMobile.naturalWidth?blockSuccessMobile:
@@ -191,12 +206,16 @@ function drawBackground(x,W,H,t){
  let sw,sh,sx,sy;
  if(srcAspect>aspect){sh=img.height;sw=sh*aspect;sx=(img.width-sw)*.5;sy=0}
  else{sw=img.width;sh=sw/aspect;sx=0;sy=(img.height-sh)*.5}
- const newCombatFrame=img===dodgeSuccess||img===receivedHit;
+ const newCombatFrame=img===dodgeSuccess||img===receivedHit||img===strikeSuccess||img===helpRival;
  const zoom=newCombatFrame?1:!inBout?1.025+.018*(.5+.5*Math.sin(t*.13)):(E.portrait?1.015+.006*Math.sin(t*.18):1.045+.012*Math.sin(t*.18));
  sw/=zoom;sh/=zoom;
  const drift=inBout?0:E.portrait?Math.sin(t*.08)*img.width*.006:Math.sin(t*.06)*img.width*.003;
  if(srcAspect>aspect)sx=clamp((img.width-sw)*.5+drift,0,img.width-sw);
- else sy=clamp((img.height-sh)*.5,0,img.height-sh);
+ else {
+  // En escritorio, centrar el recorte del cierre sobre la cara y las manos.
+  const center=img===helpRival&&!E.portrait?.44:.5;
+  sy=clamp(img.height*center-sh*.5,0,img.height-sh);
+ }
  x.drawImage(img,sx,sy,sw,sh,0,0,W,H);
 }
 function draw(x,dt,t){
