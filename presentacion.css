@@ -1,0 +1,24 @@
+/* v37: interfaz independiente, no modifica el Guantelete ni el Parapeto. */
+#presentationUI[hidden]{display:none!important}
+body[data-s="13"] #hud{display:none!important}
+#presentationUI{position:fixed;inset:0;z-index:19;pointer-events:none;color:#f5e6c8;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden}
+#presentationUI:before,#presentationUI:after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:-1}
+#presentationUI:before{top:0;height:27%;background:linear-gradient(#080a0bda,#080a0b52 55%,transparent)}
+#presentationUI:after{bottom:0;height:39%;background:linear-gradient(0deg,#090a0dec,#090a0d99 30%,transparent)}
+.p-head{position:absolute;top:calc(env(safe-area-inset-top) + 17px);left:50%;transform:translateX(-50%);width:min(52vw,650px);box-sizing:border-box}
+.p-head small,#pHint,#pSpeaker,.p-meter-label{font:500 .64rem/1.4 Cinzel,Georgia,serif;letter-spacing:.13em;color:#f2d6a1;text-shadow:0 2px 7px #000}
+.p-head h2{font:600 clamp(1.55rem,3vw,2.35rem)/1.14 Cinzel,Georgia,serif;letter-spacing:.11em;color:#f8e0ae;margin:.22em 0 .4em;text-shadow:0 2px 12px #000}
+.p-meter-label{display:flex;align-items:center;gap:9px;font-size:.61rem}
+#pProgress{flex:1;height:4px;background:#f5e5b74a;overflow:hidden;border-radius:2px}
+#pFill{height:100%;width:0;background:linear-gradient(90deg,#aa8650,#f1d695);transition:width .10s linear}
+#pPercent{min-width:30px;text-align:right}
+.p-footer{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 16px);left:50%;transform:translateX(-50%);width:min(88vw,720px);display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box}
+.p-dialogue{width:100%;padding:11px 18px 13px;border-block:1px solid #d7b87960;background:linear-gradient(90deg,transparent,#08090cba 12%,#08090cba 88%,transparent);text-shadow:0 2px 8px #000;box-sizing:border-box;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+#pSpeaker{text-transform:uppercase;font-size:.7rem;color:#e7c78d}
+#pLine{margin:0;font:italic 400 clamp(1.14rem,2.5vw,1.50rem)/1.35 "IM Fell English",Georgia,serif;color:#fff0d1;text-wrap:pretty}
+#pWalk{pointer-events:auto;min-height:54px;width:min(100%,400px);padding:12px 16px;background:linear-gradient(#31231e,#100c0f);border:1px solid #d4b577;color:#f5e1b6;font:600 .79rem/1.35 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.10em;box-shadow:inset 0 0 0 3px #0b0909,0 8px 26px #0009;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;border-radius:5px}
+#pWalk.pressed{background:linear-gradient(#654b32,#271a17);box-shadow:inset 0 0 0 3px #a18350,0 0 24px #ddbd7950}
+#pWalk:disabled{opacity:.65;cursor:default}#pWalk:focus-visible{outline:2px solid #ffebba;outline-offset:3px}
+#pHint{font-size:.53rem;letter-spacing:.09em;min-height:1em}
+@media(max-width:700px){.p-head{top:calc(env(safe-area-inset-top) + 52px);width:92vw}.p-head h2{font-size:1.45rem;letter-spacing:.09em}.p-head small{font-size:.53rem}.p-footer{width:94vw;bottom:calc(env(safe-area-inset-bottom) + 12px);gap:8px}.p-dialogue{padding:9px 12px;min-height:98px;background:linear-gradient(90deg,#0b0b0c86,#0b0b0cc7,#0b0b0c86)}#pLine{font-size:clamp(1.03rem,4.1vw,1.23rem);line-height:1.28}#pWalk{min-height:56px;width:96%;font-size:.72rem}#pHint{font-size:.48rem}body[data-s="13"] #aud{top:calc(env(safe-area-inset-top) + 7px);right:12px;gap:6px}body[data-s="13"] #aud button{width:34px;height:34px}body[data-s="13"] #vol{width:65px}}
+@media(max-height:560px) and (orientation:landscape){.p-head{top:8px}.p-head h2{font-size:1.25rem}.p-footer{bottom:6px;gap:4px}.p-dialogue{min-height:55px;padding:4px 12px}#pLine{font-size:1.02rem}#pWalk{min-height:42px;padding:7px 12px}}

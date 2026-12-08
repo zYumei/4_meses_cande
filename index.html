@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261207v31">
 <link rel="stylesheet" href="gauntlet.css?v=35">
+<link rel="stylesheet" href="presentacion.css?v=37">
 <link rel="preload" as="image" href="assets/cuadrante-jinetes-patio-v25.webp" fetchpriority="high">
 <style id="parapet-intro-mobile-v19">
   @media (max-width:700px){
@@ -213,6 +214,10 @@
 <div class="g-stage" id="gStage" hidden><div id="gTitle"></div><p id="gInstruction"></p></div>
 <div class="g-panel" id="gPanel" hidden><div id="gFeedback" aria-live="polite"></div><div id="gMeterWrap"><div class="g-meter-top"><span id="gMeterLabel"></span><span id="gMeterValue"></span></div><div class="g-meter" role="meter" id="gMeter" aria-valuemin="0" aria-valuemax="100" aria-label="Indicador de habilidad"><div id="gZone"></div><div id="gFill"></div><i id="gNeedle"></i></div><div id="gSteps" class="g-steps"></div></div><div id="gButtons" class="g-buttons"></div><div id="gKeys"></div></div>
 </section>
+<section id="presentationUI" hidden aria-label="La Presentación ante los dragones">
+<header class="p-head"><small>COLEGIO DE GUERRA DE BASGIATH · ACTO III</small><h2>LA PRESENTACIÓN</h2><div class="p-meter-label"><span>RECORRIDO</span><div id="pProgress" role="progressbar" aria-label="Recorrido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pFill"></div></div><span id="pPercent">0%</span></div></header>
+<div class="p-footer"><div class="p-dialogue" aria-live="polite"><span id="pSpeaker"></span><p id="pLine"></p></div><button id="pWalk" type="button">Mantener para avanzar</button><span id="pHint"></span></div>
+</section>
 <div id="veil"></div>
 
 <script src="carta.js?v=20261205a"></script>
@@ -221,13 +226,14 @@
 <script src="js/dragon_meta.js?v=20261207a"></script>
 <script src="js/sprites.js?v=20261207a"></script>
 <script src="js/audio.js?v=20261209b"></script>
-<script src="js/engine.js?v=20261207v15"></script>
+<script src="js/engine.js?v=20261208v37"></script>
 <script src="js/scenery.js?v=20261205a"></script>
 <script src="js/scene1.js?v=20261207v15"></script>
 <script src="js/scenes_a.js?v=20261207v28"></script>
 <script src="js/scenes_b.js?v=20261207v35"></script>
-<script src="js/gauntlet.js?v=20261207v35"></script>
+<script src="js/gauntlet.js?v=20261208v37"></script>
 <script src="js/scenes_c.js?v=20261205a"></script>
+<script src="js/presentacion.js?v=37"></script>
 <script src="js/dossier.js?v=20261205a"></script>
 <script src="js/finale.js?v=20261205a"></script>
 <script src="js/main.js?v=20261206d"></script>
