@@ -1,4 +1,4 @@
-/* v39 — recorrido automático de 70 segundos y conversaciones originales pausadas. */
+/* v40 — recorrido automático de 70 segundos y conversaciones originales pausadas. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),root=$('presentationUI'),button=$('pWalk'),speaker=$('pSpeaker'),line=$('pLine'),fill=$('pFill'),pct=$('pPercent'),hint=$('pHint');
@@ -76,7 +76,7 @@ function hud(){let i=0;while(i+1<cues.length&&time>=cues[i+1][0])i++;if(i!==spok
 async function load(){
  let stamp=++token;setMode('loading','Preparando el valle tridimensional…');speaker.textContent='';line.textContent='';
  try{
-  const mod=await import('./presentacion3d.mjs?v=39');
+  const mod=await import('./presentacion3d.mjs?v=40');
   const w=await mod.createPresentation(msg=>{if(active&&stamp===token)hint.textContent=msg});
   if(!active||stamp!==token){w.dispose();return;}
   world=w;world.show();time=0;last=performance.now();spoken=-1;nextStep=.45;step=0;setMode('walk','');hud();

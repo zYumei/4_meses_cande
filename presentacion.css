@@ -29,3 +29,8 @@ body[data-s="13"] #hud{display:none!important}
 /* v39: el cielo y la formación conservan más área visible. */
 #presentationUI:before{height:21%;background:linear-gradient(#080a0bb0,#080a0b36 55%,transparent)}
 #presentationUI:after{height:31%;background:linear-gradient(0deg,#090a0dda,#090a0d72 32%,transparent)}
+
+/* v40 · cinematic framing: keep scene readable while preserving subtitle contrast. */
+#presentationUI:before{height:22%;background:linear-gradient(#070b13b5,#10151b34 65%,transparent)}
+#presentationUI:after{height:28%;background:linear-gradient(0deg,#08090dd9,#08090d55 55%,transparent)}
+.p-dialogue{background:linear-gradient(90deg,#0b0e1255,#0a0d12d9 14%,#0a0d12d9 86%,#0b0e1255);border-color:#d7b87966}
