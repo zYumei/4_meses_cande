@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261207v31">
 <link rel="stylesheet" href="gauntlet.css?v=35">
-<link rel="stylesheet" href="presentacion.css?v=37">
+<link rel="stylesheet" href="presentacion.css?v=38">
 <link rel="preload" as="image" href="assets/cuadrante-jinetes-patio-v25.webp" fetchpriority="high">
 <style id="parapet-intro-mobile-v19">
   @media (max-width:700px){
@@ -37,6 +37,7 @@
     #s12 #parapetStart{min-height:48px!important}
   }
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body data-s="0">
 
@@ -216,7 +217,7 @@
 </section>
 <section id="presentationUI" hidden aria-label="La Presentación ante los dragones">
 <header class="p-head"><small>COLEGIO DE GUERRA DE BASGIATH · ACTO III</small><h2>LA PRESENTACIÓN</h2><div class="p-meter-label"><span>RECORRIDO</span><div id="pProgress" role="progressbar" aria-label="Recorrido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pFill"></div></div><span id="pPercent">0%</span></div></header>
-<div class="p-footer"><div class="p-dialogue" aria-live="polite"><span id="pSpeaker"></span><p id="pLine"></p></div><button id="pWalk" type="button">Mantener para avanzar</button><span id="pHint"></span></div>
+<div class="p-footer"><div class="p-dialogue" aria-live="polite"><span id="pSpeaker"></span><p id="pLine"></p></div><button id="pWalk" type="button" hidden>Reintentar carga</button><span id="pHint"></span></div>
 </section>
 <div id="veil"></div>
 
@@ -233,7 +234,7 @@
 <script src="js/scenes_b.js?v=20261207v35"></script>
 <script src="js/gauntlet.js?v=20261208v37"></script>
 <script src="js/scenes_c.js?v=20261205a"></script>
-<script src="js/presentacion.js?v=37"></script>
+<script src="js/presentacion.js?v=38"></script>
 <script src="js/dossier.js?v=20261205a"></script>
 <script src="js/finale.js?v=20261205a"></script>
 <script src="js/main.js?v=20261206d"></script>

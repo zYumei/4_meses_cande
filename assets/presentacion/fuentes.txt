@@ -1,5 +1,0 @@
-tramo-1.webp: procesión_de_dragones_al_atardecer.png
-tramo-2.webp: procesión_entre_dragones_vigilantes.png
-tramo-3.webp: procesión_entre_dragones_guardianes.png
-tramo-4.webp: procesión_de_cadetes_entre_dragones.png
-tramo-5.webp: procesión_de_dragones_hacia_la_cascada.png

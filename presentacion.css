@@ -22,3 +22,6 @@ body[data-s="13"] #hud{display:none!important}
 #pHint{font-size:.53rem;letter-spacing:.09em;min-height:1em}
 @media(max-width:700px){.p-head{top:calc(env(safe-area-inset-top) + 52px);width:92vw}.p-head h2{font-size:1.45rem;letter-spacing:.09em}.p-head small{font-size:.53rem}.p-footer{width:94vw;bottom:calc(env(safe-area-inset-bottom) + 12px);gap:8px}.p-dialogue{padding:9px 12px;min-height:98px;background:linear-gradient(90deg,#0b0b0c86,#0b0b0cc7,#0b0b0c86)}#pLine{font-size:clamp(1.03rem,4.1vw,1.23rem);line-height:1.28}#pWalk{min-height:56px;width:96%;font-size:.72rem}#pHint{font-size:.48rem}body[data-s="13"] #aud{top:calc(env(safe-area-inset-top) + 7px);right:12px;gap:6px}body[data-s="13"] #aud button{width:34px;height:34px}body[data-s="13"] #vol{width:65px}}
 @media(max-height:560px) and (orientation:landscape){.p-head{top:8px}.p-head h2{font-size:1.25rem}.p-footer{bottom:6px;gap:4px}.p-dialogue{min-height:55px;padding:4px 12px}#pLine{font-size:1.02rem}#pWalk{min-height:42px;padding:7px 12px}}
+
+/* v38: no advance button, cinematic subtitle area. */
+#pWalk[hidden]{display:none!important}#presentationUI[data-mode="walk"] .p-footer{bottom:calc(env(safe-area-inset-bottom) + 20px)}#presentationUI[data-mode="walk"] #pHint:empty{display:none}#presentationUI[data-mode="loading"] .p-head h2{opacity:.9}
