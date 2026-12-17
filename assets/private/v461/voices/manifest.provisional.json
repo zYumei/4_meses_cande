@@ -1,0 +1,386 @@
+{
+  "Narración|El valle se abre ante los cadetes.": {
+    "file": "v000.ogg",
+    "duration": 1.711,
+    "slot": 2,
+    "speaker": "Narración"
+  },
+  "Superior|Todo lo que han aprendido hasta ahora los ha traído a este momento. Pero ninguna de sus victorias les garantiza un dragón.": {
+    "file": "v001.ogg",
+    "duration": 7.679,
+    "slot": 8,
+    "speaker": "Superior"
+  },
+  "Superior|No confundan valentía con arrogancia. Estas criaturas no están aquí para servirles.": {
+    "file": "v002.ogg",
+    "duration": 6.06,
+    "slot": 7,
+    "speaker": "Superior"
+  },
+  "Superior|Observen, manténganse alerta y recuerden que son ellos quienes deciden.": {
+    "file": "v003.ogg",
+    "duration": 5.317,
+    "slot": 6,
+    "speaker": "Superior"
+  },
+  "Superior|Que comience la Trilla.": {
+    "file": "v004.ogg",
+    "duration": 1.807,
+    "slot": 3,
+    "speaker": "Superior"
+  },
+  "Cadete|Nos vemos al otro lado, Cande.": {
+    "file": "v005.ogg",
+    "duration": 2.421,
+    "slot": 3,
+    "speaker": "Cadete"
+  },
+  "Otro cadete|Si es que conseguimos salir de aquí.": {
+    "file": "v006.ogg",
+    "duration": 1.699,
+    "slot": 2,
+    "speaker": "Otro cadete"
+  },
+  "Cande|Una prueba más. Solo una más.": {
+    "file": "v007.ogg",
+    "duration": 1.692,
+    "slot": 2,
+    "speaker": "Cande"
+  },
+  "Cande|Supongo que ahora estoy sola.": {
+    "file": "v008.ogg",
+    "duration": 2.077,
+    "slot": 4.5,
+    "speaker": "Cande"
+  },
+  "Narración|Un dragón rojo levanta la cabeza al notar tu presencia.": {
+    "file": "v009.ogg",
+    "duration": 3.701,
+    "slot": 4,
+    "speaker": "Narración"
+  },
+  "Cande|Despacio. No quiero provocarlo.": {
+    "file": "v010.ogg",
+    "duration": 2.54,
+    "slot": 3,
+    "speaker": "Cande"
+  },
+  "Narración|El dragón acerca ligeramente el hocico, olfatea el aire y pierde el interés.": {
+    "file": "v011.ogg",
+    "duration": 4.693,
+    "slot": 5,
+    "speaker": "Narración"
+  },
+  "Cande|No estoy aquí para desafiarte.": {
+    "file": "v012.ogg",
+    "duration": 2.197,
+    "slot": 4,
+    "speaker": "Cande"
+  },
+  "Cande|No me ha elegido. Será mejor seguir.": {
+    "file": "v013.ogg",
+    "duration": 2.88,
+    "slot": 4,
+    "speaker": "Cande"
+  },
+  "Narración|El dragón vuelve a vigilar el bosque.": {
+    "file": "v014.ogg",
+    "duration": 2.611,
+    "slot": 4,
+    "speaker": "Narración"
+  },
+  "Narración|El dragón sigue tus movimientos con la mirada, pero permite que te alejes.": {
+    "file": "v015.ogg",
+    "duration": 4.662,
+    "slot": 5,
+    "speaker": "Narración"
+  },
+  "Cande|No todos los riesgos merecen la pena.": {
+    "file": "v016.ogg",
+    "duration": 2.648,
+    "slot": 4,
+    "speaker": "Cande"
+  },
+  "Narración|El dragón emite un gruñido de advertencia y extiende parcialmente sus alas.": {
+    "file": "v017.ogg",
+    "duration": 4.694,
+    "slot": 5,
+    "speaker": "Narración"
+  },
+  "Cande|Entendido. Este es tu territorio.": {
+    "file": "v018.ogg",
+    "duration": 2.705,
+    "slot": 4,
+    "speaker": "Cande"
+  },
+  "Cande|El bosque está demasiado silencioso.": {
+    "file": "v019.ogg",
+    "duration": 2.668,
+    "slot": 4.5,
+    "speaker": "Cande"
+  },
+  "Narración|El silencio del claro se rompe con una pisada.": {
+    "file": "v020.ogg",
+    "duration": 3.265,
+    "slot": 5,
+    "speaker": "Narración"
+  },
+  "Narración|Una respiración profunda llega desde la niebla.": {
+    "file": "v021.ogg",
+    "duration": 3.331,
+    "slot": 6,
+    "speaker": "Narración"
+  },
+  "Cande|Por todos los dioses…": {
+    "file": "v022.ogg",
+    "duration": 1.693,
+    "slot": 5.5,
+    "speaker": "Cande"
+  },
+  "Cande|No voy a hacerte daño. Aunque supongo que eso ya lo sabés.": {
+    "file": "v023.ogg",
+    "duration": 4.168,
+    "slot": 4.5,
+    "speaker": "Cande"
+  },
+  "Cande|No sos como los demás, ¿verdad?": {
+    "file": "v024.ogg",
+    "duration": 2.486,
+    "slot": 4,
+    "speaker": "Cande"
+  },
+  "Narración|El enorme dragón verde permanece frente a vos, esperando tu reacción.": {
+    "file": "v025.ogg",
+    "duration": 3.862,
+    "slot": 4.2,
+    "speaker": "Narración"
+  },
+  "Cande|Si quisieras matarme, ya lo habrías hecho. ¿Qué esperás de mí?": {
+    "file": "v026.ogg",
+    "duration": 4.08,
+    "slot": 4.3999999999999995,
+    "speaker": "Cande"
+  },
+  "Narración|El dragón inclina lentamente la cabeza, sin apartar la mirada de vos.": {
+    "file": "v027.ogg",
+    "duration": 3.868,
+    "slot": 4.200000000000001,
+    "speaker": "Narración"
+  },
+  "Narración|El dragón baja lentamente el hocico.": {
+    "file": "v028.ogg",
+    "duration": 2.562,
+    "slot": 3,
+    "speaker": "Narración"
+  },
+  "Narración|Extendés la mano derecha y esperás. Vaerath mantiene su hocico frente a vos.": {
+    "file": "v029.ogg",
+    "duration": 5.166,
+    "slot": 6.266666666666666,
+    "speaker": "Narración"
+  },
+  "Narración|La criatura permanece a tu lado por voluntad propia.": {
+    "file": "v030.ogg",
+    "duration": 2.242,
+    "slot": 2.533333333333335,
+    "speaker": "Narración"
+  },
+  "Narración|Extendés la mano derecha y esperás. El dragón acerca la nariz a tu palma por voluntad propia.": {
+    "file": "v031.ogg",
+    "duration": 4.706,
+    "slot": 5,
+    "speaker": "Narración"
+  },
+  "Cande · Pensamiento|Me tiembla la mano… Después de todo lo que pasé, estoy acá. ¿De verdad me eligió a mí?": {
+    "file": "v032.ogg",
+    "duration": 3.509,
+    "slot": 3.8000000000000007,
+    "speaker": "Cande · Pensamiento"
+  },
+  "Narración|El dragón baja el cuello y aproxima su hocico. Sentís el calor de su respiración.": {
+    "file": "v033.ogg",
+    "duration": 5.902,
+    "slot": 6.266666666666666,
+    "speaker": "Narración"
+  },
+  "Narración|La criatura sostiene tu mirada y finalmente inclina el cuello.": {
+    "file": "v034.ogg",
+    "duration": 4.095,
+    "slot": 6.266666666666666,
+    "speaker": "Narración"
+  },
+  "Cande|Vine buscando un dragón. Aunque no esperaba encontrarme con uno como vos.": {
+    "file": "v035.ogg",
+    "duration": 4.08,
+    "slot": 4.3999999999999995,
+    "speaker": "Cande"
+  },
+  "Narración|La criatura se incorpora ligeramente y extiende parte de sus alas.": {
+    "file": "v036.ogg",
+    "duration": 3.921,
+    "slot": 4.200000000000001,
+    "speaker": "Narración"
+  },
+  "Cande|No pienso darte la espalda. Si querés que me vaya, vas a tener que hacérmelo saber.": {
+    "file": "v037.ogg",
+    "duration": 4.069,
+    "slot": 4.3999999999999995,
+    "speaker": "Cande"
+  },
+  "Narración|Un gruñido profundo resuena en su pecho. Finalmente baja el cuello, permitiéndote permanecer frente a él.": {
+    "file": "v038.ogg",
+    "duration": 3.882,
+    "slot": 4.200000000000001,
+    "speaker": "Narración"
+  },
+  "Narración|La elección está hecha. El mundo parece detenerse.": {
+    "file": "v039.ogg",
+    "duration": 3.772,
+    "slot": 4.8,
+    "speaker": "Narración"
+  },
+  "Voz desconocida|Al fin.": {
+    "file": "v040.ogg",
+    "duration": 1.026,
+    "slot": 2.2,
+    "speaker": "Voz desconocida"
+  },
+  "Cande|¿Sos vos? ¿Puedo escucharte?": {
+    "file": "v041.ogg",
+    "duration": 2.279,
+    "slot": 2.5999999999999996,
+    "speaker": "Cande"
+  },
+  "Dragón verde|Escuchá bien, humana. Mi nombre es Vaerath Aer’Khalion, nacido de la línea de Vhaelor y Serakyth, guardián del valle cubierto de niebla y heredero de una estirpe más antigua que tus reinos. Ahora conocés mi nombre porque te he elegido.": {
+    "file": "v042.ogg",
+    "duration": 15.254,
+    "slot": 15.500000000000002,
+    "speaker": "Dragón verde"
+  },
+  "Vaerath|Podés llamarme Vaerath.": {
+    "file": "v043.ogg",
+    "duration": 2.031,
+    "slot": 2.3999999999999986,
+    "speaker": "Vaerath"
+  },
+  "Cande|Vaerath…": {
+    "file": "v044.ogg",
+    "duration": 0.694,
+    "slot": 1.8000000000000007,
+    "speaker": "Cande"
+  },
+  "Vaerath|Recordá bien ese nombre, pequeña humana. Será el que lleves contigo durante el resto de tu vida.": {
+    "file": "v045.ogg",
+    "duration": 5.643,
+    "slot": 5.900000000000002,
+    "speaker": "Vaerath"
+  },
+  "Cande|De todos los cadetes del valle... ¿por qué me elegiste a mí?": {
+    "file": "v046.ogg",
+    "duration": 4.074,
+    "slot": 5,
+    "speaker": "Cande"
+  },
+  "Vaerath|Porque muchos de ellos confunden el poder con el derecho a poseerlo. Vos permaneciste frente a mí sabiendo que no podías obligarme a nada. Eso llamó mi atención. No me hagas arrepentirme.": {
+    "file": "v047.ogg",
+    "duration": 11.747,
+    "slot": 12,
+    "speaker": "Vaerath"
+  },
+  "Vaerath|Has sobrevivido al Parapeto, al Guantelete y a la Trilla. No confundas eso con haber terminado tu entrenamiento.": {
+    "file": "v048.ogg",
+    "duration": 8.491,
+    "slot": 14,
+    "speaker": "Vaerath"
+  },
+  "Cande|¿Tan malo va a ser?": {
+    "file": "v049.ogg",
+    "duration": 1.487,
+    "slot": 3,
+    "speaker": "Cande"
+  },
+  "Vaerath|Peor. Ahora me corresponde entrenarte a mí.": {
+    "file": "v050.ogg",
+    "duration": 3.615,
+    "slot": 5,
+    "speaker": "Vaerath"
+  },
+  "Cande|Un momento... ¿también podés escuchar lo que estoy pensando?": {
+    "file": "v051.ogg",
+    "duration": 4.123,
+    "slot": 5,
+    "speaker": "Cande"
+  },
+  "Vaerath|Evidentemente. Y si todos tus pensamientos son tan ruidosos como los de ahora, tendremos mucho trabajo por delante. Aprenderás a proteger tu mente.": {
+    "file": "v052.ogg",
+    "duration": 11.549,
+    "slot": 12,
+    "speaker": "Vaerath"
+  },
+  "Cande|¿Y ahora qué? ¿Se supone que tengo que subir ahí arriba?": {
+    "file": "v053.ogg",
+    "duration": 3.788,
+    "slot": 5,
+    "speaker": "Cande"
+  },
+  "Vaerath|A menos que pretendas regresar caminando a Basgiath. Sube por mi pata delantera y procura no caerte, humana. Sería una manera bastante ridícula de terminar tu primera Trilla.": {
+    "file": "v054.ogg",
+    "duration": 11.753,
+    "slot": 12,
+    "speaker": "Vaerath"
+  },
+  "Narración|El dragón te observa. ¿Qué hacés?": {
+    "file": "v055.ogg",
+    "duration": 2.7,
+    "slot": 5,
+    "speaker": "Narración"
+  },
+  "Narración|Decile lo que sentís.": {
+    "file": "v056.ogg",
+    "duration": 1.568,
+    "slot": 5,
+    "speaker": "Narración"
+  },
+  "Narración|Podés sentir el calor de su respiración.": {
+    "file": "v057.ogg",
+    "duration": 2.951,
+    "slot": 5,
+    "speaker": "Narración"
+  },
+  "Narración|¿Qué le preguntás?": {
+    "file": "v058.ogg",
+    "duration": 1.375,
+    "slot": 5,
+    "speaker": "Narración"
+  },
+  "Cande|Es increíble que un lugar tan hermoso pueda ser tan peligroso.": {
+    "file": "v059.ogg",
+    "duration": 4.178,
+    "slot": 5,
+    "speaker": "Cande"
+  },
+  "Cande|Estas huellas son diferentes a las anteriores.": {
+    "file": "v060.ogg",
+    "duration": 3.194,
+    "slot": 5,
+    "speaker": "Cande"
+  },
+  "Cande|Desde aquí parecen todavía más grandes.": {
+    "file": "v061.ogg",
+    "duration": 2.864,
+    "slot": 5,
+    "speaker": "Cande"
+  },
+  "Cande|No me ha visto. Será mejor que no llame su atención.": {
+    "file": "v062.ogg",
+    "duration": 3.813,
+    "slot": 5,
+    "speaker": "Cande"
+  },
+  "Cande|Las marcas atraviesan las hojas y llegan hasta la tierra. ¿Qué criatura habrá pasado por acá?": {
+    "file": "v063.ogg",
+    "duration": 4.677,
+    "slot": 5,
+    "speaker": "Cande"
+  }
+}

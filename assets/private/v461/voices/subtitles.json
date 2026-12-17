@@ -1,0 +1,960 @@
+{
+  "v000": {
+    "key": "Narración|El valle se abre ante los cadetes.",
+    "duration": 2.68,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.68,
+        "text": "El valle se abre ante los cadetes."
+      }
+    ]
+  },
+  "v001": {
+    "key": "Superior|Todo lo que han aprendido hasta ahora los ha traído a este momento. Pero ninguna de sus victorias les garantiza un dragón.",
+    "duration": 7.76,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.95,
+        "text": "Todo lo que han aprendido hasta ahora los ha traído a este momento."
+      },
+      {
+        "start": 3.95,
+        "end": 7.76,
+        "text": "Pero ninguna de sus victorias les garantiza un dragón."
+      }
+    ]
+  },
+  "v002": {
+    "key": "Superior|No confundan valentía con arrogancia. Estas criaturas no están aquí para servirles.",
+    "duration": 5.89,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.87,
+        "text": "No confundan valentía con arrogancia."
+      },
+      {
+        "start": 2.87,
+        "end": 5.89,
+        "text": "Estas criaturas no están aquí para servirles."
+      }
+    ]
+  },
+  "v003": {
+    "key": "Superior|Observen, manténganse alerta y recuerden que son ellos quienes deciden.",
+    "duration": 5.88,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.77,
+        "text": "Observen, manténganse alerta"
+      },
+      {
+        "start": 2.77,
+        "end": 5.88,
+        "text": "y recuerden que son ellos quienes deciden."
+      }
+    ]
+  },
+  "v004": {
+    "key": "Superior|Que comience la Trilla.",
+    "duration": 2.03,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.03,
+        "text": "Que comience la Trilla."
+      }
+    ]
+  },
+  "v005": {
+    "key": "Cadete|Nos vemos al otro lado, Cande.",
+    "duration": 1.82,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.82,
+        "text": "Nos vemos al otro lado, Cande."
+      }
+    ]
+  },
+  "v006": {
+    "key": "Otro cadete|Si es que conseguimos salir de acá.",
+    "duration": 2.55,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.55,
+        "text": "Si es que conseguimos salir de acá."
+      }
+    ]
+  },
+  "v007": {
+    "key": "Cande|Una prueba más. Solo una más.",
+    "duration": 2.94,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.94,
+        "text": "Una prueba más. Solo una más."
+      }
+    ]
+  },
+  "v008": {
+    "key": "Cande|Supongo que ahora estoy sola.",
+    "duration": 3.07,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.07,
+        "text": "Supongo que ahora estoy sola."
+      }
+    ]
+  },
+  "v009": {
+    "key": "Narración|Un dragón rojo levanta la cabeza al notar tu presencia.",
+    "duration": 4.63,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.63,
+        "text": "Un dragón rojo levanta la cabeza al notar tu presencia."
+      }
+    ]
+  },
+  "v010": {
+    "key": "Cande|Despacio. No quiero provocarlo.",
+    "duration": 3.64,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.64,
+        "text": "Despacio. No quiero provocarlo."
+      }
+    ]
+  },
+  "v011": {
+    "key": "Narración|El dragón acerca ligeramente el hocico, olfatea el aire y pierde el interés.",
+    "duration": 6.1,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.76,
+        "text": "El dragón acerca ligeramente el hocico,"
+      },
+      {
+        "start": 2.76,
+        "end": 6.1,
+        "text": "olfatea el aire y pierde el interés."
+      }
+    ]
+  },
+  "v012": {
+    "key": "Cande|No estoy aquí para desafiarte.",
+    "duration": 2.24,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.24,
+        "text": "No estoy aquí para desafiarte."
+      }
+    ]
+  },
+  "v013": {
+    "key": "Cande|No me ha elegido. Será mejor seguir.",
+    "duration": 3.2,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.2,
+        "text": "No me ha elegido. Será mejor seguir."
+      }
+    ]
+  },
+  "v014": {
+    "key": "Narración|El dragón vuelve a vigilar el bosque.",
+    "duration": 3.38,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.38,
+        "text": "El dragón vuelve a vigilar el bosque."
+      }
+    ]
+  },
+  "v015": {
+    "key": "Narración|El dragón sigue tus movimientos con la mirada, pero permite que te alejes.",
+    "duration": 5.65,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.59,
+        "text": "El dragón sigue tus movimientos con la mirada,"
+      },
+      {
+        "start": 3.59,
+        "end": 5.65,
+        "text": "pero permite que te alejes."
+      }
+    ]
+  },
+  "v016": {
+    "key": "Cande|No todos los riesgos merecen la pena.",
+    "duration": 2.9,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.9,
+        "text": "No todos los riesgos merecen la pena."
+      }
+    ]
+  },
+  "v017": {
+    "key": "Narración|El dragón emite un gruñido de advertencia y extiende parcialmente sus alas.",
+    "duration": 5.88,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.88,
+        "text": "El dragón emite un gruñido de advertencia"
+      },
+      {
+        "start": 2.88,
+        "end": 5.88,
+        "text": "y extiende parcialmente sus alas."
+      }
+    ]
+  },
+  "v018": {
+    "key": "Cande|Entendido. Este es tu territorio.",
+    "duration": 2.78,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.78,
+        "text": "Entendido. Este es tu territorio."
+      }
+    ]
+  },
+  "v019": {
+    "key": "Cande|El bosque está demasiado silencioso.",
+    "duration": 2.94,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.94,
+        "text": "El bosque está demasiado silencioso."
+      }
+    ]
+  },
+  "v020": {
+    "key": "Narración|El silencio del claro se rompe con una pisada.",
+    "duration": 4.05,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.05,
+        "text": "El silencio del claro se rompe con una pisada."
+      }
+    ]
+  },
+  "v021": {
+    "key": "Narración|Una respiración profunda llega desde la niebla.",
+    "duration": 4.28,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.28,
+        "text": "Una respiración profunda llega desde la niebla."
+      }
+    ]
+  },
+  "v022": {
+    "key": "Cande|Por todos los dioses…",
+    "duration": 2.28,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.28,
+        "text": "Por todos los dioses…"
+      }
+    ]
+  },
+  "v023": {
+    "key": "Cande|No voy a hacerte daño. Aunque supongo que eso ya lo sabés.",
+    "duration": 4.21,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.21,
+        "text": "No voy a hacerte daño. Aunque supongo que eso ya lo sabés."
+      }
+    ]
+  },
+  "v024": {
+    "key": "Cande|No sos como los demás, ¿verdad?",
+    "duration": 2.92,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.92,
+        "text": "No sos como los demás, ¿verdad?"
+      }
+    ]
+  },
+  "v025": {
+    "key": "Narración|El enorme dragón verde permanece frente a vos, esperando tu reacción.",
+    "duration": 6.25,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.82,
+        "text": "El enorme dragón verde permanece frente a vos,"
+      },
+      {
+        "start": 3.82,
+        "end": 6.25,
+        "text": "esperando tu reacción."
+      }
+    ]
+  },
+  "v026": {
+    "key": "Cande|Si quisieras matarme, ya lo habrías hecho. ¿Qué esperás de mí?",
+    "duration": 5.43,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 5.43,
+        "text": "Si quisieras matarme, ya lo habrías hecho. ¿Qué esperás de mí?"
+      }
+    ]
+  },
+  "v027": {
+    "key": "Narración|El dragón inclina lentamente la cabeza, sin apartar la mirada de vos.",
+    "duration": 6.06,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.55,
+        "text": "El dragón inclina lentamente la cabeza,"
+      },
+      {
+        "start": 3.55,
+        "end": 6.06,
+        "text": "sin apartar la mirada de vos."
+      }
+    ]
+  },
+  "v028": {
+    "key": "Narración|El dragón baja lentamente el hocico.",
+    "duration": 3.57,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.57,
+        "text": "El dragón baja lentamente el hocico."
+      }
+    ]
+  },
+  "v029": {
+    "key": "Narración|Extendés la mano derecha y esperás. Vaerath mantiene su hocico frente a vos.",
+    "duration": 8.25,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.98,
+        "text": "Extendés la mano derecha y esperás."
+      },
+      {
+        "start": 3.98,
+        "end": 8.25,
+        "text": "Vaerath mantiene su hocico frente a vos."
+      }
+    ]
+  },
+  "v030": {
+    "key": "Narración|La criatura permanece a tu lado por voluntad propia.",
+    "duration": 4.34,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.34,
+        "text": "La criatura permanece a tu lado por voluntad propia."
+      }
+    ]
+  },
+  "v031": {
+    "key": "Narración|Extendés la mano derecha y esperás. El dragón acerca la nariz a tu palma por voluntad propia.",
+    "duration": 8.35,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.3,
+        "text": "Extendés la mano derecha y esperás."
+      },
+      {
+        "start": 3.3,
+        "end": 8.35,
+        "text": "El dragón acerca la nariz a tu palma por voluntad propia."
+      }
+    ]
+  },
+  "v032": {
+    "key": "Cande · Pensamiento|Me tiembla la mano… Después de todo lo que pasé, estoy acá. ¿De verdad me eligió a mí?",
+    "duration": 7.82,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.4,
+        "text": "Me tiembla la mano…"
+      },
+      {
+        "start": 2.4,
+        "end": 5.77,
+        "text": "Después de todo lo que pasé, estoy acá."
+      },
+      {
+        "start": 5.77,
+        "end": 7.82,
+        "text": "¿De verdad me eligió a mí?"
+      }
+    ]
+  },
+  "v033": {
+    "key": "Narración|El dragón baja el cuello y aproxima su hocico. Sentís el calor de su respiración.",
+    "duration": 6.48,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.72,
+        "text": "El dragón baja el cuello y aproxima su hocico."
+      },
+      {
+        "start": 3.72,
+        "end": 6.48,
+        "text": "Sentís el calor de su respiración."
+      }
+    ]
+  },
+  "v034": {
+    "key": "Narración|La criatura sostiene tu mirada y finalmente inclina el cuello.",
+    "duration": 5.86,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.66,
+        "text": "La criatura sostiene tu mirada"
+      },
+      {
+        "start": 2.66,
+        "end": 5.86,
+        "text": "y finalmente inclina el cuello."
+      }
+    ]
+  },
+  "v035": {
+    "key": "Cande|Vine buscando un dragón. Aunque no esperaba encontrarme con uno como vos.",
+    "duration": 5.81,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.97,
+        "text": "Vine buscando un dragón."
+      },
+      {
+        "start": 2.97,
+        "end": 5.81,
+        "text": "Aunque no esperaba encontrarme con uno como vos."
+      }
+    ]
+  },
+  "v036": {
+    "key": "Narración|La criatura se incorpora ligeramente y extiende parte de sus alas.",
+    "duration": 5.9,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.98,
+        "text": "La criatura se incorpora ligeramente"
+      },
+      {
+        "start": 2.98,
+        "end": 5.9,
+        "text": "y extiende parte de sus alas."
+      }
+    ]
+  },
+  "v037": {
+    "key": "Cande|No pienso darte la espalda. Si querés que me vaya, vas a tener que hacérmelo saber.",
+    "duration": 5.51,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.12,
+        "text": "No pienso darte la espalda."
+      },
+      {
+        "start": 2.12,
+        "end": 5.51,
+        "text": "Si querés que me vaya, vas a tener que hacérmelo saber."
+      }
+    ]
+  },
+  "v038": {
+    "key": "Narración|Un gruñido profundo resuena en su pecho. Finalmente baja el cuello, permitiéndote permanecer frente a él.",
+    "duration": 7.94,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.2,
+        "text": "Un gruñido profundo resuena en su pecho."
+      },
+      {
+        "start": 3.2,
+        "end": 5.2,
+        "text": "Finalmente baja el cuello,"
+      },
+      {
+        "start": 5.2,
+        "end": 7.94,
+        "text": "permitiéndote permanecer frente a él."
+      }
+    ]
+  },
+  "v039": {
+    "key": "Narración|La elección está hecha. El mundo parece detenerse.",
+    "duration": 4.83,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.83,
+        "text": "La elección está hecha. El mundo parece detenerse."
+      }
+    ]
+  },
+  "v040": {
+    "key": "Voz desconocida|Al fin.",
+    "duration": 1.75,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.75,
+        "text": "Al fin."
+      }
+    ]
+  },
+  "v041": {
+    "key": "Cande|¿Sos vos? ¿Puedo escucharte?",
+    "duration": 2.85,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.85,
+        "text": "¿Sos vos? ¿Puedo escucharte?"
+      }
+    ]
+  },
+  "v042": {
+    "key": "Dragón verde|Escuchá bien, humana. Mi nombre es Vaerath Aer’Khalion, nacido de la línea de Vhaelor y Serakyth, guardián del valle cubierto de niebla y heredero de una estirpe más antigua que tus reinos. Ahora conocés mi nombre porque te he elegido.",
+    "duration": 25.8,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.14,
+        "text": "Escuchá bien, humana."
+      },
+      {
+        "start": 3.14,
+        "end": 7.28,
+        "text": "Mi nombre es Vaerath Aer’Khalion,"
+      },
+      {
+        "start": 7.28,
+        "end": 11.51,
+        "text": "nacido de la línea de Vhaelor y Serakyth,"
+      },
+      {
+        "start": 11.51,
+        "end": 15.01,
+        "text": "guardián del valle cubierto de niebla"
+      },
+      {
+        "start": 15.01,
+        "end": 20.59,
+        "text": "y heredero de una estirpe más antigua que tus reinos."
+      },
+      {
+        "start": 20.59,
+        "end": 25.8,
+        "text": "Ahora conocés mi nombre porque te he elegido."
+      }
+    ]
+  },
+  "v043": {
+    "key": "Vaerath|Podés llamarme Vaerath.",
+    "duration": 2.94,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.94,
+        "text": "Podés llamarme Vaerath."
+      }
+    ]
+  },
+  "v044": {
+    "key": "Cande|Vaerath…",
+    "duration": 1.21,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.21,
+        "text": "Vaerath…"
+      }
+    ]
+  },
+  "v045": {
+    "key": "Vaerath|Recordá bien ese nombre, pequeña humana. Será el que lleves contigo durante el resto de tu vida.",
+    "duration": 8.67,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.27,
+        "text": "Recordá bien ese nombre, pequeña humana."
+      },
+      {
+        "start": 4.27,
+        "end": 8.67,
+        "text": "Será el que lleves contigo durante el resto de tu vida."
+      }
+    ]
+  },
+  "v046": {
+    "key": "Cande|De todos los cadetes del valle... ¿por qué me elegiste a mí?",
+    "duration": 4.59,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.59,
+        "text": "De todos los cadetes del valle... ¿por qué me elegiste a mí?"
+      }
+    ]
+  },
+  "v047": {
+    "key": "Vaerath|Porque muchos de ellos confunden el poder con el derecho a poseerlo. Vos permaneciste frente a mí sabiendo que no podías obligarme a nada. Eso llamó mi atención. No me hagas arrepentirme.",
+    "duration": 19.54,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 6.38,
+        "text": "Porque muchos de ellos confunden el poder con el derecho a poseerlo."
+      },
+      {
+        "start": 6.38,
+        "end": 9.02,
+        "text": "Vos permaneciste frente a mí"
+      },
+      {
+        "start": 9.02,
+        "end": 12.86,
+        "text": "sabiendo que no podías obligarme a nada."
+      },
+      {
+        "start": 12.86,
+        "end": 16.81,
+        "text": "Eso llamó mi atención."
+      },
+      {
+        "start": 16.81,
+        "end": 19.54,
+        "text": "No me hagas arrepentirme."
+      }
+    ]
+  },
+  "v048": {
+    "key": "Vaerath|Has sobrevivido al Parapeto, al Guantelete y a la Trilla. No confundas eso con haber terminado tu entrenamiento.",
+    "duration": 11.301,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 6.15,
+        "text": "Has sobrevivido al Parapeto, al Guantelete y a la Trilla."
+      },
+      {
+        "start": 6.15,
+        "end": 11.301,
+        "text": "No confundas eso con haber terminado tu entrenamiento."
+      }
+    ]
+  },
+  "v049": {
+    "key": "Cande|¿Tan malo va a ser?",
+    "duration": 1.76,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.76,
+        "text": "¿Tan malo va a ser?"
+      }
+    ]
+  },
+  "v050": {
+    "key": "Vaerath|Peor. Ahora me corresponde entrenarte a mí.",
+    "duration": 5.93,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.7,
+        "text": "Peor."
+      },
+      {
+        "start": 1.7,
+        "end": 5.93,
+        "text": "Ahora me corresponde entrenarte a mí."
+      }
+    ]
+  },
+  "v051": {
+    "key": "Cande|Un momento... ¿también podés escuchar lo que estoy pensando?",
+    "duration": 3.84,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.84,
+        "text": "Un momento... ¿también podés escuchar lo que estoy pensando?"
+      }
+    ]
+  },
+  "v052": {
+    "key": "Vaerath|Evidentemente. Y si todos tus pensamientos son tan ruidosos como los de ahora, tendremos mucho trabajo por delante. Aprenderás a proteger tu mente.",
+    "duration": 13.27,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.91,
+        "text": "Evidentemente."
+      },
+      {
+        "start": 1.91,
+        "end": 7.4,
+        "text": "Y si todos tus pensamientos son tan ruidosos como los de ahora,"
+      },
+      {
+        "start": 7.4,
+        "end": 10.76,
+        "text": "tendremos mucho trabajo por delante."
+      },
+      {
+        "start": 10.76,
+        "end": 13.27,
+        "text": "Aprenderás a proteger tu mente."
+      }
+    ]
+  },
+  "v053": {
+    "key": "Cande|¿Y ahora qué? ¿Se supone que tengo que subir ahí arriba?",
+    "duration": 3.67,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.67,
+        "text": "¿Y ahora qué? ¿Se supone que tengo que subir ahí arriba?"
+      }
+    ]
+  },
+  "v054": {
+    "key": "Vaerath|A menos que pretendas regresar caminando a Basgiath. Sube por mi pata delantera y procura no caerte, humana. Sería una manera bastante ridícula de terminar tu primera Trilla.",
+    "duration": 14.68,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.16,
+        "text": "A menos que pretendas regresar caminando a Basgiath."
+      },
+      {
+        "start": 4.16,
+        "end": 6.73,
+        "text": "Sube por mi pata delantera"
+      },
+      {
+        "start": 6.73,
+        "end": 9.72,
+        "text": "y procura no caerte, humana."
+      },
+      {
+        "start": 9.72,
+        "end": 14.68,
+        "text": "Sería una manera bastante ridícula de terminar tu primera Trilla."
+      }
+    ]
+  },
+  "v055": {
+    "key": "Narración|El dragón te observa. ¿Qué hacés?",
+    "duration": 3.14,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.14,
+        "text": "El dragón te observa. ¿Qué hacés?"
+      }
+    ]
+  },
+  "v056": {
+    "key": "Narración|Decile lo que sentís.",
+    "duration": 1.84,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.84,
+        "text": "Decile lo que sentís."
+      }
+    ]
+  },
+  "v057": {
+    "key": "Narración|Podés sentir el calor de su respiración.",
+    "duration": 2.95,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.95,
+        "text": "Podés sentir el calor de su respiración."
+      }
+    ]
+  },
+  "v058": {
+    "key": "Narración|¿Qué le preguntás?",
+    "duration": 1.9,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.9,
+        "text": "¿Qué le preguntás?"
+      }
+    ]
+  },
+  "v059": {
+    "key": "Cande|Es increíble que un lugar tan hermoso pueda ser tan peligroso.",
+    "duration": 4.21,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.21,
+        "text": "Es increíble que un lugar tan hermoso pueda ser tan peligroso."
+      }
+    ]
+  },
+  "v060": {
+    "key": "Cande|Estas huellas son diferentes a las anteriores.",
+    "duration": 2.95,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.95,
+        "text": "Estas huellas son diferentes a las anteriores."
+      }
+    ]
+  },
+  "v061": {
+    "key": "Cande|Desde aquí parecen todavía más grandes.",
+    "duration": 2.55,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.55,
+        "text": "Desde aquí parecen todavía más grandes."
+      }
+    ]
+  },
+  "v062": {
+    "key": "Cande|No me ha visto. Será mejor que no llame su atención.",
+    "duration": 3.61,
+    "method": "whole-line",
+    "cues": [
+      {
+        "start": 0,
+        "end": 3.61,
+        "text": "No me ha visto. Será mejor que no llame su atención."
+      }
+    ]
+  },
+  "v063": {
+    "key": "Cande|Las marcas atraviesan las hojas y llegan hasta la tierra. ¿Qué criatura habrá pasado por acá?",
+    "duration": 6.89,
+    "method": "pause-aligned-estimate",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.47,
+        "text": "Las marcas atraviesan las hojas y llegan hasta la tierra."
+      },
+      {
+        "start": 4.47,
+        "end": 6.89,
+        "text": "¿Qué criatura habrá pasado por acá?"
+      }
+    ]
+  }
+}

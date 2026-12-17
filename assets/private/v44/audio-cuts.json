@@ -1,0 +1,128 @@
+{
+  "waterfall0.ogg": {
+    "source": "102094__lg__waterfall-saas-fee-watermill-03-100715.wav",
+    "start": 4.2,
+    "length_source_target": 24,
+    "rate": 1
+  },
+  "stream0.ogg": {
+    "source": "157767__timkahn__2012-06-09-salmon-butte-stream-2-edit.wav",
+    "start": 0.2,
+    "length_source_target": 28,
+    "rate": 1
+  },
+  "roar0.ogg": {
+    "source": "728412__a_dragon_speaks__dragon-noises-roars-rumbles-and-growls.mp3",
+    "start": 99.45,
+    "length_source_target": 3.2,
+    "rate": 0.93
+  },
+  "roar1.ogg": {
+    "source": "728412__a_dragon_speaks__dragon-noises-roars-rumbles-and-growls.mp3",
+    "start": 107.55,
+    "length_source_target": 3.2,
+    "rate": 0.93
+  },
+  "roar2.ogg": {
+    "source": "728412__a_dragon_speaks__dragon-noises-roars-rumbles-and-growls.mp3",
+    "start": 117.0,
+    "length_source_target": 3.2,
+    "rate": 0.93
+  },
+  "roar3.ogg": {
+    "source": "728412__a_dragon_speaks__dragon-noises-roars-rumbles-and-growls.mp3",
+    "start": 93.45,
+    "length_source_target": 3.2,
+    "rate": 0.93
+  },
+  "roar4.ogg": {
+    "source": "728412__a_dragon_speaks__dragon-noises-roars-rumbles-and-growls.mp3",
+    "start": 112.05,
+    "length_source_target": 3.2,
+    "rate": 0.93
+  },
+  "breath0.ogg": {
+    "source": "195733__nornalbion__large-monster-breathing-growls-and-screeches.flac",
+    "start": 26.4,
+    "length_source_target": 3.8,
+    "rate": 0.94
+  },
+  "breath1.ogg": {
+    "source": "195733__nornalbion__large-monster-breathing-growls-and-screeches.flac",
+    "start": 2.1,
+    "length_source_target": 3.8,
+    "rate": 0.94
+  },
+  "breath2.ogg": {
+    "source": "195733__nornalbion__large-monster-breathing-growls-and-screeches.flac",
+    "start": 10.95,
+    "length_source_target": 3.8,
+    "rate": 0.94
+  },
+  "breath3.ogg": {
+    "source": "195733__nornalbion__large-monster-breathing-growls-and-screeches.flac",
+    "start": 22.35,
+    "length_source_target": 3.8,
+    "rate": 0.94
+  },
+  "wing0.ogg": {
+    "source": "626264__jzdnvdoosj__animal_bird_wings_flap_05.wav",
+    "start": 0.3,
+    "length_source_target": 1.4,
+    "rate": 0.75
+  },
+  "wing1.ogg": {
+    "source": "626264__jzdnvdoosj__animal_bird_wings_flap_05.wav",
+    "start": 8.55,
+    "length_source_target": 1.4,
+    "rate": 0.75
+  },
+  "wing2.ogg": {
+    "source": "626264__jzdnvdoosj__animal_bird_wings_flap_05.wav",
+    "start": 11.4,
+    "length_source_target": 1.4,
+    "rate": 0.75
+  },
+  "step0.ogg": {
+    "source": "398776__anthousai__footsteps-leaves-01.wav",
+    "start": 8.1,
+    "length_source_target": 0.65,
+    "rate": 1
+  },
+  "step1.ogg": {
+    "source": "398776__anthousai__footsteps-leaves-01.wav",
+    "start": 4.2,
+    "length_source_target": 0.65,
+    "rate": 1
+  },
+  "step2.ogg": {
+    "source": "398776__anthousai__footsteps-leaves-01.wav",
+    "start": 8.7,
+    "length_source_target": 0.65,
+    "rate": 1
+  },
+  "step3.ogg": {
+    "source": "398776__anthousai__footsteps-leaves-01.wav",
+    "start": 10.35,
+    "length_source_target": 0.65,
+    "rate": 1
+  },
+  "step4.ogg": {
+    "source": "398776__anthousai__footsteps-leaves-01.wav",
+    "start": 12.15,
+    "length_source_target": 0.65,
+    "rate": 1
+  },
+  "heavy0.ogg": {
+    "source": "385013__theguitarmanjp__heavy-dinosaur-footsteps-jurassic-park-water.wav",
+    "start": 0.15,
+    "length_source_target": 2.6,
+    "rate": 0.85
+  },
+  "forest0.ogg": {
+    "source": "873166__newlocknew__ambforst_autumnwide-learingthe-wind-in-the-treetopsgustsravens.wav",
+    "start": 114.2,
+    "length_source_target": 34,
+    "rate": 1
+  }
+}

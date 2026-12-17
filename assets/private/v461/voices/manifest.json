@@ -1,0 +1,578 @@
+{
+  "Narración|El valle se abre ante los cadetes.": {
+    "file": "neural/v000.mp3",
+    "duration": 2.68,
+    "slot": 2,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "1ff80a1281d465ba8978aeeb5305a85e6bd6397f0eb9a0c69d819776f12dbfc7"
+  },
+  "Superior|Todo lo que han aprendido hasta ahora los ha traído a este momento. Pero ninguna de sus victorias les garantiza un dragón.": {
+    "file": "neural/v001.mp3",
+    "duration": 7.76,
+    "slot": 8,
+    "speaker": "Superior",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Orus",
+    "sha256": "878f5f0eb95bee8e2c4c2604c8d21e3f6187b721fe90089bc39943e652f7f4c8"
+  },
+  "Superior|No confundan valentía con arrogancia. Estas criaturas no están aquí para servirles.": {
+    "file": "neural/v002.mp3",
+    "duration": 5.89,
+    "slot": 7,
+    "speaker": "Superior",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Orus",
+    "sha256": "fa0d3494975eeef821784add5360274788e6f553363a0742fd5a377b4fc9f81c"
+  },
+  "Superior|Observen, manténganse alerta y recuerden que son ellos quienes deciden.": {
+    "file": "neural/v003.mp3",
+    "duration": 5.88,
+    "slot": 6,
+    "speaker": "Superior",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Orus",
+    "sha256": "edc1d0e8320aae5774650beb08b14d99904d8395c0df30d1616b5742baa6d22a"
+  },
+  "Superior|Que comience la Trilla.": {
+    "file": "neural/v004.mp3",
+    "duration": 2.03,
+    "slot": 3,
+    "speaker": "Superior",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Orus",
+    "sha256": "f0b0f13cee4c5480abf9cf04bd2f0e4268a1968dad6dbc4106b0f0d1fa348606"
+  },
+  "Cadete|Nos vemos al otro lado, Cande.": {
+    "file": "neural/v005.mp3",
+    "duration": 1.82,
+    "slot": 3,
+    "speaker": "Cadete",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Puck",
+    "sha256": "a2532d1699eb5f4e0c67c45c5c64d8752b88fdfca753a34bf876d2e2ac07c06b"
+  },
+  "Otro cadete|Si es que conseguimos salir de acá.": {
+    "file": "neural/v006.mp3",
+    "duration": 2.55,
+    "slot": 2,
+    "speaker": "Otro cadete",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Zubenelgenubi",
+    "sha256": "172c560d1577a030047aa62c924be5cd4fa499acedebf10327c3e87854fb8456"
+  },
+  "Cande|Una prueba más. Solo una más.": {
+    "file": "neural/v007.mp3",
+    "duration": 2.94,
+    "slot": 2,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "5e2890d4ca8006fa1300367245497541b2c74373d5922d8afe3e7f559474cf27"
+  },
+  "Cande|Supongo que ahora estoy sola.": {
+    "file": "neural/v008.mp3",
+    "duration": 3.07,
+    "slot": 4.5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "ed76bd79f0666ec8a539c4ea5845c2f9ff10deb34769068cd5f8c8ad5569eb96"
+  },
+  "Narración|Un dragón rojo levanta la cabeza al notar tu presencia.": {
+    "file": "neural/v009.mp3",
+    "duration": 4.63,
+    "slot": 4,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "970a83d389ebb4516a03daa7316c7b391d55da08a22d256628284ea315cb20a2"
+  },
+  "Cande|Despacio. No quiero provocarlo.": {
+    "file": "neural/v010.mp3",
+    "duration": 3.64,
+    "slot": 3,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "a723f6da28af3e45afe68b916a422635ed3b7dcbecff9251602777d187feedca"
+  },
+  "Narración|El dragón acerca ligeramente el hocico, olfatea el aire y pierde el interés.": {
+    "file": "neural/v011.mp3",
+    "duration": 6.1,
+    "slot": 5,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "4acae3cd2f4e871fa79490cf9bfa630a47d8fc271816851feaf096774a43069f"
+  },
+  "Cande|No estoy aquí para desafiarte.": {
+    "file": "neural/v012.mp3",
+    "duration": 2.24,
+    "slot": 4,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "f48440205e06c5a523921dd5ba00496068d66aa4494fdf78fbd43b2b803d45e7"
+  },
+  "Cande|No me ha elegido. Será mejor seguir.": {
+    "file": "neural/v013.mp3",
+    "duration": 3.2,
+    "slot": 4,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "3fbd6baa765efd9820c1cb66f4c5d05b5648d7519f92c1f6d65d0d135454f5fb"
+  },
+  "Narración|El dragón vuelve a vigilar el bosque.": {
+    "file": "neural/v014.mp3",
+    "duration": 3.38,
+    "slot": 4,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "03077b5367b87c58b62fb3a123124224984e9ea63c4cfc8f50800fd00da8514d"
+  },
+  "Narración|El dragón sigue tus movimientos con la mirada, pero permite que te alejes.": {
+    "file": "neural/v015.mp3",
+    "duration": 5.65,
+    "slot": 5,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "c1ba61770c3f1b0cb2892fe595789afbf8eab6bc0211ba02e9341cbd47c733e7"
+  },
+  "Cande|No todos los riesgos merecen la pena.": {
+    "file": "neural/v016.mp3",
+    "duration": 2.9,
+    "slot": 4,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "827e61114ec120d3f1ab50c5d066d7f213fba4d6bc3168d7a8e474de39a5c6e4"
+  },
+  "Narración|El dragón emite un gruñido de advertencia y extiende parcialmente sus alas.": {
+    "file": "neural/v017.mp3",
+    "duration": 5.88,
+    "slot": 5,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "733345ac11fb2c939b50039173ecbffaf67046f5d1c90e1eb7c6128d7e399ba7"
+  },
+  "Cande|Entendido. Este es tu territorio.": {
+    "file": "neural/v018.mp3",
+    "duration": 2.78,
+    "slot": 4,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "849d9f91885ae7e8f159e5221ccb452d2084cfd2b3b2e0f8db4b6b8e0c34a7ec"
+  },
+  "Cande|El bosque está demasiado silencioso.": {
+    "file": "neural/v019.mp3",
+    "duration": 2.94,
+    "slot": 4.5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "34395bf93a64553cf2c3a96e3f8e40b5a291c20921c52d2c43e75af63e0fcd99"
+  },
+  "Narración|El silencio del claro se rompe con una pisada.": {
+    "file": "neural/v020.mp3",
+    "duration": 4.05,
+    "slot": 5,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "e4223e070f30329ef3f3b0f8ce5de433e5ce871f5204c38e1e96293626db10db"
+  },
+  "Narración|Una respiración profunda llega desde la niebla.": {
+    "file": "neural/v021.mp3",
+    "duration": 4.28,
+    "slot": 6,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "700461d25ad11a7813ffbe3b31d5d179b569873e9b90eb198a5f8f5486b1841d"
+  },
+  "Cande|Por todos los dioses…": {
+    "file": "neural/v022.mp3",
+    "duration": 2.28,
+    "slot": 5.5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "04571ffc1d3051aa1e020b5fe8b5f71ff995c65d438e905aad3478121702bef6"
+  },
+  "Cande|No voy a hacerte daño. Aunque supongo que eso ya lo sabés.": {
+    "file": "neural/v023.mp3",
+    "duration": 4.21,
+    "slot": 4.5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "405dafb7d9ad5fb910465176020f04ec8615126b095befe276c3ceed8caad0f7"
+  },
+  "Cande|No sos como los demás, ¿verdad?": {
+    "file": "neural/v024.mp3",
+    "duration": 2.92,
+    "slot": 4,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "9f3c0811dea001fd256f28a156a8d6f7aa3701a1f800b560c2478b5d935ab6f7"
+  },
+  "Narración|El enorme dragón verde permanece frente a vos, esperando tu reacción.": {
+    "file": "neural/v025.mp3",
+    "duration": 6.25,
+    "slot": 4.2,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "6493a3cdaed1c5499a8079ce4309bfda67f5a119cf73046fb676877fba77bfb1"
+  },
+  "Cande|Si quisieras matarme, ya lo habrías hecho. ¿Qué esperás de mí?": {
+    "file": "neural/v026.mp3",
+    "duration": 5.43,
+    "slot": 4.3999999999999995,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "8571046bc88815d004be879921c46766573ce27c606c128fd30c99f4bfae38a9"
+  },
+  "Narración|El dragón inclina lentamente la cabeza, sin apartar la mirada de vos.": {
+    "file": "neural/v027.mp3",
+    "duration": 6.06,
+    "slot": 4.200000000000001,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "193cf792674441d10a9f763d42d1e54c2bb557bd056ac29df06d6aa84b17d5c1"
+  },
+  "Narración|El dragón baja lentamente el hocico.": {
+    "file": "neural/v028.mp3",
+    "duration": 3.57,
+    "slot": 3,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "6282995055ed754ac4706b37883665b2c17910c65272aba014672bf3ed8b8c38"
+  },
+  "Narración|Extendés la mano derecha y esperás. Vaerath mantiene su hocico frente a vos.": {
+    "file": "neural/v029.mp3",
+    "duration": 8.25,
+    "slot": 6.266666666666666,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "9fdcf6a445f9763f7fd0b052ee9616f2f9915cd11eadf9be9b324bf2e225248c"
+  },
+  "Narración|La criatura permanece a tu lado por voluntad propia.": {
+    "file": "neural/v030.mp3",
+    "duration": 4.34,
+    "slot": 2.533333333333335,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "e40ac0e8dcd595bf0501cbe2959be0301f463c76ca2677f78f672b12ac77c6e5"
+  },
+  "Narración|Extendés la mano derecha y esperás. El dragón acerca la nariz a tu palma por voluntad propia.": {
+    "file": "neural/v031.mp3",
+    "duration": 8.35,
+    "slot": 5,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "81815677ec537ebc707916af1ec6b48ceb8827134e130bcf6ccb5cddf78c723d"
+  },
+  "Cande · Pensamiento|Me tiembla la mano… Después de todo lo que pasé, estoy acá. ¿De verdad me eligió a mí?": {
+    "file": "neural/v032.mp3",
+    "duration": 7.82,
+    "slot": 3.8000000000000007,
+    "speaker": "Cande · Pensamiento",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "4a4f742ad8f2c5b833b14c5289cd35c99eb986a1fa4982e10b89391526d2bf96"
+  },
+  "Narración|El dragón baja el cuello y aproxima su hocico. Sentís el calor de su respiración.": {
+    "file": "neural/v033.mp3",
+    "duration": 6.48,
+    "slot": 6.266666666666666,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "dd8a45b038ee96eaa1e6d2436758ec02cde217d6c67b66d90bd32ac1bd9863fd"
+  },
+  "Narración|La criatura sostiene tu mirada y finalmente inclina el cuello.": {
+    "file": "neural/v034.mp3",
+    "duration": 5.86,
+    "slot": 6.266666666666666,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "1e33641f98136fdb855d0776b733deb148fc2005ab643e23398b1307c54f1302"
+  },
+  "Cande|Vine buscando un dragón. Aunque no esperaba encontrarme con uno como vos.": {
+    "file": "neural/v035.mp3",
+    "duration": 5.81,
+    "slot": 4.3999999999999995,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "afa5fda73b38bca6a445d427c480345749cbf90bfc7ff238a07b9d81d381d2cd"
+  },
+  "Narración|La criatura se incorpora ligeramente y extiende parte de sus alas.": {
+    "file": "neural/v036.mp3",
+    "duration": 5.9,
+    "slot": 4.200000000000001,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "ed713d6ea8be0b5df56666a9771a6afff359eaa41365f75bc5210b17b45e616f"
+  },
+  "Cande|No pienso darte la espalda. Si querés que me vaya, vas a tener que hacérmelo saber.": {
+    "file": "neural/v037.mp3",
+    "duration": 5.51,
+    "slot": 4.3999999999999995,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "383af5239022e2f1c9a40124224d6e80a9e2ffbb028f28c4b301f1a632af23de"
+  },
+  "Narración|Un gruñido profundo resuena en su pecho. Finalmente baja el cuello, permitiéndote permanecer frente a él.": {
+    "file": "neural/v038.mp3",
+    "duration": 7.94,
+    "slot": 4.200000000000001,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "cd30789dc98d8e6f16b06745f46a7be1bf643b3cc15a4f633fc8bd3a7421c69b"
+  },
+  "Narración|La elección está hecha. El mundo parece detenerse.": {
+    "file": "neural/v039.mp3",
+    "duration": 4.83,
+    "slot": 4.8,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "de6e13a4a1c655f8f1256322bef1a5e66a3b0a2bd0ece4aea5ced0a4adef8210"
+  },
+  "Voz desconocida|Al fin.": {
+    "file": "neural/v040.mp3",
+    "duration": 1.75,
+    "slot": 2.2,
+    "speaker": "Voz desconocida",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Algenib",
+    "sha256": "5aea0d5d4725fd7edf34a93180baca5470d9260bd6c9afab04fbe4b7d11ffe03"
+  },
+  "Cande|¿Sos vos? ¿Puedo escucharte?": {
+    "file": "neural/v041.mp3",
+    "duration": 2.85,
+    "slot": 2.5999999999999996,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "dfa1d6e07aead1a44a207dc0d580ec2738dc5e532d227c796a7d75d6001a94b7"
+  },
+  "Dragón verde|Escuchá bien, humana. Mi nombre es Vaerath Aer’Khalion, nacido de la línea de Vhaelor y Serakyth, guardián del valle cubierto de niebla y heredero de una estirpe más antigua que tus reinos. Ahora conocés mi nombre porque te he elegido.": {
+    "file": "neural/v042.mp3",
+    "duration": 25.8,
+    "slot": 15.500000000000002,
+    "speaker": "Dragón verde",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Algenib",
+    "sha256": "9ad1cc6dab3f2928c43585aff56a515b8b4a630ac18be3f057e5d659ac40878a"
+  },
+  "Vaerath|Podés llamarme Vaerath.": {
+    "file": "neural/v043.mp3",
+    "duration": 2.94,
+    "slot": 2.3999999999999986,
+    "speaker": "Vaerath",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Algenib",
+    "sha256": "65a728d8b8c0a2e7c7685847b4d3cd0cc6461b4322f4218fdb6d1e2259b57022"
+  },
+  "Cande|Vaerath…": {
+    "file": "neural/v044.mp3",
+    "duration": 1.21,
+    "slot": 1.8000000000000007,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "ce93099d4d61da5d64bfb87c8d3b216feae33c72789be3391134aa5ac370228d"
+  },
+  "Vaerath|Recordá bien ese nombre, pequeña humana. Será el que lleves contigo durante el resto de tu vida.": {
+    "file": "neural/v045.mp3",
+    "duration": 8.67,
+    "slot": 5.900000000000002,
+    "speaker": "Vaerath",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Algenib",
+    "sha256": "6cb959dbedcabd5338f08fe6d1c65991d805084162b2851e5557720f63c0f2c2"
+  },
+  "Cande|De todos los cadetes del valle... ¿por qué me elegiste a mí?": {
+    "file": "neural/v046.mp3",
+    "duration": 4.59,
+    "slot": 5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "9e7ae4cc6f9c2144cb0e176f6c1b4a78f06396d53aaa645af839e670b32d962f"
+  },
+  "Vaerath|Porque muchos de ellos confunden el poder con el derecho a poseerlo. Vos permaneciste frente a mí sabiendo que no podías obligarme a nada. Eso llamó mi atención. No me hagas arrepentirme.": {
+    "file": "neural/v047.mp3",
+    "duration": 19.54,
+    "slot": 12,
+    "speaker": "Vaerath",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Algenib",
+    "sha256": "3e3de02555526de175bc3d612e1dd3cceb07a7faae882ce24f4893c46bf8e45e"
+  },
+  "Vaerath|Has sobrevivido al Parapeto, al Guantelete y a la Trilla. No confundas eso con haber terminado tu entrenamiento.": {
+    "file": "neural/v048.mp3",
+    "duration": 11.301,
+    "slot": 14,
+    "speaker": "Vaerath",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Algenib",
+    "sha256": "43b62136604fd03a96ae985f050ea92901d8ef70a76356048014aa9323a2258b"
+  },
+  "Cande|¿Tan malo va a ser?": {
+    "file": "neural/v049.mp3",
+    "duration": 1.76,
+    "slot": 3,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "0160e7635c65e2a416a0ecfd3923ba50aa8f71ddf4d03cd2c3feb7877454bcab"
+  },
+  "Vaerath|Peor. Ahora me corresponde entrenarte a mí.": {
+    "file": "neural/v050.mp3",
+    "duration": 5.93,
+    "slot": 5,
+    "speaker": "Vaerath",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Algenib",
+    "sha256": "9297aa88fd5f9c84b1f9c1b53a40f01e4cad0da309c02757c5f8e7f0dabe135b"
+  },
+  "Cande|Un momento... ¿también podés escuchar lo que estoy pensando?": {
+    "file": "neural/v051.mp3",
+    "duration": 3.84,
+    "slot": 5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "8a118b6e54103185dd2ddc24468848dee9ec854662d5bbcd273afa51d57a4cbf"
+  },
+  "Vaerath|Evidentemente. Y si todos tus pensamientos son tan ruidosos como los de ahora, tendremos mucho trabajo por delante. Aprenderás a proteger tu mente.": {
+    "file": "neural/v052.mp3",
+    "duration": 13.27,
+    "slot": 12,
+    "speaker": "Vaerath",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Algenib",
+    "sha256": "271a088931d2f5c3b600bb9a22678394afb9c440295376d23f796e5f7a2d614b"
+  },
+  "Cande|¿Y ahora qué? ¿Se supone que tengo que subir ahí arriba?": {
+    "file": "neural/v053.mp3",
+    "duration": 3.67,
+    "slot": 5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "05a55625a965ab5ed0fe85b641de4be4f09cb145baa50474484f17042ea3e5f0"
+  },
+  "Vaerath|A menos que pretendas regresar caminando a Basgiath. Sube por mi pata delantera y procura no caerte, humana. Sería una manera bastante ridícula de terminar tu primera Trilla.": {
+    "file": "neural/v054.mp3",
+    "duration": 14.68,
+    "slot": 12,
+    "speaker": "Vaerath",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Algenib",
+    "sha256": "8908fd70d98f81c08b349afaa76060cbdbb21248d16fb0696ba84f272e89e72b"
+  },
+  "Narración|El dragón te observa. ¿Qué hacés?": {
+    "file": "neural/v055.mp3",
+    "duration": 3.14,
+    "slot": 5,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "70a4c79e9d27788c3ec5684fe015927fdd3bef006f95e219479aca0953f53d05"
+  },
+  "Narración|Decile lo que sentís.": {
+    "file": "neural/v056.mp3",
+    "duration": 1.84,
+    "slot": 5,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "f3b1883a1307ac08d18576429e4a6f46e452ae1ae8d63febe72540f63e6dfe4c"
+  },
+  "Narración|Podés sentir el calor de su respiración.": {
+    "file": "neural/v057.mp3",
+    "duration": 2.95,
+    "slot": 5,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "95b084c17fb1b9845379348dd70f6d0542d7d7c5343adf00fdf0d351ddee7bac"
+  },
+  "Narración|¿Qué le preguntás?": {
+    "file": "neural/v058.mp3",
+    "duration": 1.9,
+    "slot": 5,
+    "speaker": "Narración",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Charon",
+    "sha256": "bfcfd3cebba11526a920fb551f6b5917f1ffb574e4dec2cdc7088dda940c6300"
+  },
+  "Cande|Es increíble que un lugar tan hermoso pueda ser tan peligroso.": {
+    "file": "neural/v059.mp3",
+    "duration": 4.21,
+    "slot": 5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "f3f8d45ecbc0b1d1e8a4540795e26539eba925f532d045ccc33b0700643a1493"
+  },
+  "Cande|Estas huellas son diferentes a las anteriores.": {
+    "file": "neural/v060.mp3",
+    "duration": 2.95,
+    "slot": 5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "18b5c23759f2f819f7f61a064b7a6e25fd88cc9302978ea954cb39fa4f6ebc06"
+  },
+  "Cande|Desde aquí parecen todavía más grandes.": {
+    "file": "neural/v061.mp3",
+    "duration": 2.55,
+    "slot": 5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "bb122a309d089bd58423886c5ca03411149bd9db67dede2cc1586436fd9209d1"
+  },
+  "Cande|No me ha visto. Será mejor que no llame su atención.": {
+    "file": "neural/v062.mp3",
+    "duration": 3.61,
+    "slot": 5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "bd0711324d99add3fbc2353231c62c722c6900c9d5946aa006a866edc3d6ce70"
+  },
+  "Cande|Las marcas atraviesan las hojas y llegan hasta la tierra. ¿Qué criatura habrá pasado por acá?": {
+    "file": "neural/v063.mp3",
+    "duration": 6.89,
+    "slot": 5,
+    "speaker": "Cande",
+    "source": "Gemini 3.8 Flash TTS",
+    "voice": "Leda",
+    "sha256": "d1c5f24a4056f293fcff58e0c4f594c92b9e39c1990f3e7886a50334a2104757"
+  }
+}
