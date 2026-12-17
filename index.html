@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080609">
@@ -11,7 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261207v31">
 <link rel="stylesheet" href="gauntlet.css?v=35">
-<link rel="stylesheet" href="presentacion.css?v=40">
+<link rel="stylesheet" href="presentacion.css?v=42">
+<link rel="stylesheet" href="trilla.css?v=5601">
+<link rel="stylesheet" href="certificado-v645.css?v=6460">
 <link rel="preload" as="image" href="assets/cuadrante-jinetes-patio-v25.webp" fetchpriority="high">
 <style id="parapet-intro-mobile-v19">
   @media (max-width:700px){
@@ -37,7 +39,14 @@
     #s12 #parapetStart{min-height:48px!important}
   }
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three-r170/build/three.module.js","three/addons/":"./vendor/three-r170/examples/jsm/"}}</script>
+<link rel="stylesheet" href="regreso-v61.css?v=6120">
+<link rel="stylesheet" href="pasillos-v62.css?v=6220">
+<link rel="stylesheet" href="formacion-v63.css?v=6310">
+<link rel="stylesheet" href="gravedad-v64.css?v=64">
+<link rel="stylesheet" href="dominio-v65.css?v=65.5">
+<link rel="stylesheet" href="correspondencia-v66.css?v=66.1">
+<link rel="stylesheet" href="fin-v67.css?v=6700">
 </head>
 <body data-s="0">
 
@@ -219,6 +228,7 @@
 <header class="p-head"><small>COLEGIO DE GUERRA DE BASGIATH · ACTO III</small><h2>LA PRESENTACIÓN</h2><div class="p-meter-label"><span>RECORRIDO</span><div id="pProgress" role="progressbar" aria-label="Recorrido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pFill"></div></div><span id="pPercent">0%</span></div></header>
 <div class="p-footer"><div class="p-dialogue" aria-live="polite"><span id="pSpeaker"></span><p id="pLine"></p></div><button id="pWalk" type="button" hidden>Reintentar carga</button><span id="pHint"></span></div>
 </section>
+<section id="trillaUI" hidden aria-label="La Trilla"><div id="tLook" aria-label="Arrastrá para mirar"></div><div id="tBondFlash"></div><div id="tSceneFade" aria-hidden="true"></div><div id="tFinalFade52" aria-hidden="true"></div><section id="tCertificate" hidden aria-labelledby="tCertTitle"><article class="tCertPaper tCertLegacy"><div class="tCertInner"><small>REINO DE NAVARRE · COLEGIO DE GUERRA DE BASGIATH</small><div class="tCertMark"><svg viewBox="0 0 240 100" aria-hidden="true"><path d="M118 47 Q64 4 3 9 Q40 26 30 66 Q75 37 109 72 L120 95 L131 72 Q165 37 210 66 Q200 26 237 9 Q176 4 122 47 L130 25 L120 3 L110 25Z" fill="currentColor"/></svg></div><p class="tCertKicker">CUADRANTE DE JINETES · LIBRO DE JINETES</p><h2 id="tCertTitle">Certificado de vinculación</h2><p class="tCertDate">Registro de la Trilla · 1 de octubre</p><h3>Joaquina Candelaria Sanchez Marzuil</h3><p class="tCertLead">Dragón vinculado</p><h4>Vaerath Aer’Khalion</h4><p class="tCertType">Verde cola de maza · Verde esmeralda oscuro</p><dl><div><dt>Ala</dt><dd>Ala Cuatro</dd></div><div><dt>Sección</dt><dd>Garra</dd></div><div><dt>Pelotón</dt><dd>Primero</dd></div><div><dt>Condición</dt><dd>Jinete vinculada</dd></div><div><dt>Nombre habitual</dt><dd>Vaerath</dd></div><div><dt>Linaje</dt><dd>Vhaelor y Serakyth</dd></div><div><dt>Trilla</dt><dd>Superada</dd></div><div><dt>Vínculo</dt><dd>Forjado</dd></div><div><dt>Formación</dt><dd>Primer año · en curso</dd></div><div><dt>Sello mágico</dt><dd>Aún no manifestado</dd></div></dl><p class="tCertTitle">Guardián del valle cubierto de niebla</p><div class="tCertSeal" aria-hidden="true">✦</div><p class="tCertSignature">Registro del Cuadrante de Jinetes</p></div></article><div class="tCert645Visual" hidden><div id="tCert645View" class="tCert645View" tabindex="0" aria-label="Vista del certificado"><img id="tCert645Art" src="assets/certificado/v645/vinculacion.webp" width="1112" height="1415" alt="" decoding="async" draggable="false"></div><div class="tCert645Actions"><button id="tCert645Zoom" type="button" aria-expanded="false" aria-controls="tCert645View">Ampliar certificado</button></div></div><div class="tCert645Continue"><button id="tEnd" hidden>Continuar al expediente</button></div></section><div id="tLoad49" hidden role="status" aria-live="polite"><div class="tLoad49Card"><small>COLEGIO DE GUERRA DE BASGIATH</small><div class="tLoad49Mark">✦</div><h2>LA TRILLA</h2><p>El valle aguarda.</p><progress id="tLoad49Progress" aria-label="Recursos cargados"></progress><span id="tLoad49Text">Preparando el valle…</span></div></div><header class="tHead"><small>BASGIATH · TRILLA V59.1 LOCAL</small><h2>LA TRILLA</h2><p id="tPhase"></p><div class="tMeter"><div id="tProgress"></div></div></header><div class="tFoot"><button id="tInteract" hidden>Examinar huellas</button><div class="tDialogue"><span id="tSpeaker"></span><p id="tLine"></p></div><div id="tChoices" hidden></div><span id="tHint"></span><span id="tStatus"></span><button id="tRetry" hidden>Reintentar carga</button></div><div id="tJoy" role="group" aria-label="Joystick de movimiento"><div id="tThumb"></div></div><button id="tRun" aria-label="Correr">CORRER</button></section>
 <div id="veil"></div>
 
 <script src="carta.js?v=20261205a"></script>
@@ -226,19 +236,31 @@
 <script src="js/rig.js?v=20261205a"></script>
 <script src="js/dragon_meta.js?v=20261207a"></script>
 <script src="js/sprites.js?v=20261207a"></script>
-<script src="js/audio.js?v=20261209b"></script>
-<script src="js/engine.js?v=20261208v37"></script>
+<script src="js/audio.js?v=5000"></script>
+<script src="js/voces-v68.js?v=6800"></script>
+<script src="js/engine.js?v=6800"></script>
 <script src="js/scenery.js?v=20261205a"></script>
-<script src="js/scene1.js?v=20261207v15"></script>
-<script src="js/scenes_a.js?v=20261207v28"></script>
-<script src="js/scenes_b.js?v=20261207v35"></script>
-<script src="js/gauntlet.js?v=20261208v37"></script>
+<script src="js/scene1.js?v=6800"></script>
+<script src="js/scenes_a.js?v=6800"></script>
+<script src="js/scenes_b.js?v=6800"></script>
+<script src="js/gauntlet.js?v=6800"></script>
 <script src="js/scenes_c.js?v=20261205a"></script>
-<script src="js/presentacion.js?v=40"></script>
+<script src="js/trilla.js?v=5901"></script>
+<script src="js/presentacion.js?v=6800"></script>
 <script src="js/dossier.js?v=20261205a"></script>
 <script src="js/finale.js?v=20261205a"></script>
 <script src="js/main.js?v=20261206d"></script>
-<script src="js/parapet_scene.js?v=20261207v22"></script>
-<script src="js/parapet3d.js?v=20261207v31"></script>
+<script src="js/parapet_scene.js?v=6800"></script>
+<script src="js/parapet3d.js?v=6800"></script>
+<script src="js/regreso-v61.js?v=6800"></script>
+<script src="js/pasillos-v62.js?v=6800"></script>
+<script src="js/formacion-v63.js?v=6800"></script>
+<script src="js/gravedad-v64.js?v=6800"></script>
+<script src="js/certificado-v645.js?v=6460"></script>
+<script src="js/dominio-v65-data.js?v=65.5"></script>
+<script src="js/dominio-v65.js?v=6800"></script>
+<script src="js/correspondencia-v66.js?v=6800"></script>
+<script src="js/fin-v67-data.js?v=6700"></script>
+<script src="js/fin-v67.js?v=6800"></script>
 </body>
 </html>

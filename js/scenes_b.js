@@ -23,7 +23,7 @@ function showDialogue(index){
  stage=index;
  const d=dialogue[index];
  UI.hideNext();
- UI.quote(d.text,0);
+ Voces68.at("scenes_b",`dialogue[${index}]`);UI.quote(d.text,0);
  UI.prompt(d.prompt);
  if(index<dialogue.length-1){
   UI.next('Siguiente diálogo',()=>{Aud.play('chime',.28);showDialogue(index+1)});
@@ -100,7 +100,7 @@ const introDialogue=[
  ['«¡Cande! ¡Te toca!»','EL INSTRUCTOR TE LLAMA AL CÍRCULO']
 ];
 function showIntro(i){
- introStep=i;UI.quote(introDialogue[i][0],0);UI.prompt(introDialogue[i][1]);
+ introStep=i;Voces68.at("scenes_b",`introDialogue[${i}]`);UI.quote(introDialogue[i][0],0);UI.prompt(introDialogue[i][1]);
  if(i===1)Aud.play('bell');
  if(i<introDialogue.length-1)UI.next('Siguiente diálogo',()=>showIntro(i+1));
  else{ph='call';UI.next('Acercarme al círculo',beginBout)}
@@ -114,7 +114,7 @@ function beginBout(){
  if(done)return;
  UI.hideNext();
  ph='wait';pt=0;rd=0;tries=0;anim='';at=0;
- UI.quote('«Cande. Al centro». El ruido del patio parece alejarse mientras tu oponente levanta la guardia.',350);
+ Voces68.at("scenes_b","beginBout");UI.quote('«Cande. Al centro». El ruido del patio parece alejarse mientras tu oponente levanta la guardia.',350);
  UI.prompt('TU COMBATE ESTÁ POR COMENZAR');
  UI.acts([['block','Bloquear',()=>press('block')],['dodge','Esquivar',()=>press('dodge')],['strike','Golpear',()=>press('strike')]]);
  Aud.play('bell');
@@ -125,7 +125,7 @@ function press(a){
 }
 function succeed(a){
  const current=rd;ph='res';pt=0;anim=a;at=0;tries=0;shake=a==='strike'?.65:.32;flash=.16;
- UI.quote(R[current].ok,180);UI.prompt(current===2?'EL CONTRAATAQUE CONECTA':'MANTENÉ LA GUARDIA');
+ Voces68.at("scenes_b",`R[${current}].ok`);UI.quote(R[current].ok,180);UI.prompt(current===2?'EL CONTRAATAQUE CONECTA':'MANTENÉ LA GUARDIA');
  Aud.play(a==='block'?'block':a==='dodge'?'whoosh':'hit');
  setTimeout(()=>{if(ph!=='res'||rd!==current)return;rd++;if(rd>=R.length)finish();else{ph='wait';pt=0;anim='';}},1450);
 }
@@ -134,7 +134,7 @@ function fail(){
  ph='hit';pt=0;anim='hit';at=0;tries++;shake=.72;flash=0;
  const failedNeed=R[rd]?.need;
  const message=failedNeed==='block'?'No bloqueaste a tiempo.':failedNeed==='dodge'?'No esquivaste a tiempo.':'El rival aprovechó tu error.';
- UI.quote('Recibiste un golpe. '+message+' Recuperá la guardia.',0);
+ Voces68.at("scenes_b",`fail:${rd}`);UI.quote('Recibiste un golpe. '+message+' Recuperá la guardia.',0);
  UI.prompt('GOLPE RECIBIDO · RECUPERÁ LA GUARDIA');
  Aud.play('hit',.42);Aud.play('grunt');
  setTimeout(()=>{if(ph!=='hit')return;ph='wait';pt=0;anim='';UI.quote('',0);UI.prompt('MANTENÉ LA GUARDIA');},1450);
@@ -148,7 +148,7 @@ const postBoutDialogue=[
 function showPostBout(i){
  if(ph!=='fin')return;
  const [line,speaker]=postBoutDialogue[i];
- UI.quote(line,0);UI.prompt(speaker);
+ Voces68.at("scenes_b",`postBoutDialogue[${i}]`);UI.quote(line,0);UI.prompt(speaker);
  if(i<postBoutDialogue.length-1)UI.next('Siguiente diálogo',()=>showPostBout(i+1));
  else UI.next('Prepararme para el Gauntlet',()=>Flow.go(6,'black'));
 }

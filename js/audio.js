@@ -1,6 +1,6 @@
 /* audio.js — todo el sonido está sintetizado con WebAudio (sin archivos externos). Música por escena + efectos propios. */
 const Aud=(()=>{
-let A,master,mus,sfx,NB,windG,windF,musicOn=true,muted=false,mood='mist',ci=0,timer,duck=0;
+let A,master,mus,sfx,NB,windG,windF,musicOn=true,muted=false,mood='mist',ci=0,timer,duck=0,trillaMusic=null,trillaEffects=null;
 const $=s=>document.querySelector(s);
 const env=(g,t,a,d,v)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.001,t+a+d)};
 const noise=()=>{const s=A.createBufferSource();s.buffer=NB;s.loop=true;return s};
@@ -75,7 +75,7 @@ const S={
 const play=(n,...a)=>{if(A&&S[n])try{S[n](...a)}catch(e){}};
 function setup(){
  $('#vol').oninput=e=>{if(master&&!muted)master.gain.value=e.target.value};
- $('#mu').onclick=e=>{if(!A)return;musicOn=!musicOn;mus.gain.setTargetAtTime(musicOn?.5:0,A.currentTime,.3);e.currentTarget.classList.toggle('off',!musicOn)};
+ $('#mu').onclick=e=>{if(!A)return;musicOn=!musicOn;mus.gain.setTargetAtTime(musicOn?(trillaMusic??.5):0,A.currentTime,.3);e.currentTarget.classList.toggle('off',!musicOn)};
  $('#mt').onclick=e=>{if(!A)return;muted=!muted;master.gain.value=muted?0:+$('#vol').value;e.currentTarget.textContent=muted?'🔇':'🔊'};
  document.addEventListener('visibilitychange',()=>A&&(document.hidden?A.suspend():(A.resume())))}
-return{init,play,setMood,setWind,setup,get ctx(){return A},resume(){A&&A.resume()},tone,burst,S}})();
+return{init,play,setMood,setWind,setup,setTrillaMix(m,e){trillaMusic=m;trillaEffects=e;if(A){mus.gain.setTargetAtTime(musicOn?(m??.5):0,A.currentTime,.25);sfx.gain.setTargetAtTime(e??.9,A.currentTime,.25);}},get masterBus(){return master},get ctx(){return A},get sfxBus(){return sfx},resume(){A&&A.resume()},tone,burst,S}})();

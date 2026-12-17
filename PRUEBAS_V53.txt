@@ -1,0 +1,148 @@
+Pruebas de políticas: PASS. Simulacion Node/Three r170 con GPU stub (no FPS reales).
+
+INIT OK {"sakuraClips":["Idle","Walk","Roar","Takeoff","Fly_Forward","Land"],"scale":0.020993731689897897,"trees":6,"residents":30,"instructorTalkSeconds":10.25,"detail48":{"grass":4748,"fern":669,"shrub":538,"pebble":170,"shallowPebbles":24},"terrainTriangles":384896,"edgeTrees":10,"restClips":[[{"name":"Mountain idle","duration":6,"tracks":19},{"name":"Mountain observe","duration":2,"tracks":19}],[{"name":"European idle","duration":2.4583332538604736,"tracks":30}],[{"name":"Mountain idle","duration":6,"tracks":19},{"name":"Mountain observe","duration":2,"tracks":19}],[{"name":"European idle","duration":2.4583332538604736,"tracks":30}],[{"name":"Mountain idle","duration":6,"tracks":19},{"name":"Mountain observe","duration":2,"tracks":19}],[{"name":"European idle","duration":6.625,"tracks":30}],[{"name":"Mountain idle","duration":6,"tracks":19},{"name":"Mountain observe","duration":2,"tracks":19}],[{"name":"European idle","duration":2.4583332538604736,"tracks":30}],[{"name":"Mountain idle","duration":6,"tracks":19},{"name":"Mountain observe","duration":2,"tracks":19}],[{"name":"European idle","duration":2.4583332538604736,"tracks":30}],[{"name":"Mountain idle","duration":6,"tracks":19},{"name":"Mountain observe","duration":2,"tracks":19}],[{"name":"European idle","duration":6.625,"tracks":30}],[{"name":"Mountain idle","duration":6,"tracks":19},{"name":"Mountain observe","duration":2,"tracks":19}]],"ridgeScans":0,"unifiedTerrain":true} missing []
+opening 1 0.1 [
+  [ 'instructor', 0, -5.6, true ],
+  [ 'cadet', -2.5, -2.6, true ],
+  [ 'cadet', 2.35, -2.4, true ],
+  [ 'cadet', -4.5, -5, true ],
+  [ 'cadet', 4.8, -5.2, true ],
+  [ 'cadet', -2.8, -7.8, true ],
+  [ 'cadet', 3.3, -8.1, true ]
+]
+opening 1 10.09999999999998 [
+  [ 'instructor', 0, -5.6, true ],
+  [ 'cadet', -2.5, -2.6, true ],
+  [ 'cadet', 2.35, -2.4, true ],
+  [ 'cadet', -4.5, -5, true ],
+  [ 'cadet', 4.8, -5.2, true ],
+  [ 'cadet', -2.8, -7.8, true ],
+  [ 'cadet', 3.3, -8.1, true ]
+]
+opening 1 20.100000000000016 [
+  [ 'instructor', 0, -5.6, true ],
+  [ 'cadet', -2.5, -2.6, true ],
+  [ 'cadet', 2.35, -2.4, true ],
+  [ 'cadet', -4.5, -5, true ],
+  [ 'cadet', 4.8, -5.2, true ],
+  [ 'cadet', -2.8, -7.8, true ],
+  [ 'cadet', 3.3, -8.1, true ]
+]
+opening 1 30.100000000000158 [
+  [ 'instructor', 1.25, -1.22, true ],
+  [ 'cadet', -2.5, -2.6, true ],
+  [ 'cadet', 2.35, -2.4, true ],
+  [ 'cadet', -1.59, -5.62, true ],
+  [ 'cadet', 7.35, -3.5, true ],
+  [ 'cadet', -0.51, -6.43, true ],
+  [ 'cadet', 4.23, -8.97, true ]
+]
+POSTURE [
+  { headPitch: -3.260068548500105e-13, torsoTilt: 0.17499013120375995 },
+  { headPitch: 1.7427704264271997e-9, torsoTilt: 0.1765133695640601 },
+  { headPitch: -1.1518847910735642e-9, torsoTilt: 0.13881241886724902 },
+  { headPitch: 7.453329920628324e-9, torsoTilt: 0.36761925401186296 },
+  { headPitch: -1.0435917743940874e-9, torsoTilt: 0.1548487529839183 },
+  { headPitch: -2.0596854917836627e-9, torsoTilt: 0.3406838010207688 },
+  { headPitch: 4.97274697058337e-9, torsoTilt: 0.36946616478525984 }
+]
+OPEN OK false 7
+RED FRAMING [ 1200, 700 ] [ -0.006712160318445698, -0.443083839738082, -0.8964550506672474 ] {
+  paws: [
+    [ 0.04908195339340546, 0.6325687459902206, 0.9918726912623642 ],
+    [ -0.05074563106572003, 0.6269215968815902, 0.9915899445156996 ]
+  ],
+  head: [ 0.009072282628331502, 1.5897886095293152, 0.9886531100690984 ]
+}
+RED FRAMING [ 390, 844 ] [ -0.0060727647101467405, -0.5849323049090615, -0.8110593814281097 ] {
+  paws: [
+    [ 0.1396272294854272, 0.680894183189382, 0.9911578854754393 ],
+    [ -0.14426882331366947, 0.6761957994711599, 0.990856825014752 ]
+  ],
+  head: [ 0.028905943106881934, 1.573434145676023, 0.9861560479487543 ]
+}
+runtime 0 5 0.12 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 70 5 8.75 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 140 5 17.50 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 210 5 30.32 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 280 5 44.20 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 309 6 0.00 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 350 6 12.69 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 420 6 23.76 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 490 6 35.65 0.789859410557889 undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 560 6 45.63 0.02260836672238582 undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 576 7 0.00 0.02260836672238582 undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 630 7 5.59 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 700 7 15.07 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 770 7 24.40 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 840 7 34.17 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 910 7 43.17 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 980 7 51.17 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 1050 7 57.00 null undefined undefined undefined [ 4, 1.71, -105 ]
+runtime 1120 7 63.20 null undefined undefined undefined [ 4, 1.71, -105 ]
+[Basgiath v53][CLIMB] {
+  distance: 12.697177342461133,
+  minClearance: 0.35822000974056234,
+  gripCoverage: 0.8656716417910466,
+  reach: 0.5008267511591157,
+  points: [
+    [ 2.8421834524021694, 1.71, -112.53635367268885 ],
+    [ 2.7021834524021697, 1.58, -112.9361836617145 ],
+    [ 2.4321834524021693, 1.31, -113.47618366171449 ],
+    [ 2.4321834524021693, 1.31, -114.01618366171449 ],
+    [ 2.4321834524021693, 1.85, -114.55618366171448 ],
+    [ 2.4321834524021693, 2.39, -114.8261836617145 ],
+    [ 1.8921834524021701, 2.93, -115.36618366171449 ],
+    [ 1.8921834524021701, 3.47, -115.36618366171449 ],
+    [ 1.6221834524021697, 4.01, -115.9061836617145 ],
+    [ 1.3521834524021696, 4.01, -116.44618366171449 ],
+    [ 1.6221834524021697, 4.550000000000001, -116.98618366171449 ],
+    [ 2.1621834524021697, 4.82, -117.52618366171448 ],
+    [ 2.1621834524021697, 5.09, -118.06618366171449 ],
+    [ 2.4321834524021693, 5.630000000000001, -118.33618366171449 ],
+    [ 2.4321834524021693, 6.17, -118.60618366171448 ],
+    [ 2.97218345240217, 6.710000000000001, -119.14618366171449 ],
+    [ 3.5121834524021693, 7.25, -119.41618366171448 ],
+    [ 3.78218345240217, 7.790000000000001, -119.41618366171448 ],
+    [ 4.05218345240217, 8.33, -119.6861836617145 ],
+    [ 4.160260088830342, 8.574163671885909, -119.81618366171449 ]
+  ]
+}
+runtime 1190 7 69.70 null true true undefined [ 2.49, 1.36, -113.37 ]
+runtime 1260 7 69.70 null true true undefined [ 1.67, 3.91, -115.8 ]
+runtime 1330 7 69.70 null true true undefined [ 2.71, 6.45, -118.88 ]
+runtime 1400 7 71.10 null true true false [ 4.16, 8.57, -119.82 ]
+runtime 1470 7 78.18 null true true false [ 4.16, 19.85, -110.18 ]
+runtime 1540 7 90.78 null true true false [ 11.93, 34.45, -71.05 ]
+runtime 1610 7 107.98 null true true true [ 6.93, 48.27, -30.5 ]
+CLIMB CONTINUITY {
+  climbFrames: 217,
+  gripFrames: 189,
+  maxClimbStep: 0.09472398392966994,
+  projectionSamples: 217,
+  visibleFrames: 163,
+  bothFrames: 140
+}
+ACTUAL GRIPS {"distance":12.697177342461133,"progress":12.697177342461133,"minClearance":0.35822000974056234,"gripCoverage":0.8656716417910466,"lockedCount":171,"sampleCount":213,"offscreenGrips53":53,"recoveredGrips53":7,"minArmClearance":0.0010103246365835393}
+FULL ENCOUNTER DONE {"skinOffset":1.899999999999999,"verticalClearance":1.052366666169796,"forwardClearance":0.9401577268951726,"localMeshDistance":1.0568846841597985,"anchor":[4.185602314765036,54.90830380388202,-7.1200777217171325],"probeCount":12,"nearbyTriangles":283}
+SEAT CPU SIMULATION { n: 231, mean: 3.048581108224831, max: 12.036686999999802 }
+
+BENCH AISLADO ASIENTO, 65 poses
+init 426.8444330000002 [ 3.9996039810660657, 8.743429518505424, -120.827921644306 ] {
+  skinOffset: 1.7999999999999998,
+  verticalClearance: 0.9564259465869336,
+  forwardClearance: 0.8102584711989858,
+  localMeshDistance: 0.9638746731786476,
+  anchor: [ 3.9996039810660657, 6.9434295185054244, -120.827921644306 ],
+  probeCount: 12,
+  nearbyTriangles: 291
+}
+seat ms 4.003516430769167 10.596133000000009 {
+  skinOffset: 1.9000000000000015,
+  verticalClearance: 1.0477822743688705,
+  forwardClearance: 1.173163433660683,
+  localMeshDistance: 1.0496803576537204,
+  anchor: [ 10.172672167008432, 30.33189622785916, -77.76172994353745 ],
+  probeCount: 12,
+  nearbyTriangles: 403
+}

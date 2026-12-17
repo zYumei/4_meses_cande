@@ -1,0 +1,6 @@
+# Verificación v65
+
+- JavaScript: `node --check` en el módulo, sus datos y el archivo de enlace de la escena 4: correcto.
+- Archivos: 36 imágenes verificadas por dimensiones y comparación de píxeles; referencias de capas y archivos comprobadas. Comparación de tamaño y CRC contra todas las entradas de la v64.6: únicamente cambiaron index.html y js/gravedad-v64.js.
+- Chromium en un entorno aislado: el módulo completó sus 141 intervenciones y todas las fases de juego a 1280×720 y 390×844, con movimiento reducido; se comprobaron los reintentos de precisión y combate, las cuatro fases de intensidad, la ventana de impacto, el Colapso y la finalización. No se detectaron errores JS del módulo durante esas pruebas.
+- Limitaciones: la política del navegador del entorno bloqueó la navegación a localhost y file://. Para comprobar las interacciones se ejecutó el módulo en un documento en memoria con recursos visuales embebidos y dependencias de motor/audio simuladas. No equivale a una prueba integrada del ZIP completo, ni a una prueba real de sonido, dispositivo físico o rendimiento. La conexión de escena 4 a escena 5 se verificó estáticamente. Se recomienda verificar el recorrido normal y las animaciones/sonidos en el navegador local.

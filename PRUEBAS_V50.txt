@@ -1,0 +1,20 @@
+BASGIATH V50 — RESULTADOS
+
+Base v49: SHA256 1501d16cf41db38634a742ced31720bcec13d78589ef137392ba0d3718a81f27.
+Originales presentes: 1774/1774. 64 MP3 iguales byte por byte. Módulos js/trilla-audio.mjs, js/audio.js, js/trilla-v48-polish.mjs iguales. GLB nuevos iguales a los adjuntos. Talking_Instructor_v49.fbx sin modificación.
+
+node test-trilla-v49-polish.mjs: PASA (64 voces, 102 segmentos, políticas de mezcla).
+node test-trilla-v47-voice.mjs: PASA (81 combinaciones narrativas simuladas; 60 voces ejercitadas, 64 catalogadas).
+node --experimental-vm-modules test-trilla-v50-imports.mjs: PASA.
+node --import ./tools/three-node-loader.mjs test-trilla-v462-rig.mjs: PASA. Palma-hocico máximo 0.007152342717359435 m durante 3.8 s; flexión máxima 0.64 rad; apoyo de patas verificado por muestras de superficie.
+
+Shaders exportados mediante Three WebGLProgram (tools/export-shaders-v50.mjs): compilación y enlace satisfactorios de terreno y cielo, vértices y fragmentos, en Mesa OpenGL ES 3.2. Se corrigió un identificador reservado en el cielo. No equivale a renderizado completo WebGL en navegador.
+
+node --import ./tools/three-node-loader.mjs test-trilla-v50-runtime.mjs: PASA. Modelos y geometría reales, texturas y renderer/audio simulados. Sin recursos faltantes detectados. 30 dragones residentes; animación instructor 10.25 s. Elementos adicionales en la prueba: pasto 2611, helechos 409, arbustos 317, piedras 111 y piedras parcialmente sumergidas 24.
+- Introducción alcanza exploración, siete personajes sobre terreno seco.
+- Dragón rojo: 1200x700, ambas patas proyectadas dentro del cuadro (y NDC 0.898 y 0.892), cabeza fuera (2.101); 390x844, patas y NDC 0.909 y 0.903, cabeza 2.144. No certifica ausencia de todas las alas en la imagen.
+- Encuentro directo de Vaerath hasta certificado: PASA en una rama simulada.
+- Ascenso continuo 12.6959527246 m; distancia mínima planificada de cámara a superficie 0.3588397309 m; cobertura planificada de agarres 86.567%; 217 muestras de ascenso, 213 con mano visible; 171/213 muestras con apoyo fijo validado, otras con alternativa. Desplazamiento máximo de cámara entre muestras de 0.1 s: 0.0947476453 m. Margen mínimo registrado en comprobación aproximada de segmentos de brazo: 0.00197412484 m. No es una verificación de toda la piel ni de penetración en todos los fotogramas.
+- Vuelo: separación vertical dorsal 1.0522900844 m; distancia local a malla 1.0567840151 m en muestra final.
+
+Pendiente de validación: reproducción integral en Brave, calidad visual de cielo/vegetación/relieve/cascada, posturas humanas y coreografías, todos los dedos apoyados sin penetración, ascenso completo con apoyos naturales en todos los momentos, rendimiento PC y móvil, alineación fonética exacta. No se declara aprobación visual definitiva.

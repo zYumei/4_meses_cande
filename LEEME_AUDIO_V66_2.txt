@@ -1,0 +1,52 @@
+# Basgiath v66.2 — Instalador de audio Foley
+
+Este paquete NO contiene las grabaciones finales. El entorno de creación no permitió
+descargar los archivos binarios de audio desde las fuentes externas. El instalador
+obtiene las grabaciones públicas desde tu PC, las recorta, convierte a WAV y atenúa
+sus agudos y picos. La selección de fragmentos se hace automáticamente: todavía
+requiere una escucha humana para confirmar que los gestos coinciden.
+
+## Instalación
+1. Copiá Basgiath_v66_1 a Basgiath_v66_2.
+2. Extraé este ZIP en la raíz de Basgiath_v66_2 (junto a index.html).
+3. Abrí PowerShell en esa carpeta.
+4. Ejecutá: py instalar_audio_v66_2.py
+   Requiere internet. Si FFmpeg no está instalado, el script descarga el paquete
+   imageio-ffmpeg desde PyPI en una carpeta temporal, sin instalarlo globalmente.
+5. Cuando aparezca V66.2 AUDIO APLICADO, iniciá el servidor como siempre.
+   py -m http.server 8000 --bind 0.0.0.0
+   Abrí http://localhost:8000/?escena=19 y recargá con Ctrl+F5.
+
+## Preescucha (opcional, recomendable)
+En vez del paso 4 ejecutá: py instalar_audio_v66_2.py --preview
+Abrí _preview_foley_v66_2/escuchar.html para escuchar los 11 efectos.
+Si te gustan: py instalar_audio_v66_2.py --apply-preview
+
+## Restauración
+py instalar_audio_v66_2.py --restore
+Restaura los WAV iniciales conservados en _backup_foley_v66_1.
+
+## Alcance
+Solo se reemplazan los 11 WAV de assets/regreso/v66/foley.
+No cambia index.html, JavaScript, CSS, imágenes, animaciones, música, carta, diálogos
+ni los recursos de otras escenas. Los WAV se generan antes de modificar el juego.
+Si falla una descarga, conversión o preparación, no se aplican los nuevos WAV.
+Se registra la fuente, el recorte, el nivel y el hash de cada WAV en CREDITOS_AUDIO_V66_2.json.
+La preescucha y la prueba de instalación/restauración se comprobaron con archivos
+locales de prueba, no con grabaciones externas descargadas.
+
+## Fuentes previstas
+Freesound, CC0:
+- BenjaminNelan: https://freesound.org/people/BenjaminNelan/sounds/353125/
+- MTJohnson: https://freesound.org/people/MTJohnson/sounds/444431/
+- Beussa: https://freesound.org/people/Beussa/sounds/749880/
+- MarcelWagner: https://freesound.org/people/MarcelWagner/sounds/632116/
+- dalexgray: https://freesound.org/people/dalexgray/sounds/711853/
+- Anthousai: https://freesound.org/people/Anthousai/sounds/398896/
+- achase4u: https://freesound.org/people/achase4u/sounds/341805/
+- FOSSarts: https://freesound.org/people/FOSSarts/sounds/740544/
+
+BigSoundBank, CC0 / dominio público equivalente: grabaciones de hojas, mapas,
+ramitas y pequeños objetos en madera. Los efectos de lacre son aproximaciones
+Foley físicas, no una grabación literal de un sello de lacre.
+Las alternativas se identifican en los créditos generados.

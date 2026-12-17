@@ -68,7 +68,7 @@ f.go=(n,tr='black',after)=>{if(busy)return false;
  // tardío de la escena del patio no puede devolver al jugador a la panorámica.
  if(n===12){if(cur!==1||parapetIntroConsumed){console.warn('Se bloqueó una reapertura no solicitada de la introducción del Parapeto.',{from:cur,consumed:parapetIntroConsumed});return false;}parapetIntroConsumed=true;}
  if(n===1)parapetIntroConsumed=false;
- busy=1;const v=$('#veil');UI.hideNext();UI.hideSkip();UI.hold('',0);UI.acts(null);UI.prompt('');UI.hideQuote();
+ Voces68.stop();busy=1;const v=$('#veil');UI.hideNext();UI.hideSkip();UI.hold('',0);UI.acts(null);UI.prompt('');UI.hideQuote();
  const dur={black:1100,fog:1500,flash:900,smoke:1400,white:1400}[tr]||1100;v.className='';void v.offsetWidth;v.className='v-'+tr+' go';v.style.setProperty('--d',dur+'ms');
  setTimeout(()=>{const old=E.Scenes[cur];if(old&&old.leave)old.leave();cur=n;show(n);E.parts.length=0;const s=E.Scenes[n];E.cur=s||null;
   // El audio nunca debe poder interrumpir el flujo de escenas (p. ej. la intro 12).
@@ -78,5 +78,5 @@ f.go=(n,tr='black',after)=>{if(busy)return false;
   if(after)after();
   setTimeout(()=>{v.className='v-'+tr+' out';setTimeout(()=>{v.className='';busy=0},dur)},60)},dur*.52);return true};
 f.busy=()=>busy;
-f.first=(n)=>{if(n===12)parapetIntroConsumed=true;if(n===1)parapetIntroConsumed=false;cur=n;show(n);const s=E.Scenes[n];E.cur=s||null;try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0)}catch(err){console.warn('Audio de escena no disponible:',err)}UI.chapter(n);if(s){s.t=0;s.done=false;try{if(s.enter)s.enter()}catch(err){console.error('No se pudo iniciar la escena '+n,err)}}};
+f.first=(n)=>{Voces68.stop();if(n===12)parapetIntroConsumed=true;if(n===1)parapetIntroConsumed=false;cur=n;show(n);const s=E.Scenes[n];E.cur=s||null;try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0)}catch(err){console.warn('Audio de escena no disponible:',err)}UI.chapter(n);if(s){s.t=0;s.done=false;try{if(s.enter)s.enter()}catch(err){console.error('No se pudo iniciar la escena '+n,err)}}};
 return f})();

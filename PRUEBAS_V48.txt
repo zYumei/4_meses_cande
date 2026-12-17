@@ -1,0 +1,32 @@
+BASGIATH V48 - EVIDENCIA DE VALIDACION
+
+PASS: 64 MP3 originales; SHA-256 coincidente con la auditoría Whisper entregada por el usuario. Ningún archivo original eliminado. Texto y manifiesto originales conservados.
+PASS: 64 entradas de subtítulos / 102 segmentos, claves y textos exactos, límites contiguos. Tiempos de frase estimados, no alineación fonética.
+PASS: v063 se reproduce una vez en 10 interacciones simuladas; soledad espera distancia; dos roles masculinos explícitos.
+PASS: 81 combinaciones narrativas en test-trilla-v47-voice.mjs con duraciones reales de MP3, además de test-trilla-v45-narrative.mjs. 60 de 64 claves se recorren en esas rutas; otras cuatro corresponden a exploración y alternativa de contacto, catalogadas aparte.
+PASS: lógica de desplazamiento, barrido y margen de colisiones, puertas de montura y vuelo, controlador y módulos ESM activos.
+PASS: test-trilla-v47-polish.mjs, navegación seca de siete actores, separación de bordes mínima 0,260 m (escenario de prueba simplificado).
+PASS: test-trilla-v462-residents.mjs, modelos de dragones reales y seis destinos secos, armado de geometría.
+PASS: test-trilla-v462-audio.mjs (WebAudio simulado: 64 voces, 36 efectos nuevos, ciclos de respiración, fuentes de alas, no solapar voces).
+PASS: audit-mix-v48.py, PCM real en mono y ganancias conservadoras, sin crédito por filtros/compresor, sin música ni ambiente de otras fuentes:
+   ganancia de exhalación cercana durante voz <=0.0858 (-21.3 dB respecto de la fuente)
+   v031 voz activa / RMS respiración +16.5 dB; cota de pico local -2.8 dBFS
+   v032 +17.7 dB; -6.0 dBFS
+   v057 +18.0 dB; -3.2 dBFS
+   No es una medición de la mezcla global final ni evaluación perceptual.
+PASS: test-trilla-v462-rig.mjs con FBX real de Vaerath y GLB femenino, textura IO simulada: contacto mínimo 0.007142 m; hold 3.8 s; flexión máxima 0.072 rad; máximo error de palma durante hold 0.007142 m; soporte mínimo -1.41e-9 m; impactos por pata 5,7,5,8; mayor separación al impacto 0.03066 m.
+PASS: escena runtime con Three real, modelos y animaciones reales, GPU/DOM/audio simulados (test-trilla-v48-runtime.mjs). Todos los recursos localizados; 30 residentes, 6 variantes de árboles; detalle añadido en PC: 1677 pastos + 91 helechos + 49 arbustos + 139 piedras = 1956; 3 scans de roca. Inicio, siete NPC, soledad, recorrido directo al encuentro, contacto, ruta a pata, asiento, vuelo y done ejecutados. Al final verticalClearance=0.87229m y localMeshDistance=0.87771m.
+PASS: fuentes GLSL reales ensambladas por Three r170, compiladas y enlazadas (terreno y montaña) con Mesa llvmpipe OpenGL ES 3.2. No es un render completo del juego.
+
+PENDIENTE: prueba en Chromium bloqueada por ERR_BLOCKED_BY_ADMINISTRATOR para localhost. Ver en Brave y móvil: aspecto, mezcla completa, sincronía fina, colisiones dinámicas en todas las ramas, FPS, transiciones y montaje. Montura continua con agarre de manos no implementada; se mantiene transición protegida.
+
+REPETIR: Node >=22.15; comandos desde raíz.
+ node test-trilla-v48-polish.mjs
+ node --experimental-vm-modules test-trilla-v48-imports.mjs
+ node test-trilla-controller-v48.mjs
+ node test-trilla-v462-audio.mjs
+ node --import ./tools/three-node-loader.mjs test-trilla-v47-voice.mjs
+ node --import ./tools/three-node-loader.mjs test-trilla-v462-residents.mjs
+ node --import ./tools/three-node-loader.mjs test-trilla-v462-rig.mjs
+ node --import ./tools/three-node-runtime-v48.mjs test-trilla-v48-runtime.mjs
+ python tools/audit-mix-v48.py  (ffmpeg y numpy)

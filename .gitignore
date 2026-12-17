@@ -1,0 +1,6 @@
+# Fuentes y recursos restringidos: NO publicar esta compilación local
+/assets/private/
+/source_assets/
+/temp/
+/backups/
+*.hdr.original

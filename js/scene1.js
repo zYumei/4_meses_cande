@@ -105,7 +105,7 @@ async function approach(){
  stg.classList.remove('sequence-approach');stg.classList.add('sequence-gate');
  await settleOnStill();
  state='gate';sec.classList.add('gate-mode');
- $('#gateThought').textContent='Está tan cerca que casi puedo escuchar el ruido de las puertas. No voy a detenerme ahora.';
+ Voces68.say("s01_0004");$('#gateThought').textContent='Está tan cerca que casi puedo escuchar el ruido de las puertas. No voy a detenerme ahora.';
  $('#gateThought').classList.add('visible');
  finishAnimation();
  Aud.play('step',.18,220);Aud.play('clank',.45);
@@ -121,7 +121,7 @@ async function openDoors(){
  stg.classList.remove('sequence-gate');stg.classList.add('sequence-opening');
  sec.classList.remove('gate-mode');sec.classList.add('threshold-mode');
  await settleOnStill();
- $('#gateThought').textContent='Del otro lado empieza todo lo que vine a buscar. Respirá, Cande.';
+ Voces68.say("s01_0005");$('#gateThought').textContent='Del otro lado empieza todo lo que vine a buscar. Respirá, Cande.';
  $('#gateThought').classList.add('visible');
  state='threshold';finishAnimation();
  Aud.play('bell',.42);
@@ -143,7 +143,7 @@ async function enterCourtyard(){
  stg.classList.remove('sequence-opening');stg.classList.add('sequence-courtyard');
  sec.classList.remove('threshold-mode');sec.classList.add('courtyard-mode');
  state='courtyard';layout();
- const panel=$('#courtyardPanel');panel.hidden=false;
+ Voces68.say("s01_0003");const panel=$('#courtyardPanel');panel.hidden=false;
  requestAnimationFrame(()=>panel.classList.add('visible'));
  // El fondo estable es exactamente el último fotograma de cada formato.
  // Se revela con un fundido para evitar que una imagen estática salte encima
@@ -188,7 +188,7 @@ function init(){
  preloadRange(1,12).catch(console.error);
 }
 function enter(){
- on=true;busy=false;runId++;
+ Voces68.say(["s01_0001", "s01_0002"]);on=true;busy=false;runId++;
  state='approach';
  sec.classList.remove('opening','courtyard-mode','cinematic-playing','gate-mode','threshold-mode');
  stg.className='gate-stage sequence-approach';stg.style.transform='';

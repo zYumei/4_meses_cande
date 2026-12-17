@@ -1,0 +1,11 @@
+BASGIATH v47 — verificación
+PASS: 64 MP3, SHA-256 idénticos a los 64 de TRANSCRIPCIONES_small.json; decodificación FFmpeg de los 64, mono 48 kHz, duraciones PCM 1,21–25,80 s.
+PASS: catálogo generado de 64 claves de diálogo = manifiesto activo = guion aprobado, incluido v006 «acá».
+PASS: node --experimental-vm-modules test-trilla-v47-imports.mjs (módulos reales, Three.js simulado; ambas entradas HTML).
+PASS: node test-trilla-controller-v47.mjs (7 fases, decisiones, transición al expediente una vez, limpieza; renderer simulado).
+PASS: node test-trilla-v47-voice.mjs (81 combinaciones narrativas, 60 claves ejercitadas en recorridos; las cuatro restantes están en catálogo; duración real de los MP3, límites de subtítulos, respuestas antes de marcha, final completo).
+PASS: node test-trilla-v462-voice.mjs (9 casos con duraciones artificialmente largas).
+PASS: node test-trilla-v462-audio.mjs (grafo simulado; 64 voces, efectos, respiración, alas, no solapamiento).
+PASS: node test-trilla-v47-polish.mjs (rutas secas, separación, eventos de patas/alas y manifiesto de MP3 definitivos).
+Nota: test-trilla-v462-polish.mjs histórico exige duración <= ventana nominal; falla con voces naturales más largas, algo previsto por el diseño. La prueba nueva comprueba duración válida y la prueba de voz valida la adaptación del reloj.
+PENDIENTE: escucha y renderizado de la escena integrada en Brave/móvil. El intento de navegador Chromium fue bloqueado al navegar a localhost (ERR_BLOCKED_BY_ADMINISTRATOR).

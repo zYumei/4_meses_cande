@@ -1,0 +1,49 @@
+Resultados de pruebas v46
+Rig principal:
+RESULT true {
+  advance: 0.3312865718951059,
+  error: 0.007142074091716583,
+  valid: true,
+  handGoal: [ 4.204164809084583, 1.5528026562508905, -105.56361660104199 ],
+  bow: { lean: 9.5, drop: 14.25, footDistance: 3.34122384877549 }
+} 0.007142074091716583 {
+  skinOffset: 1.719999999999999,
+  verticalClearance: 0.8722900844319383,
+  forwardClearance: 0.7600811451524265,
+  localMeshDistance: 0.8777061148847081,
+  anchor: [ 4.18599152286481, 54.90848853807017, -7.117747465952712 ],
+  probeCount: 12,
+  nearbyTriangles: 283
+} {
+  groundMin: -1.4061210945603975e-9,
+  maxGaze: 0.585593389710511,
+  seatStart: [ 4.15896497344722, 8.493260330547306, -119.81616222575965 ],
+  holdSeconds: 3.800000000000002
+}
+PASS real-rig geometric contact, support, and mounted clearance; texture IO stubbed, no WebGL.
+Entradas alternativas:
+ALT 0 -104 {
+  advance: 0.14971484269717544,
+  error: 0.004720908386274749,
+  valid: true,
+  handGoal: [ 0.2815149034521788, 1.575401762581133, -104.54150995141535 ],
+  bow: { lean: 13, drop: 7.75, footDistance: 3.472063365684981 }
+} 0.004720908386274964 3.800000000000002
+ALT 8 -103 {
+  advance: 0.2557013002790481,
+  error: 0.004647930243994127,
+  valid: true,
+  handGoal: [ 8.102676447822715, 1.5761748300887013, -103.60223452335572 ],
+  bow: { lean: 9.5, drop: 12.75, footDistance: 3.344928839990936 }
+} 0.004647904565295757 3.800000000000002
+Regresiones:
+PASS shoulder translation at actual world location: original bug reproduced, corrected order verified.
+PASS NPC swept steps, obstacle detour, correct heading, stop when blocked.
+PASS blocked route, already near paw, all 3 replies, arrival+seat+flight runtime clock gates.
+PASS exact triangle footprint clipping including spike and crossing edges.
+PASS continuous flight in real time, max speeds 5.790697674427528 2.0246287128729716
+PASS pacing and thought gated by measured contact.
+PASS controller: 7 phases, input, four decisions, first voice after bond, single dossier transition and cleanup.
+(node:8898) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: actual local ESM imports linked and initialized; new world URL; both HTML entry points. Third-party Three.js stubbed; no rendering.

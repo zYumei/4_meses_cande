@@ -1,0 +1,65 @@
+﻿ID	Personaje	Hablante	Ventana nominal (s)	Texto
+v000	Narración	Narración	2	El valle se abre ante los cadetes.
+v009	Narración	Narración	4	Un dragón rojo levanta la cabeza al notar tu presencia.
+v011	Narración	Narración	5	El dragón acerca ligeramente el hocico, olfatea el aire y pierde el interés.
+v014	Narración	Narración	4	El dragón vuelve a vigilar el bosque.
+v015	Narración	Narración	5	El dragón sigue tus movimientos con la mirada, pero permite que te alejes.
+v017	Narración	Narración	5	El dragón emite un gruñido de advertencia y extiende parcialmente sus alas.
+v020	Narración	Narración	5	El silencio del claro se rompe con una pisada.
+v021	Narración	Narración	6	Una respiración profunda llega desde la niebla.
+v025	Narración	Narración	4.2	El enorme dragón verde permanece frente a vos, esperando tu reacción.
+v027	Narración	Narración	4.200000000000001	El dragón inclina lentamente la cabeza, sin apartar la mirada de vos.
+v028	Narración	Narración	3	El dragón baja lentamente el hocico.
+v029	Narración	Narración	6.266666666666666	Extendés la mano derecha y esperás. Vaerath mantiene su hocico frente a vos.
+v030	Narración	Narración	2.533333333333335	La criatura permanece a tu lado por voluntad propia.
+v031	Narración	Narración	5	Extendés la mano derecha y esperás. El dragón acerca la nariz a tu palma por voluntad propia.
+v033	Narración	Narración	6.266666666666666	El dragón baja el cuello y aproxima su hocico. Sentís el calor de su respiración.
+v034	Narración	Narración	6.266666666666666	La criatura sostiene tu mirada y finalmente inclina el cuello.
+v036	Narración	Narración	4.200000000000001	La criatura se incorpora ligeramente y extiende parte de sus alas.
+v038	Narración	Narración	4.200000000000001	Un gruñido profundo resuena en su pecho. Finalmente baja el cuello, permitiéndote permanecer frente a él.
+v039	Narración	Narración	4.8	La elección está hecha. El mundo parece detenerse.
+v055	Narración	Narración	5	El dragón te observa. ¿Qué hacés?
+v056	Narración	Narración	5	Decile lo que sentís.
+v057	Narración	Narración	5	Podés sentir el calor de su respiración.
+v058	Narración	Narración	5	¿Qué le preguntás?
+v001	Superior	Superior	8	Todo lo que han aprendido hasta ahora los ha traído a este momento. Pero ninguna de sus victorias les garantiza un dragón.
+v002	Superior	Superior	7	No confundan valentía con arrogancia. Estas criaturas no están aquí para servirles.
+v003	Superior	Superior	6	Observen, manténganse alerta y recuerden que son ellos quienes deciden.
+v004	Superior	Superior	3	Que comience la Trilla.
+v005	Cadete	Cadete	3	Nos vemos al otro lado, Cande.
+v006	Otro cadete	Otro cadete	2	Si es que conseguimos salir de aquí.
+v007	Cande	Cande	2	Una prueba más. Solo una más.
+v008	Cande	Cande	4.5	Supongo que ahora estoy sola.
+v010	Cande	Cande	3	Despacio. No quiero provocarlo.
+v012	Cande	Cande	4	No estoy aquí para desafiarte.
+v013	Cande	Cande	4	No me ha elegido. Será mejor seguir.
+v016	Cande	Cande	4	No todos los riesgos merecen la pena.
+v018	Cande	Cande	4	Entendido. Este es tu territorio.
+v019	Cande	Cande	4.5	El bosque está demasiado silencioso.
+v022	Cande	Cande	5.5	Por todos los dioses…
+v023	Cande	Cande	4.5	No voy a hacerte daño. Aunque supongo que eso ya lo sabés.
+v024	Cande	Cande	4	No sos como los demás, ¿verdad?
+v026	Cande	Cande	4.3999999999999995	Si quisieras matarme, ya lo habrías hecho. ¿Qué esperás de mí?
+v032	Cande	Cande · Pensamiento	3.8000000000000007	Me tiembla la mano… Después de todo lo que pasé, estoy acá. ¿De verdad me eligió a mí?
+v035	Cande	Cande	4.3999999999999995	Vine buscando un dragón. Aunque no esperaba encontrarme con uno como vos.
+v037	Cande	Cande	4.3999999999999995	No pienso darte la espalda. Si querés que me vaya, vas a tener que hacérmelo saber.
+v041	Cande	Cande	2.5999999999999996	¿Sos vos? ¿Puedo escucharte?
+v044	Cande	Cande	1.8000000000000007	Vaerath…
+v046	Cande	Cande	5	De todos los cadetes del valle... ¿por qué me elegiste a mí?
+v049	Cande	Cande	3	¿Tan malo va a ser?
+v051	Cande	Cande	5	Un momento... ¿también podés escuchar lo que estoy pensando?
+v053	Cande	Cande	5	¿Y ahora qué? ¿Se supone que tengo que subir ahí arriba?
+v059	Cande	Cande	5	Es increíble que un lugar tan hermoso pueda ser tan peligroso.
+v060	Cande	Cande	5	Estas huellas son diferentes a las anteriores.
+v061	Cande	Cande	5	Desde aquí parecen todavía más grandes.
+v062	Cande	Cande	5	No me ha visto. Será mejor que no llame su atención.
+v063	Cande	Cande	5	Las marcas atraviesan las hojas y llegan hasta la tierra. ¿Qué criatura habrá pasado por acá?
+v040	Vaerath	Voz desconocida	2.2	Al fin.
+v042	Vaerath	Dragón verde	15.500000000000002	Escuchá bien, humana. Mi nombre es Vaerath Aer’Khalion, nacido de la línea de Vhaelor y Serakyth, guardián del valle cubierto de niebla y heredero de una estirpe más antigua que tus reinos. Ahora conocés mi nombre porque te he elegido.
+v043	Vaerath	Vaerath	2.3999999999999986	Podés llamarme Vaerath.
+v045	Vaerath	Vaerath	5.900000000000002	Recordá bien ese nombre, pequeña humana. Será el que lleves contigo durante el resto de tu vida.
+v047	Vaerath	Vaerath	12	Porque muchos de ellos confunden el poder con el derecho a poseerlo. Vos permaneciste frente a mí sabiendo que no podías obligarme a nada. Eso llamó mi atención. No me hagas arrepentirme.
+v048	Vaerath	Vaerath	14	Has sobrevivido al Parapeto, al Guantelete y a la Trilla. No confundas eso con haber terminado tu entrenamiento.
+v050	Vaerath	Vaerath	5	Peor. Ahora me corresponde entrenarte a mí.
+v052	Vaerath	Vaerath	12	Evidentemente. Y si todos tus pensamientos son tan ruidosos como los de ahora, tendremos mucho trabajo por delante. Aprenderás a proteger tu mente.
+v054	Vaerath	Vaerath	12	A menos que pretendas regresar caminando a Basgiath. Sube por mi pata delantera y procura no caerte, humana. Sería una manera bastante ridícula de terminar tu primera Trilla.

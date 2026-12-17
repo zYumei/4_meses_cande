@@ -1,0 +1,42 @@
+{
+  "closed": {
+    "file": "8_solapa_cerrada.png",
+    "source": "3A pc.webp",
+    "source_size": [
+      1671,
+      941
+    ],
+    "bbox_xyxy": [
+      521,
+      500,
+      1148,
+      671
+    ],
+    "hinge_source_xy": [
+      [
+        525,
+        503
+      ],
+      [
+        1144,
+        502
+      ]
+    ],
+    "note": "Visible flap from source; area behind seal reconstructed with nearby parchment texture. Seal must be separate layer."
+  },
+  "open": {
+    "file": "8_solapa_abierta.png",
+    "source": "4 pc.png (approved generated image)",
+    "source_size": [
+      1672,
+      941
+    ],
+    "bbox_xyxy": [
+      434,
+      327,
+      1237,
+      580
+    ],
+    "note": "Only visible flap extracted. Lower notch is occlusion by inner envelope; keep behind that envelope when composing. Align against original 4 frame; do not interpolate absolute dimensions directly."
+  }
+}

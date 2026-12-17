@@ -1,0 +1,1025 @@
+
+Perfecto. Dejamos la v64.6 como base aprobada, sin modificar nada de las etapas anteriores.
+
+Ahora pasamos a la escena 5 — El dominio de la gravedad (v65).
+
+La escena anterior mostró cómo Cande manifestó su sello por necesidad de proteger a su amiga. Esta nueva etapa debería mostrar cómo aprende a dominarlo conscientemente, sus posibilidades y sus limitaciones.
+
+1. Desarrollo narrativo
+Propongo dividir la escena en cinco etapas.
+
+
+Primera etapa — Evaluación del sello
+
+Una instructora examina las capacidades de Cande. Le pide que levante una pequeña piedra sin tocarla y comprueba que puede alterar la gravedad de objetos concretos.
+
+Best for Motion AI Models | Runware
+Segunda etapa — Entrenamiento con Vaerath
+
+En una explanada apartada de las montañas, Vaerath le enseña a controlar la intensidad, el alcance y la duración de su poder.
+
+Fab | Epic Developer Community
+Tercera etapa — Precisión gravitatoria
+
+Cande aprende a modificar la gravedad de varios objetos de manera independiente, sin afectar involuntariamente todo lo que la rodea.
+
+Download Daniel Portman Podrick Payne Gwendoline Christie Brienne Of Tarth TV Show Game Of Thrones 4k Ultra HD Wallpaper | 4500x2994 | Wallpaper Abyss
+Cuarta etapa — Aplicación en combate
+
+Aprende a utilizar su sello durante un enfrentamiento, alterando el peso de su adversario y dificultando sus movimientos.
+
+The Celtic Dragon | Dice of Dragons
+Quinta etapa — Los límites del poder
+
+Cande descubre que alterar la gravedad de una zona extensa requiere una cantidad enorme de energía. Vaerath le enseña que dominar su sello también significa saber cuándo dejar de utilizarlo.
+
+2. Capacidades del sello
+Me gustaría que las habilidades que aparecerán posteriormente en el expediente confidencial tengan una justificación narrativa y que Cande las descubra durante su formación.
+
+Habilidad
+
+Funcionamiento
+
+Levitación
+
+Reduce la gravedad que afecta a un objeto o individuo.
+
+Compresión
+
+Incrementa la gravedad sobre un objetivo concreto.
+
+Impacto gravitacional
+
+Aumenta momentáneamente la gravedad para generar un impacto.
+
+Dominio del campo
+
+Modifica la gravedad de varios objetivos dentro de una zona.
+
+Colapso
+
+Concentración extrema del poder gravitatorio, con un enorme desgaste físico.
+
+No haría que domine completamente el colapso todavía. Debería ser su capacidad más peligrosa y difícil de controlar.
+
+3. Minijuegos interactivos
+Esta escena podría tener tres minijuegos diferentes, evitando repetir los de canalización y del barranco.
+
+Minijuego 1 — Precisión
+Seleccionar y levantar determinadas piedras sin alterar las demás.
+
+Minijuego 2 — Control de intensidad
+Modificar el peso de diferentes objetos según las instrucciones de Vaerath, manteniendo el equilibrio entre potencia y concentración.
+
+Minijuego 3 — Combate gravitatorio
+Utilizar el sello en el momento adecuado para desequilibrar al adversario, impedir sus ataques y conseguir una victoria.
+
+En todos los casos, respetaremos lo que establecimos anteriormente: sin auras, luces de colores, rayos ni campos de fuerza visibles. El poder se manifestará exclusivamente mediante sus consecuencias físicas.
+
+4. Evolución de la relación con Vaerath
+También aprovecharía esta escena para mostrar cómo ha evolucionado su vínculo después de varios meses juntos.
+
+Vaerath conservará su personalidad orgullosa, sarcástica y exigente, pero comenzará a demostrar de forma más evidente cuánto confía en su jinete.
+
+Por ejemplo:
+
+Cande: ¿Alguna vez vas a admitir que estás orgulloso de mí?
+
+Vaerath: No confundas mi silencio con desaprobación, humana.
+
+Cande: Eso casi ha sonado como un cumplido.
+
+Vaerath: Procurá no arruinarlo.
+
+5. Lo que queda del proyecto
+Regreso a Basgiath
+
+El interior de Basgiath
+
+El despertar del poder
+
+Manifestación del sello de gravedad
+
+Escena 5 — Dominio de la gravedad
+
+Escena 6 — Expediente confidencial
+
+Escena 7 — Carta romántica
+
+Escena 8 — Gran final
+
+Mi propuesta es que primero definamos bien las capacidades del sello, las situaciones de entrenamiento y los minijuegos. Después escribiremos todos los diálogos, determinaremos qué imágenes necesitamos y comenzaremos a generarlas, siguiendo el mismo procedimiento que utilizamos en la escena 4.
+
+me gusta todo pero explicame como funcionaria el colapso
+El Colapso gravitatorio sería la técnica más poderosa y peligrosa del sello de Cande. A diferencia de la levitación o la compresión, no consistiría simplemente en aumentar o disminuir la gravedad, sino en concentrarla hacia un punto determinado.
+
+Sería una capacidad original de su sello, desarrollada para nuestro universo de Basgiath.
+
+1. ¿Cómo funcionaría?
+Cande seleccionaría un punto en el espacio y alteraría la gravedad de su entorno, haciendo que la materia cercana sea atraída hacia ese punto.
+
+
+Representación conceptual. Las flechas y el campo gravitatorio no serían visibles dentro del juego.
+A medida que aumenta la intensidad del poder:
+
+Las piedras pequeñas comienzan a desplazarse hacia el centro.
+
+Los objetos más pesados son arrastrados.
+
+El suelo comienza a fracturarse por las fuerzas gravitatorias.
+
+La materia acumulada se comprime violentamente.
+
+Al liberar el poder, los fragmentos caen y el terreno queda destruido.
+
+No sería un agujero negro literal ni una explosión de energía mágica.
+
+2. Diferencia respecto a sus otras habilidades
+Habilidad
+
+Efecto
+
+Levitación
+
+Reduce o contrarresta la gravedad de un objetivo.
+
+Compresión
+
+Incrementa la gravedad sobre un objetivo.
+
+Impacto gravitacional
+
+Aplica un aumento brusco de gravedad durante un instante.
+
+Dominio del campo
+
+Modifica la gravedad dentro de una zona determinada.
+
+Colapso
+
+Concentra la gravedad hacia un punto, atrayendo y comprimiendo la materia circundante.
+
+El Colapso sería la culminación de todas las habilidades anteriores.
+
+3. Sus limitaciones
+Para que Cande no tenga un poder desproporcionado desde el principio, establecería ciertas limitaciones:
+
+Alcance limitado: cuanto mayor sea el área afectada, mayor será el desgaste.
+
+Concentración extrema: necesita mantener un control preciso sobre el punto gravitatorio.
+
+Consumo de energía elevado: corre el riesgo de sufrir agotamiento por canalización excesiva.
+
+Daños colaterales: podría atraer involuntariamente a sus aliados.
+
+Inestabilidad: si pierde la concentración, podría perder el control sobre toda la materia atraída.
+
+4. ¿Cómo lo descubriría Cande?
+Me gustaría que lo descubriera accidentalmente durante el último entrenamiento con Vaerath.
+
+Cande estaría intentando controlar simultáneamente varias rocas de gran tamaño. Al intentar concentrar demasiado poder en un mismo punto, las rocas comenzarían a desplazarse entre sí, el suelo se agrietaría y la vegetación cercana empezaría a inclinarse hacia el centro.
+
+Vaerath reconocería inmediatamente el peligro.
+
+Vaerath: Interrumpí el flujo. Ahora, humana.
+
+Cande: ¡No consigo detenerlo!
+
+Vaerath: Dejá de intentar controlar cada roca. Sos vos quien está alterando la gravedad. Dejá de alimentarla.
+
+Cande consigue interrumpir la canalización. Las rocas caen y el polvo comienza a disiparse.
+
+Cande: ¿Qué acabo de hacer?
+
+Vaerath: Concentrar tu poder hasta hacer que todo a su alrededor cediera ante él.
+
+Cande: ¿Podría aprender a controlarlo?
+
+Vaerath: Sin duda. Pero antes tendrás que aprender a sobrevivir a tu propia ambición.
+
+5. Representación visual
+Mantendría estrictamente la estética que venimos utilizando:
+
+Nada de esferas negras sobrenaturales.
+
+Nada de auras verdes o doradas.
+
+Nada de rayos ni ondas de energía visibles.
+
+Únicamente rocas desplazándose, grietas, polvo, vegetación inclinándose y sonidos de piedra bajo presión.
+
+La espectacularidad surgiría de las consecuencias físicas del poder, no de efectos luminosos.
+
+6. Su importancia en el expediente confidencial
+El Colapso podría aparecer posteriormente como la única técnica que Cande todavía no domina.
+
+Denominación: Colapso gravitatorio.
+Estado: Manifestación experimental.
+Dominio: Insuficiente.
+Potencial destructivo: Extremo.
+Riesgo para la jinete: Crítico.
+
+Me gusta especialmente esta idea porque Cande manifestó su sello para evitar que alguien muriera, pero termina descubriendo que ese mismo poder tiene una capacidad destructiva enorme.
+
+Su verdadero dominio de la gravedad no consistiría en ser capaz de destruir más, sino en tener la precisión suficiente para decidir qué proteger y qué afectar.
+
+me gusta todo lo q propones, dame el plan de como va a quedar la escena 5 y con dialogos
+Basgiath v65 — El dominio de la gravedad
+La escena 5 estará centrada en la evolución de Cande como jinete después de manifestar su sello. Ya no se tratará de descubrir su poder, sino de comprenderlo, aprender a utilizarlo conscientemente y descubrir hasta dónde podría llegar.
+
+Quiero que al terminar esta escena Cande se sienta considerablemente más poderosa, pero que todavía tenga motivos para seguir aprendiendo.
+
+La escena transcurrirá entre el 5 de marzo y el 2 de abril, fechas que propongo para que su progreso sea gradual y creíble.
+
+ETAPA 1 — Evaluación del sello
+Imagen 1 — Evaluación en Basgiath
+Fecha: 5 de marzo.
+
+Escenario: un patio de entrenamiento especializado en el uso de sellos.
+
+Composición visual: perspectiva en primera persona. La instructora se encuentra frente a Cande. Sobre una mesa de piedra hay varias rocas de distintos tamaños. Otros jinetes practican a cierta distancia.
+
+Cande y la instructora ya conocen lo sucedido en el barranco.
+
+Diálogos
+Narración:
+5 de marzo. Tres días después del accidente, te convocan para evaluar el sello que manifestaste en las montañas.
+
+Instructora: Me informaron de lo sucedido. Detuviste tu propia caída, la de otra jinete y la de varios fragmentos de roca.
+
+Cande: No fue exactamente intencional.
+
+Instructora: Pocas primeras manifestaciones lo son.
+
+Instructora: Lo importante ahora es determinar qué sos capaz de hacer sin encontrarte en peligro.
+
+Cande: ¿Por dónde empezamos?
+
+Instructora: Por algo sencillo. Elegí una de estas piedras e intentá levantarla sin tocarla.
+
+Vaerath · En tu mente: Recordá lo que sentiste en el barranco, humana. No necesitás volver a caer por un precipicio para acceder a tu poder.
+
+Cande · En tu mente: Qué alivio.
+
+Primera demostración interactiva
+Cande toca o selecciona una piedra e intenta reducir su gravedad hasta levantarla ligeramente.
+
+La piedra se elevará de verdad mediante código, separándose visualmente del fondo.
+
+No será un minijuego difícil, sino una primera demostración del poder.
+
+Diálogos posteriores
+Instructora: Interesante.
+
+Cande: ¿Lo estoy haciendo bien?
+
+Instructora: Estás alterando la gravedad que actúa sobre la piedra. Ahora devolvela a su posición original.
+
+Cande hace descender la piedra.
+
+Instructora: Tu sello tiene un potencial considerable. Pero también presenta riesgos que todavía desconocemos.
+
+Cande: ¿Qué clase de riesgos?
+
+Instructora: La gravedad afecta prácticamente todo lo que te rodea. Una pérdida de control podría tener consecuencias muy graves.
+
+Instructora: Aprendé a distinguir aquello que querés afectar de aquello que necesitás proteger.
+
+Vaerath · En tu mente: Una observación sorprendentemente sensata.
+
+Instructora: Por el momento, quiero que continúes entrenando junto a tu dragón. Registraremos tus avances.
+
+Cande: Entendido.
+
+Botón: Entrenar con Vaerath.
+
+ETAPA 2 — Aprender a controlar la gravedad
+Imagen 2 — Entrenamiento en las montañas
+Fecha: 12 de marzo.
+
+Escenario: una nueva explanada montañosa, suficientemente amplia y alejada de Basgiath.
+
+No reutilizaremos la imagen del primer entrenamiento de canalización.
+
+Composición visual: Vaerath frente a Cande, con sus escamas verde esmeralda oscuro, ojos dorados y su característica cola de maza con púas. Diferentes formaciones rocosas se encuentran alrededor.
+
+Diálogos
+Narración:
+Durante los días siguientes, practicás pequeñas alteraciones gravitatorias. Aunque los resultados son prometedores, todavía te cuesta controlar varios objetos al mismo tiempo.
+
+Vaerath: Decime, humana. ¿Qué fue lo primero que intentaste hacer cuando manifestaste tu sello?
+
+Cande: Detener nuestra caída.
+
+Vaerath: Exactamente. No intentaste levantar las rocas. Tampoco pensaste en cómo modificar la gravedad.
+
+Cande: Solo quería que dejáramos de caer.
+
+Vaerath: Tu poder respondió a esa necesidad. Ahora debés aprender a dirigirlo mediante tu voluntad.
+
+Cande: Suena más fácil cuando lo decís vos.
+
+Vaerath: Naturalmente. Yo no tengo la costumbre de complicar las cosas innecesariamente.
+
+Cande: Claro, seguramente el problema soy yo.
+
+Vaerath: Me alegra que hayamos llegado a un acuerdo.
+
+Cande: Sos insoportable.
+
+Vaerath: Y, aun así, estás aquí para aprender de mí.
+
+Vaerath: Concentrate en las piedras que tenés delante.
+
+Imagen 3 — Precisión gravitatoria
+Composición visual: una vista ligeramente inclinada hacia el terreno, donde hay varias piedras de distintos tamaños distribuidas de manera irregular. Vaerath permanece visible al fondo.
+
+Minijuego 1 — Precisión gravitatoria
+Demostración del minijuego
+
+2/2 piedras
+
+Vaerath: Levantá únicamente las piedras 2 y 5.
+
+Vaerath: Bien. Solo se han movido las que te indiqué.
+
+En el proyecto real, se tocarán directamente las piedras sobre el escenario, no botones numerados.
+
+El entrenamiento tendrá tres rondas:
+
+Ronda
+
+Objetivo
+
+1
+
+Levantar una piedra concreta.
+
+2
+
+Levantar dos piedras simultáneamente.
+
+3
+
+Hacer descender una piedra mientras las demás permanecen suspendidas.
+
+No habrá límite de intentos ni penalizaciones frustrantes.
+
+Diálogos durante el entrenamiento
+Vaerath: No alteres todo lo que te rodea. Elegí aquello sobre lo que querés ejercer tu poder.
+
+Cande: Es más difícil cuando intento controlar varias a la vez.
+
+Vaerath: Entonces aprendé a distinguirlas incluso cuando no estés mirándolas directamente.
+
+Si afecta una piedra incorrecta:
+
+Vaerath: Estás extendiendo tu poder más de lo necesario, humana.
+
+Al completar el entrenamiento:
+
+Vaerath: Mucho mejor. Has conseguido separar tu influencia sobre cada objeto.
+
+Cande: Empiezo a entender cómo funciona.
+
+Vaerath: Comprender tu sello es apenas el comienzo. Ahora veamos cuánto control tenés sobre su intensidad.
+
+ETAPA 3 — Intensidad y nuevas capacidades
+Imagen 4 — Control del peso
+Fecha: 19 de marzo.
+
+Composición visual: Vaerath supervisando el entrenamiento. Frente a Cande hay tres rocas de tamaños claramente diferentes, sobre una superficie de tierra firme.
+
+Diálogos
+Vaerath: Hasta ahora has reducido la gravedad para levantar objetos. Pero tu poder no se limita a eso.
+
+Cande: ¿También puedo aumentarla?
+
+Vaerath: Probalo.
+
+Narración: Dirigís tu atención hacia una de las piedras. En lugar de intentar levantarla, concentrás tu poder para aumentar la gravedad que actúa sobre ella.
+
+La piedra comienza a hundirse ligeramente en la tierra.
+
+Cande: Puedo hacerla más pesada.
+
+Vaerath: Considerablemente más pesada, si aprendés a hacerlo bien.
+
+Cande: Entonces podría impedir que alguien se mueva.
+
+Vaerath: Entre otras muchas posibilidades.
+
+Vaerath: Pero aumentar la intensidad sin control no te convierte en una mejor jinete.
+
+Minijuego 2 — Control de intensidad
+Demostración del control gravitatorio
+
+200% de gravedad normal
+
+Reducir gravedad
+Aumentar gravedad
+La piedra comienza a hundirse y el terreno cede.
+
+En lugar de repetir el minijuego de mantener una barra de canalización dentro de una zona, Cande deberá conseguir resultados físicos concretos:
+
+Reducir la gravedad de una roca grande hasta elevarla.
+
+Hacer descender la roca suavemente.
+
+Aumentar la gravedad de otra piedra hasta hundirla ligeramente.
+
+Restablecer la gravedad normal sin afectar las piedras cercanas.
+
+Cada cambio tendrá consecuencias visibles, acompañadas de sonidos naturales de piedras, tierra y pequeñas fracturas.
+
+Diálogos posteriores
+Cande: Puedo hacer que una roca enorme apenas pese o que una pequeña sea prácticamente imposible de mover.
+
+Vaerath: Y cuanto mejor comprendas esa diferencia, menos poder desperdiciarás.
+
+Cande: Nunca imaginé que mi sello pudiera hacer tantas cosas.
+
+Vaerath: Aún estás descubriendo sus posibilidades.
+
+Imagen 5 — Impacto gravitacional
+Composición visual: una roca pesada suspendida sobre una superficie rocosa de entrenamiento. Vaerath observa desde una distancia prudente.
+
+Diálogos
+Vaerath: Hay otra aplicación que deberías considerar.
+
+Cande: ¿Cuál?
+
+Vaerath: Levantá esa roca. Después permití que caiga, aumentando la gravedad justo antes del impacto.
+
+Cande: Eso podría romper el suelo.
+
+Vaerath: Esa es precisamente la intención.
+
+Narración: Elevás la roca y, cuando comienza a descender, aumentás bruscamente la gravedad que actúa sobre ella.
+
+La roca impacta contra el terreno con una fuerza considerable, fracturando parte de la superficie.
+
+Cande: Vaya...
+
+Vaerath: Un cambio de intensidad en el momento adecuado puede ser más eficaz que mantener tu poder al máximo.
+
+Cande: Eso podría ser útil durante un combate.
+
+Vaerath: Ahora empezás a pensar como una jinete.
+
+Efectos
+Esta demostración será una secuencia interactiva breve. La roca caerá mediante animación, habrá una vibración de cámara moderada, polvo y sonido de impacto.
+
+Utilizaremos recursos de piedra reales o el audio que aprobaste en la v64.4 cuando resulte adecuado.
+
+Sin explosiones mágicas.
+
+ETAPA 4 — Aplicación en combate
+Imagen 6A — Enfrentamiento en las esteras
+Fecha: 26 de marzo.
+
+Escenario: el salón de combate de Basgiath, con una composición nueva.
+
+Una rival femenina se encuentra frente a Cande en posición de combate. La instructora supervisa el enfrentamiento.
+
+Diálogos
+Narración:
+Tras varias semanas de entrenamiento, llega el momento de aplicar tu sello en una situación de combate controlado.
+
+Instructora: El objetivo de este enfrentamiento es comprobar tu capacidad para utilizar el sello sin perder el control.
+
+Instructora: No busques herir gravemente a tu compañera. Limitate a neutralizar sus movimientos.
+
+Rival: Espero que no tengas pensado aplastarme contra el suelo.
+
+Cande: No estaba en mis planes.
+
+Rival: Me quedo más tranquila.
+
+Vaerath · En tu mente: Procurá no convertirla en parte de la estera, humana.
+
+Cande · En tu mente: Gracias por el consejo.
+
+Instructora: Comiencen.
+
+Minijuego 3 — Combate gravitatorio
+El combate tendrá tres situaciones diferentes.
+
+
+Primera situación — Frenar el ataque
+
+La rival intenta avanzar rápidamente. Cande aumenta la gravedad sobre ella para dificultar su desplazamiento.
+
+
+Segunda situación — Desequilibrar
+
+Cuando la rival intenta recuperar una posición estable, Cande reduce brevemente su gravedad, provocando que pierda apoyo.
+
+
+Tercera situación — Neutralizar
+
+Cande aumenta moderadamente la gravedad sobre su rival, obligándola a apoyar una rodilla y rendirse.
+
+Esquemas conceptuales. Las flechas no aparecerán dentro del juego.
+La jugadora tendrá que elegir cuándo aumentar o reducir la gravedad, de acuerdo con los movimientos de la rival.
+
+Si se equivoca, podrá volver a intentarlo. No será necesario reiniciar toda la escena.
+
+Imagen 6B — Rival desequilibrada
+La misma rival pierde estabilidad sobre la estera. Su postura debe reflejar físicamente el efecto del sello.
+
+Vaerath: No necesitás superar su fuerza física. Modificá las condiciones en las que puede utilizarla.
+
+Cande · En tu mente: Eso es bastante más fácil.
+
+Vaerath: Siempre que no pierdas la concentración.
+
+Imagen 6C — Victoria
+La rival se encuentra con una rodilla apoyada sobre la estera, incapaz de incorporarse con normalidad.
+
+Rival: ¡Bien, bien! Me rindo.
+
+Cande restablece la gravedad normal.
+
+Cande: ¿Estás bien?
+
+Rival: Sí. Aunque durante un momento sentí que llevaba una montaña encima.
+
+Cande: Perdón.
+
+Rival: No te disculpes. Prefiero enfrentarme a vos aquí antes que encontrarte del otro lado de un campo de batalla.
+
+Instructora: Suficiente por hoy.
+
+Instructora: Has demostrado un buen control sobre un objetivo individual, incluso mientras se encuentra en movimiento.
+
+Instructora: Ahora debemos determinar los límites de tu capacidad.
+
+Vaerath · En tu mente: Finalmente, algo interesante.
+
+ETAPA 5 — Los límites del poder
+Imagen 7 — Dominio del campo gravitatorio
+Fecha: 2 de abril.
+
+Escenario: una nueva explanada montañosa de grandes dimensiones, con numerosas rocas y vegetación dispersa.
+
+Vaerath se encuentra a un costado, fuera de la zona de entrenamiento.
+
+Diálogos
+Narración:
+Ha pasado un mes desde que manifestaste tu sello. Lo que comenzó como un acto desesperado se ha convertido en una habilidad que podés utilizar conscientemente.
+
+Vaerath: Has aprendido a controlar objetivos individuales. Hoy intentarás extender tu influencia sobre una zona más amplia.
+
+Cande: Como cuando detuve todas las rocas del barranco.
+
+Vaerath: Exactamente. Pero esta vez decidirás qué espacio querés afectar.
+
+Cande: ¿Hasta dónde puedo extenderlo?
+
+Vaerath: Eso dependerá de cuánto poder seas capaz de canalizar y controlar.
+
+Cande: Vamos a descubrirlo.
+
+Vaerath: Sin excesos, humana.
+
+Demostración del dominio del campo
+
+Representación conceptual del área afectada. El límite del campo será invisible dentro del juego.
+Cande consigue levantar varias rocas simultáneamente dentro de una zona delimitada, mientras que aquellas que están fuera permanecen en el suelo.
+
+Cande: Lo estoy consiguiendo.
+
+Vaerath: Mantené el control. No expandas tu influencia más de lo necesario.
+
+Cande: Creo que todavía puedo canalizar más.
+
+Vaerath: Poder hacerlo no significa que debas hacerlo.
+
+Cande: Solo un poco más.
+
+Narración: Intentás concentrar una mayor cantidad de poder sobre las rocas suspendidas. Sin embargo, algo comienza a cambiar.
+
+Imagen 8A — El nacimiento del Colapso
+Este será el momento más impactante de la escena 5.
+
+Composición visual:
+
+Varias rocas desplazándose hacia un mismo punto.
+
+Fragmentos de diferentes tamaños chocando entre sí.
+
+El suelo comenzando a fracturarse.
+
+Polvo, hojas y pequeñas piedras atraídos hacia el centro.
+
+Vegetación inclinándose ligeramente.
+
+Vaerath al fondo, atento a lo que está sucediendo.
+
+No habrá una esfera negra ni energía visible en el centro.
+
+
+Concepto del Colapso: la materia converge y se comprime en un punto. En la escena definitiva no habrá flechas ni indicadores mágicos.
+Diálogos
+Narración: Las rocas dejan de responder de manera individual. Comienzan a desplazarse hacia un mismo punto, arrastrando consigo otros fragmentos del terreno.
+
+Cande: Esto no es lo que estaba intentando hacer...
+
+Vaerath: Interrumpí el flujo. Ahora, humana.
+
+Cande: ¡No consigo detenerlo!
+
+Las rocas comienzan a chocar entre sí. El suelo se agrieta.
+
+Vaerath: Dejá de intentar controlar cada roca. Sos vos quien está alterando la gravedad. Dejá de alimentarla.
+
+Cande: ¡Cada vez me cuesta más mantenerlo!
+
+Vaerath: Hacé tierra. Recordá tu entrenamiento.
+
+Vaerath: No intentes dominar esa fuerza. Interrumpí la canalización.
+
+Secuencia interactiva — Interrumpir el Colapso
+No haría un cuarto minijuego completo, porque este momento debe transmitir urgencia y peligro narrativo.
+
+Cande tendrá que ejecutar tres acciones consecutivas:
+
+Hacer tierra.
+
+Recuperar la concentración.
+
+Interrumpir la canalización.
+
+Mientras lo hace, el sonido de las piedras bajo presión aumenta, la cámara tiembla ligeramente y más fragmentos convergen.
+
+Una vez interrumpida la canalización, todas las rocas caen naturalmente.
+
+No habrá una explosión.
+
+Imagen 8B — Las consecuencias del Colapso
+Composición visual: exactamente el mismo escenario de la imagen anterior, pero con las rocas acumuladas en el suelo, terreno agrietado, vegetación dañada y polvo disipándose.
+
+No queda ningún objeto suspendido.
+
+Diálogos
+Narración: El estruendo de las rocas al caer rompe el silencio de las montañas. Sentís cómo tus piernas pierden fuerza y te cuesta recuperar el aliento.
+
+Cande: ¿Qué acabo de hacer?
+
+Vaerath: Concentrar tu poder hasta hacer que todo a su alrededor cediera ante él.
+
+Cande: Nunca había sentido algo así.
+
+Vaerath: Porque nunca antes habías llevado tu sello hasta semejante extremo.
+
+Cande: Las rocas... no estaba intentando atraerlas.
+
+Vaerath: Alteraste la dirección de la gravedad. Toda esa materia respondió a un mismo punto de atracción.
+
+Cande: ¿Podría aprender a controlarlo?
+
+Vaerath: Sin duda. Pero antes tendrás que aprender a sobrevivir a tu propia ambición.
+
+Cande: Podría ser peligroso.
+
+Vaerath: Extraordinariamente peligroso.
+
+Vaerath: Si no hubieras interrumpido la canalización, podrías haber acabado consumiendo más poder del que tu cuerpo era capaz de soportar.
+
+Cande: Entonces todavía no estoy preparada.
+
+Vaerath: Para eso, no.
+
+Vaerath: Y reconocerlo es una de las decisiones más inteligentes que has tomado hoy.
+
+ETAPA 6 — Cierre de la escena
+Imagen 9 — El orgullo de Vaerath
+Composición visual: Vaerath frente a Cande, con la cabeza ligeramente inclinada hacia ella, sus ojos dorados mirando directamente a la cámara y las alas recogidas.
+
+La luz del atardecer ilumina las montañas. La escena transmite intimidad, respeto y confianza entre dragón y jinete.
+
+Diálogos
+Cande: Hace un mes ni siquiera sabía cuál era mi sello.
+
+Vaerath: Y ahora sos capaz de alterar una de las fuerzas que gobiernan este mundo.
+
+Cande: Todavía me queda muchísimo por aprender.
+
+Vaerath: Por supuesto.
+
+Cande: Podrías haber fingido que no era tanto.
+
+Vaerath: No te elegí para alimentar tu ego, humana.
+
+Cande: ¿Y por qué me elegiste?
+
+Vaerath: Porque, incluso cuando desconocías tu propio poder, estabas dispuesta a arriesgarte por alguien más.
+
+Cande: ¿Por lo que pasó en el barranco?
+
+Vaerath: Aquello solo confirmó algo que ya sabía de vos.
+
+Cande: ¿Alguna vez vas a admitir que estás orgulloso de mí?
+
+Vaerath: No confundas mi silencio con desaprobación, humana.
+
+Cande: Eso casi ha sonado como un cumplido.
+
+Vaerath: Procurá no arruinarlo.
+
+Narración: Contemplás las montañas mientras el sol comienza a ocultarse tras ellas. Recordás todo lo que has vivido desde que cruzaste el Parapeto.
+
+Ya no sos aquella cadete que desconocía lo que le esperaba al otro lado.
+
+Has encontrado a tu dragón, manifestado tu sello y descubierto un poder cuyas verdaderas posibilidades apenas comenzás a comprender.
+
+Vaerath: Es hora de regresar a Basgiath, humana.
+
+Cande: ¿Mañana seguimos entrenando?
+
+Vaerath: Si conseguís levantarte a tiempo.
+
+Cande: Otra vez con eso...
+
+La interfaz desaparece. La imagen permanece durante unos segundos mientras continúa la música y comienza un fundido cinematográfico a negro.
+
+Esto dará paso a la escena 6, el expediente confidencial.
+
+Estado final de las capacidades de Cande
+Estas serán las capacidades que posteriormente aparecerán registradas en su expediente.
+
+Capacidad
+
+Dominio al finalizar la escena
+
+Levitación
+
+Avanzado
+
+Compresión
+
+Avanzado
+
+Precisión gravitatoria
+
+Avanzado
+
+Impacto gravitacional
+
+Intermedio
+
+Aplicación en combate
+
+Intermedio
+
+Dominio del campo
+
+Intermedio
+
+Colapso gravitatorio
+
+Experimental, sin dominio
+
+El Colapso será la única técnica que no podrá utilizar conscientemente de forma segura.
+
+Imágenes que necesitaremos generar
+Imagen
+
+Contenido
+
+PC
+
+Celular
+
+1
+
+Evaluación con la instructora
+
+16:9
+
+9:16
+
+2
+
+Conversación con Vaerath
+
+16:9
+
+9:16
+
+3
+
+Entrenamiento de precisión
+
+16:9
+
+9:16
+
+4
+
+Control del peso
+
+16:9
+
+9:16
+
+5
+
+Impacto gravitacional
+
+16:9
+
+9:16
+
+6A
+
+Rival en posición de combate
+
+16:9
+
+9:16
+
+6B
+
+Rival desequilibrada
+
+16:9
+
+9:16
+
+6C
+
+Rival neutralizada
+
+16:9
+
+9:16
+
+7
+
+Dominio del campo gravitatorio
+
+16:9
+
+9:16
+
+8A
+
+Colapso gravitatorio
+
+16:9
+
+9:16
+
+8B
+
+Consecuencias del Colapso
+
+16:9
+
+9:16
+
+9
+
+Conversación final con Vaerath
+
+16:9
+
+9:16
+
+Composiciones nuevas
+12
+Imágenes totales
+24
+Minijuegos principales
+3
+Duración estimada
+15–20 min
+Consideraciones para la implementación
+Mantendremos las reglas visuales y narrativas que establecimos:
+
+Perspectiva en primera persona.
+
+Imágenes completamente nuevas, sin reciclar las de escenas anteriores.
+
+Vaerath continúa llamándola «humana».
+
+Ambos formatos de pantalla.
+
+Ninguna manifestación luminosa de la gravedad.
+
+Rocas animadas individualmente mediante código.
+
+Sonidos naturales, sin efectos metálicos o artificiales innecesarios.
+
+Transiciones cinematográficas y música acorde a cada situación.
+
+Protección absoluta de todo el contenido aprobado de la v64.6.
+
+Esta escena debe representar la culminación de la formación de Cande. Me interesa especialmente que su habilidad más poderosa no sea su mayor victoria, sino aquello que todavía debe aprender a controlar.
+
+De momento, este es el guion propuesto. Una vez que lo terminemos de ajustar, podremos comenzar con la generación de las imágenes, en orden, como hicimos en la escena 4.
+
+para el minijuego 3 deberiamos crear varias imagenes verdad?
+Sí. Para que el minijuego 3 — Combate gravitatorio resulte realmente inmersivo, las tres imágenes que planteamos inicialmente son insuficientes. Necesitamos mostrar tanto las acciones de la rival como las consecuencias de utilizar el sello.
+
+Yo haría ocho imágenes diferentes, manteniendo la continuidad visual del combate.
+
+Primera fase — Frenar el ataque
+
+6A — Posición inicial
+
+La rival está frente a Cande, en posición de combate, con los puños levantados. Aquí ocurren los diálogos previos al enfrentamiento.
+
+
+6B — Ataque de la rival
+
+La rival avanza rápidamente hacia Cande e intenta golpearla. Aparece la oportunidad de utilizar el sello.
+
+
+6C — Ataque frenado
+
+El aumento de gravedad obliga a la rival a flexionar las piernas y bajar los brazos. Su expresión refleja sorpresa por el incremento repentino de su peso.
+
+Segunda fase — Desequilibrar a la rival
+
+6D — Recuperación
+
+Cande restablece la gravedad normal y la rival vuelve a incorporarse, preparándose para continuar el combate.
+
+
+6E — Pérdida de estabilidad
+
+Cuando la rival vuelve a desplazarse, Cande reduce su gravedad. Su impulso hace que pierda contacto momentáneamente con la estera y extienda los brazos intentando recuperar el equilibrio.
+
+Tercera fase — Neutralización
+
+6F — Intento de recuperación
+
+La rival vuelve a tocar la estera e intenta recuperar su postura. Cande tiene una última oportunidad de utilizar su poder.
+
+
+6G — Neutralización y rendición
+
+Cande aumenta moderadamente la gravedad. La rival queda con una rodilla sobre la estera, incapaz de incorporarse, y se rinde verbalmente.
+
+
+6H — Final del combate
+
+La gravedad vuelve a la normalidad. La rival está de pie, relajada y conversando con Cande. Aquí ocurren los diálogos posteriores y la evaluación de la instructora.
+
+¿Cómo funcionaría el minijuego?
+Cande dispondrá de tres acciones:
+
+Reducir gravedad
+
+Aumentar gravedad
+
+Restablecer gravedad
+
+La jugadora deberá interpretar la postura y los movimientos de la rival para elegir la acción correcta. Las imágenes cambiarán según sus decisiones, acompañadas de movimientos de cámara, respiraciones, pisadas y sonidos de contacto con la estera.
+
+Si se equivoca, Vaerath podrá darle una indicación mental y permitirle repetir esa fase.
+
+Continuidad visual obligatoria
+Todas las imágenes deberán conservar exactamente:
+
+La misma rival, rostro, cabello, físico y uniforme.
+
+La misma estera y salón de combate.
+
+La misma instructora supervisando.
+
+La perspectiva en primera persona.
+
+La iluminación y los personajes del fondo.
+
+Ausencia de efectos mágicos visibles.
+
+Nuevo total de imágenes para la escena 5
+Recursos
+
+Composiciones
+
+PC + celular
+
+Resto de la escena
+
+9
+
+18
+
+Combate gravitatorio
+
+8
+
+16
+
+Total
+
+17
+
+34
+
+Creo que vale la pena generar estas imágenes adicionales. El combate gravitatorio debería sentirse como una aplicación real del sello de Cande y no simplemente como una sucesión de preguntas con botones.

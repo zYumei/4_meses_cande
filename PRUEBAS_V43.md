@@ -1,0 +1,7 @@
+# Pruebas y límites
+- ZIP de Sakura: lectura completa de ambos FBX, inspección de jerarquía, 17 stacks del archivo animado (Idle, Walk, Roar, Takeoff, Fly_Forward, Land, etc.) y texturas originales; recoloreado PBR mediante procesamiento local. No se pudo abrir el BLEND en Blender (no instalado) ni ejecutar los FBX dentro de Three.js en este entorno.
+- Pruebas Node de las nueve combinaciones de decisiones: siete secuencias, bloqueo de avance al esperar elección, exploración, huellas, una sola activación de vínculo, ninguna línea de Vaerath antes de vínculo. ~318 segundos en el ensayo.
+- Prueba Node del controlador real con DOM/renderer simulado: arranque, teclado, opciones, subtítulos, una única transición a expediente 9 y limpieza. No equivale a renderizado gráfico.
+- Pruebas de la Presentación v42.4: controlador de 70 s y 13 diálogos, transición a 7, poses y colores (tests del proyecto).
+- Sintaxis Node de los módulos nuevos y referencias de archivos; verificación SHA-256 de todos los archivos previos salvo index.html, que incorpora el nuevo módulo.
+- Sin prueba real WebGL en PC o Android: Three.js no está disponible localmente en este entorno y no hay acceso a su CDN desde Python. Pendientes: importación efectiva FBX por Three.js, apariencia y escala de Vaerath, anclaje y movimiento de placas/maza, sombras, cámara táctil, shader y FPS. La protección final de activos y las licencias pendientes siguen sin resolverse.

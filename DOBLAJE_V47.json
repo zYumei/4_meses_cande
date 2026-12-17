@@ -1,0 +1,322 @@
+{
+  "v000": {
+    "duration": 2.68,
+    "sha256": "1ff80a1281d465ba8978aeeb5305a85e6bd6397f0eb9a0c69d819776f12dbfc7",
+    "voice": "Charon"
+  },
+  "v001": {
+    "duration": 7.76,
+    "sha256": "878f5f0eb95bee8e2c4c2604c8d21e3f6187b721fe90089bc39943e652f7f4c8",
+    "voice": "Orus"
+  },
+  "v002": {
+    "duration": 5.89,
+    "sha256": "fa0d3494975eeef821784add5360274788e6f553363a0742fd5a377b4fc9f81c",
+    "voice": "Orus"
+  },
+  "v003": {
+    "duration": 5.88,
+    "sha256": "edc1d0e8320aae5774650beb08b14d99904d8395c0df30d1616b5742baa6d22a",
+    "voice": "Orus"
+  },
+  "v004": {
+    "duration": 2.03,
+    "sha256": "f0b0f13cee4c5480abf9cf04bd2f0e4268a1968dad6dbc4106b0f0d1fa348606",
+    "voice": "Orus"
+  },
+  "v005": {
+    "duration": 1.82,
+    "sha256": "a2532d1699eb5f4e0c67c45c5c64d8752b88fdfca753a34bf876d2e2ac07c06b",
+    "voice": "Puck"
+  },
+  "v006": {
+    "duration": 2.55,
+    "sha256": "172c560d1577a030047aa62c924be5cd4fa499acedebf10327c3e87854fb8456",
+    "voice": "Zubenelgenubi"
+  },
+  "v007": {
+    "duration": 2.94,
+    "sha256": "5e2890d4ca8006fa1300367245497541b2c74373d5922d8afe3e7f559474cf27",
+    "voice": "Leda"
+  },
+  "v008": {
+    "duration": 3.07,
+    "sha256": "ed76bd79f0666ec8a539c4ea5845c2f9ff10deb34769068cd5f8c8ad5569eb96",
+    "voice": "Leda"
+  },
+  "v009": {
+    "duration": 4.63,
+    "sha256": "970a83d389ebb4516a03daa7316c7b391d55da08a22d256628284ea315cb20a2",
+    "voice": "Charon"
+  },
+  "v010": {
+    "duration": 3.64,
+    "sha256": "a723f6da28af3e45afe68b916a422635ed3b7dcbecff9251602777d187feedca",
+    "voice": "Leda"
+  },
+  "v011": {
+    "duration": 6.1,
+    "sha256": "4acae3cd2f4e871fa79490cf9bfa630a47d8fc271816851feaf096774a43069f",
+    "voice": "Charon"
+  },
+  "v012": {
+    "duration": 2.24,
+    "sha256": "f48440205e06c5a523921dd5ba00496068d66aa4494fdf78fbd43b2b803d45e7",
+    "voice": "Leda"
+  },
+  "v013": {
+    "duration": 3.2,
+    "sha256": "3fbd6baa765efd9820c1cb66f4c5d05b5648d7519f92c1f6d65d0d135454f5fb",
+    "voice": "Leda"
+  },
+  "v014": {
+    "duration": 3.38,
+    "sha256": "03077b5367b87c58b62fb3a123124224984e9ea63c4cfc8f50800fd00da8514d",
+    "voice": "Charon"
+  },
+  "v015": {
+    "duration": 5.65,
+    "sha256": "c1ba61770c3f1b0cb2892fe595789afbf8eab6bc0211ba02e9341cbd47c733e7",
+    "voice": "Charon"
+  },
+  "v016": {
+    "duration": 2.9,
+    "sha256": "827e61114ec120d3f1ab50c5d066d7f213fba4d6bc3168d7a8e474de39a5c6e4",
+    "voice": "Leda"
+  },
+  "v017": {
+    "duration": 5.88,
+    "sha256": "733345ac11fb2c939b50039173ecbffaf67046f5d1c90e1eb7c6128d7e399ba7",
+    "voice": "Charon"
+  },
+  "v018": {
+    "duration": 2.78,
+    "sha256": "849d9f91885ae7e8f159e5221ccb452d2084cfd2b3b2e0f8db4b6b8e0c34a7ec",
+    "voice": "Leda"
+  },
+  "v019": {
+    "duration": 2.94,
+    "sha256": "34395bf93a64553cf2c3a96e3f8e40b5a291c20921c52d2c43e75af63e0fcd99",
+    "voice": "Leda"
+  },
+  "v020": {
+    "duration": 4.05,
+    "sha256": "e4223e070f30329ef3f3b0f8ce5de433e5ce871f5204c38e1e96293626db10db",
+    "voice": "Charon"
+  },
+  "v021": {
+    "duration": 4.28,
+    "sha256": "700461d25ad11a7813ffbe3b31d5d179b569873e9b90eb198a5f8f5486b1841d",
+    "voice": "Charon"
+  },
+  "v022": {
+    "duration": 2.28,
+    "sha256": "04571ffc1d3051aa1e020b5fe8b5f71ff995c65d438e905aad3478121702bef6",
+    "voice": "Leda"
+  },
+  "v023": {
+    "duration": 4.21,
+    "sha256": "405dafb7d9ad5fb910465176020f04ec8615126b095befe276c3ceed8caad0f7",
+    "voice": "Leda"
+  },
+  "v024": {
+    "duration": 2.92,
+    "sha256": "9f3c0811dea001fd256f28a156a8d6f7aa3701a1f800b560c2478b5d935ab6f7",
+    "voice": "Leda"
+  },
+  "v025": {
+    "duration": 6.25,
+    "sha256": "6493a3cdaed1c5499a8079ce4309bfda67f5a119cf73046fb676877fba77bfb1",
+    "voice": "Charon"
+  },
+  "v026": {
+    "duration": 5.43,
+    "sha256": "8571046bc88815d004be879921c46766573ce27c606c128fd30c99f4bfae38a9",
+    "voice": "Leda"
+  },
+  "v027": {
+    "duration": 6.06,
+    "sha256": "193cf792674441d10a9f763d42d1e54c2bb557bd056ac29df06d6aa84b17d5c1",
+    "voice": "Charon"
+  },
+  "v028": {
+    "duration": 3.57,
+    "sha256": "6282995055ed754ac4706b37883665b2c17910c65272aba014672bf3ed8b8c38",
+    "voice": "Charon"
+  },
+  "v029": {
+    "duration": 8.25,
+    "sha256": "9fdcf6a445f9763f7fd0b052ee9616f2f9915cd11eadf9be9b324bf2e225248c",
+    "voice": "Charon"
+  },
+  "v030": {
+    "duration": 4.34,
+    "sha256": "e40ac0e8dcd595bf0501cbe2959be0301f463c76ca2677f78f672b12ac77c6e5",
+    "voice": "Charon"
+  },
+  "v031": {
+    "duration": 8.35,
+    "sha256": "81815677ec537ebc707916af1ec6b48ceb8827134e130bcf6ccb5cddf78c723d",
+    "voice": "Charon"
+  },
+  "v032": {
+    "duration": 7.82,
+    "sha256": "4a4f742ad8f2c5b833b14c5289cd35c99eb986a1fa4982e10b89391526d2bf96",
+    "voice": "Leda"
+  },
+  "v033": {
+    "duration": 6.48,
+    "sha256": "dd8a45b038ee96eaa1e6d2436758ec02cde217d6c67b66d90bd32ac1bd9863fd",
+    "voice": "Charon"
+  },
+  "v034": {
+    "duration": 5.86,
+    "sha256": "1e33641f98136fdb855d0776b733deb148fc2005ab643e23398b1307c54f1302",
+    "voice": "Charon"
+  },
+  "v035": {
+    "duration": 5.81,
+    "sha256": "afa5fda73b38bca6a445d427c480345749cbf90bfc7ff238a07b9d81d381d2cd",
+    "voice": "Leda"
+  },
+  "v036": {
+    "duration": 5.9,
+    "sha256": "ed713d6ea8be0b5df56666a9771a6afff359eaa41365f75bc5210b17b45e616f",
+    "voice": "Charon"
+  },
+  "v037": {
+    "duration": 5.51,
+    "sha256": "383af5239022e2f1c9a40124224d6e80a9e2ffbb028f28c4b301f1a632af23de",
+    "voice": "Leda"
+  },
+  "v038": {
+    "duration": 7.94,
+    "sha256": "cd30789dc98d8e6f16b06745f46a7be1bf643b3cc15a4f633fc8bd3a7421c69b",
+    "voice": "Charon"
+  },
+  "v039": {
+    "duration": 4.83,
+    "sha256": "de6e13a4a1c655f8f1256322bef1a5e66a3b0a2bd0ece4aea5ced0a4adef8210",
+    "voice": "Charon"
+  },
+  "v040": {
+    "duration": 1.75,
+    "sha256": "5aea0d5d4725fd7edf34a93180baca5470d9260bd6c9afab04fbe4b7d11ffe03",
+    "voice": "Algenib"
+  },
+  "v041": {
+    "duration": 2.85,
+    "sha256": "dfa1d6e07aead1a44a207dc0d580ec2738dc5e532d227c796a7d75d6001a94b7",
+    "voice": "Leda"
+  },
+  "v042": {
+    "duration": 25.8,
+    "sha256": "9ad1cc6dab3f2928c43585aff56a515b8b4a630ac18be3f057e5d659ac40878a",
+    "voice": "Algenib"
+  },
+  "v043": {
+    "duration": 2.94,
+    "sha256": "65a728d8b8c0a2e7c7685847b4d3cd0cc6461b4322f4218fdb6d1e2259b57022",
+    "voice": "Algenib"
+  },
+  "v044": {
+    "duration": 1.21,
+    "sha256": "ce93099d4d61da5d64bfb87c8d3b216feae33c72789be3391134aa5ac370228d",
+    "voice": "Leda"
+  },
+  "v045": {
+    "duration": 8.67,
+    "sha256": "6cb959dbedcabd5338f08fe6d1c65991d805084162b2851e5557720f63c0f2c2",
+    "voice": "Algenib"
+  },
+  "v046": {
+    "duration": 4.59,
+    "sha256": "9e7ae4cc6f9c2144cb0e176f6c1b4a78f06396d53aaa645af839e670b32d962f",
+    "voice": "Leda"
+  },
+  "v047": {
+    "duration": 19.54,
+    "sha256": "3e3de02555526de175bc3d612e1dd3cceb07a7faae882ce24f4893c46bf8e45e",
+    "voice": "Algenib"
+  },
+  "v048": {
+    "duration": 11.301,
+    "sha256": "43b62136604fd03a96ae985f050ea92901d8ef70a76356048014aa9323a2258b",
+    "voice": "Algenib"
+  },
+  "v049": {
+    "duration": 1.76,
+    "sha256": "0160e7635c65e2a416a0ecfd3923ba50aa8f71ddf4d03cd2c3feb7877454bcab",
+    "voice": "Leda"
+  },
+  "v050": {
+    "duration": 5.93,
+    "sha256": "9297aa88fd5f9c84b1f9c1b53a40f01e4cad0da309c02757c5f8e7f0dabe135b",
+    "voice": "Algenib"
+  },
+  "v051": {
+    "duration": 3.84,
+    "sha256": "8a118b6e54103185dd2ddc24468848dee9ec854662d5bbcd273afa51d57a4cbf",
+    "voice": "Leda"
+  },
+  "v052": {
+    "duration": 13.27,
+    "sha256": "271a088931d2f5c3b600bb9a22678394afb9c440295376d23f796e5f7a2d614b",
+    "voice": "Algenib"
+  },
+  "v053": {
+    "duration": 3.67,
+    "sha256": "05a55625a965ab5ed0fe85b641de4be4f09cb145baa50474484f17042ea3e5f0",
+    "voice": "Leda"
+  },
+  "v054": {
+    "duration": 14.68,
+    "sha256": "8908fd70d98f81c08b349afaa76060cbdbb21248d16fb0696ba84f272e89e72b",
+    "voice": "Algenib"
+  },
+  "v055": {
+    "duration": 3.14,
+    "sha256": "70a4c79e9d27788c3ec5684fe015927fdd3bef006f95e219479aca0953f53d05",
+    "voice": "Charon"
+  },
+  "v056": {
+    "duration": 1.84,
+    "sha256": "f3b1883a1307ac08d18576429e4a6f46e452ae1ae8d63febe72540f63e6dfe4c",
+    "voice": "Charon"
+  },
+  "v057": {
+    "duration": 2.95,
+    "sha256": "95b084c17fb1b9845379348dd70f6d0542d7d7c5343adf00fdf0d351ddee7bac",
+    "voice": "Charon"
+  },
+  "v058": {
+    "duration": 1.9,
+    "sha256": "bfcfd3cebba11526a920fb551f6b5917f1ffb574e4dec2cdc7088dda940c6300",
+    "voice": "Charon"
+  },
+  "v059": {
+    "duration": 4.21,
+    "sha256": "f3f8d45ecbc0b1d1e8a4540795e26539eba925f532d045ccc33b0700643a1493",
+    "voice": "Leda"
+  },
+  "v060": {
+    "duration": 2.95,
+    "sha256": "18b5c23759f2f819f7f61a064b7a6e25fd88cc9302978ea954cb39fa4f6ebc06",
+    "voice": "Leda"
+  },
+  "v061": {
+    "duration": 2.55,
+    "sha256": "bb122a309d089bd58423886c5ca03411149bd9db67dede2cc1586436fd9209d1",
+    "voice": "Leda"
+  },
+  "v062": {
+    "duration": 3.61,
+    "sha256": "bd0711324d99add3fbc2353231c62c722c6900c9d5946aa006a866edc3d6ce70",
+    "voice": "Leda"
+  },
+  "v063": {
+    "duration": 6.89,
+    "sha256": "d1c5f24a4056f293fcff58e0c4f594c92b9e39c1990f3e7886a50334a2104757",
+    "voice": "Leda"
+  }
+}

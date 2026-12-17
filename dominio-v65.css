@@ -1,0 +1,159 @@
+
+#dominio65[hidden],#dominio65 [hidden]{display:none!important}
+body[data-s="18"] :is(#hud,#cv,#fx){visibility:hidden!important;pointer-events:none!important}
+body[data-s="18"]:has(#dominio65.ending) #aud{visibility:hidden}
+#dominio65{position:fixed;inset:0;z-index:25;isolation:isolate;overflow:hidden;background:#080907;color:#f5e8cc;font:16px Georgia,serif;touch-action:manipulation}
+#dominio65 *{box-sizing:border-box}
+#dominio65 .d65-world,#dominio65 picture,#dominio65 picture img,#dominio65 canvas,#dominio65 .d65-targets,#dominio65 .d65-vignette,#dominio65 .d65-dip{position:absolute;inset:0;width:100%;height:100%}
+#dominio65 .d65-world{overflow:hidden;transform-origin:center}
+#dominio65 picture img{object-fit:cover;object-position:center}
+#dominio65 canvas,#dominio65 .d65-vignette,#dominio65 .d65-dip{pointer-events:none}
+#dominio65 .d65-layer{z-index:1}
+#dominio65 .d65-particles{z-index:2}
+#dominio65 .d65-vignette{z-index:3;background:linear-gradient(180deg,#08090a77,transparent 23%,transparent 76%,#08090a80)}
+#dominio65 .d65-targets{z-index:4;pointer-events:none}
+#dominio65 .d65-dip{z-index:9;background:#000;opacity:0;transition:opacity .5s ease}
+#dominio65 .d65-dip.dark{opacity:1}
+#dominio65 .d65-head{position:absolute;z-index:5;left:16px;top:max(14px,env(safe-area-inset-top));width:min(48%,360px);text-shadow:0 2px 8px #000;pointer-events:none}
+#dominio65 .d65-head small{font-size:10px;letter-spacing:.13em;color:#e0c797}
+#dominio65 .d65-head h1{font-size:clamp(18px,2.2vw,30px);font-weight:500;line-height:1.08;margin:5px 0}
+#dominio65 .d65-date{font-size:12px;margin:4px 0 7px;color:#e5d4b3}
+#dominio65 .d65-progress{height:2px;width:110px;background:#c5a77550}
+#dominio65 .d65-progress i{display:block;height:100%;background:#d9bd84;width:0;transition:width .25s}
+#dominio65 button{font:inherit;cursor:pointer;color:#f2dfbd;border:1px solid #af935d;background:linear-gradient(100deg,#302c23,#171812);border-radius:4px;padding:9px 12px;min-height:40px;box-shadow:0 3px 12px #0004;touch-action:manipulation}
+#dominio65 button:hover{background:#4b4331}
+#dominio65 button:disabled{opacity:.5;cursor:default}
+#dominio65 button:focus-visible{outline:2px solid #ead6a5;outline-offset:3px}
+#dominio65 .d65-motion,#dominio65 .d65-unlock{position:absolute;z-index:6;right:16px;top:64px;font-size:11px;min-height:30px;padding:6px 9px;background:#11100ed9}
+#dominio65 .d65-unlock{top:103px}
+#dominio65 .d65-dialog{position:absolute;z-index:6;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(91%,690px);display:flex;flex-direction:column;gap:7px;align-items:stretch}
+#dominio65 .d65-card{background:linear-gradient(130deg,#14120ff2,#171b18ed);border:1px solid #b697626e;border-top-color:#d4b67c;box-shadow:0 8px 26px #0006;padding:12px 17px;min-height:82px;text-align:left;border-radius:3px}
+#dominio65 .d65-speaker{display:block;color:#d5b67b;font-size:11px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}
+#dominio65 .d65-line{margin:0;font-size:clamp(16px,1.45vw,20px);line-height:1.38}
+#dominio65.mental .d65-card{border-color:#9da48c}
+#dominio65.mental .d65-speaker{color:#c5cdb8}
+#dominio65 .d65-next{align-self:flex-end;min-width:148px;text-align:right}
+#dominio65 .d65-game{position:absolute;z-index:6;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(91%,640px);background:#141714ee;border:1px solid #a89c80;padding:12px 16px;border-radius:5px;text-align:center;box-shadow:0 10px 35px #0009}
+#dominio65 .d65-game:has(.d65-controls:empty){top:clamp(110px,17vh,170px);bottom:auto;width:min(88%,500px)}
+#dominio65 .d65-phase{font-size:10px;letter-spacing:.16em;color:#d5b67b}
+#dominio65 .d65-game h2{font-size:clamp(19px,3vw,25px);font-weight:400;margin:4px 0}
+#dominio65 .d65-instruction{font-size:14px;margin:5px 0;line-height:1.35}
+#dominio65 .d65-feedback{font-size:13px;color:#d9c8ad;margin:6px 0;min-height:17px}
+#dominio65 .d65-controls{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+#dominio65 .d65-controls button{flex:1 1 135px;font-size:14px}
+#dominio65 button.d65-rock{position:absolute;transform:translate(-50%,-50%);padding:0;min-height:0;border:0;background:transparent;box-shadow:none;border-radius:35%;pointer-events:auto;display:flex;align-items:flex-start;justify-content:center}
+#dominio65 button.d65-rock:hover,#dominio65 button.d65-rock:focus-visible{outline:1px dashed #e7d5aa;background:#bca46a16}
+#dominio65 button.d65-rock span{font:11px Georgia,serif;color:#f7e9ca;background:#171710bf;border:1px solid #c2a66a88;border-radius:50%;min-width:19px;height:19px;display:grid;place-items:center;transform:translateY(-45%)}
+#dominio65 .d65-rock.raised span{background:#4d4634}
+#dominio65.ending :is(.d65-head,.d65-motion,.d65-unlock,.d65-dialog,.d65-game){visibility:hidden}
+#dominio65.paused .d65-world{transform:none!important}
+@media(max-width:600px){#dominio65 .d65-head{left:11px;top:max(13px,env(safe-area-inset-top));width:53%}#dominio65 .d65-head small{font-size:8px}#dominio65 .d65-date{font-size:11px}#dominio65 .d65-motion,#dominio65 .d65-unlock{right:10px}#dominio65 .d65-game{padding:10px 11px}#dominio65 .d65-controls button{font-size:13px;flex-basis:100px;padding:8px 5px;min-height:41px}#dominio65 .d65-card{padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){#dominio65 *{transition:none!important}}
+
+#dominio65[data-game="intensity"] .d65-game,#dominio65[data-game="demoSink"] .d65-game{top:clamp(112px,17vh,175px);bottom:auto;}
+@media(max-width:600px){#dominio65[data-game="intensity"] .d65-game,#dominio65[data-game="demoSink"] .d65-game{top:124px;}}
+
+/* v65.1: el escenario y todas las capas comparten cover centrado. Interfaz fuera de los objetivos. */
+#dominio65 .d65-motion{display:none!important}
+#dominio65 .d65-unlock{top:max(52px,calc(env(safe-area-inset-top) + 48px));font-size:13px;min-height:34px}
+#dominio65 .d65-dialog{bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));width:min(90%,850px);gap:9px}
+#dominio65 .d65-card{padding:15px 20px;min-height:86px}
+#dominio65 .d65-speaker{font-size:13px}
+#dominio65 .d65-line{font-size:clamp(18px,1.6vw,23px);line-height:1.42}
+#dominio65 .d65-next{min-width:168px;min-height:44px;font-size:17px;padding:10px 17px}
+#dominio65 .d65-game,
+#dominio65 .d65-game:has(.d65-controls:empty),
+#dominio65[data-game="intensity"] .d65-game,
+#dominio65[data-game="demoSink"] .d65-game{
+  top:max(88px,calc(env(safe-area-inset-top) + 80px));right:clamp(16px,2vw,40px);left:auto;bottom:auto;
+  transform:none;width:clamp(300px,27vw,465px);padding:14px 16px;
+  background:linear-gradient(145deg,#111410ef,#1d1b15e8);box-shadow:0 8px 24px #0007
+}
+#dominio65 .d65-phase{font-size:12px}
+#dominio65 .d65-game h2{font-size:clamp(22px,1.65vw,29px);margin:5px 0}
+#dominio65 .d65-instruction{font-size:17px;line-height:1.42}
+#dominio65 .d65-feedback{font-size:15px;min-height:21px}
+#dominio65 .d65-controls{gap:8px}
+#dominio65 .d65-controls button{font-size:16px;min-height:44px;flex-basis:122px}
+#dominio65 button.d65-rock:hover{outline:none;background:transparent}
+#dominio65 button.d65-rock:focus-visible{outline:2px solid #f0d7a7;outline-offset:3px;background:transparent}
+#dominio65 button.d65-rock span{font:600 15px Georgia,serif;min-width:26px;height:26px;padding:0 4px;transform:translateY(-65%);background:#1c1a14e8;border-color:#ddc28c;box-shadow:0 1px 6px #0009}
+#dominio65 .d65-rock.raised span{background:#433a25e8}
+#dominio65 button.d65-now{border-color:#e7d4a0;background:#51452b;box-shadow:0 0 12px #c6a56b44}
+#dominio65[data-game="combat"] .d65-game,#dominio65[data-game="combatLast"] .d65-game,#dominio65[data-game="restoreCombat"] .d65-game{top:auto;bottom:max(26px,env(safe-area-inset-bottom));right:20px}
+#dominio65[data-game="collapse"] .d65-game{top:auto;bottom:max(26px,env(safe-area-inset-bottom));right:20px}
+@media (orientation:portrait){
+  #dominio65 .d65-head{left:12px;width:60%}
+  #dominio65 .d65-head h1{font-size:clamp(18px,5.1vw,26px)}
+  #dominio65 .d65-dialog{bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));width:94%;gap:6px}
+  #dominio65 .d65-card{padding:12px 14px;min-height:72px}
+  #dominio65 .d65-line{font-size:17px;line-height:1.38}
+  #dominio65 .d65-speaker{font-size:11px}
+  #dominio65 .d65-next{min-height:44px;font-size:16px;min-width:145px}
+  #dominio65 .d65-game,
+  #dominio65 .d65-game:has(.d65-controls:empty),
+  #dominio65[data-game="intensity"] .d65-game,
+  #dominio65[data-game="demoSink"] .d65-game,
+  #dominio65[data-game="combat"] .d65-game,#dominio65[data-game="combatLast"] .d65-game,#dominio65[data-game="restoreCombat"] .d65-game,
+  #dominio65[data-game="collapse"] .d65-game{
+    top:auto;right:auto;left:50%;bottom:max(10px,calc(env(safe-area-inset-bottom) + 6px));transform:translateX(-50%);width:94%;padding:10px 12px;
+  }
+  #dominio65 .d65-game h2{font-size:21px}
+  #dominio65 .d65-phase{font-size:10px}
+  #dominio65 .d65-instruction{font-size:15px;margin:4px 0}
+  #dominio65 .d65-feedback{font-size:13px;margin:4px 0;min-height:16px}
+  #dominio65 .d65-controls{gap:5px}
+  #dominio65 .d65-controls button{font-size:14px;flex-basis:98px;padding:7px 6px;min-height:44px}
+  #dominio65 button.d65-rock span{min-width:24px;height:24px;font-size:14px}
+}
+
+/* Scene-aware framing: same anchor for image, canvas, hit areas and effects. */
+@media (orientation:landscape){
+ #dominio65[data-shot="1"] picture img{object-position:50% 15%}
+ #dominio65[data-shot="3"] picture img{object-position:50% 45%}
+ #dominio65[data-shot="4"] picture img{object-position:50% 76%}
+ #dominio65[data-shot="7"] picture img{object-position:50% 0%}
+ #dominio65:is([data-shot="1"],[data-shot="3"],[data-shot="4"],[data-shot="5A"],[data-shot="5B"]) .d65-dialog,
+ #dominio65[data-shot="7"]:not(.d65-field-active) .d65-dialog{
+   left:auto;right:clamp(16px,2vw,40px);top:max(88px,calc(env(safe-area-inset-top) + 80px));bottom:auto;
+   transform:none;width:clamp(330px,30vw,540px);
+ }
+ #dominio65:is([data-shot="1"],[data-shot="3"],[data-shot="4"],[data-shot="5A"],[data-shot="5B"]) .d65-next,
+ #dominio65[data-shot="7"]:not(.d65-field-active) .d65-next{min-width:155px}
+}
+@media (orientation:portrait){
+ #dominio65[data-shot="7"]:not(.d65-field-active) .d65-dialog{
+   top:max(96px,calc(env(safe-area-inset-top) + 84px));bottom:auto;
+ }
+ #dominio65[data-game="field"] .d65-game{top:max(100px,calc(env(safe-area-inset-top) + 92px));bottom:auto}
+}
+
+/* v65.2: framing remains shared by image and dynamic canvas. */
+@media (orientation:landscape){
+ #dominio65[data-shot="1"] picture img{object-position:50% 55%}
+ #dominio65[data-shot="3"] picture img{object-position:50% 80%}
+ #dominio65[data-shot="4"] picture img{object-position:50% 98%}
+ #dominio65[data-shot="5A"] picture img{object-position:50% 85%}
+ #dominio65[data-shot="7"] picture img{object-position:50% 82%}
+}
+@media (orientation:portrait){
+ #dominio65:is([data-game="evalLift"],[data-game="evalLower"],[data-game="precision"],[data-game="demoSink"],[data-game="intensity"]) .d65-game{
+ top:max(91px,calc(env(safe-area-inset-top) + 82px));bottom:auto;
+ }
+}
+
+/* v65.3: la posición de imagen y lienzo es idéntica; los objetivos no cambian al cambiar de pantalla. */
+@media (orientation:landscape){
+ #dominio65[data-shot="7"] picture img{object-position:50% 38%}
+}
+#dominio65 .d65-world picture img{display:block;max-width:none;max-height:none}
+#dominio65 .d65-game{max-height:calc(100dvh - 90px);overflow:auto}
+
+/* v65.5 — Rival subtitles are independent of the dialogue and of the controls. */
+#dominio65 .d65-combat-voices{position:absolute;z-index:7;left:clamp(12px,2vw,32px);bottom:max(120px,17vh);width:min(43%,520px);display:grid;gap:5px;pointer-events:none}
+#dominio65 .d65-combat-voice{background:linear-gradient(120deg,#14120fe8,#171b18e8);border:1px solid #b697626e;border-left:2px solid #d4b67c;border-radius:3px;padding:9px 13px;box-shadow:0 3px 12px #0007;animation:d655-voice-in .12s ease-out}
+#dominio65 .d65-combat-voice span{display:block;color:#d5b67b;font:600 11px Georgia,serif;text-transform:uppercase;letter-spacing:.10em;margin-bottom:3px}
+#dominio65 .d65-combat-voice p{margin:0;font-size:clamp(15px,1.3vw,20px);line-height:1.25}
+@keyframes d655-voice-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(orientation:portrait){#dominio65 .d65-combat-voices{left:12px;top:max(108px,calc(env(safe-area-inset-top) + 100px));bottom:auto;width:min(92%,440px)}#dominio65 .d65-combat-voice{padding:7px 10px}#dominio65 .d65-combat-voice p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#dominio65 .d65-combat-voice{animation:none}}

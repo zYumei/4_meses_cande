@@ -1,0 +1,44 @@
+BASGIATH V67 · FIN DEL PRIMER AÑO
+
+Reconstrucción narrativa a partir de las decisiones recuperadas. No se pudo recuperar el texto íntegro del guion anterior palabra por palabra. Las líneas de este archivo son las implementadas en la escena 21; la frase explícitamente aprobada de Vaerath y el cierre se conservan literalmente.
+
+01 · 1 · Narrador: Pasaron los meses. El entrenamiento continuó, y cada día en Basgiath te acercó un poco más al final del primer año.
+02 · 1 · Narrador: Aprendiste a volar con Vaerath, a confiar en su instinto y a utilizar la gravedad sin dejar que tu poder te dominara.
+03 · 2 · Narrador: Los Juegos de Guerra pusieron a prueba todo lo que habías aprendido: defender posiciones, capturar objetivos y proteger a tus compañeros.
+04 · 3 · Narrador: En el aire, la fuerza no bastaba. Cada maniobra exigía precisión, coordinación y confianza absoluta entre jinete y dragón.
+05 · 3 · Narrador: Vaerath y vos aprendieron a anticipar los movimientos del otro, incluso en medio de un enfrentamiento.
+06 · 4 · Narrador: La última prueba fue una expedición de cinco días por las montañas. El desafío no terminó cuando el escuadrón dejó de combatir.
+07 · 5A · Narrador: Un derrumbe sorprendió a varios de tus compañeros. Las rocas descendían por la ladera y amenazaban con arrastrarlos hacia el precipicio.
+08 · 5A · Cande · En tu mente: ¡Vaerath, tenemos que ayudarlos!
+09 · 5A · Vaerath · En tu mente: Concentrate, humana. Sabés lo que tenés que hacer.
+10 · 5B · Narrador: Extendiste tu voluntad sobre las rocas. Alteraste su gravedad y las mantuviste suspendidas el tiempo suficiente para que los jinetes pudieran escapar.
+11 · 5B · Narrador: Esta vez no fue un acto desesperado ni un accidente. Dominabas tu sello y lo utilizaste para salvar vidas.
+12 · 6 · Narrador: Finalmente llegó el día en que los supervivientes del primer año se reunieron para la ceremonia de finalización.
+13 · 6 · Amiga: ¿Podés creer que llegamos hasta acá? Después de esos cinco días en las montañas, pensé que no iba a volver a ver estos pasillos.
+14 · 6 · Cande: Yo también pensé que las cosas podían terminar muy mal cuando empezó el derrumbe.
+15 · 6 · Amiga: Si no hubieras detenido esas rocas, algunos de nosotros no estaríamos acá.
+16 · 6 · Cande: Hice lo que tenía que hacer. No iba a dejarlos atrás.
+17 · 6 · Amiga: Bueno, ahora vas a tener que acostumbrarte a que te recuerde que nos salvaste. ¡Vamos, que está por empezar!
+18 · 7 · Narrador: El patio principal estaba preparado para la ceremonia. Los jinetes se organizaron en formación frente a los oficiales.
+19 · 7 · Narrador: Quienes habían llegado hasta ese día llevaban consigo los recuerdos de los que no lo consiguieron.
+20 · 8 · Comandante Panchek: Jinetes del Cuadrante. Hace un año llegaron a Basgiath sin saber si lograrían cruzar siquiera el Parapeto.
+21 · 8 · Comandante Panchek: Han superado las pruebas, han forjado un vínculo con sus dragones y han demostrado su capacidad para defender a sus compañeros.
+22 · 8 · Comandante Panchek: Recuerden a quienes no están hoy entre nosotros. Su sacrificio no debe ser olvidado.
+23 · 8 · Comandante Panchek: A partir de este momento, los supervivientes del primer año ascienden oficialmente a segundo año. Felicitaciones, jinetes.
+24 · 8 · Narrador: Dos estrellas plateadas de cuatro puntas distinguían ahora a quienes habían completado el primer año.
+25 · 9 · Amiga: ¡Lo conseguimos, Cande! ¡Somos de segundo año!
+26 · 9 · Cande: ¡No puedo creerlo!
+27 · 9 · Vaerath · En tu mente: Te lo dije desde el principio, humana. Yo no me equivoco.
+28 · 9 · Cande · En tu mente: Gracias por haber estado conmigo, Vaerath.
+29 · 10 · Narrador: Después de la ceremonia, tu amiga te acompañó a la planta de las habitaciones de segundo año.
+30 · 10 · Amiga: Mirá, la 203 es la mía y la 204 es la tuya. ¡Vamos a seguir siendo vecinas!
+31 · 10 · Cande: Menos mal. No tenía ganas de que nos separaran.
+32 · 10 · Amiga: Y ahora que somos de segundo año, podemos enviar correspondencia al exterior.
+33 · 10 · Cande: ¿En serio? ¿Ya podemos escribirles?
+34 · 10 · Amiga: Sí. Ya no tenemos las restricciones de primer año.
+35 · 10 · Cande · Pensamiento: Finalmente voy a poder responderle.
+36 · 11 · Narrador: Entraste en tu nueva habitación. Dejaste tus pertenencias y te acercaste al escritorio.
+37 · 11 · Cande · Pensamiento: Hay algo que llevo demasiado tiempo queriendo hacer.
+38 · 12 · Narrador: Conservaste aquella carta durante todos estos meses. La sacaste de su sobre y la dejaste junto a un pergamino nuevo.
+39 · 12 · Cande · Pensamiento: Espero que sepas cuánto significó para mí.
+40 · 13 · Cande escribe «Para mi amor: Lo conseguí.»; fundido a FIN DEL PRIMER AÑO.

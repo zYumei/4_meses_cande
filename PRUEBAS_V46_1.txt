@@ -1,0 +1,42 @@
+PRUEBAS V46.1 (sin WebGL visual integrado)
+PASS positional breath attenuation; foot hysteresis; wing events and bounds 3
+PASS dry-land routing avoids water even if goal unreachable; obstacle bypass
+PASS 7 actors, dry terrain and pair clearance; minimum edge separation 0.260
+PASS 64 local lines, all fit their dialogue windows, 26 new foley files
+PASS shoulder translation at actual world location: original bug reproduced, corrected order verified.
+PASS NPC swept steps, obstacle detour, correct heading, stop when blocked.
+PASS blocked route, already near paw, all 3 replies, arrival+seat+flight runtime clock gates.
+PASS exact triangle footprint clipping including spike and crossing edges.
+PASS continuous flight in real time, max speeds 5.790697674427528 2.0246287128729716
+PASS pacing and thought gated by measured contact.
+PASS controller: 7 phases, input, four decisions, first voice after bond, single dossier transition and cleanup.
+(node:11770) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: actual local ESM imports linked and initialized; new world URL; both HTML entry points. Third-party Three.js stubbed; no rendering.
+Rig original, Three r170, carga real FBX/GLB, textura stub:
+  probeCount: 12,
+  nearbyTriangles: 283
+}
+RESULT true {
+  advance: 0.3312865718951059,
+  error: 0.007142074091716583,
+  valid: true,
+  handGoal: [ 4.204164809084583, 1.5528026562508905, -105.56361660104199 ],
+  bow: { lean: 9.5, drop: 14.25, footDistance: 3.34122384877549 }
+} 0.007142074091716583 {
+  skinOffset: 1.719999999999999,
+  verticalClearance: 0.8722900844319383,
+  forwardClearance: 0.7600811451524265,
+  localMeshDistance: 0.8777061148847081,
+  anchor: [ 4.18599152286481, 54.90848853807017, -7.117747465952712 ],
+  probeCount: 12,
+  nearbyTriangles: 283
+} {
+  groundMin: -1.4061210945603975e-9,
+  maxGaze: 0.585593389710511,
+  seatStart: [ 4.15896497344722, 8.493260330547306, -119.81616222575965 ],
+  holdSeconds: 3.800000000000002
+}
+PASS real-rig geometric contact, support, and mounted clearance; texture IO stubbed, no WebGL.
+Sintaxis:
+PASS

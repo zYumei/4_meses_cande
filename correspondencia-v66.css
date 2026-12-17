@@ -1,0 +1,74 @@
+/* Escena 6, sin selectores globales para escenas anteriores. */
+body[data-s="19"] :is(#hud,#cv,#fx),body[data-s="20"] :is(#hud,#cv,#fx){visibility:hidden!important;pointer-events:none!important}
+#correo66[hidden],#correo66 [hidden],#carta66[hidden]{display:none!important}
+#correo66,#carta66{position:fixed;inset:0;z-index:25;isolation:isolate;overflow:hidden;background:#0b0805;color:#f4e5c8;font:16px Georgia,serif;touch-action:manipulation}
+#correo66 *,#carta66 *{box-sizing:border-box}
+#correo66 .c66-world,#correo66 canvas,#correo66 .c66-shade{position:absolute;inset:0;width:100%;height:100%}
+#correo66 .c66-shade{pointer-events:none;background:linear-gradient(180deg,#08060488,transparent 20%,transparent 78%,#08060466)}
+#correo66 .c66-head,#carta66 header{position:absolute;z-index:2;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));width:min(60%,460px);pointer-events:none;text-shadow:0 2px 6px #000}
+#correo66 .c66-head small,#carta66 header small{font-size:10px;letter-spacing:.11em;color:#dfc294}
+#correo66 h1,#carta66 h1{font-weight:500;line-height:1.12;font-size:clamp(19px,2.3vw,30px);margin:4px 0}
+#correo66 .c66-head p{font-size:12px;margin:5px 0;color:#ead8b8}
+#correo66 .c66-progress{height:2px;width:115px;background:#bd9f6450}
+#correo66 .c66-progress i{display:block;height:2px;background:#d4b477;width:0;transition:width .25s}
+#correo66 .c66-panel{position:absolute;z-index:3;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,690px);display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#correo66 .c66-card{padding:11px 16px;background:linear-gradient(120deg,#14110fec,#181711f4);border:1px solid #b697626f;border-top-color:#d6b778;box-shadow:0 7px 25px #0008;border-radius:3px;min-height:72px}
+#correo66 .c66-card small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#d7b77c;margin-bottom:5px}
+#correo66 .c66-card p{font-size:clamp(15px,1.3vw,19px);line-height:1.42;margin:0}
+#correo66 .c66-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+#correo66 button,#carta66 button{font:inherit;cursor:pointer;min-height:42px;padding:9px 16px;color:#f4e1b9;background:linear-gradient(115deg,#302820,#161711);border:1px solid #ad905a;border-radius:3px;box-shadow:0 3px 12px #0005;touch-action:manipulation}
+#correo66 button:hover,#carta66 button:hover{background:#4a3b28}
+#correo66 button:focus-visible,#carta66 button:focus-visible{outline:2px solid #f7dc9b;outline-offset:3px}
+#correo66 .c66-unlock{position:absolute;right:15px;top:62px;font-size:12px;z-index:4}
+#correo66 .c66-error{position:absolute;z-index:6;top:40%;left:10%;right:10%;padding:18px;background:#231612;border:1px solid #b69762}
+#correo66[data-shot="3A"] .c66-panel,#correo66[data-shot="3B"] .c66-panel,#correo66[data-shot="broken"] .c66-panel,#correo66[data-shot="4"] .c66-panel,#correo66[data-shot="personal"] .c66-panel,#correo66[data-shot="personalOpen"] .c66-panel,#correo66[data-shot="5"] .c66-panel{left:auto;right:15px;top:62px;bottom:auto;transform:none;width:min(34%,390px)}
+#correo66 .c66-inspect{position:absolute;inset:0;z-index:8;background:#080604df;display:grid;place-items:center;padding:18px}
+#correo66 .c66-inspect>div{display:flex;align-items:center;flex-direction:column;gap:12px;width:min(100%,1000px)}
+#correo66 .c66-inspect img{width:100%;max-height:77vh;object-fit:contain}
+#carta66 .c66-reader-bg{position:absolute;inset:0;background:linear-gradient(#090604aa,#090604bb),url("assets/regreso/v66/reader-desk-pc.webp") center/cover}
+#carta66 .c66-reader-scroll{position:absolute;inset:75px 12px 70px;overflow:auto;overscroll-behavior:contain;padding:10px 4px}
+#carta66 article{margin:0 auto;width:min(100%,690px);min-height:100%;background:url("assets/regreso/v66/paper.webp") center/100% 100% no-repeat;padding:clamp(34px,7vw,76px);color:#422510;text-shadow:none;font:italic 20px/1.6 "Cormorant Garamond",Georgia,serif;filter:drop-shadow(0 8px 14px #0008)}
+#carta66 article h2{font-size:1.55em;font-weight:500;margin:0 0 20px}
+#carta66 article p{margin:0 0 1em}#carta66 .c66-sign{text-align:right;font-size:1.4em}
+#carta66 .c66-reader-actions{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;text-align:center}
+@media(orientation:portrait){
+ #correo66 .c66-head,#carta66 header{width:70%;left:11px;top:12px}
+ #correo66 .c66-head small,#carta66 header small{font-size:8px}
+ #correo66 .c66-head h1,#carta66 h1{font-size:21px;max-width:240px}
+ #correo66 .c66-head p{font-size:11px}
+ #correo66 .c66-panel,#correo66[data-shot] .c66-panel{top:auto;left:50%;right:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:94%}
+ #correo66[data-shot="5"] .c66-panel{bottom:auto;top:116px}
+ #correo66 .c66-card{padding:10px 12px;min-height:64px}
+ #correo66 .c66-card p{font-size:16px}
+ #correo66 .c66-actions button{min-height:44px}
+ #carta66 .c66-reader-bg{background-image:linear-gradient(#090604aa,#090604bb),url("assets/regreso/v66/reader-desk-movil.webp")}
+ #carta66 article{padding:36px 32px;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){#correo66 *{transition:none!important}}
+
+@media(orientation:landscape) and (max-height:500px){#correo66 .c66-card{padding:6px 9px;min-height:48px}#correo66 .c66-card p{font-size:13px}#correo66 .c66-head h1{font-size:18px}#correo66 button{min-height:34px;padding:5px 9px;font-size:13px}}
+
+/* v66.1: the letter is ink baked into the approved sheet, not a text box. */
+#correo66[data-shot="saved"] .c66-panel{left:auto;right:15px;top:62px;bottom:auto;transform:none;width:min(34%,390px)}
+#carta66 [hidden]{display:none!important}
+#carta66 .c66-reader-scroll{inset:70px 12px 76px;padding:10px 12px 18px}
+#carta66 article.c66-letter-art{position:relative;width:min(100%,780px);min-height:0;margin:0 auto;padding:0;background:none;filter:drop-shadow(0 8px 14px #0008);transform-origin:center center;transition:transform .155s ease,opacity .155s ease}
+#carta66 .c66-letter-art img{display:block;width:100%;height:auto;user-select:none}
+#carta66 .c66-letter-art.c66-page-turn{transform:perspective(1000px) rotateY(85deg);opacity:.35}
+#carta66 article.c66-zoomed{width:max(145%,990px);max-width:none;margin-left:0;margin-right:0}
+#carta66 .c66-letter-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal}
+#carta66 .c66-reader-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 10px;z-index:3}
+#carta66 .c66-side{font-size:13px;min-width:40px}
+#correo66 .c66-end{position:absolute;inset:0;z-index:9;background:#080604;display:grid;place-items:center;text-align:center;animation:c66fade 1.7s ease both}
+#correo66 .c66-end h2{font-size:clamp(28px,5vw,55px);font-weight:400;margin:16px 0 25px}
+#correo66 .c66-end small{letter-spacing:.13em;font-size:11px;color:#d7b77c}
+@keyframes c66fade{from{opacity:0}to{opacity:1}}
+@media(orientation:portrait){
+ #correo66[data-shot="saved"] .c66-panel{top:116px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);width:94%}
+ #correo66[data-shot="5"] .c66-panel{top:116px;bottom:auto}
+ #carta66 .c66-reader-scroll{inset:72px 2px 116px;padding:6px 6px 12px}
+ #carta66 .c66-reader-actions{gap:5px}
+ #carta66 .c66-reader-actions button{min-height:40px;font-size:13px;padding:7px 9px}
+ #carta66 article.c66-zoomed{width:max(150%,640px)}
+}
+@media(prefers-reduced-motion:reduce){#carta66 .c66-letter-art,#correo66 .c66-end{transition:none!important;animation:none!important}}

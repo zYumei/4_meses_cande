@@ -1,4 +1,4 @@
-/* v40 — recorrido automático de 70 segundos y conversaciones originales pausadas. */
+/* v42.4 — recorrido automático de 70 segundos y conversaciones originales pausadas. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),root=$('presentationUI'),button=$('pWalk'),speaker=$('pSpeaker'),line=$('pLine'),fill=$('pFill'),pct=$('pPercent'),hint=$('pHint');
@@ -72,15 +72,15 @@ const cues=[
 ];
 let active=false,token=0,world=null,mode='loading',time=0,last=0,spoken=-1,nextStep=.45,step=0;
 function setMode(m,message=''){mode=m;root.dataset.mode=m;button.hidden=m!=='error';button.disabled=m!=='error';button.textContent='Reintentar carga';hint.textContent=message;root.querySelector('.p-dialogue').style.visibility=m==='loading'?'hidden':'visible';}
-function hud(){let i=0;while(i+1<cues.length&&time>=cues[i+1][0])i++;if(i!==spoken){spoken=i;speaker.textContent=cues[i][1];line.textContent='«'+cues[i][2]+'»';line.animate?.([{opacity:.28,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});}let n=Math.min(100,Math.floor(time/DURATION*100));fill.style.width=n+'%';pct.textContent=n+'%';$('pProgress').setAttribute('aria-valuenow',String(n));}
+function hud(){let i=0;while(i+1<cues.length&&time>=cues[i+1][0])i++;if(i!==spoken){spoken=i;Voces68.at("presentacion",i);speaker.textContent=cues[i][1];line.textContent='«'+cues[i][2]+'»';line.animate?.([{opacity:.28,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});}let n=Math.min(100,Math.floor(time/DURATION*100));fill.style.width=n+'%';pct.textContent=n+'%';$('pProgress').setAttribute('aria-valuenow',String(n));}
 async function load(){
  let stamp=++token;setMode('loading','Preparando el valle tridimensional…');speaker.textContent='';line.textContent='';
  try{
-  const mod=await import('./presentacion3d.mjs?v=40');
+  const mod=await import('./presentacion3d.mjs?v=42.4');
   const w=await mod.createPresentation(msg=>{if(active&&stamp===token)hint.textContent=msg});
   if(!active||stamp!==token){w.dispose();return;}
   world=w;world.show();time=0;last=performance.now();spoken=-1;nextStep=.45;step=0;setMode('walk','');hud();
- }catch(err){console.error('Presentación 3D',err);if(active&&stamp===token){setMode('error','No se pudo cargar la escena 3D. Revisá la conexión a internet y la compatibilidad WebGL.');speaker.textContent='Presentación';line.textContent='No se pudo iniciar el recorrido.';}}
+ }catch(err){console.error('Presentación 3D',err);if(active&&stamp===token){if(world){try{world.dispose()}catch(cleanupErr){console.warn(cleanupErr)}world=null;}const detail=err instanceof Error?err.name+': '+err.message:String(err);setMode('error','Error 3D: '+detail.slice(0,320));speaker.textContent='Presentación';line.textContent='No se pudo iniciar el recorrido.';}}
 }
 function enter(){active=true;root.hidden=false;UI.hideNext();UI.hideSkip();UI.hideQuote();UI.prompt('');UI.hold('',false);UI.acts(null);Aud.setWind(.12,360);time=0;spoken=-1;fill.style.width='0%';pct.textContent='0%';load();}
 function leave(){active=false;++token;root.hidden=true;if(world){world.dispose();world=null;}}

@@ -1,0 +1,74 @@
+/* v67: estilos acotados a la escena 21. */
+body[data-s="21"] :is(#hud,#cv,#fx){visibility:hidden!important;pointer-events:none!important}
+#fin67[hidden],#fin67 [hidden]{display:none!important}
+#fin67{position:fixed;inset:0;z-index:25;isolation:isolate;overflow:hidden;background:#090705;color:#f2e3c5;font:16px Georgia,serif;touch-action:manipulation}
+#fin67 *{box-sizing:border-box}
+#fin67 .f67-world,#fin67 .f67-shade,#fin67 .f67-bg{position:absolute;inset:0;width:100%;height:100%}
+#fin67 .f67-bg{display:block;object-fit:cover;object-position:center;opacity:0;transition:opacity .65s ease;pointer-events:none}
+#fin67 .f67-bg.f67-on{opacity:1}
+#fin67 .f67-bg.f67-motion{animation:f67-drift 24s ease-out both;transform-origin:50% 49%}
+@keyframes f67-drift{from{transform:scale(1)}to{transform:scale(1.035)}}
+#fin67 .f67-shade{pointer-events:none;background:linear-gradient(180deg,#0b080688,transparent 25%,transparent 70%,#0b08067d)}
+#fin67 .f67-head{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:2;width:min(60%,460px);pointer-events:none;text-shadow:0 2px 6px #000}
+#fin67 .f67-head small{font-size:10px;letter-spacing:.09em;color:#e1c797}
+#fin67 .f67-head h1{font-weight:500;font-size:clamp(19px,2.3vw,30px);line-height:1.12;margin:4px 0}
+#fin67 .f67-head p{font-size:12px;margin:5px 0;color:#ead8b8}
+#fin67 .f67-progress{height:2px;width:115px;background:#bd9f6450}
+#fin67 .f67-progress i{display:block;height:2px;background:#d4b477;width:0;transition:width .25s}
+#fin67 .f67-panel{position:absolute;z-index:3;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,700px);display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#fin67 .f67-card{padding:12px 16px;background:linear-gradient(120deg,#14110fec,#181711f4);border:1px solid #b697626f;border-top-color:#d6b778;box-shadow:0 7px 25px #0008;border-radius:3px;min-height:72px}
+#fin67 .f67-card small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#d7b77c;margin-bottom:5px}
+#fin67 .f67-card p{font-size:clamp(16px,1.3vw,19px);line-height:1.42;margin:0}
+#fin67 .f67-actions{display:flex;justify-content:flex-end}
+#fin67 button{font:inherit;cursor:pointer;min-height:44px;padding:9px 16px;color:#f4e1b9;background:linear-gradient(115deg,#302820,#161711);border:1px solid #ad905a;border-radius:3px;box-shadow:0 3px 12px #0005;touch-action:manipulation}
+#fin67 button:disabled{opacity:.55;cursor:default}
+#fin67 button:hover:not(:disabled){background:#4a3b28}
+#fin67 button:focus-visible{outline:2px solid #f7dc9b;outline-offset:3px}
+#fin67 .f67-unlock{position:absolute;right:15px;top:65px;font-size:12px;z-index:4}
+#fin67 .f67-award{position:absolute;z-index:3;left:50%;top:25%;transform:translateX(-50%);display:grid;place-items:center;gap:12px;padding:18px 28px;background:radial-gradient(ellipse,#17130ee8,#090705f2);border:1px solid #ba9c63;color:#e4d1ac;box-shadow:0 7px 30px #000a;animation:f67-reveal .6s both}
+#fin67 .f67-award img{width:clamp(80px,17vw,170px);height:auto;object-fit:contain;filter:drop-shadow(0 3px 5px #000)}
+#fin67 .f67-award span{font-family:Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+#fin67 .f67-end{position:absolute;inset:0;z-index:8;background:#080706;display:grid;place-items:center;text-align:center;padding:24px;animation:f67-reveal 2.4s ease both}
+#fin67 .f67-end>div{width:min(95%,780px);display:grid;justify-items:center;gap:20px}
+#fin67 .f67-end small{font:500 clamp(9px,1.25vw,13px) Cinzel,Georgia,serif;letter-spacing:.18em;color:#bfa579}
+#fin67 .f67-end img{width:clamp(60px,11vw,124px);height:auto;opacity:.92}
+#fin67 .f67-end h2{font:500 clamp(24px,4.7vw,58px)/1.28 Cinzel,Georgia,serif;letter-spacing:.12em;color:#e5d6ba;margin:0}
+#fin67 .f67-rule{display:flex;align-items:center;gap:13px;width:min(65%,280px);color:#bda477;font-size:15px}
+#fin67 .f67-rule:before,#fin67 .f67-rule:after{content:"";height:1px;background:#8c7652;flex:1}
+@keyframes f67-reveal{from{opacity:0}to{opacity:1}}
+#fin67.f67-writing .f67-head,#fin67.f67-writing .f67-shade{opacity:0;transition:opacity .7s}
+body[data-s="21"]:has(#fin67.f67-writing) #aud,body[data-s="21"].basgiath67-ended #aud{visibility:hidden;pointer-events:none}
+#fin67 .f67-error{position:absolute;z-index:10;top:35%;left:10%;right:10%;padding:18px;background:#251813;border:1px solid #b69762;text-align:center}
+#fin67[data-shot="12"] .f67-panel{bottom:auto;top:76px;left:auto;right:15px;transform:none;width:min(34%,400px)}
+@media(orientation:portrait){
+ #fin67 .f67-head{left:11px;top:12px;width:57%}
+ #fin67 .f67-head small{font-size:8px}
+ #fin67 .f67-head h1{font-size:21px}
+ #fin67 .f67-head p{font-size:11px}
+ #fin67 .f67-panel,#fin67[data-shot="12"] .f67-panel{left:50%;right:auto;bottom:max(12px,env(safe-area-inset-bottom));top:auto;transform:translateX(-50%);width:94%}
+ #fin67[data-shot="12"] .f67-panel{top:112px;bottom:auto}
+ #fin67 .f67-card{padding:10px 12px;min-height:65px}
+ #fin67 .f67-card p{font-size:16px}
+ #fin67 .f67-award{top:26%;padding:15px 24px}
+ #fin67 .f67-end>div{gap:16px}
+}
+@media(orientation:landscape) and (max-height:500px){#fin67 .f67-card{padding:6px 10px;min-height:48px}#fin67 .f67-card p{font-size:13px}#fin67 .f67-head h1{font-size:18px}#fin67 button{min-height:34px;padding:5px 9px;font-size:13px}#fin67 .f67-award{top:19%;padding:8px 18px}}
+@media(prefers-reduced-motion:reduce){#fin67 *{animation:none!important;transition:none!important}}
+
+/* Keep the ceremony speaker and the final letter unobstructed. */
+#fin67 .f67-award{top:auto;bottom:156px;padding:10px 22px;gap:6px}
+#fin67 .f67-award img{width:clamp(72px,10vw,120px)}
+#fin67 .f67-award span{font-size:13px}
+#fin67.f67-writing .f67-bg.f67-on.f67-motion{animation:f67-final-drift 9s ease-out both;transform-origin:49% 53%}
+@keyframes f67-final-drift{from{transform:scale(1)}to{transform:scale(1.065)}}
+@media(orientation:portrait){
+ body[data-s="21"] #aud{right:10px;gap:5px}
+ body[data-s="21"] #aud button{width:32px;height:32px}
+ body[data-s="21"] #aud #vol{width:64px}
+ #fin67 .f67-head{width:calc(100% - 154px)}
+ #fin67 .f67-head h1{font-size:19px}
+ #fin67 .f67-award{top:auto;bottom:calc(env(safe-area-inset-bottom) + 155px);padding:9px 18px}
+ #fin67 .f67-award img{width:78px}
+}
+@media(orientation:landscape) and (max-height:500px){#fin67 .f67-award{bottom:104px}}
+@media(prefers-reduced-motion:reduce){#fin67.f67-writing .f67-bg.f67-on.f67-motion{animation:none!important}}

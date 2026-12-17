@@ -1,0 +1,12 @@
+# Basgiath v41 — desarrollo local
+- Once formaciones rocosas reales de Fab decimadas por agrupación espacial y UV, materiales originales reducidos a 1024 px.
+- Terreno continuo con mezcla irregular de tierra, hierba seca, hojarasca, piedra y grava de v40; mapas normales y rugosidad.
+- Cuatro familias de dragones: European, Black, Mountain y Charcoal; 60 adultos y Andarna (European dorado, cola con abanico de plumas de v40).
+- Mountain: primer segmento del clip (0–4,8 s) con raíz sin traslación apreciable; no se usa el montaje de 96 s completo.
+- Charcoal: modelo estático, no posee esqueleto. No se simula un rig inexistente.
+- Seis cadetes: tres instancias de Medieval Warrior Girl 2 y tres de Male Character 2, con materiales de vestimenta ennegrecidos, altura y fase variadas. Retarget de direcciones de huesos de Walking y Talking de Mixamo. Sin cuerpos geométricos.
+- Pinos LOD1, helechos, arbustos, pastos y rocas con musgo. Fir Sapling no incluido por el coste geométrico.
+- Cielo con nubes precalculadas de varias capas, HDRI ambiental reconstruido, luz solar y sombra direccional, sombras de contacto.
+- Se mantienen el recorrido de 70 segundos, 13 diálogos y escenas anteriores.
+- No se han implementado SSAO, KTX2, Draco ni posprocesado volumétrico en tiempo real: son mejoras posibles después de medir la escena.
+- El proyecto necesita comprobar la apariencia y las animaciones en navegador real; no se garantiza FPS ni fotorrealismo.

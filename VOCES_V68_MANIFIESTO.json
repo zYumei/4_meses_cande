@@ -1,0 +1,2829 @@
+{
+  "originales_preservados": 64,
+  "nuevos": 560,
+  "vaerath_corregidos": 156,
+  "archivos": {
+    "s20_0574": "assets/voces/v68/s20_0574.wav",
+    "s20_0575": "assets/voces/v68/s20_0575.wav",
+    "s20_0576": "assets/voces/v68/s20_0576.wav",
+    "s20_0577": "assets/voces/v68/s20_0577.wav",
+    "s20_0578": "assets/voces/v68/s20_0578.wav",
+    "s20_0579": "assets/voces/v68/s20_0579.wav",
+    "s20_0580": "assets/voces/v68/s20_0580.wav",
+    "s20_0581": "assets/voces/v68/s20_0581.wav",
+    "s20_0582": "assets/voces/v68/s20_0582.wav",
+    "s20_0583": "assets/voces/v68/s20_0583.wav",
+    "s06_0043": "assets/voces/v68/s06_0043.wav",
+    "s06_0044": "assets/voces/v68/s06_0044.wav",
+    "s06_0045": "assets/voces/v68/s06_0045.wav",
+    "s12_0006": "assets/voces/v68/s12_0006.wav",
+    "s12_0007": "assets/voces/v68/s12_0007.wav",
+    "s12_0008": "assets/voces/v68/s12_0008.wav",
+    "s12_0009": "assets/voces/v68/s12_0009.wav",
+    "s01_0001": "assets/voces/v68/s01_0001.wav",
+    "s01_0002": "assets/voces/v68/s01_0002.wav",
+    "s01_0003": "assets/voces/v68/s01_0003.wav",
+    "s19_0516": "assets/voces/v68/s19_0516.wav",
+    "s19_0526": "assets/voces/v68/s19_0526.wav",
+    "s19_0527": "assets/voces/v68/s19_0527.wav",
+    "s19_0528": "assets/voces/v68/s19_0528.wav",
+    "s19_0529": "assets/voces/v68/s19_0529.wav",
+    "s19_0530": "assets/voces/v68/s19_0530.wav",
+    "s19_0531": "assets/voces/v68/s19_0531.wav",
+    "s19_0532": "assets/voces/v68/s19_0532.wav",
+    "s19_0533": "assets/voces/v68/s19_0533.wav",
+    "s19_0534": "assets/voces/v68/s19_0534.wav",
+    "s19_0517": "assets/voces/v68/s19_0517.wav",
+    "s19_0535": "assets/voces/v68/s19_0535.wav",
+    "s19_0536": "assets/voces/v68/s19_0536.wav",
+    "s19_0537": "assets/voces/v68/s19_0537.wav",
+    "s19_0538": "assets/voces/v68/s19_0538.wav",
+    "s19_0539": "assets/voces/v68/s19_0539.wav",
+    "s19_0540": "assets/voces/v68/s19_0540.wav",
+    "s19_0541": "assets/voces/v68/s19_0541.wav",
+    "s19_0542": "assets/voces/v68/s19_0542.wav",
+    "s19_0518": "assets/voces/v68/s19_0518.wav",
+    "s19_0543": "assets/voces/v68/s19_0543.wav",
+    "s19_0544": "assets/voces/v68/s19_0544.wav",
+    "s19_0545": "assets/voces/v68/s19_0545.wav",
+    "s19_0546": "assets/voces/v68/s19_0546.wav",
+    "s19_0547": "assets/voces/v68/s19_0547.wav",
+    "s19_0548": "assets/voces/v68/s19_0548.wav",
+    "s19_0549": "assets/voces/v68/s19_0549.wav",
+    "s19_0519": "assets/voces/v68/s19_0519.wav",
+    "s19_0550": "assets/voces/v68/s19_0550.wav",
+    "s19_0551": "assets/voces/v68/s19_0551.wav",
+    "s19_0552": "assets/voces/v68/s19_0552.wav",
+    "s19_0553": "assets/voces/v68/s19_0553.wav",
+    "s19_0554": "assets/voces/v68/s19_0554.wav",
+    "s19_0555": "assets/voces/v68/s19_0555.wav",
+    "s19_0556": "assets/voces/v68/s19_0556.wav",
+    "s19_0520": "assets/voces/v68/s19_0520.wav",
+    "s19_0557": "assets/voces/v68/s19_0557.wav",
+    "s19_0558": "assets/voces/v68/s19_0558.wav",
+    "s19_0559": "assets/voces/v68/s19_0559.wav",
+    "s19_0560": "assets/voces/v68/s19_0560.wav",
+    "s19_0561": "assets/voces/v68/s19_0561.wav",
+    "s19_0562": "assets/voces/v68/s19_0562.wav",
+    "s19_0563": "assets/voces/v68/s19_0563.wav",
+    "s19_0564": "assets/voces/v68/s19_0564.wav",
+    "s19_0565": "assets/voces/v68/s19_0565.wav",
+    "s19_0521": "assets/voces/v68/s19_0521.wav",
+    "s19_0566": "assets/voces/v68/s19_0566.wav",
+    "s19_0567": "assets/voces/v68/s19_0567.wav",
+    "s19_0568": "assets/voces/v68/s19_0568.wav",
+    "s19_0569": "assets/voces/v68/s19_0569.wav",
+    "s19_0570": "assets/voces/v68/s19_0570.wav",
+    "s19_0571": "assets/voces/v68/s19_0571.wav",
+    "s19_0572": "assets/voces/v68/s19_0572.wav",
+    "s19_0573": "assets/voces/v68/s19_0573.wav",
+    "s19_0522": "assets/voces/v68/s19_0522.wav",
+    "s19_0523": "assets/voces/v68/s19_0523.wav",
+    "s19_0524": "assets/voces/v68/s19_0524.wav",
+    "s19_0525": "assets/voces/v68/s19_0525.wav",
+    "s18_0354": "assets/voces/v68/s18_0354.wav",
+    "s18_0454": "assets/voces/v68/s18_0454.wav",
+    "s18_0455": "assets/voces/v68/s18_0455.wav",
+    "s18_0456": "assets/voces/v68/s18_0456.wav",
+    "s18_0457": "assets/voces/v68/s18_0457.wav",
+    "s18_0458": "assets/voces/v68/s18_0458.wav",
+    "s18_0459": "assets/voces/v68/s18_0459.wav",
+    "s18_0460": "assets/voces/v68/s18_0460.wav",
+    "s18_0461": "assets/voces/v68/s18_0461.wav",
+    "s18_0462": "assets/voces/v68/s18_0462.wav",
+    "s18_0463": "assets/voces/v68/s18_0463.wav",
+    "s18_0364": "assets/voces/v68/s18_0364.wav",
+    "s18_0464": "assets/voces/v68/s18_0464.wav",
+    "s18_0465": "assets/voces/v68/s18_0465.wav",
+    "s18_0466": "assets/voces/v68/s18_0466.wav",
+    "s18_0467": "assets/voces/v68/s18_0467.wav",
+    "s18_0468": "assets/voces/v68/s18_0468.wav",
+    "s18_0469": "assets/voces/v68/s18_0469.wav",
+    "s18_0470": "assets/voces/v68/s18_0470.wav",
+    "s18_0471": "assets/voces/v68/s18_0471.wav",
+    "s18_0472": "assets/voces/v68/s18_0472.wav",
+    "s18_0473": "assets/voces/v68/s18_0473.wav",
+    "s18_0365": "assets/voces/v68/s18_0365.wav",
+    "s18_0474": "assets/voces/v68/s18_0474.wav",
+    "s18_0475": "assets/voces/v68/s18_0475.wav",
+    "s18_0476": "assets/voces/v68/s18_0476.wav",
+    "s18_0477": "assets/voces/v68/s18_0477.wav",
+    "s18_0478": "assets/voces/v68/s18_0478.wav",
+    "s18_0479": "assets/voces/v68/s18_0479.wav",
+    "s18_0480": "assets/voces/v68/s18_0480.wav",
+    "s18_0481": "assets/voces/v68/s18_0481.wav",
+    "s18_0482": "assets/voces/v68/s18_0482.wav",
+    "s18_0483": "assets/voces/v68/s18_0483.wav",
+    "s18_0366": "assets/voces/v68/s18_0366.wav",
+    "s18_0484": "assets/voces/v68/s18_0484.wav",
+    "s18_0485": "assets/voces/v68/s18_0485.wav",
+    "s18_0486": "assets/voces/v68/s18_0486.wav",
+    "s18_0487": "assets/voces/v68/s18_0487.wav",
+    "s18_0488": "assets/voces/v68/s18_0488.wav",
+    "s18_0489": "assets/voces/v68/s18_0489.wav",
+    "s18_0490": "assets/voces/v68/s18_0490.wav",
+    "s18_0491": "assets/voces/v68/s18_0491.wav",
+    "s18_0492": "assets/voces/v68/s18_0492.wav",
+    "s18_0493": "assets/voces/v68/s18_0493.wav",
+    "s18_0367": "assets/voces/v68/s18_0367.wav",
+    "s18_0494": "assets/voces/v68/s18_0494.wav",
+    "s18_0368": "assets/voces/v68/s18_0368.wav",
+    "s18_0369": "assets/voces/v68/s18_0369.wav",
+    "s18_0370": "assets/voces/v68/s18_0370.wav",
+    "s18_0371": "assets/voces/v68/s18_0371.wav",
+    "s18_0372": "assets/voces/v68/s18_0372.wav",
+    "s18_0373": "assets/voces/v68/s18_0373.wav",
+    "s18_0355": "assets/voces/v68/s18_0355.wav",
+    "s18_0374": "assets/voces/v68/s18_0374.wav",
+    "s18_0375": "assets/voces/v68/s18_0375.wav",
+    "s18_0376": "assets/voces/v68/s18_0376.wav",
+    "s18_0377": "assets/voces/v68/s18_0377.wav",
+    "s18_0378": "assets/voces/v68/s18_0378.wav",
+    "s18_0379": "assets/voces/v68/s18_0379.wav",
+    "s18_0380": "assets/voces/v68/s18_0380.wav",
+    "s18_0381": "assets/voces/v68/s18_0381.wav",
+    "s18_0382": "assets/voces/v68/s18_0382.wav",
+    "s18_0383": "assets/voces/v68/s18_0383.wav",
+    "s18_0356": "assets/voces/v68/s18_0356.wav",
+    "s18_0384": "assets/voces/v68/s18_0384.wav",
+    "s18_0385": "assets/voces/v68/s18_0385.wav",
+    "s18_0386": "assets/voces/v68/s18_0386.wav",
+    "s18_0387": "assets/voces/v68/s18_0387.wav",
+    "s18_0388": "assets/voces/v68/s18_0388.wav",
+    "s18_0389": "assets/voces/v68/s18_0389.wav",
+    "s18_0390": "assets/voces/v68/s18_0390.wav",
+    "s18_0391": "assets/voces/v68/s18_0391.wav",
+    "s18_0392": "assets/voces/v68/s18_0392.wav",
+    "s18_0393": "assets/voces/v68/s18_0393.wav",
+    "s18_0357": "assets/voces/v68/s18_0357.wav",
+    "s18_0394": "assets/voces/v68/s18_0394.wav",
+    "s18_0395": "assets/voces/v68/s18_0395.wav",
+    "s18_0396": "assets/voces/v68/s18_0396.wav",
+    "s18_0397": "assets/voces/v68/s18_0397.wav",
+    "s18_0398": "assets/voces/v68/s18_0398.wav",
+    "s18_0399": "assets/voces/v68/s18_0399.wav",
+    "s18_0400": "assets/voces/v68/s18_0400.wav",
+    "s18_0401": "assets/voces/v68/s18_0401.wav",
+    "s18_0402": "assets/voces/v68/s18_0402.wav",
+    "s18_0403": "assets/voces/v68/s18_0403.wav",
+    "s18_0358": "assets/voces/v68/s18_0358.wav",
+    "s18_0404": "assets/voces/v68/s18_0404.wav",
+    "s18_0405": "assets/voces/v68/s18_0405.wav",
+    "s18_0406": "assets/voces/v68/s18_0406.wav",
+    "s18_0407": "assets/voces/v68/s18_0407.wav",
+    "s18_0408": "assets/voces/v68/s18_0408.wav",
+    "s18_0409": "assets/voces/v68/s18_0409.wav",
+    "s18_0410": "assets/voces/v68/s18_0410.wav",
+    "s18_0411": "assets/voces/v68/s18_0411.wav",
+    "s18_0412": "assets/voces/v68/s18_0412.wav",
+    "s18_0413": "assets/voces/v68/s18_0413.wav",
+    "s18_0359": "assets/voces/v68/s18_0359.wav",
+    "s18_0414": "assets/voces/v68/s18_0414.wav",
+    "s18_0415": "assets/voces/v68/s18_0415.wav",
+    "s18_0416": "assets/voces/v68/s18_0416.wav",
+    "s18_0417": "assets/voces/v68/s18_0417.wav",
+    "s18_0418": "assets/voces/v68/s18_0418.wav",
+    "s18_0419": "assets/voces/v68/s18_0419.wav",
+    "s18_0420": "assets/voces/v68/s18_0420.wav",
+    "s18_0421": "assets/voces/v68/s18_0421.wav",
+    "s18_0422": "assets/voces/v68/s18_0422.wav",
+    "s18_0423": "assets/voces/v68/s18_0423.wav",
+    "s18_0360": "assets/voces/v68/s18_0360.wav",
+    "s18_0424": "assets/voces/v68/s18_0424.wav",
+    "s18_0425": "assets/voces/v68/s18_0425.wav",
+    "s18_0426": "assets/voces/v68/s18_0426.wav",
+    "s18_0427": "assets/voces/v68/s18_0427.wav",
+    "s18_0428": "assets/voces/v68/s18_0428.wav",
+    "s18_0429": "assets/voces/v68/s18_0429.wav",
+    "s18_0430": "assets/voces/v68/s18_0430.wav",
+    "s18_0431": "assets/voces/v68/s18_0431.wav",
+    "s18_0432": "assets/voces/v68/s18_0432.wav",
+    "s18_0433": "assets/voces/v68/s18_0433.wav",
+    "s18_0361": "assets/voces/v68/s18_0361.wav",
+    "s18_0434": "assets/voces/v68/s18_0434.wav",
+    "s18_0435": "assets/voces/v68/s18_0435.wav",
+    "s18_0436": "assets/voces/v68/s18_0436.wav",
+    "s18_0437": "assets/voces/v68/s18_0437.wav",
+    "s18_0438": "assets/voces/v68/s18_0438.wav",
+    "s18_0439": "assets/voces/v68/s18_0439.wav",
+    "s18_0440": "assets/voces/v68/s18_0440.wav",
+    "s18_0441": "assets/voces/v68/s18_0441.wav",
+    "s18_0442": "assets/voces/v68/s18_0442.wav",
+    "s18_0443": "assets/voces/v68/s18_0443.wav",
+    "s18_0362": "assets/voces/v68/s18_0362.wav",
+    "s18_0444": "assets/voces/v68/s18_0444.wav",
+    "s18_0445": "assets/voces/v68/s18_0445.wav",
+    "s18_0446": "assets/voces/v68/s18_0446.wav",
+    "s18_0447": "assets/voces/v68/s18_0447.wav",
+    "s18_0448": "assets/voces/v68/s18_0448.wav",
+    "s18_0449": "assets/voces/v68/s18_0449.wav",
+    "s18_0450": "assets/voces/v68/s18_0450.wav",
+    "s18_0451": "assets/voces/v68/s18_0451.wav",
+    "s18_0452": "assets/voces/v68/s18_0452.wav",
+    "s18_0453": "assets/voces/v68/s18_0453.wav",
+    "s18_0363": "assets/voces/v68/s18_0363.wav",
+    "s18_0500": "assets/voces/v68/s18_0500.wav",
+    "s18_0501": "assets/voces/v68/s18_0501.wav",
+    "s18_0502": "assets/voces/v68/s18_0502.wav",
+    "s18_0503": "assets/voces/v68/s18_0503.wav",
+    "s18_0512": "assets/voces/v68/s18_0512.wav",
+    "s18_0513": "assets/voces/v68/s18_0513.wav",
+    "s18_0514": "assets/voces/v68/s18_0514.wav",
+    "s18_0515": "assets/voces/v68/s18_0515.wav",
+    "s18_0495": "assets/voces/v68/s18_0495.wav",
+    "s18_0496": "assets/voces/v68/s18_0496.wav",
+    "s18_0497": "assets/voces/v68/s18_0497.wav",
+    "s18_0498": "assets/voces/v68/s18_0498.wav",
+    "s18_0499": "assets/voces/v68/s18_0499.wav",
+    "s18_0504": "assets/voces/v68/s18_0504.wav",
+    "s18_0505": "assets/voces/v68/s18_0505.wav",
+    "s18_0506": "assets/voces/v68/s18_0506.wav",
+    "s18_0507": "assets/voces/v68/s18_0507.wav",
+    "s18_0508": "assets/voces/v68/s18_0508.wav",
+    "s18_0509": "assets/voces/v68/s18_0509.wav",
+    "s18_0510": "assets/voces/v68/s18_0510.wav",
+    "s18_0511": "assets/voces/v68/s18_0511.wav",
+    "s21_0584": "assets/voces/v68/s21_0584.wav",
+    "s21_0594": "assets/voces/v68/s21_0594.wav",
+    "s21_0595": "assets/voces/v68/s21_0595.wav",
+    "s21_0596": "assets/voces/v68/s21_0596.wav",
+    "s21_0597": "assets/voces/v68/s21_0597.wav",
+    "s21_0598": "assets/voces/v68/s21_0598.wav",
+    "s21_0599": "assets/voces/v68/s21_0599.wav",
+    "s21_0600": "assets/voces/v68/s21_0600.wav",
+    "s21_0601": "assets/voces/v68/s21_0601.wav",
+    "s21_0602": "assets/voces/v68/s21_0602.wav",
+    "s21_0603": "assets/voces/v68/s21_0603.wav",
+    "s21_0585": "assets/voces/v68/s21_0585.wav",
+    "s21_0604": "assets/voces/v68/s21_0604.wav",
+    "s21_0605": "assets/voces/v68/s21_0605.wav",
+    "s21_0606": "assets/voces/v68/s21_0606.wav",
+    "s21_0607": "assets/voces/v68/s21_0607.wav",
+    "s21_0608": "assets/voces/v68/s21_0608.wav",
+    "s21_0609": "assets/voces/v68/s21_0609.wav",
+    "s21_0610": "assets/voces/v68/s21_0610.wav",
+    "s21_0611": "assets/voces/v68/s21_0611.wav",
+    "s21_0612": "assets/voces/v68/s21_0612.wav",
+    "s21_0613": "assets/voces/v68/s21_0613.wav",
+    "s21_0586": "assets/voces/v68/s21_0586.wav",
+    "s21_0614": "assets/voces/v68/s21_0614.wav",
+    "s21_0615": "assets/voces/v68/s21_0615.wav",
+    "s21_0616": "assets/voces/v68/s21_0616.wav",
+    "s21_0617": "assets/voces/v68/s21_0617.wav",
+    "s21_0618": "assets/voces/v68/s21_0618.wav",
+    "s21_0619": "assets/voces/v68/s21_0619.wav",
+    "s21_0620": "assets/voces/v68/s21_0620.wav",
+    "s21_0621": "assets/voces/v68/s21_0621.wav",
+    "s21_0622": "assets/voces/v68/s21_0622.wav",
+    "s21_0587": "assets/voces/v68/s21_0587.wav",
+    "s21_0588": "assets/voces/v68/s21_0588.wav",
+    "s21_0589": "assets/voces/v68/s21_0589.wav",
+    "s21_0590": "assets/voces/v68/s21_0590.wav",
+    "s21_0591": "assets/voces/v68/s21_0591.wav",
+    "s21_0592": "assets/voces/v68/s21_0592.wav",
+    "s21_0593": "assets/voces/v68/s21_0593.wav",
+    "s21_0624": "assets/voces/v68/s21_0624.wav",
+    "s21_0623": "assets/voces/v68/s21_0623.wav",
+    "s16_0273": "assets/voces/v68/s16_0273.wav",
+    "s16_0274": "assets/voces/v68/s16_0274.wav",
+    "s16_0275": "assets/voces/v68/s16_0275.wav",
+    "s16_0276": "assets/voces/v68/s16_0276.wav",
+    "s16_0277": "assets/voces/v68/s16_0277.wav",
+    "s16_0278": "assets/voces/v68/s16_0278.wav",
+    "s16_0279": "assets/voces/v68/s16_0279.wav",
+    "s16_0280": "assets/voces/v68/s16_0280.wav",
+    "s16_0190": "assets/voces/v68/s16_0190.wav",
+    "s16_0200": "assets/voces/v68/s16_0200.wav",
+    "s16_0201": "assets/voces/v68/s16_0201.wav",
+    "s16_0202": "assets/voces/v68/s16_0202.wav",
+    "s16_0203": "assets/voces/v68/s16_0203.wav",
+    "s16_0204": "assets/voces/v68/s16_0204.wav",
+    "s16_0205": "assets/voces/v68/s16_0205.wav",
+    "s16_0206": "assets/voces/v68/s16_0206.wav",
+    "s16_0207": "assets/voces/v68/s16_0207.wav",
+    "s16_0208": "assets/voces/v68/s16_0208.wav",
+    "s16_0209": "assets/voces/v68/s16_0209.wav",
+    "s16_0191": "assets/voces/v68/s16_0191.wav",
+    "s16_0210": "assets/voces/v68/s16_0210.wav",
+    "s16_0211": "assets/voces/v68/s16_0211.wav",
+    "s16_0212": "assets/voces/v68/s16_0212.wav",
+    "s16_0213": "assets/voces/v68/s16_0213.wav",
+    "s16_0214": "assets/voces/v68/s16_0214.wav",
+    "s16_0215": "assets/voces/v68/s16_0215.wav",
+    "s16_0216": "assets/voces/v68/s16_0216.wav",
+    "s16_0217": "assets/voces/v68/s16_0217.wav",
+    "s16_0218": "assets/voces/v68/s16_0218.wav",
+    "s16_0219": "assets/voces/v68/s16_0219.wav",
+    "s16_0192": "assets/voces/v68/s16_0192.wav",
+    "s16_0220": "assets/voces/v68/s16_0220.wav",
+    "s16_0221": "assets/voces/v68/s16_0221.wav",
+    "s16_0222": "assets/voces/v68/s16_0222.wav",
+    "s16_0223": "assets/voces/v68/s16_0223.wav",
+    "s16_0224": "assets/voces/v68/s16_0224.wav",
+    "s16_0225": "assets/voces/v68/s16_0225.wav",
+    "s16_0226": "assets/voces/v68/s16_0226.wav",
+    "s16_0227": "assets/voces/v68/s16_0227.wav",
+    "s16_0228": "assets/voces/v68/s16_0228.wav",
+    "s16_0229": "assets/voces/v68/s16_0229.wav",
+    "s16_0193": "assets/voces/v68/s16_0193.wav",
+    "s16_0230": "assets/voces/v68/s16_0230.wav",
+    "s16_0231": "assets/voces/v68/s16_0231.wav",
+    "s16_0232": "assets/voces/v68/s16_0232.wav",
+    "s16_0233": "assets/voces/v68/s16_0233.wav",
+    "s16_0234": "assets/voces/v68/s16_0234.wav",
+    "s16_0235": "assets/voces/v68/s16_0235.wav",
+    "s16_0236": "assets/voces/v68/s16_0236.wav",
+    "s16_0237": "assets/voces/v68/s16_0237.wav",
+    "s16_0238": "assets/voces/v68/s16_0238.wav",
+    "s16_0239": "assets/voces/v68/s16_0239.wav",
+    "s16_0194": "assets/voces/v68/s16_0194.wav",
+    "s16_0240": "assets/voces/v68/s16_0240.wav",
+    "s16_0241": "assets/voces/v68/s16_0241.wav",
+    "s16_0242": "assets/voces/v68/s16_0242.wav",
+    "s16_0243": "assets/voces/v68/s16_0243.wav",
+    "s16_0244": "assets/voces/v68/s16_0244.wav",
+    "s16_0245": "assets/voces/v68/s16_0245.wav",
+    "s16_0246": "assets/voces/v68/s16_0246.wav",
+    "s16_0247": "assets/voces/v68/s16_0247.wav",
+    "s16_0248": "assets/voces/v68/s16_0248.wav",
+    "s16_0249": "assets/voces/v68/s16_0249.wav",
+    "s16_0195": "assets/voces/v68/s16_0195.wav",
+    "s16_0250": "assets/voces/v68/s16_0250.wav",
+    "s16_0251": "assets/voces/v68/s16_0251.wav",
+    "s16_0252": "assets/voces/v68/s16_0252.wav",
+    "s16_0253": "assets/voces/v68/s16_0253.wav",
+    "s16_0254": "assets/voces/v68/s16_0254.wav",
+    "s16_0255": "assets/voces/v68/s16_0255.wav",
+    "s16_0256": "assets/voces/v68/s16_0256.wav",
+    "s16_0257": "assets/voces/v68/s16_0257.wav",
+    "s16_0258": "assets/voces/v68/s16_0258.wav",
+    "s16_0259": "assets/voces/v68/s16_0259.wav",
+    "s16_0196": "assets/voces/v68/s16_0196.wav",
+    "s16_0260": "assets/voces/v68/s16_0260.wav",
+    "s16_0261": "assets/voces/v68/s16_0261.wav",
+    "s16_0262": "assets/voces/v68/s16_0262.wav",
+    "s16_0263": "assets/voces/v68/s16_0263.wav",
+    "s16_0264": "assets/voces/v68/s16_0264.wav",
+    "s16_0265": "assets/voces/v68/s16_0265.wav",
+    "s16_0266": "assets/voces/v68/s16_0266.wav",
+    "s16_0267": "assets/voces/v68/s16_0267.wav",
+    "s16_0268": "assets/voces/v68/s16_0268.wav",
+    "s16_0269": "assets/voces/v68/s16_0269.wav",
+    "s16_0197": "assets/voces/v68/s16_0197.wav",
+    "s16_0270": "assets/voces/v68/s16_0270.wav",
+    "s16_0271": "assets/voces/v68/s16_0271.wav",
+    "s16_0272": "assets/voces/v68/s16_0272.wav",
+    "s16_0198": "assets/voces/v68/s16_0198.wav",
+    "s16_0199": "assets/voces/v68/s16_0199.wav",
+    "s06_0055": "assets/voces/v68/s06_0055.wav",
+    "s06_0046": "assets/voces/v68/s06_0046.wav",
+    "s06_0047": "assets/voces/v68/s06_0047.wav",
+    "s06_0048": "assets/voces/v68/s06_0048.wav",
+    "s06_0049": "assets/voces/v68/s06_0049.wav",
+    "s06_0050": "assets/voces/v68/s06_0050.wav",
+    "s06_0051": "assets/voces/v68/s06_0051.wav",
+    "s06_0052": "assets/voces/v68/s06_0052.wav",
+    "s06_0053": "assets/voces/v68/s06_0053.wav",
+    "s06_0054": "assets/voces/v68/s06_0054.wav",
+    "s17_0281": "assets/voces/v68/s17_0281.wav",
+    "s17_0291": "assets/voces/v68/s17_0291.wav",
+    "s17_0292": "assets/voces/v68/s17_0292.wav",
+    "s17_0293": "assets/voces/v68/s17_0293.wav",
+    "s17_0294": "assets/voces/v68/s17_0294.wav",
+    "s17_0295": "assets/voces/v68/s17_0295.wav",
+    "s17_0296": "assets/voces/v68/s17_0296.wav",
+    "s17_0297": "assets/voces/v68/s17_0297.wav",
+    "s17_0298": "assets/voces/v68/s17_0298.wav",
+    "s17_0299": "assets/voces/v68/s17_0299.wav",
+    "s17_0300": "assets/voces/v68/s17_0300.wav",
+    "s17_0282": "assets/voces/v68/s17_0282.wav",
+    "s17_0301": "assets/voces/v68/s17_0301.wav",
+    "s17_0302": "assets/voces/v68/s17_0302.wav",
+    "s17_0303": "assets/voces/v68/s17_0303.wav",
+    "s17_0304": "assets/voces/v68/s17_0304.wav",
+    "s17_0305": "assets/voces/v68/s17_0305.wav",
+    "s17_0306": "assets/voces/v68/s17_0306.wav",
+    "s17_0307": "assets/voces/v68/s17_0307.wav",
+    "s17_0308": "assets/voces/v68/s17_0308.wav",
+    "s17_0309": "assets/voces/v68/s17_0309.wav",
+    "s17_0310": "assets/voces/v68/s17_0310.wav",
+    "s17_0283": "assets/voces/v68/s17_0283.wav",
+    "s17_0311": "assets/voces/v68/s17_0311.wav",
+    "s17_0312": "assets/voces/v68/s17_0312.wav",
+    "s17_0313": "assets/voces/v68/s17_0313.wav",
+    "s17_0314": "assets/voces/v68/s17_0314.wav",
+    "s17_0315": "assets/voces/v68/s17_0315.wav",
+    "s17_0316": "assets/voces/v68/s17_0316.wav",
+    "s17_0317": "assets/voces/v68/s17_0317.wav",
+    "s17_0318": "assets/voces/v68/s17_0318.wav",
+    "s17_0319": "assets/voces/v68/s17_0319.wav",
+    "s17_0320": "assets/voces/v68/s17_0320.wav",
+    "s17_0284": "assets/voces/v68/s17_0284.wav",
+    "s17_0321": "assets/voces/v68/s17_0321.wav",
+    "s17_0322": "assets/voces/v68/s17_0322.wav",
+    "s17_0323": "assets/voces/v68/s17_0323.wav",
+    "s17_0324": "assets/voces/v68/s17_0324.wav",
+    "s17_0325": "assets/voces/v68/s17_0325.wav",
+    "s17_0326": "assets/voces/v68/s17_0326.wav",
+    "s17_0327": "assets/voces/v68/s17_0327.wav",
+    "s17_0328": "assets/voces/v68/s17_0328.wav",
+    "s17_0329": "assets/voces/v68/s17_0329.wav",
+    "s17_0330": "assets/voces/v68/s17_0330.wav",
+    "s17_0285": "assets/voces/v68/s17_0285.wav",
+    "s17_0331": "assets/voces/v68/s17_0331.wav",
+    "s17_0332": "assets/voces/v68/s17_0332.wav",
+    "s17_0333": "assets/voces/v68/s17_0333.wav",
+    "s17_0334": "assets/voces/v68/s17_0334.wav",
+    "s17_0335": "assets/voces/v68/s17_0335.wav",
+    "s17_0336": "assets/voces/v68/s17_0336.wav",
+    "s17_0337": "assets/voces/v68/s17_0337.wav",
+    "s17_0338": "assets/voces/v68/s17_0338.wav",
+    "s17_0339": "assets/voces/v68/s17_0339.wav",
+    "s17_0340": "assets/voces/v68/s17_0340.wav",
+    "s17_0286": "assets/voces/v68/s17_0286.wav",
+    "s17_0341": "assets/voces/v68/s17_0341.wav",
+    "s17_0342": "assets/voces/v68/s17_0342.wav",
+    "s17_0343": "assets/voces/v68/s17_0343.wav",
+    "s17_0344": "assets/voces/v68/s17_0344.wav",
+    "s17_0345": "assets/voces/v68/s17_0345.wav",
+    "s17_0346": "assets/voces/v68/s17_0346.wav",
+    "s17_0347": "assets/voces/v68/s17_0347.wav",
+    "s17_0348": "assets/voces/v68/s17_0348.wav",
+    "s17_0349": "assets/voces/v68/s17_0349.wav",
+    "s17_0350": "assets/voces/v68/s17_0350.wav",
+    "s17_0287": "assets/voces/v68/s17_0287.wav",
+    "s17_0351": "assets/voces/v68/s17_0351.wav",
+    "s17_0352": "assets/voces/v68/s17_0352.wav",
+    "s17_0353": "assets/voces/v68/s17_0353.wav",
+    "s17_0288": "assets/voces/v68/s17_0288.wav",
+    "s17_0289": "assets/voces/v68/s17_0289.wav",
+    "s17_0290": "assets/voces/v68/s17_0290.wav",
+    "s02_0011": "assets/voces/v68/s02_0011.wav",
+    "s02_0010": "assets/voces/v68/s02_0010.wav",
+    "s15_0149": "assets/voces/v68/s15_0149.wav",
+    "s15_0159": "assets/voces/v68/s15_0159.wav",
+    "s15_0160": "assets/voces/v68/s15_0160.wav",
+    "s15_0161": "assets/voces/v68/s15_0161.wav",
+    "s15_0162": "assets/voces/v68/s15_0162.wav",
+    "s15_0163": "assets/voces/v68/s15_0163.wav",
+    "s15_0164": "assets/voces/v68/s15_0164.wav",
+    "s15_0165": "assets/voces/v68/s15_0165.wav",
+    "s15_0166": "assets/voces/v68/s15_0166.wav",
+    "s15_0167": "assets/voces/v68/s15_0167.wav",
+    "s15_0168": "assets/voces/v68/s15_0168.wav",
+    "s15_0150": "assets/voces/v68/s15_0150.wav",
+    "s15_0169": "assets/voces/v68/s15_0169.wav",
+    "s15_0170": "assets/voces/v68/s15_0170.wav",
+    "s15_0171": "assets/voces/v68/s15_0171.wav",
+    "s15_0172": "assets/voces/v68/s15_0172.wav",
+    "s15_0173": "assets/voces/v68/s15_0173.wav",
+    "s15_0174": "assets/voces/v68/s15_0174.wav",
+    "s15_0175": "assets/voces/v68/s15_0175.wav",
+    "s15_0176": "assets/voces/v68/s15_0176.wav",
+    "s15_0177": "assets/voces/v68/s15_0177.wav",
+    "s15_0178": "assets/voces/v68/s15_0178.wav",
+    "s15_0151": "assets/voces/v68/s15_0151.wav",
+    "s15_0179": "assets/voces/v68/s15_0179.wav",
+    "s15_0180": "assets/voces/v68/s15_0180.wav",
+    "s15_0181": "assets/voces/v68/s15_0181.wav",
+    "s15_0182": "assets/voces/v68/s15_0182.wav",
+    "s15_0183": "assets/voces/v68/s15_0183.wav",
+    "s15_0184": "assets/voces/v68/s15_0184.wav",
+    "s15_0185": "assets/voces/v68/s15_0185.wav",
+    "s15_0186": "assets/voces/v68/s15_0186.wav",
+    "s15_0187": "assets/voces/v68/s15_0187.wav",
+    "s15_0188": "assets/voces/v68/s15_0188.wav",
+    "s15_0152": "assets/voces/v68/s15_0152.wav",
+    "s15_0189": "assets/voces/v68/s15_0189.wav",
+    "s15_0153": "assets/voces/v68/s15_0153.wav",
+    "s15_0154": "assets/voces/v68/s15_0154.wav",
+    "s15_0155": "assets/voces/v68/s15_0155.wav",
+    "s15_0156": "assets/voces/v68/s15_0156.wav",
+    "s15_0157": "assets/voces/v68/s15_0157.wav",
+    "s15_0158": "assets/voces/v68/s15_0158.wav",
+    "s13_0056": "assets/voces/v68/s13_0056.wav",
+    "s13_0066": "assets/voces/v68/s13_0066.wav",
+    "s13_0067": "assets/voces/v68/s13_0067.wav",
+    "s13_0068": "assets/voces/v68/s13_0068.wav",
+    "s13_0057": "assets/voces/v68/s13_0057.wav",
+    "s13_0058": "assets/voces/v68/s13_0058.wav",
+    "s13_0059": "assets/voces/v68/s13_0059.wav",
+    "s13_0060": "assets/voces/v68/s13_0060.wav",
+    "s13_0061": "assets/voces/v68/s13_0061.wav",
+    "s13_0062": "assets/voces/v68/s13_0062.wav",
+    "s13_0063": "assets/voces/v68/s13_0063.wav",
+    "s13_0064": "assets/voces/v68/s13_0064.wav",
+    "s13_0065": "assets/voces/v68/s13_0065.wav",
+    "s14_0133": "assets/voces/v68/s14_0133.wav",
+    "s14_0135": "assets/voces/v68/s14_0135.wav",
+    "s14_0148": "assets/voces/v68/s14_0148.wav",
+    "s14_0141": "assets/voces/v68/s14_0141.wav",
+    "s14_0142": "assets/voces/v68/s14_0142.wav",
+    "s14_0143": "assets/voces/v68/s14_0143.wav",
+    "s14_0144": "assets/voces/v68/s14_0144.wav",
+    "s14_0145": "assets/voces/v68/s14_0145.wav",
+    "s14_0146": "assets/voces/v68/s14_0146.wav",
+    "s14_0147": "assets/voces/v68/s14_0147.wav",
+    "s14_0137": "assets/voces/v68/s14_0137.wav",
+    "s14_0138": "assets/voces/v68/s14_0138.wav",
+    "s14_0134": "assets/voces/v68/s14_0134.wav",
+    "s14_0139": "assets/voces/v68/s14_0139.wav",
+    "s14_0140": "assets/voces/v68/s14_0140.wav",
+    "s14_0136": "assets/voces/v68/s14_0136.wav",
+    "s01_0004": "assets/voces/v68/s01_0004.wav",
+    "s01_0005": "assets/voces/v68/s01_0005.wav",
+    "s03_0012": "assets/voces/v68/s03_0012.wav",
+    "s03_0013": "assets/voces/v68/s03_0013.wav",
+    "s03_0014": "assets/voces/v68/s03_0014.wav",
+    "s03_0015": "assets/voces/v68/s03_0015.wav",
+    "s05_0028": "assets/voces/v68/s05_0028.wav",
+    "s05_0029": "assets/voces/v68/s05_0029.wav",
+    "s05_0030": "assets/voces/v68/s05_0030.wav",
+    "s05_0026": "assets/voces/v68/s05_0026.wav",
+    "s05_0027": "assets/voces/v68/s05_0027.wav",
+    "s04_0016": "assets/voces/v68/s04_0016.wav",
+    "s04_0017": "assets/voces/v68/s04_0017.wav",
+    "s04_0018": "assets/voces/v68/s04_0018.wav",
+    "s04_0019": "assets/voces/v68/s04_0019.wav",
+    "s04_0020": "assets/voces/v68/s04_0020.wav",
+    "s05_0031": "assets/voces/v68/s05_0031.wav",
+    "s05_0032": "assets/voces/v68/s05_0032.wav",
+    "s05_0033": "assets/voces/v68/s05_0033.wav",
+    "s05_0021": "assets/voces/v68/s05_0021.wav",
+    "s05_0022": "assets/voces/v68/s05_0022.wav",
+    "s05_0023": "assets/voces/v68/s05_0023.wav",
+    "s05_0024": "assets/voces/v68/s05_0024.wav",
+    "s05_0025": "assets/voces/v68/s05_0025.wav",
+    "s05_0034": "assets/voces/v68/s05_0034.wav",
+    "s05_0035": "assets/voces/v68/s05_0035.wav",
+    "s05_0036": "assets/voces/v68/s05_0036.wav",
+    "s05_0037": "assets/voces/v68/s05_0037.wav",
+    "s05_0038": "assets/voces/v68/s05_0038.wav",
+    "s05_0039": "assets/voces/v68/s05_0039.wav",
+    "s05_0040": "assets/voces/v68/s05_0040.wav",
+    "s05_0041": "assets/voces/v68/s05_0041.wav",
+    "s05_0042": "assets/voces/v68/s05_0042.wav"
+  },
+  "duraciones_segundos": {
+    "s20_0574": 1.41,
+    "s20_0575": 2.16,
+    "s20_0576": 27.06,
+    "s20_0577": 11.78,
+    "s20_0578": 21.01,
+    "s20_0579": 19.57,
+    "s20_0580": 5.31,
+    "s20_0581": 20.64,
+    "s20_0582": 10.63,
+    "s20_0583": 1.82,
+    "s06_0043": 10.02,
+    "s06_0044": 10.37,
+    "s06_0045": 5.67,
+    "s12_0006": 3.95,
+    "s12_0007": 9.63,
+    "s12_0008": 13.0,
+    "s12_0009": 4.9,
+    "s01_0001": 5.41,
+    "s01_0002": 4.03,
+    "s01_0003": 8.75,
+    "s19_0516": 2.77,
+    "s19_0526": 4.76,
+    "s19_0527": 1.83,
+    "s19_0528": 1.04,
+    "s19_0529": 2.0,
+    "s19_0530": 11.165,
+    "s19_0531": 4.68,
+    "s19_0532": 8.332,
+    "s19_0533": 3.09,
+    "s19_0534": 2.72,
+    "s19_0517": 1.06,
+    "s19_0535": 2.869,
+    "s19_0536": 2.37,
+    "s19_0537": 9.002,
+    "s19_0538": 3.53,
+    "s19_0539": 1.74,
+    "s19_0540": 3.44,
+    "s19_0541": 5.59,
+    "s19_0542": 8.281,
+    "s19_0518": 1.02,
+    "s19_0543": 2.12,
+    "s19_0544": 2.99,
+    "s19_0545": 0.41,
+    "s19_0546": 0.75,
+    "s19_0547": 1.59,
+    "s19_0548": 5.104,
+    "s19_0549": 4.34,
+    "s19_0519": 3.84,
+    "s19_0550": 7.54,
+    "s19_0551": 7.982,
+    "s19_0552": 3.18,
+    "s19_0553": 2.47,
+    "s19_0554": 3.193,
+    "s19_0555": 0.9,
+    "s19_0556": 5.793,
+    "s19_0520": 4.69,
+    "s19_0557": 3.5,
+    "s19_0558": 3.5,
+    "s19_0559": 3.34,
+    "s19_0560": 2.04,
+    "s19_0561": 3.877,
+    "s19_0562": 2.45,
+    "s19_0563": 5.9,
+    "s19_0564": 12.609,
+    "s19_0565": 3.99,
+    "s19_0521": 8.2,
+    "s19_0566": 6.1,
+    "s19_0567": 9.254,
+    "s19_0568": 1.25,
+    "s19_0569": 4.752,
+    "s19_0570": 2.04,
+    "s19_0571": 2.98,
+    "s19_0572": 5.24,
+    "s19_0573": 2.26,
+    "s19_0522": 1.17,
+    "s19_0523": 7.66,
+    "s19_0524": 1.48,
+    "s19_0525": 6.82,
+    "s18_0354": 8.27,
+    "s18_0454": 5.02,
+    "s18_0455": 10.91,
+    "s18_0456": 1.93,
+    "s18_0457": 4.869,
+    "s18_0458": 5.891,
+    "s18_0459": 10.31,
+    "s18_0460": 1.26,
+    "s18_0461": 7.74,
+    "s18_0462": 1.51,
+    "s18_0463": 6.025,
+    "s18_0364": 0.93,
+    "s18_0464": 3.44,
+    "s18_0465": 9.389,
+    "s18_0466": 1.81,
+    "s18_0467": 8.138,
+    "s18_0468": 1.58,
+    "s18_0469": 4.097,
+    "s18_0470": 12.088,
+    "s18_0471": 1.99,
+    "s18_0472": 2.214,
+    "s18_0473": 8.302,
+    "s18_0365": 5.44,
+    "s18_0474": 2.73,
+    "s18_0475": 6.506,
+    "s18_0476": 2.11,
+    "s18_0477": 2.272,
+    "s18_0478": 2.07,
+    "s18_0479": 4.942,
+    "s18_0480": 1.29,
+    "s18_0481": 9.534,
+    "s18_0482": 1.35,
+    "s18_0483": 5.397,
+    "s18_0366": 5.59,
+    "s18_0484": 3.03,
+    "s18_0485": 5.607,
+    "s18_0486": 2.19,
+    "s18_0487": 2.318,
+    "s18_0488": 9.85,
+    "s18_0489": 4.16,
+    "s18_0490": 10.61,
+    "s18_0491": 4.197,
+    "s18_0492": 1.32,
+    "s18_0493": 4.444,
+    "s18_0367": 1.79,
+    "s18_0494": 1.31,
+    "s18_0368": 6.97,
+    "s18_0369": 5.04,
+    "s18_0370": 4.631,
+    "s18_0371": 5.41,
+    "s18_0372": 0.65,
+    "s18_0373": 11.15,
+    "s18_0355": 7.01,
+    "s18_0374": 8.958,
+    "s18_0375": 1.21,
+    "s18_0376": 10.54,
+    "s18_0377": 1.97,
+    "s18_0378": 8.897,
+    "s18_0379": 2.06,
+    "s18_0380": 8.226,
+    "s18_0381": 2.24,
+    "s18_0382": 3.972,
+    "s18_0383": 2.16,
+    "s18_0356": 2.41,
+    "s18_0384": 5.007,
+    "s18_0385": 4.521,
+    "s18_0386": 8.973,
+    "s18_0387": 4.0,
+    "s18_0388": 8.689,
+    "s18_0389": 8.907,
+    "s18_0390": 2.3,
+    "s18_0391": 9.896,
+    "s18_0392": 10.119,
+    "s18_0393": 1.86,
+    "s18_0357": 2.42,
+    "s18_0394": 1.246,
+    "s18_0395": 9.88,
+    "s18_0396": 2.01,
+    "s18_0397": 6.887,
+    "s18_0398": 2.75,
+    "s18_0399": 3.819,
+    "s18_0400": 8.853,
+    "s18_0401": 6.24,
+    "s18_0402": 8.451,
+    "s18_0403": 3.14,
+    "s18_0358": 4.62,
+    "s18_0404": 4.387,
+    "s18_0405": 4.893,
+    "s18_0406": 0.62,
+    "s18_0407": 11.381,
+    "s18_0408": 1.77,
+    "s18_0409": 4.343,
+    "s18_0410": 7.55,
+    "s18_0411": 0.81,
+    "s18_0412": 9.313,
+    "s18_0413": 2.34,
+    "s18_0359": 1.26,
+    "s18_0414": 4.77,
+    "s18_0415": 7.51,
+    "s18_0416": 6.14,
+    "s18_0417": 5.71,
+    "s18_0418": 2.99,
+    "s18_0419": 1.91,
+    "s18_0420": 1.33,
+    "s18_0421": 4.694,
+    "s18_0422": 1.61,
+    "s18_0423": 0.71,
+    "s18_0360": 5.29,
+    "s18_0424": 9.431,
+    "s18_0425": 1.55,
+    "s18_0426": 4.137,
+    "s18_0427": 1.64,
+    "s18_0428": 1.04,
+    "s18_0429": 4.33,
+    "s18_0430": 0.39,
+    "s18_0431": 5.33,
+    "s18_0432": 1.26,
+    "s18_0433": 6.06,
+    "s18_0361": 11.774,
+    "s18_0434": 3.18,
+    "s18_0435": 4.221,
+    "s18_0436": 10.42,
+    "s18_0437": 12.24,
+    "s18_0438": 2.58,
+    "s18_0439": 7.776,
+    "s18_0440": 1.47,
+    "s18_0441": 7.598,
+    "s18_0442": 1.12,
+    "s18_0443": 2.901,
+    "s18_0362": 0.79,
+    "s18_0444": 1.43,
+    "s18_0445": 8.051,
+    "s18_0446": 1.88,
+    "s18_0447": 4.897,
+    "s18_0448": 1.72,
+    "s18_0449": 8.84,
+    "s18_0450": 11.46,
+    "s18_0451": 1.93,
+    "s18_0452": 4.176,
+    "s18_0453": 1.19,
+    "s18_0363": 0.89,
+    "s18_0500": 3.414,
+    "s18_0501": 4.414,
+    "s18_0502": 4.628,
+    "s18_0503": 5.619,
+    "s18_0512": 7.262,
+    "s18_0513": 6.328,
+    "s18_0514": 9.135,
+    "s18_0515": 6.869,
+    "s18_0495": 1.32,
+    "s18_0496": 2.61,
+    "s18_0497": 3.0,
+    "s18_0498": 3.39,
+    "s18_0499": 1.38,
+    "s18_0504": 1.199,
+    "s18_0505": 4.193,
+    "s18_0506": 4.373,
+    "s18_0507": 5.832,
+    "s18_0508": 5.919,
+    "s18_0509": 2.355,
+    "s18_0510": 3.241,
+    "s18_0511": 3.057,
+    "s21_0584": 8.69,
+    "s21_0594": 7.26,
+    "s21_0595": 6.82,
+    "s21_0596": 7.11,
+    "s21_0597": 4.05,
+    "s21_0598": 3.96,
+    "s21_0599": 2.9,
+    "s21_0600": 5.7,
+    "s21_0601": 8.46,
+    "s21_0602": 6.57,
+    "s21_0603": 7.93,
+    "s21_0585": 8.3,
+    "s21_0604": 9.62,
+    "s21_0605": 6.82,
+    "s21_0606": 9.38,
+    "s21_0607": 6.61,
+    "s21_0608": 3.24,
+    "s21_0609": 1.52,
+    "s21_0610": 6.7,
+    "s21_0611": 2.22,
+    "s21_0612": 6.06,
+    "s21_0613": 5.99,
+    "s21_0586": 9.93,
+    "s21_0614": 3.19,
+    "s21_0615": 4.31,
+    "s21_0616": 3.35,
+    "s21_0617": 3.34,
+    "s21_0618": 2.54,
+    "s21_0619": 6.8,
+    "s21_0620": 3.07,
+    "s21_0621": 8.75,
+    "s21_0622": 2.75,
+    "s21_0587": 11.49,
+    "s21_0588": 7.92,
+    "s21_0589": 8.77,
+    "s21_0590": 8.85,
+    "s21_0591": 2.12,
+    "s21_0592": 6.446,
+    "s21_0593": 10.76,
+    "s21_0624": 0.8,
+    "s21_0623": 0.6,
+    "s16_0273": 6.124,
+    "s16_0274": 5.437,
+    "s16_0275": 3.566,
+    "s16_0276": 4.11,
+    "s16_0277": 3.916,
+    "s16_0278": 4.05,
+    "s16_0279": 6.242,
+    "s16_0280": 6.316,
+    "s16_0190": 10.52,
+    "s16_0200": 7.62,
+    "s16_0201": 2.86,
+    "s16_0202": 3.39,
+    "s16_0203": 5.41,
+    "s16_0204": 3.19,
+    "s16_0205": 4.866,
+    "s16_0206": 2.13,
+    "s16_0207": 2.1,
+    "s16_0208": 3.64,
+    "s16_0209": 3.93,
+    "s16_0191": 5.495,
+    "s16_0210": 2.24,
+    "s16_0211": 1.75,
+    "s16_0212": 4.5,
+    "s16_0213": 4.81,
+    "s16_0214": 8.86,
+    "s16_0215": 7.03,
+    "s16_0216": 5.23,
+    "s16_0217": 5.67,
+    "s16_0218": 5.27,
+    "s16_0219": 5.73,
+    "s16_0192": 2.04,
+    "s16_0220": 8.29,
+    "s16_0221": 5.55,
+    "s16_0222": 3.498,
+    "s16_0223": 3.06,
+    "s16_0224": 6.407,
+    "s16_0225": 2.46,
+    "s16_0226": 2.157,
+    "s16_0227": 6.53,
+    "s16_0228": 8.61,
+    "s16_0229": 8.316,
+    "s16_0193": 3.348,
+    "s16_0230": 1.26,
+    "s16_0231": 5.998,
+    "s16_0232": 11.07,
+    "s16_0233": 2.39,
+    "s16_0234": 5.609,
+    "s16_0235": 5.0,
+    "s16_0236": 4.335,
+    "s16_0237": 1.72,
+    "s16_0238": 6.01,
+    "s16_0239": 8.41,
+    "s16_0194": 2.09,
+    "s16_0240": 1.55,
+    "s16_0241": 6.83,
+    "s16_0242": 1.23,
+    "s16_0243": 7.356,
+    "s16_0244": 1.22,
+    "s16_0245": 7.65,
+    "s16_0246": 2.23,
+    "s16_0247": 3.217,
+    "s16_0248": 10.51,
+    "s16_0249": 4.779,
+    "s16_0195": 7.636,
+    "s16_0250": 3.1,
+    "s16_0251": 4.918,
+    "s16_0252": 1.73,
+    "s16_0253": 5.351,
+    "s16_0254": 5.726,
+    "s16_0255": 1.11,
+    "s16_0256": 6.401,
+    "s16_0257": 7.109,
+    "s16_0258": 1.53,
+    "s16_0259": 11.268,
+    "s16_0196": 2.28,
+    "s16_0260": 5.248,
+    "s16_0261": 3.91,
+    "s16_0262": 14.177,
+    "s16_0263": 5.744,
+    "s16_0264": 2.12,
+    "s16_0265": 12.866,
+    "s16_0266": 1.71,
+    "s16_0267": 6.447,
+    "s16_0268": 1.57,
+    "s16_0269": 2.33,
+    "s16_0197": 7.3,
+    "s16_0270": 1.77,
+    "s16_0271": 5.507,
+    "s16_0272": 11.94,
+    "s16_0198": 1.2,
+    "s16_0199": 5.68,
+    "s06_0055": 8.31,
+    "s06_0046": 4.65,
+    "s06_0047": 4.42,
+    "s06_0048": 3.52,
+    "s06_0049": 4.71,
+    "s06_0050": 4.31,
+    "s06_0051": 5.35,
+    "s06_0052": 4.03,
+    "s06_0053": 4.24,
+    "s06_0054": 6.0,
+    "s17_0281": 8.64,
+    "s17_0291": 5.28,
+    "s17_0292": 1.08,
+    "s17_0293": 2.66,
+    "s17_0294": 5.535,
+    "s17_0295": 2.91,
+    "s17_0296": 6.053,
+    "s17_0297": 2.03,
+    "s17_0298": 6.303,
+    "s17_0299": 10.76,
+    "s17_0300": 1.96,
+    "s17_0282": 6.45,
+    "s17_0301": 0.66,
+    "s17_0302": 3.3,
+    "s17_0303": 2.76,
+    "s17_0304": 3.89,
+    "s17_0305": 0.67,
+    "s17_0306": 0.64,
+    "s17_0307": 1.16,
+    "s17_0308": 5.88,
+    "s17_0309": 3.134,
+    "s17_0310": 1.72,
+    "s17_0283": 8.34,
+    "s17_0311": 1.17,
+    "s17_0312": 1.23,
+    "s17_0313": 3.05,
+    "s17_0314": 1.55,
+    "s17_0315": 1.06,
+    "s17_0316": 7.43,
+    "s17_0317": 3.77,
+    "s17_0318": 9.5,
+    "s17_0319": 2.31,
+    "s17_0320": 1.35,
+    "s17_0284": 5.01,
+    "s17_0321": 4.615,
+    "s17_0322": 1.61,
+    "s17_0323": 4.749,
+    "s17_0324": 1.44,
+    "s17_0325": 6.489,
+    "s17_0326": 1.81,
+    "s17_0327": 9.076,
+    "s17_0328": 8.082,
+    "s17_0329": 2.154,
+    "s17_0330": 8.12,
+    "s17_0285": 14.37,
+    "s17_0331": 9.21,
+    "s17_0332": 0.62,
+    "s17_0333": 1.53,
+    "s17_0334": 0.78,
+    "s17_0335": 1.63,
+    "s17_0336": 1.73,
+    "s17_0337": 3.32,
+    "s17_0338": 7.56,
+    "s17_0339": 5.108,
+    "s17_0340": 1.39,
+    "s17_0286": 14.25,
+    "s17_0341": 11.15,
+    "s17_0342": 0.81,
+    "s17_0343": 2.8,
+    "s17_0344": 6.73,
+    "s17_0345": 6.21,
+    "s17_0346": 3.75,
+    "s17_0347": 6.314,
+    "s17_0348": 1.8,
+    "s17_0349": 2.264,
+    "s17_0350": 1.55,
+    "s17_0287": 6.69,
+    "s17_0351": 9.897,
+    "s17_0352": 1.34,
+    "s17_0353": 4.685,
+    "s17_0288": 9.4,
+    "s17_0289": 2.32,
+    "s17_0290": 3.64,
+    "s02_0011": 6.95,
+    "s02_0010": 9.24,
+    "s15_0149": 9.45,
+    "s15_0159": 5.863,
+    "s15_0160": 2.8,
+    "s15_0161": 5.758,
+    "s15_0162": 1.52,
+    "s15_0163": 5.629,
+    "s15_0164": 3.29,
+    "s15_0165": 13.383,
+    "s15_0166": 1.32,
+    "s15_0167": 5.816,
+    "s15_0168": 4.63,
+    "s15_0150": 3.41,
+    "s15_0169": 7.34,
+    "s15_0170": 7.28,
+    "s15_0171": 2.72,
+    "s15_0172": 1.75,
+    "s15_0173": 2.43,
+    "s15_0174": 0.92,
+    "s15_0175": 3.13,
+    "s15_0176": 3.98,
+    "s15_0177": 8.26,
+    "s15_0178": 14.17,
+    "s15_0151": 2.77,
+    "s15_0179": 4.9,
+    "s15_0180": 2.825,
+    "s15_0181": 3.26,
+    "s15_0182": 14.823,
+    "s15_0183": 1.72,
+    "s15_0184": 5.472,
+    "s15_0185": 1.52,
+    "s15_0186": 2.431,
+    "s15_0187": 1.99,
+    "s15_0188": 6.277,
+    "s15_0152": 7.9,
+    "s15_0189": 8.14,
+    "s15_0153": 9.99,
+    "s15_0154": 4.47,
+    "s15_0155": 10.08,
+    "s15_0156": 2.1,
+    "s15_0157": 3.11,
+    "s15_0158": 6.06,
+    "s13_0056": 6.18,
+    "s13_0066": 3.95,
+    "s13_0067": 4.33,
+    "s13_0068": 2.24,
+    "s13_0057": 5.75,
+    "s13_0058": 3.85,
+    "s13_0059": 4.18,
+    "s13_0060": 3.11,
+    "s13_0061": 4.85,
+    "s13_0062": 4.13,
+    "s13_0063": 4.41,
+    "s13_0064": 4.25,
+    "s13_0065": 3.69,
+    "s14_0133": 9.21,
+    "s14_0135": 7.09,
+    "s14_0148": 7.64,
+    "s14_0141": 4.95,
+    "s14_0142": 3.85,
+    "s14_0143": 5.17,
+    "s14_0144": 5.22,
+    "s14_0145": 10.74,
+    "s14_0146": 7.62,
+    "s14_0147": 8.201,
+    "s14_0137": 7.15,
+    "s14_0138": 10.47,
+    "s14_0134": 9.42,
+    "s14_0139": 4.28,
+    "s14_0140": 9.277,
+    "s14_0136": 12.0,
+    "s01_0004": 6.15,
+    "s01_0005": 5.17,
+    "s03_0012": 2.86,
+    "s03_0013": 1.74,
+    "s03_0014": 3.55,
+    "s03_0015": 4.76,
+    "s05_0028": 4.64,
+    "s05_0029": 5.2,
+    "s05_0030": 5.75,
+    "s05_0026": 1.3,
+    "s05_0027": 5.31,
+    "s04_0016": 12.95,
+    "s04_0017": 2.84,
+    "s04_0018": 10.08,
+    "s04_0019": 13.99,
+    "s04_0020": 18.77,
+    "s05_0031": 4.8,
+    "s05_0032": 5.38,
+    "s05_0033": 5.73,
+    "s05_0021": 10.19,
+    "s05_0022": 1.64,
+    "s05_0023": 4.95,
+    "s05_0024": 11.42,
+    "s05_0025": 1.24,
+    "s05_0034": 1.11,
+    "s05_0035": 6.99,
+    "s05_0036": 0.7,
+    "s05_0037": 2.46,
+    "s05_0038": 2.52,
+    "s05_0039": 1.21,
+    "s05_0040": 4.23,
+    "s05_0041": 1.96,
+    "s05_0042": 6.39
+  },
+  "ubicaciones": {
+    "index.html": {
+      "s1:0": [
+        "s01_0001"
+      ],
+      "s1:1": [
+        "s01_0002"
+      ],
+      "s1:2": [
+        "s01_0003"
+      ],
+      "gauntletUI:p2": [
+        "s06_0045"
+      ],
+      "s12:0": [
+        "s12_0006"
+      ],
+      "s12:1": [
+        "s12_0007"
+      ],
+      "s12:2": [
+        "s12_0008"
+      ],
+      "s12:3": [
+        "s12_0009"
+      ],
+      "gauntletUI:p0": [
+        "s06_0043"
+      ],
+      "gauntletUI:p1": [
+        "s06_0044"
+      ]
+    },
+    "scene1": {
+      "0": [
+        "s01_0004"
+      ],
+      "1": [
+        "s01_0005"
+      ]
+    },
+    "scenes_a": {
+      "dialogue[2]": [
+        "s03_0015"
+      ],
+      "dialogue[1]": [
+        "s03_0013",
+        "s03_0014"
+      ],
+      "dialogue[0]": [
+        "s03_0012"
+      ]
+    },
+    "scenes_b": {
+      "dialogue[3]": [
+        "s04_0020"
+      ],
+      "introDialogue[3]": [
+        "s05_0024"
+      ],
+      "postBoutDialogue[0]": [
+        "s05_0034",
+        "s05_0035",
+        "s05_0036"
+      ],
+      "postBoutDialogue[2]": [
+        "s05_0040",
+        "s05_0041"
+      ],
+      "postBoutDialogue[3]": [
+        "s05_0042"
+      ],
+      "dialogue[0]": [
+        "s04_0016"
+      ],
+      "dialogue[1]": [
+        "s04_0017",
+        "s04_0018"
+      ],
+      "dialogue[2]": [
+        "s04_0019"
+      ],
+      "introDialogue[0]": [
+        "s05_0021"
+      ],
+      "beginBout": [
+        "s05_0026",
+        "s05_0027"
+      ],
+      "R[0].ok": [
+        "s05_0028"
+      ],
+      "R[1].ok": [
+        "s05_0029"
+      ],
+      "R[2].ok": [
+        "s05_0030"
+      ],
+      "fail:0": [
+        "s05_0031"
+      ],
+      "fail:1": [
+        "s05_0032"
+      ],
+      "fail:2": [
+        "s05_0033"
+      ],
+      "postBoutDialogue[1]": [
+        "s05_0037",
+        "s05_0038",
+        "s05_0039"
+      ],
+      "introDialogue[1]": [
+        "s05_0022"
+      ],
+      "introDialogue[4]": [
+        "s05_0025"
+      ],
+      "introDialogue[2]": [
+        "s05_0023"
+      ]
+    },
+    "gauntlet": {
+      "finish": [
+        "s06_0055"
+      ],
+      "specs[0].win": [
+        "s06_0046"
+      ],
+      "specs[1].win": [
+        "s06_0047"
+      ],
+      "specs[2].win": [
+        "s06_0048"
+      ],
+      "specs[3].win": [
+        "s06_0049"
+      ],
+      "specs[4].win": [
+        "s06_0050"
+      ],
+      "specs[5].win": [
+        "s06_0051"
+      ],
+      "specs[6].win": [
+        "s06_0052"
+      ],
+      "specs[7].win": [
+        "s06_0053"
+      ],
+      "specs[8].win": [
+        "s06_0054"
+      ]
+    },
+    "presentacion": {
+      "2": [
+        "s13_0058"
+      ],
+      "7": [
+        "s13_0063"
+      ],
+      "11": [
+        "s13_0067"
+      ],
+      "0": [
+        "s13_0056"
+      ],
+      "1": [
+        "s13_0057"
+      ],
+      "4": [
+        "s13_0060"
+      ],
+      "8": [
+        "s13_0064"
+      ],
+      "12": [
+        "s13_0068"
+      ],
+      "5": [
+        "s13_0061"
+      ],
+      "9": [
+        "s13_0065"
+      ],
+      "3": [
+        "s13_0059"
+      ],
+      "6": [
+        "s13_0062"
+      ],
+      "10": [
+        "s13_0066"
+      ]
+    },
+    "regreso-v61": {
+      "cande": [
+        "s14_0135"
+      ],
+      "look": [
+        "s14_0137"
+      ],
+      "reply": [
+        "s14_0139"
+      ],
+      "friendA": [
+        "s14_0142"
+      ],
+      "friendB": [
+        "s14_0143"
+      ],
+      "end": [
+        "s14_0148"
+      ],
+      "vaerath": [
+        "s14_0136"
+      ],
+      "replyV": [
+        "s14_0140"
+      ],
+      "leave": [
+        "s14_0147"
+      ],
+      "arrival": [
+        "s14_0133"
+      ],
+      "patio": [
+        "s14_0134"
+      ],
+      "observe": [
+        "s14_0138"
+      ],
+      "friend": [
+        "s14_0141"
+      ],
+      "friendEnd": [
+        "s14_0144"
+      ],
+      "instructor": [
+        "s14_0145"
+      ],
+      "instructor2": [
+        "s14_0146"
+      ]
+    },
+    "pasillos-v62": {
+      "2": [
+        "s15_0151"
+      ],
+      "5": [
+        "s15_0154"
+      ],
+      "7": [
+        "s15_0156"
+      ],
+      "11": [
+        "s15_0160"
+      ],
+      "13": [
+        "s15_0162"
+      ],
+      "15": [
+        "s15_0164"
+      ],
+      "17": [
+        "s15_0166"
+      ],
+      "22": [
+        "s15_0171"
+      ],
+      "25": [
+        "s15_0174"
+      ],
+      "27": [
+        "s15_0176"
+      ],
+      "30": [
+        "s15_0179"
+      ],
+      "32": [
+        "s15_0181"
+      ],
+      "34": [
+        "s15_0183"
+      ],
+      "36": [
+        "s15_0185"
+      ],
+      "38": [
+        "s15_0187"
+      ],
+      "10": [
+        "s15_0159"
+      ],
+      "12": [
+        "s15_0161"
+      ],
+      "14": [
+        "s15_0163"
+      ],
+      "16": [
+        "s15_0165"
+      ],
+      "18": [
+        "s15_0167"
+      ],
+      "31": [
+        "s15_0180"
+      ],
+      "33": [
+        "s15_0182"
+      ],
+      "35": [
+        "s15_0184"
+      ],
+      "37": [
+        "s15_0186"
+      ],
+      "39": [
+        "s15_0188"
+      ],
+      "0": [
+        "s15_0149"
+      ],
+      "9": [
+        "s15_0158"
+      ],
+      "19": [
+        "s15_0168"
+      ],
+      "20": [
+        "s15_0169"
+      ],
+      "28": [
+        "s15_0177"
+      ],
+      "29": [
+        "s15_0178"
+      ],
+      "40": [
+        "s15_0189"
+      ],
+      "1": [
+        "s15_0150"
+      ],
+      "3": [
+        "s15_0152"
+      ],
+      "4": [
+        "s15_0153"
+      ],
+      "6": [
+        "s15_0155"
+      ],
+      "8": [
+        "s15_0157"
+      ],
+      "21": [
+        "s15_0170"
+      ],
+      "23": [
+        "s15_0172"
+      ],
+      "24": [
+        "s15_0173"
+      ],
+      "26": [
+        "s15_0175"
+      ]
+    },
+    "formacion-v63": {
+      "2": [
+        "s16_0192"
+      ],
+      "4": [
+        "s16_0194"
+      ],
+      "6": [
+        "s16_0196"
+      ],
+      "8": [
+        "s16_0198"
+      ],
+      "12": [
+        "s16_0202"
+      ],
+      "14": [
+        "s16_0204"
+      ],
+      "16": [
+        "s16_0206"
+      ],
+      "18": [
+        "s16_0208"
+      ],
+      "20": [
+        "s16_0210"
+      ],
+      "33": [
+        "s16_0223"
+      ],
+      "35": [
+        "s16_0225"
+      ],
+      "40": [
+        "s16_0230"
+      ],
+      "43": [
+        "s16_0233"
+      ],
+      "45": [
+        "s16_0235"
+      ],
+      "47": [
+        "s16_0237"
+      ],
+      "50": [
+        "s16_0240"
+      ],
+      "52": [
+        "s16_0242"
+      ],
+      "54": [
+        "s16_0244"
+      ],
+      "56": [
+        "s16_0246"
+      ],
+      "60": [
+        "s16_0250"
+      ],
+      "62": [
+        "s16_0252"
+      ],
+      "65": [
+        "s16_0255"
+      ],
+      "68": [
+        "s16_0258"
+      ],
+      "71": [
+        "s16_0261"
+      ],
+      "74": [
+        "s16_0264"
+      ],
+      "76": [
+        "s16_0266"
+      ],
+      "78": [
+        "s16_0268"
+      ],
+      "80": [
+        "s16_0270"
+      ],
+      "1": [
+        "s16_0191"
+      ],
+      "3": [
+        "s16_0193"
+      ],
+      "5": [
+        "s16_0195"
+      ],
+      "7": [
+        "s16_0197"
+      ],
+      "15": [
+        "s16_0205"
+      ],
+      "32": [
+        "s16_0222"
+      ],
+      "34": [
+        "s16_0224"
+      ],
+      "36": [
+        "s16_0226"
+      ],
+      "39": [
+        "s16_0229"
+      ],
+      "41": [
+        "s16_0231"
+      ],
+      "44": [
+        "s16_0234"
+      ],
+      "46": [
+        "s16_0236"
+      ],
+      "51": [
+        "s16_0241"
+      ],
+      "53": [
+        "s16_0243"
+      ],
+      "55": [
+        "s16_0245"
+      ],
+      "57": [
+        "s16_0247"
+      ],
+      "59": [
+        "s16_0249"
+      ],
+      "61": [
+        "s16_0251"
+      ],
+      "63": [
+        "s16_0253"
+      ],
+      "64": [
+        "s16_0254"
+      ],
+      "66": [
+        "s16_0256"
+      ],
+      "67": [
+        "s16_0257"
+      ],
+      "69": [
+        "s16_0259"
+      ],
+      "70": [
+        "s16_0260"
+      ],
+      "72": [
+        "s16_0262"
+      ],
+      "73": [
+        "s16_0263"
+      ],
+      "75": [
+        "s16_0265"
+      ],
+      "77": [
+        "s16_0267"
+      ],
+      "79": [
+        "s16_0269"
+      ],
+      "81": [
+        "s16_0271"
+      ],
+      "advice:0": [
+        "s16_0273"
+      ],
+      "advice:1": [
+        "s16_0274"
+      ],
+      "advice:2": [
+        "s16_0275"
+      ],
+      "advice:3": [
+        "s16_0276"
+      ],
+      "advice:4": [
+        "s16_0277"
+      ],
+      "advice:5": [
+        "s16_0278"
+      ],
+      "advice:6": [
+        "s16_0279"
+      ],
+      "advice:7": [
+        "s16_0280"
+      ],
+      "0": [
+        "s16_0190"
+      ],
+      "9": [
+        "s16_0199"
+      ],
+      "10": [
+        "s16_0200"
+      ],
+      "23": [
+        "s16_0213"
+      ],
+      "24": [
+        "s16_0214"
+      ],
+      "31": [
+        "s16_0221"
+      ],
+      "37": [
+        "s16_0227"
+      ],
+      "42": [
+        "s16_0232"
+      ],
+      "48": [
+        "s16_0238"
+      ],
+      "49": [
+        "s16_0239"
+      ],
+      "58": [
+        "s16_0248"
+      ],
+      "82": [
+        "s16_0272"
+      ],
+      "11": [
+        "s16_0201"
+      ],
+      "13": [
+        "s16_0203"
+      ],
+      "17": [
+        "s16_0207"
+      ],
+      "19": [
+        "s16_0209"
+      ],
+      "21": [
+        "s16_0211"
+      ],
+      "22": [
+        "s16_0212"
+      ],
+      "25": [
+        "s16_0215"
+      ],
+      "26": [
+        "s16_0216"
+      ],
+      "27": [
+        "s16_0217"
+      ],
+      "28": [
+        "s16_0218"
+      ],
+      "29": [
+        "s16_0219"
+      ],
+      "30": [
+        "s16_0220"
+      ],
+      "38": [
+        "s16_0228"
+      ]
+    },
+    "gravedad-v64": {
+      "9": [
+        "s17_0290"
+      ],
+      "11": [
+        "s17_0292"
+      ],
+      "14": [
+        "s17_0295"
+      ],
+      "16": [
+        "s17_0297"
+      ],
+      "20": [
+        "s17_0301"
+      ],
+      "22": [
+        "s17_0303"
+      ],
+      "24": [
+        "s17_0305"
+      ],
+      "26": [
+        "s17_0307"
+      ],
+      "29": [
+        "s17_0310"
+      ],
+      "30": [
+        "s17_0311"
+      ],
+      "31": [
+        "s17_0312"
+      ],
+      "32": [
+        "s17_0313"
+      ],
+      "33": [
+        "s17_0314"
+      ],
+      "34": [
+        "s17_0315"
+      ],
+      "39": [
+        "s17_0320"
+      ],
+      "41": [
+        "s17_0322"
+      ],
+      "43": [
+        "s17_0324"
+      ],
+      "45": [
+        "s17_0326"
+      ],
+      "51": [
+        "s17_0332"
+      ],
+      "53": [
+        "s17_0334"
+      ],
+      "55": [
+        "s17_0336"
+      ],
+      "59": [
+        "s17_0340"
+      ],
+      "61": [
+        "s17_0342"
+      ],
+      "65": [
+        "s17_0346"
+      ],
+      "67": [
+        "s17_0348"
+      ],
+      "69": [
+        "s17_0350"
+      ],
+      "71": [
+        "s17_0352"
+      ],
+      "13": [
+        "s17_0294"
+      ],
+      "15": [
+        "s17_0296"
+      ],
+      "17": [
+        "s17_0298"
+      ],
+      "28": [
+        "s17_0309"
+      ],
+      "40": [
+        "s17_0321"
+      ],
+      "42": [
+        "s17_0323"
+      ],
+      "44": [
+        "s17_0325"
+      ],
+      "46": [
+        "s17_0327"
+      ],
+      "47": [
+        "s17_0328"
+      ],
+      "48": [
+        "s17_0329"
+      ],
+      "49": [
+        "s17_0330"
+      ],
+      "58": [
+        "s17_0339"
+      ],
+      "60": [
+        "s17_0341"
+      ],
+      "62": [
+        "s17_0343"
+      ],
+      "66": [
+        "s17_0347"
+      ],
+      "68": [
+        "s17_0349"
+      ],
+      "70": [
+        "s17_0351"
+      ],
+      "72": [
+        "s17_0353"
+      ],
+      "0": [
+        "s17_0281"
+      ],
+      "1": [
+        "s17_0282"
+      ],
+      "2": [
+        "s17_0283"
+      ],
+      "3": [
+        "s17_0284"
+      ],
+      "4": [
+        "s17_0285"
+      ],
+      "5": [
+        "s17_0286"
+      ],
+      "6": [
+        "s17_0287"
+      ],
+      "7": [
+        "s17_0288"
+      ],
+      "18": [
+        "s17_0299"
+      ],
+      "23": [
+        "s17_0304"
+      ],
+      "27": [
+        "s17_0308"
+      ],
+      "35": [
+        "s17_0316"
+      ],
+      "36": [
+        "s17_0317"
+      ],
+      "37": [
+        "s17_0318"
+      ],
+      "50": [
+        "s17_0331"
+      ],
+      "57": [
+        "s17_0338"
+      ],
+      "63": [
+        "s17_0344"
+      ],
+      "64": [
+        "s17_0345"
+      ],
+      "8": [
+        "s17_0289"
+      ],
+      "10": [
+        "s17_0291"
+      ],
+      "12": [
+        "s17_0293"
+      ],
+      "19": [
+        "s17_0300"
+      ],
+      "21": [
+        "s17_0302"
+      ],
+      "25": [
+        "s17_0306"
+      ],
+      "38": [
+        "s17_0319"
+      ],
+      "52": [
+        "s17_0333"
+      ],
+      "54": [
+        "s17_0335"
+      ],
+      "56": [
+        "s17_0337"
+      ]
+    },
+    "dominio-v65-data": {
+      "2": [
+        "s18_0356"
+      ],
+      "5": [
+        "s18_0359"
+      ],
+      "8": [
+        "s18_0362"
+      ],
+      "10": [
+        "s18_0364"
+      ],
+      "13": [
+        "s18_0367"
+      ],
+      "18": [
+        "s18_0372"
+      ],
+      "21": [
+        "s18_0375"
+      ],
+      "23": [
+        "s18_0377"
+      ],
+      "25": [
+        "s18_0379"
+      ],
+      "27": [
+        "s18_0381"
+      ],
+      "29": [
+        "s18_0383"
+      ],
+      "33": [
+        "s18_0387"
+      ],
+      "36": [
+        "s18_0390"
+      ],
+      "39": [
+        "s18_0393"
+      ],
+      "42": [
+        "s18_0396"
+      ],
+      "44": [
+        "s18_0398"
+      ],
+      "47": [
+        "s18_0401"
+      ],
+      "49": [
+        "s18_0403"
+      ],
+      "52": [
+        "s18_0406"
+      ],
+      "54": [
+        "s18_0408"
+      ],
+      "57": [
+        "s18_0411"
+      ],
+      "59": [
+        "s18_0413"
+      ],
+      "65": [
+        "s18_0419"
+      ],
+      "68": [
+        "s18_0422"
+      ],
+      "71": [
+        "s18_0425"
+      ],
+      "74": [
+        "s18_0428"
+      ],
+      "76": [
+        "s18_0430"
+      ],
+      "84": [
+        "s18_0438"
+      ],
+      "86": [
+        "s18_0440"
+      ],
+      "88": [
+        "s18_0442"
+      ],
+      "90": [
+        "s18_0444"
+      ],
+      "92": [
+        "s18_0446"
+      ],
+      "94": [
+        "s18_0448"
+      ],
+      "97": [
+        "s18_0451"
+      ],
+      "99": [
+        "s18_0453"
+      ],
+      "102": [
+        "s18_0456"
+      ],
+      "106": [
+        "s18_0460"
+      ],
+      "108": [
+        "s18_0462"
+      ],
+      "110": [
+        "s18_0464"
+      ],
+      "112": [
+        "s18_0466"
+      ],
+      "114": [
+        "s18_0468"
+      ],
+      "117": [
+        "s18_0471"
+      ],
+      "120": [
+        "s18_0474"
+      ],
+      "122": [
+        "s18_0476"
+      ],
+      "124": [
+        "s18_0478"
+      ],
+      "126": [
+        "s18_0480"
+      ],
+      "128": [
+        "s18_0482"
+      ],
+      "130": [
+        "s18_0484"
+      ],
+      "132": [
+        "s18_0486"
+      ],
+      "138": [
+        "s18_0492"
+      ],
+      "140": [
+        "s18_0494"
+      ],
+      "7": [
+        "s18_0361"
+      ],
+      "16": [
+        "s18_0370"
+      ],
+      "20": [
+        "s18_0374"
+      ],
+      "22": [
+        "s18_0376"
+      ],
+      "24": [
+        "s18_0378"
+      ],
+      "26": [
+        "s18_0380"
+      ],
+      "28": [
+        "s18_0382"
+      ],
+      "30": [
+        "s18_0384"
+      ],
+      "31": [
+        "s18_0385"
+      ],
+      "32": [
+        "s18_0386"
+      ],
+      "34": [
+        "s18_0388"
+      ],
+      "35": [
+        "s18_0389"
+      ],
+      "37": [
+        "s18_0391"
+      ],
+      "38": [
+        "s18_0392"
+      ],
+      "40": [
+        "s18_0394"
+      ],
+      "43": [
+        "s18_0397"
+      ],
+      "45": [
+        "s18_0399"
+      ],
+      "46": [
+        "s18_0400"
+      ],
+      "48": [
+        "s18_0402"
+      ],
+      "50": [
+        "s18_0404"
+      ],
+      "51": [
+        "s18_0405"
+      ],
+      "53": [
+        "s18_0407"
+      ],
+      "55": [
+        "s18_0409"
+      ],
+      "58": [
+        "s18_0412"
+      ],
+      "60": [
+        "s18_0414"
+      ],
+      "67": [
+        "s18_0421"
+      ],
+      "70": [
+        "s18_0424"
+      ],
+      "72": [
+        "s18_0426"
+      ],
+      "81": [
+        "s18_0435"
+      ],
+      "83": [
+        "s18_0437"
+      ],
+      "85": [
+        "s18_0439"
+      ],
+      "87": [
+        "s18_0441"
+      ],
+      "89": [
+        "s18_0443"
+      ],
+      "91": [
+        "s18_0445"
+      ],
+      "93": [
+        "s18_0447"
+      ],
+      "98": [
+        "s18_0452"
+      ],
+      "101": [
+        "s18_0455"
+      ],
+      "103": [
+        "s18_0457"
+      ],
+      "104": [
+        "s18_0458"
+      ],
+      "107": [
+        "s18_0461"
+      ],
+      "109": [
+        "s18_0463"
+      ],
+      "111": [
+        "s18_0465"
+      ],
+      "113": [
+        "s18_0467"
+      ],
+      "115": [
+        "s18_0469"
+      ],
+      "116": [
+        "s18_0470"
+      ],
+      "118": [
+        "s18_0472"
+      ],
+      "119": [
+        "s18_0473"
+      ],
+      "121": [
+        "s18_0475"
+      ],
+      "123": [
+        "s18_0477"
+      ],
+      "125": [
+        "s18_0479"
+      ],
+      "127": [
+        "s18_0481"
+      ],
+      "129": [
+        "s18_0483"
+      ],
+      "131": [
+        "s18_0485"
+      ],
+      "133": [
+        "s18_0487"
+      ],
+      "137": [
+        "s18_0491"
+      ],
+      "139": [
+        "s18_0493"
+      ],
+      "0": [
+        "s18_0354"
+      ],
+      "19": [
+        "s18_0373"
+      ],
+      "41": [
+        "s18_0395"
+      ],
+      "56": [
+        "s18_0410"
+      ],
+      "61": [
+        "s18_0415"
+      ],
+      "82": [
+        "s18_0436"
+      ],
+      "95": [
+        "s18_0449"
+      ],
+      "96": [
+        "s18_0450"
+      ],
+      "100": [
+        "s18_0454"
+      ],
+      "105": [
+        "s18_0459"
+      ],
+      "134": [
+        "s18_0488"
+      ],
+      "135": [
+        "s18_0489"
+      ],
+      "136": [
+        "s18_0490"
+      ],
+      "1": [
+        "s18_0355"
+      ],
+      "3": [
+        "s18_0357"
+      ],
+      "4": [
+        "s18_0358"
+      ],
+      "6": [
+        "s18_0360"
+      ],
+      "9": [
+        "s18_0363"
+      ],
+      "11": [
+        "s18_0365"
+      ],
+      "12": [
+        "s18_0366"
+      ],
+      "14": [
+        "s18_0368"
+      ],
+      "15": [
+        "s18_0369"
+      ],
+      "17": [
+        "s18_0371"
+      ],
+      "62": [
+        "s18_0416"
+      ],
+      "63": [
+        "s18_0417"
+      ],
+      "69": [
+        "s18_0423"
+      ],
+      "78": [
+        "s18_0432"
+      ],
+      "79": [
+        "s18_0433"
+      ],
+      "80": [
+        "s18_0434"
+      ],
+      "64": [
+        "s18_0418"
+      ],
+      "66": [
+        "s18_0420"
+      ],
+      "73": [
+        "s18_0427"
+      ],
+      "75": [
+        "s18_0429"
+      ],
+      "77": [
+        "s18_0431"
+      ]
+    },
+    "correspondencia-v66": {
+      "1": [
+        "s19_0517"
+      ],
+      "4": [
+        "s19_0520"
+      ],
+      "6": [
+        "s19_0522"
+      ],
+      "8": [
+        "s19_0524"
+      ],
+      "12": [
+        "s19_0527"
+      ],
+      "14": [
+        "s19_0529"
+      ],
+      "16": [
+        "s19_0531"
+      ],
+      "18": [
+        "s19_0533"
+      ],
+      "19": [
+        "s19_0534"
+      ],
+      "21": [
+        "s19_0536"
+      ],
+      "24": [
+        "s19_0538"
+      ],
+      "25": [
+        "s19_0539"
+      ],
+      "27": [
+        "s19_0540"
+      ],
+      "28": [
+        "s19_0541"
+      ],
+      "30": [
+        "s19_0543"
+      ],
+      "32": [
+        "s19_0544"
+      ],
+      "35": [
+        "s19_0545"
+      ],
+      "36": [
+        "s19_0546"
+      ],
+      "37": [
+        "s19_0547"
+      ],
+      "39": [
+        "s19_0549"
+      ],
+      "40": [
+        "s19_0550"
+      ],
+      "43": [
+        "s19_0552"
+      ],
+      "44": [
+        "s19_0553"
+      ],
+      "46": [
+        "s19_0555"
+      ],
+      "50": [
+        "s19_0557"
+      ],
+      "52": [
+        "s19_0558"
+      ],
+      "53": [
+        "s19_0559"
+      ],
+      "54": [
+        "s19_0560"
+      ],
+      "56": [
+        "s19_0562"
+      ],
+      "57": [
+        "s19_0563"
+      ],
+      "59": [
+        "s19_0565"
+      ],
+      "60": [
+        "s19_0566"
+      ],
+      "62": [
+        "s19_0568"
+      ],
+      "64": [
+        "s19_0570"
+      ],
+      "65": [
+        "s19_0571"
+      ],
+      "66": [
+        "s19_0572"
+      ],
+      "67": [
+        "s19_0573"
+      ],
+      "15": [
+        "s19_0530"
+      ],
+      "17": [
+        "s19_0532"
+      ],
+      "20": [
+        "s19_0535"
+      ],
+      "22": [
+        "s19_0537"
+      ],
+      "29": [
+        "s19_0542"
+      ],
+      "38": [
+        "s19_0548"
+      ],
+      "41": [
+        "s19_0551"
+      ],
+      "45": [
+        "s19_0554"
+      ],
+      "47": [
+        "s19_0556"
+      ],
+      "55": [
+        "s19_0561"
+      ],
+      "58": [
+        "s19_0564"
+      ],
+      "61": [
+        "s19_0567"
+      ],
+      "63": [
+        "s19_0569"
+      ],
+      "0": [
+        "s19_0516"
+      ],
+      "2": [
+        "s19_0518"
+      ],
+      "3": [
+        "s19_0519"
+      ],
+      "5": [
+        "s19_0521"
+      ],
+      "7": [
+        "s19_0523"
+      ],
+      "9": [
+        "s19_0525"
+      ],
+      "10": [
+        "s19_0526"
+      ],
+      "13": [
+        "s19_0528"
+      ]
+    },
+    "fin-v67-data": {
+      "7": [
+        "s21_0591"
+      ],
+      "13": [
+        "s21_0597"
+      ],
+      "15": [
+        "s21_0599"
+      ],
+      "25": [
+        "s21_0609"
+      ],
+      "27": [
+        "s21_0611"
+      ],
+      "30": [
+        "s21_0614"
+      ],
+      "32": [
+        "s21_0616"
+      ],
+      "34": [
+        "s21_0618"
+      ],
+      "36": [
+        "s21_0620"
+      ],
+      "38": [
+        "s21_0622"
+      ],
+      "8": [
+        "s21_0592"
+      ],
+      "26": [
+        "s21_0610"
+      ],
+      "0": [
+        "s21_0584"
+      ],
+      "1": [
+        "s21_0585"
+      ],
+      "2": [
+        "s21_0586"
+      ],
+      "3": [
+        "s21_0587"
+      ],
+      "4": [
+        "s21_0588"
+      ],
+      "5": [
+        "s21_0589"
+      ],
+      "6": [
+        "s21_0590"
+      ],
+      "9": [
+        "s21_0593"
+      ],
+      "10": [
+        "s21_0594"
+      ],
+      "11": [
+        "s21_0595"
+      ],
+      "17": [
+        "s21_0601"
+      ],
+      "18": [
+        "s21_0602"
+      ],
+      "23": [
+        "s21_0607"
+      ],
+      "28": [
+        "s21_0612"
+      ],
+      "35": [
+        "s21_0619"
+      ],
+      "37": [
+        "s21_0621"
+      ],
+      "12": [
+        "s21_0596"
+      ],
+      "14": [
+        "s21_0598"
+      ],
+      "16": [
+        "s21_0600"
+      ],
+      "24": [
+        "s21_0608"
+      ],
+      "29": [
+        "s21_0613"
+      ],
+      "31": [
+        "s21_0615"
+      ],
+      "33": [
+        "s21_0617"
+      ],
+      "19": [
+        "s21_0603"
+      ],
+      "20": [
+        "s21_0604"
+      ],
+      "21": [
+        "s21_0605"
+      ],
+      "22": [
+        "s21_0606"
+      ]
+    },
+    "fin-v67": {
+      "imagen13:título": [
+        "s21_0623"
+      ],
+      "imagen13:línea": [
+        "s21_0624"
+      ]
+    },
+    "dominio-v65": {
+      "advice:0": [
+        "s18_0500"
+      ],
+      "advice:1": [
+        "s18_0501"
+      ],
+      "advice:2": [
+        "s18_0502"
+      ],
+      "advice:3": [
+        "s18_0503"
+      ],
+      "precision-collapse:0": [
+        "s18_0504"
+      ],
+      "precision-collapse:1": [
+        "s18_0505"
+      ],
+      "precision-collapse:2": [
+        "s18_0506"
+      ],
+      "precision-collapse:3": [
+        "s18_0507"
+      ],
+      "precision-collapse:4": [
+        "s18_0508"
+      ],
+      "precision-collapse:5": [
+        "s18_0509"
+      ],
+      "precision-collapse:6": [
+        "s18_0510"
+      ],
+      "precision-collapse:7": [
+        "s18_0511"
+      ],
+      "combat-hint:0": [
+        "s18_0512"
+      ],
+      "combat-hint:1": [
+        "s18_0513"
+      ],
+      "combat-hint:2": [
+        "s18_0514"
+      ],
+      "combat-hint:3": [
+        "s18_0515"
+      ],
+      "combat:0": [
+        "s18_0495"
+      ],
+      "combat:1": [
+        "s18_0496"
+      ],
+      "combat:2": [
+        "s18_0497"
+      ],
+      "combat:3": [
+        "s18_0498"
+      ],
+      "combat:4": [
+        "s18_0499"
+      ]
+    },
+    "parapet3d": {
+      "won": [
+        "s02_0010"
+      ],
+      "help": [
+        "s02_0011"
+      ]
+    },
+    "letter-text.json": {
+      "carta:0": [
+        "s20_0574"
+      ],
+      "carta:1": [
+        "s20_0575"
+      ],
+      "carta:2": [
+        "s20_0576"
+      ],
+      "carta:3": [
+        "s20_0577"
+      ],
+      "carta:4": [
+        "s20_0578"
+      ],
+      "carta:5": [
+        "s20_0579"
+      ],
+      "carta:6": [
+        "s20_0580"
+      ],
+      "carta:7": [
+        "s20_0581"
+      ],
+      "carta:8": [
+        "s20_0582"
+      ],
+      "carta:9": [
+        "s20_0583"
+      ]
+    }
+  }
+}

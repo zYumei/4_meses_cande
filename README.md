@@ -49,3 +49,19 @@ La escena del recorrido por el Cuadrante utiliza ahora la fotografía panorámic
 
 ## Pantalla 4 · Diálogos manuales (v26)
 Los textos del Cuadrante ahora permanecen visibles hasta que el usuario avance con el botón centrado «Siguiente diálogo». El botón cambia a «Acercarme al patio de entrenamiento» únicamente en la última intervención. Se aumentó ligeramente la tipografía y se ajustaron el botón y los márgenes para móviles.
+
+## Versión actual: v46.1 LOCAL
+
+Ver `CAMBIOS_V46_1.md` y `PRUEBAS_V46_1.txt`. Audio de respaldo local (voces sintéticas provisionales), pulido de Vaerath y rutas secas de cadetes.
+
+## Versión anterior: v46 LOCAL
+
+Consultar `CAMBIOS_V46.md` para cambios, instalación, pruebas y límites de verificación.
+
+## v46.2 LOCAL
+
+Ver CAMBIOS_V46_2.md, PRUEBAS_V46_2.txt y GUION_VOCES_V46_2.txt. Trilla local: `py -m http.server 8000`; abrir `test-trilla-v44.html?debug445=1`. Doblaje provisional reemplazable mediante `tools/importar-voces-v462.py`.
+
+## v47 LOCAL (actual)
+
+Doblaje definitivo integrado (64 MP3 locales, no requiere API ni instalación de voces). Ver `CAMBIOS_V47.md`, `PRUEBAS_V47.txt` y `GUION_VOCES_V47.tsv`. La Trilla y su coreografía parten de v46.2 sin cambios visuales. Arrancar desde raíz con `py -m http.server 8000` y abrir `index.html` o `test-trilla-v44.html?debug445=1`. Diagnóstico: `__basgiath47.snapshot()`.

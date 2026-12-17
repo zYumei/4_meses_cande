@@ -1,0 +1,202 @@
+BASGIATH · GUION DE DOBLAJE DE LA TRILLA · 64 FRASES
+
+Usar una voz consistente por personaje. Las alternativas no son consecutivas en el juego. Guardar cada frase por separado con su ID exacto (v000.mp3, etc.). No leer el nombre del personaje ni el ID. Los pensamientos usan la misma voz de Cande, más íntima. Vaerath, Voz desconocida y Dragón verde son la misma voz.
+
+=== NARRACIÓN (23 frases, 1315 caracteres) ===
+v000 | Narración | ventana nominal 2.00 s
+El valle se abre ante los cadetes.
+
+v009 | Narración | ventana nominal 4.00 s
+Un dragón rojo levanta la cabeza al notar tu presencia.
+
+v011 | Narración | ventana nominal 5.00 s
+El dragón acerca ligeramente el hocico, olfatea el aire y pierde el interés.
+
+v014 | Narración | ventana nominal 4.00 s
+El dragón vuelve a vigilar el bosque.
+
+v015 | Narración | ventana nominal 5.00 s
+El dragón sigue tus movimientos con la mirada, pero permite que te alejes.
+
+v017 | Narración | ventana nominal 5.00 s
+El dragón emite un gruñido de advertencia y extiende parcialmente sus alas.
+
+v020 | Narración | ventana nominal 5.00 s
+El silencio del claro se rompe con una pisada.
+
+v021 | Narración | ventana nominal 6.00 s
+Una respiración profunda llega desde la niebla.
+
+v025 | Narración | ventana nominal 4.20 s
+El enorme dragón verde permanece frente a vos, esperando tu reacción.
+
+v027 | Narración | ventana nominal 4.20 s
+El dragón inclina lentamente la cabeza, sin apartar la mirada de vos.
+
+v028 | Narración | ventana nominal 3.00 s
+El dragón baja lentamente el hocico.
+
+v029 | Narración | ventana nominal 6.27 s
+Extendés la mano derecha y esperás. Vaerath mantiene su hocico frente a vos.
+
+v030 | Narración | ventana nominal 2.53 s
+La criatura permanece a tu lado por voluntad propia.
+
+v031 | Narración | ventana nominal 5.00 s
+Extendés la mano derecha y esperás. El dragón acerca la nariz a tu palma por voluntad propia.
+
+v033 | Narración | ventana nominal 6.27 s
+El dragón baja el cuello y aproxima su hocico. Sentís el calor de su respiración.
+
+v034 | Narración | ventana nominal 6.27 s
+La criatura sostiene tu mirada y finalmente inclina el cuello.
+
+v036 | Narración | ventana nominal 4.20 s
+La criatura se incorpora ligeramente y extiende parte de sus alas.
+
+v038 | Narración | ventana nominal 4.20 s
+Un gruñido profundo resuena en su pecho. Finalmente baja el cuello, permitiéndote permanecer frente a él.
+
+v039 | Narración | ventana nominal 4.80 s
+La elección está hecha. El mundo parece detenerse.
+
+v055 | Narración | ventana nominal 5.00 s
+El dragón te observa. ¿Qué hacés?
+
+v056 | Narración | ventana nominal 5.00 s
+Decile lo que sentís.
+
+v057 | Narración | ventana nominal 5.00 s
+Podés sentir el calor de su respiración.
+
+v058 | Narración | ventana nominal 5.00 s
+¿Qué le preguntás?
+
+=== SUPERIOR (4 frases, 299 caracteres) ===
+v001 | Superior | ventana nominal 8.00 s
+Todo lo que han aprendido hasta ahora los ha traído a este momento. Pero ninguna de sus victorias les garantiza un dragón.
+
+v002 | Superior | ventana nominal 7.00 s
+No confundan valentía con arrogancia. Estas criaturas no están aquí para servirles.
+
+v003 | Superior | ventana nominal 6.00 s
+Observen, manténganse alerta y recuerden que son ellos quienes deciden.
+
+v004 | Superior | ventana nominal 3.00 s
+Que comience la Trilla.
+
+=== CADETE (1 frases, 30 caracteres) ===
+v005 | Cadete | ventana nominal 3.00 s
+Nos vemos al otro lado, Cande.
+
+=== OTRO CADETE (1 frases, 36 caracteres) ===
+v006 | Otro cadete | ventana nominal 2.00 s
+Si es que conseguimos salir de aquí.
+
+=== CANDE (26 frases, 1198 caracteres) ===
+v007 | Cande | ventana nominal 2.00 s
+Una prueba más. Solo una más.
+
+v008 | Cande | ventana nominal 4.50 s
+Supongo que ahora estoy sola.
+
+v010 | Cande | ventana nominal 3.00 s
+Despacio. No quiero provocarlo.
+
+v012 | Cande | ventana nominal 4.00 s
+No estoy aquí para desafiarte.
+
+v013 | Cande | ventana nominal 4.00 s
+No me ha elegido. Será mejor seguir.
+
+v016 | Cande | ventana nominal 4.00 s
+No todos los riesgos merecen la pena.
+
+v018 | Cande | ventana nominal 4.00 s
+Entendido. Este es tu territorio.
+
+v019 | Cande | ventana nominal 4.50 s
+El bosque está demasiado silencioso.
+
+v022 | Cande | ventana nominal 5.50 s
+Por todos los dioses…
+
+v023 | Cande | ventana nominal 4.50 s
+No voy a hacerte daño. Aunque supongo que eso ya lo sabés.
+
+v024 | Cande | ventana nominal 4.00 s
+No sos como los demás, ¿verdad?
+
+v026 | Cande | ventana nominal 4.40 s
+Si quisieras matarme, ya lo habrías hecho. ¿Qué esperás de mí?
+
+v032 | Cande · Pensamiento | ventana nominal 3.80 s
+Me tiembla la mano… Después de todo lo que pasé, estoy acá. ¿De verdad me eligió a mí?
+
+v035 | Cande | ventana nominal 4.40 s
+Vine buscando un dragón. Aunque no esperaba encontrarme con uno como vos.
+
+v037 | Cande | ventana nominal 4.40 s
+No pienso darte la espalda. Si querés que me vaya, vas a tener que hacérmelo saber.
+
+v041 | Cande | ventana nominal 2.60 s
+¿Sos vos? ¿Puedo escucharte?
+
+v044 | Cande | ventana nominal 1.80 s
+Vaerath…
+
+v046 | Cande | ventana nominal 5.00 s
+De todos los cadetes del valle... ¿por qué me elegiste a mí?
+
+v049 | Cande | ventana nominal 3.00 s
+¿Tan malo va a ser?
+
+v051 | Cande | ventana nominal 5.00 s
+Un momento... ¿también podés escuchar lo que estoy pensando?
+
+v053 | Cande | ventana nominal 5.00 s
+¿Y ahora qué? ¿Se supone que tengo que subir ahí arriba?
+
+v059 | Cande | ventana nominal 5.00 s
+Es increíble que un lugar tan hermoso pueda ser tan peligroso.
+
+v060 | Cande | ventana nominal 5.00 s
+Estas huellas son diferentes a las anteriores.
+
+v061 | Cande | ventana nominal 5.00 s
+Desde aquí parecen todavía más grandes.
+
+v062 | Cande | ventana nominal 5.00 s
+No me ha visto. Será mejor que no llame su atención.
+
+v063 | Cande | ventana nominal 5.00 s
+Las marcas atraviesan las hojas y llegan hasta la tierra. ¿Qué criatura habrá pasado por acá?
+
+=== VAERATH (9 frases, 1024 caracteres) ===
+v040 | Voz desconocida | ventana nominal 2.20 s
+Al fin.
+
+v042 | Dragón verde | ventana nominal 15.50 s
+Escuchá bien, humana. Mi nombre es Vaerath Aer’Khalion, nacido de la línea de Vhaelor y Serakyth, guardián del valle cubierto de niebla y heredero de una estirpe más antigua que tus reinos. Ahora conocés mi nombre porque te he elegido.
+
+v043 | Vaerath | ventana nominal 2.40 s
+Podés llamarme Vaerath.
+
+v045 | Vaerath | ventana nominal 5.90 s
+Recordá bien ese nombre, pequeña humana. Será el que lleves contigo durante el resto de tu vida.
+
+v047 | Vaerath | ventana nominal 12.00 s
+Porque muchos de ellos confunden el poder con el derecho a poseerlo. Vos permaneciste frente a mí sabiendo que no podías obligarme a nada. Eso llamó mi atención. No me hagas arrepentirme.
+
+v048 | Vaerath | ventana nominal 14.00 s
+Has sobrevivido al Parapeto, al Guantelete y a la Trilla. No confundas eso con haber terminado tu entrenamiento.
+
+v050 | Vaerath | ventana nominal 5.00 s
+Peor. Ahora me corresponde entrenarte a mí.
+
+v052 | Vaerath | ventana nominal 12.00 s
+Evidentemente. Y si todos tus pensamientos son tan ruidosos como los de ahora, tendremos mucho trabajo por delante. Aprenderás a proteger tu mente.
+
+v054 | Vaerath | ventana nominal 12.00 s
+A menos que pretendas regresar caminando a Basgiath. Sube por mi pata delantera y procura no caerte, humana. Sería una manera bastante ridícula de terminar tu primera Trilla.
+

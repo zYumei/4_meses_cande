@@ -1,0 +1,11 @@
+# Pruebas y alcance — v67
+- Se extrajeron los seis volúmenes RAR recibidos: 2.279 entradas de archivos comprobadas por tamaño y CRC. Sin RAR duplicado.
+- De esos archivos, 2.277 se mantienen exactamente con sus tamaños y CRC originales. Únicas diferencias en la base: `index.html` (tres enlaces de carga y versión de caché) y `js/correspondencia-v66.js` (una condición en el cierre para evitar «Continuará» cuando existe la escena 21). No se modifica la Trilla, el certificado, sus voces, ni otros módulos de juego.
+- 28 imágenes WebP nuevas decodificadas, 1 insignia PNG con alfa. Se usan 14 composiciones en dos formatos.
+- 10 MP3 nuevos decodificados completos con FFmpeg sin errores; coinciden por CRC con los archivos reenviados. La evaluación subjetiva del sonido no se realizó.
+- Node --check: módulos nuevos y enlace de correspondencia válidos.
+- Chromium: acceso HTTP local y virtual bloqueado por política administrativa. Se ejecutó el módulo final con el motor Flow, UI y mezclador Aud originales, DOM de prueba, imágenes y audios reales cargados como Blob URLs. Escena 19 representada por adaptador mínimo para disparar `basgiath:escena7-completa` (no se reprodujo la escena 19 completa en esa prueba).
+- Dos recorridos de 40 entradas completados en 1440×810 y 390×844, con controles, dos rotaciones de viewport y evento de finalización. Se repitieron tras ajustar encabezado/insignia, PC en movimiento normal y móvil con movimiento reducido. Sin excepciones JavaScript; audio activado y estados de reproducción comprobados, cambio de pista y control de música. Dos solicitudes Blob por recorrido aparecieron como canceladas/fallidas en las pruebas; no impidieron completar el flujo. Al salir de escena, cero clips activos. Se revisaron capturas de graduación, celebración, escritorio, respuesta y pantalla final.
+- Se aplicó después una protección localizada contra promesas de reproducción canceladas al cambiar de escena y contra fundidos repetidos; sintaxis comprobada. 
+- No se pudo verificar todo el juego integrado servido por HTTP, la reproducción audible real, el tacto físico ni el rendimiento de un teléfono. Probar localmente antes de aprobar.
+- La narrativa está reconstruida con las decisiones recuperadas, no se afirma identidad palabra por palabra con el guion aprobado. Consultar GUION_V67.txt. 

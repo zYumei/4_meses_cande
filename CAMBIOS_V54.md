@@ -1,0 +1,11 @@
+# Basgiath v54 — candidata de pulido
+Base: ZIP Basgiath_v53_COMPLETA.zip enviado por el usuario. No elimina archivos de la v53.
+- Suelo del claro: atlas PBR de pasto nuevo y pasto seco previo, 2K por baldosa en escritorio (2016 px útiles), 1K por baldosa en móvil (1008 px útiles). Se mezclan los tres materiales suministrados (Leafy Grass, Sparse Grass, Ground037); AO moderado integrado al color, normal GL y rugosidad empaquetada en alfa. Se mantiene la cantidad de samplers del terreno. Mezcla localizada según coordenadas, agua y roca. Sin displacement geométrico ni cambio en colisiones.
+- Se reducen las matas artificiales del claro (2800 a 110 propuestas; se excluye el corredor central y se acortan los grupos restantes). No se altera el modelo de árboles, huellas, dragones ni suelo fuera del claro de forma intencional; el pasto seco existente comparte el atlas con el nuevo material.
+- Diálogo: «No voy a hacerte daño...» se activa en tiempo narrativo 25 en lugar de 32. Audio original intacto; mismo pacing de aparición y mismas posiciones. Espera base entre inicios: 7,5 s a 3,75 s (audio «Por todos los dioses» 2,28 s). La cámara sigue a altura del terreno, sin offsets artificiales; la corrección de apariencia flotante consiste en quitar las matas excesivas. No se cambian las colisiones ni la altura de ojos aprobada.
+- Fundido: durante los 3 s se incrementan total y elapsed, no solo el reloj ambiental. El vuelo mantiene la curva existente y la prolonga 3 s; al negro total se guarda el perfil y se libera el mundo. El certificado no cambia.
+- Caché: entradas y módulos modificados versionados v=5400; importación trilla-v50.mjs versionada para evitar surfaceGrip53 antiguo.
+- Consola: window.__basgiath54.downloadPerformance54() genera rendimiento_v54.json; versión de métricas 54.
+- Sin cambios en los archivos FBX, GLB, doblaje, certificado (estructura/contenido), manos, escalada, cámara ni lógica de los dragones.
+- Recursos: Poly Haven Leafy Grass y Sparse Grass; ambientCG Ground037 (CC0). Los mapas originales de los ZIP permanecen externos al proyecto; se integran derivados optimizados. No se usan mapas DX, displacement ni mask en la malla.
+- Limitaciones: validación visual WebGL, naturalidad del PBR, alineación del suelo y FPS reales requieren prueba en el navegador.

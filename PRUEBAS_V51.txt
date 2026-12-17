@@ -1,0 +1,16 @@
+BASGIATH TRILLA V51 — PRUEBAS EJECUTADAS
+
+PASS — test-trilla-v47-voice.mjs: 81 rutas narrativas, duraciones reales MP3, opciones, subtítulos, condición de montura. 60/64 claves recorridas por este test; resto catalogadas.
+PASS — test-trilla-v49-polish.mjs: 64 claves y 102 segmentos, voz/ducking, huellas, soledad, personajes, movimiento y arco de vuelo.
+PASS — test-trilla-world-v444.mjs (incluye pruebas anteriores de mundo): continuidad del agua y desembocadura sumergida, hábitats, colisiones, corredor de aproximación.
+PASS — test-trilla-v51-imports.mjs: enlace de módulos y entradas HTML (Three stub).
+PASS — test-trilla-v51-policies.mjs: límites de velocidad de poses y giro, giro de cámara de 180 grados, conservación de cuadrícula transitable y apertura axial.
+PASS — test-trilla-v462-rig.mjs, modelos FBX y GLB reales: distancia máxima de palma-hocico sostenida 7.10 mm; 3.8 s de contacto, flexión máxima 0.76 rad, apoyo de patas y asiento. Puntos de los dedos: errores RMS en una muestra del contacto (pulgar 38.5 mm, índice 49.0 mm, medio 31.5 mm, anular 12.4 mm, meñique 2.1 mm). NO demuestra apoyo completo de todos los dedos.
+PASS — test-trilla-v51-runtime.mjs, modelos reales en salida simulada: carga, introducción, proyección geométrica de patas del dragón rojo horizontal y vertical, encuentro hasta certificado. Pose inicial medida de siete actores: cabeza prácticamente horizontal y torso con inclinación menor que 0.4 grados en la muestra; no sustituye imagen renderizada.
+Montura: recorrido 12.6959527246 m, margen mínimo del centro de cámara 0.3588397 m, máximo paso por muestra 0.09475 m. En 217 muestras: 213 con mano activada, 195 con al menos una mano proyectada en el campo visual (89.86%), 185 con ambas (85.25%). Criterio de proyección: >=15 vértices y >=7% de la malla de la mano/antebrazo proyectados en el frustum. No mide oclusión. 171/213 muestras con agarre persistente validado, resto alternativa; margen de brazos aproximado mínimo 1.97 mm (no prueba exhaustiva de la piel). Asiento: separación dorsal 1.05229 m; certificado alcanzado.
+Terreno: 193333 vértices y 384896 triángulos, frente a 663320 triángulos de v50 (-41.97%). Detalles de escritorio: 3368 pastos, 669 helechos, 538 arbustos, 140 piedras, 24 parcialmente sumergidas, más 10 árboles de borde. No medir FPS a partir de recuentos.
+Shaders: se generaron los programas Three.js de terreno y cielo. No se pudo compilar en el entorno actual: falta libGLESv2.so.2.
+BLOQUEO — Chromium/Playwright: ERR_BLOCKED_BY_ADMINISTRATOR para localhost. No hubo render audiovisual real.
+PENDIENTE — prueba de rendimiento en celular físico, aspecto real, oclusión de manos y apoyo completo de dedos, verificación de franja blanca.
+
+PASS — perfil móvil simulado: 390 × 844, carga de escena en perfil reducido e introducción, proyección de patas. No se midieron FPS de GPU ni consumo real.

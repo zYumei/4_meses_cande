@@ -100,7 +100,7 @@ const dialogue=[
  'Estoy viva. El Parapeto quedó atrás… pero Basgiath apenas empieza.'
 ];
 function showDialogue(i){
- phase=i;UI.quote(dialogue[i],0);
+ phase=i;Voces68.at("scenes_a",`dialogue[${i}]`);UI.quote(dialogue[i],0);
  if(i===1)Aud.play('step',.16,220);
  UI.next(i<dialogue.length-1?'Siguiente diálogo':'Adentrarme en Basgiath',()=>{
   if(i<dialogue.length-1)showDialogue(i+1);else Flow.go(4,'black');

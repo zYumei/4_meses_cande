@@ -1,0 +1,10 @@
+BASGIATH V49 — RESULTADOS DE VALIDACIÓN
+
+PASS: test-trilla-v49-polish.mjs — huellas, regla de soledad, roles, 64 claves exactas y 102 segmentos, marcha, gestos, vuelo, mezcla original.
+PASS: test-trilla-v49-imports.mjs — enlace de módulos y dos entradas HTML (Three simulado).
+PASS: test-trilla-v47-voice.mjs — 81 rutas narrativas y duraciones reales de MP3; 60/64 claves ejercitadas en simulación, resto catalogado.
+PASS: test-trilla-v462-rig.mjs — FBX/GLB reales, sin GPU: palma máxima 7,142 mm, contacto 3,8 s, flexión máxima 0,58 rad, suelo mínimo -1,4e-9 m, impactos 5/7/5/8, altura de asiento validada. No equivale a ajuste perfecto de los dedos.
+PASS: test-trilla-v49-runtime.mjs — escena y recursos, siete actores en apertura, encuentro y certificado, pose real. Ascenso de 11,994 m; distancia a superficie mínima 0,363 m; 134 muestras del ascenso, 89 con al menos una mano activa, avance máximo por muestra 0,110 m. Asiento final: distancia local 0,957 m, vertical 0,952 m. Configuración escritorio: 1421 hierbas, 170 helechos, 118 arbustos, 108 piedras, 33 piedras de orilla somera. 30 criaturas contadas. Duración Talking: 10,25 s. GPU/audio simulados. Prueba ejecutada antes de sustituir los dos mapas PNG de huellas, que conservan formato y tamaño y se comprobaron por separado.
+PASS: 64 MP3 idénticos byte por byte a v48. js/trilla-audio.mjs y js/audio.js idénticos. Políticas de mezcla intactas. Nuevo FBX idéntico al archivo proporcionado.
+PASS: todos los archivos originales v48 presentes. Originales de subtítulos conservados en contenido y tiempos (se evaluaron pausas cercanas sin hallar cambios fiables).
+PENDIENTE: navegador real, visualización del cielo y shaders, orillas/cascada, material del terreno, animación y encuadre, ausencia de clipping de toda la mano/brazo, alineación fonética exacta, rendimiento móvil, todas las ramas geométricas. Chromium rechazó localhost (ERR_BLOCKED_BY_ADMINISTRATOR).

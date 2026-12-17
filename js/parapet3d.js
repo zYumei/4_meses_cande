@@ -755,7 +755,7 @@
     $('#p3dRetry').addEventListener('click',()=>resetRun());
     window.addEventListener('resize',resize);window.addEventListener('blur',clearInput);
   }
-  function showOverlay(kind,title,body){
+  function showOverlay(kind,title,body){Voces68.at("parapet3d",kind);
     const panel=$('#p3dOverlay');panel.hidden=false;panel.dataset.kind=kind;
     $('#p3dOverlayTitle').textContent=title;$('#p3dOverlayText').textContent=body;
     $('#p3dHelpContinue').hidden=kind!=='help';$('#p3dContinue').hidden=kind!=='won';$('#p3dRetry').hidden=kind!=='error';

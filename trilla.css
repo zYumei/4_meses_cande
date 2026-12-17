@@ -1,0 +1,106 @@
+
+#trillaUI[hidden],#trillaUI [hidden]{display:none!important}
+body[data-s="7"] #hud,body[data-s="8"] #hud{display:none!important}
+#trillaUI{position:fixed;inset:0;z-index:19;pointer-events:none;color:#f5e8ca;font-family:"Cormorant Garamond",Georgia,serif;text-align:center;overflow:hidden;isolation:isolate}
+#trillaUI:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0a100eb0 0%,transparent 24%,transparent 55%,#0a100ec9 100%);pointer-events:none}
+.tHead{position:absolute;top:calc(env(safe-area-inset-top) + 26px);left:8%;right:8%;text-shadow:0 2px 10px #111}
+.tHead small{font:600 clamp(9px,1.7vw,13px) Cinzel,Georgia;letter-spacing:.18em}
+.tHead h2{font:600 clamp(28px,5vw,44px) Cinzel,Georgia;letter-spacing:.10em;margin:8px 0 3px}
+.tHead #tPhase{font:500 clamp(11px,2vw,15px) Cinzel,Georgia;letter-spacing:.12em;margin:0}
+.tMeter{height:2px;background:#e4d7b54a;max-width:370px;margin:9px auto;overflow:hidden}
+#tProgress{height:100%;background:#d6b678;transition:width .3s}
+.tFoot{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 23px);left:50%;transform:translateX(-50%);width:min(90%,650px)}
+.tDialogue{background:#111813cb;border-top:1px solid #c1aa725d;border-bottom:1px solid #c1aa725d;padding:12px 14px;text-shadow:0 1px 3px #000}
+#tSpeaker{font:600 12px Cinzel,Georgia;letter-spacing:.16em;color:#dbbf85;text-transform:uppercase}
+#tLine{font-size:clamp(20px,3vw,26px);font-style:italic;line-height:1.18;margin:6px 0}
+#tStatus,#tHint{font-size:15px;text-shadow:0 1px 3px #000;min-height:16px;display:block;margin-top:8px}
+#trillaUI[data-mode=load] #tStatus{font-size:20px}
+#trillaUI button{pointer-events:auto;cursor:pointer;color:#f5e8ca;font:600 13px Cinzel,Georgia;background:linear-gradient(#252a22ee,#101812ee);border:1px solid #b79a60;min-height:44px;padding:10px 18px;touch-action:none}
+#tChoices{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+#tChoices button{font-family:Georgia,serif;font-size:16px;letter-spacing:0;min-height:44px}
+#tChoices button:focus,#tChoices button:hover{background:#4f4935}
+#tRetry,#tEnd{margin-top:10px}
+#tLook{display:none;position:absolute;inset:0 0 0 0;pointer-events:auto;touch-action:none;cursor:grab;z-index:-1}
+#trillaUI[data-explore=true] #tLook{display:block}
+#tJoy,#tRun,#tInteract{display:none}
+#trillaUI[data-explore=true] #tJoy,#trillaUI[data-explore=true] #tRun{display:block}
+#tJoy{position:absolute;pointer-events:auto;left:clamp(14px,4vw,45px);bottom:calc(env(safe-area-inset-bottom) + 28px);width:110px;height:110px;border:1px solid #dcc18f99;border-radius:50%;background:#14201777;touch-action:none}
+#tThumb{position:absolute;width:44%;height:44%;border-radius:50%;background:#cbb17f88;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #efddb1;pointer-events:none}
+#tRun{position:absolute;right:clamp(14px,4vw,45px);bottom:calc(env(safe-area-inset-bottom) + 44px);border-radius:50%;width:70px;height:70px;padding:3px!important;font-size:10px!important}
+#tBondFlash{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse,#fff2bb00 20%,#d8e6b630 64%,#e0c88b7a 100%);pointer-events:none;transition:opacity 1.2s}
+
+#tSceneFade{position:absolute;inset:0;z-index:11;pointer-events:none;background:#050503;opacity:0}
+#tBondFlash.pulse{opacity:.8}
+@media (pointer:fine) and (min-width:800px){#trillaUI[data-explore=true] #tJoy,#trillaUI[data-explore=true] #tRun{display:none}}
+@media (max-width:800px),(pointer:coarse){.tHead{top:calc(env(safe-area-inset-top) + 62px)}#trillaUI[data-explore=true] .tFoot{bottom:calc(env(safe-area-inset-bottom) + 154px)}#tJoy{width:98px;height:98px}}
+
+#trillaUI[data-explore=true] #tInteract:not([hidden]){display:block;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 132px);min-height:42px;font-size:12px}
+@media (pointer:fine) and (min-width:800px){#trillaUI[data-explore=true] #tInteract:not([hidden]){bottom:calc(env(safe-area-inset-bottom) + 132px)}}
+@media (max-width:800px),(pointer:coarse){#trillaUI[data-explore=true] #tInteract:not([hidden]){bottom:calc(env(safe-area-inset-bottom) + 106px)}}
+
+/* v44.3 — the final certificate appears only after the first bonded conversation. */
+#tCertificate[hidden]{display:none!important}
+#tCertificate{padding:14px 18px;background:#14241eee;border-bottom:1px solid #b79a60;color:#ead7b0}
+#tCertificate svg{display:block;width:clamp(90px,22vw,150px);height:60px;margin:0 auto;color:#bca06a}
+#tCertificate h3{font:600 clamp(24px,5vw,34px) Cinzel,Georgia;margin:7px 0}
+#tCertificate p{font:italic clamp(17px,3vw,22px) Georgia;margin:6px 0 8px}
+#trillaUI[data-mode=end] .tFoot{width:min(88%,500px);bottom:calc(env(safe-area-inset-bottom) + 9vh);padding:14px;background:#101b16d9;border:1px solid #b79a60}
+#trillaUI[data-mode=end] #tLine{font:600 clamp(19px,4vw,28px) Cinzel,Georgia;color:#f2dfb6}
+
+/* v44.4: inspect action and description occupy consecutive normal-flow rows. */
+#trillaUI[data-explore=true] #tInteract:not([hidden]){
+ display:block;position:static;transform:none;margin:0 auto 10px;max-width:100%;min-height:42px;
+}
+
+/* v44.5: reserve the center for the creature and the hand; keep options legible. */
+#trillaUI[data-explore=false][data-mode=play] .tFoot{bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(91%,560px)}
+#trillaUI[data-explore=false][data-mode=play] .tDialogue{padding:7px 12px}
+#trillaUI[data-explore=false][data-mode=play] #tLine{font-size:clamp(17px,2.5vw,23px);margin:4px 0}
+
+/* v45.1 — keep the real hand/contact region clear of subtitles. */
+#trillaUI[data-contact=true][data-mode=play] .tFoot{bottom:auto;top:calc(env(safe-area-inset-top) + 128px);left:12px;transform:none;width:min(29vw,330px);text-align:left}
+#trillaUI[data-contact=true][data-mode=play] .tDialogue{background:#111813aa;padding:6px 10px}
+#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(14px,1.6vw,19px);line-height:1.23}
+@media (orientation:portrait){#trillaUI[data-contact=true][data-mode=play] .tFoot{top:calc(env(safe-area-inset-top) + 170px);left:7%;width:86%;text-align:center}#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(14px,3.4vw,18px)}}
+@media (orientation:landscape) and (max-height:500px){#trillaUI[data-contact=true][data-mode=play] .tFoot{top:calc(env(safe-area-inset-top) + 13px);left:10px;width:26vw}#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:13px}}
+/* v46.1 mixer, accessible and separate from the cinematic overlays */
+.tAudioPanel{position:absolute;right:0;top:44px;width:min(278px,90vw);padding:12px;background:#172019f5;color:#eadbb9;border:1px solid #b79a60;box-shadow:0 8px 30px #0008;font:14px Georgia,serif;text-align:left;z-index:100;pointer-events:auto}.tAudioPanel[hidden]{display:none!important}.tAudioPanel strong,.tAudioPanel small{display:block;margin-bottom:6px;text-align:center}.tAudioPanel small{font-size:11px;color:#c2b391}.tAudioPanel label{display:grid;grid-template-columns:74px 1fr 35px;align-items:center;gap:8px;margin:10px 0}.tAudioPanel input{width:100%!important;min-width:0;accent-color:#b79a60}.tAudioPanel span{text-align:right;font-size:12px}
+/* v48: readable, segmented subtitles; contact has its own safe zone. */
+#trillaUI[data-explore=false][data-mode=play] .tFoot{width:min(92%,690px)}
+#trillaUI[data-explore=false][data-mode=play] #tLine{font-size:clamp(20px,2.4vw,27px);line-height:1.25}
+#trillaUI[data-contact=true][data-mode=play] .tFoot{top:calc(env(safe-area-inset-top) + 132px);left:clamp(12px,2vw,32px);width:min(38vw,460px);text-align:left}
+#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(19px,2.05vw,25px);line-height:1.24}
+#trillaUI[data-flight=true] #tLook{display:block}
+#tChoices button:disabled,#tInteract:disabled{opacity:.55;cursor:default}
+#trillaUI[data-mode=end] #tCertificate{animation:certificate48 1.6s ease both}
+@keyframes certificate48{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media (orientation:portrait){#trillaUI[data-contact=true][data-mode=play] .tFoot{top:calc(env(safe-area-inset-top) + 160px);left:5%;width:90%;text-align:center}#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(18px,4.5vw,23px)}}
+@media (orientation:landscape) and (max-height:500px){#trillaUI[data-contact=true][data-mode=play] .tFoot{top:calc(env(safe-area-inset-top) + 12px);left:10px;width:37vw}#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(16px,2.7vh,20px)}.tHead{top:calc(env(safe-area-inset-top) + 8px)}.tHead h2{font-size:25px}}
+@media (prefers-reduced-motion:reduce){#tCertificate{animation:none!important}#tProgress{transition:none}}
+
+/* v49: real loading barrier and responsive subtitle placement. */
+#tLoad49{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 28%,#283c2b,#0a120e 65%,#050907);color:#e5d4aa;pointer-events:auto;opacity:1;transition:opacity .60s ease;}
+#tLoad49.reveal{opacity:0;pointer-events:none;}.tLoad49Card{width:min(84%,470px);padding:36px 25px;border:1px solid #9d89575e;box-shadow:0 0 70px #0006;background:#111e14a6;}
+.tLoad49Card small{font:600 12px Cinzel,Georgia;letter-spacing:.15em;}.tLoad49Mark{font-size:36px;color:#bca16a;margin:18px 0 0}.tLoad49Card h2{font:600 clamp(32px,7vw,48px) Cinzel,Georgia;letter-spacing:.12em;margin:8px 0}.tLoad49Card p{font-size:22px;font-style:italic}.tLoad49Card progress{display:block;width:100%;height:8px;accent-color:#c6ae73;margin:24px auto 12px}.tLoad49Card span{display:block;min-height:42px;font-size:15px;line-height:1.4;color:#c8c0a5;}
+#trillaUI[data-contact=true][data-mode=play] .tFoot{width:min(54vw,630px);top:calc(env(safe-area-inset-top) + 110px);left:clamp(12px,2vw,32px)}
+#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(21px,2.2vw,28px);line-height:1.25}
+@media (orientation:portrait){#trillaUI[data-contact=true][data-mode=play] .tFoot{top:calc(env(safe-area-inset-top) + 145px);width:92%;left:4%}#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(19px,4.6vw,24px)}}
+@media (orientation:landscape) and (max-height:500px){#trillaUI[data-contact=true][data-mode=play] .tFoot{top:12px;width:44vw;left:10px}#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(17px,2.8vh,20px)}}
+
+/* v50: loading image, real progress, wide contact caption */
+#tLoad49{background:linear-gradient(180deg,#080e0bd9,#0a100dd1),url("assets/private/v50/loading.png") center/cover no-repeat;}
+.tLoad49Card{width:min(90%,560px);padding:clamp(20px,5vh,42px) clamp(20px,4vw,42px);backdrop-filter:blur(5px)}
+#trillaUI[data-contact=true][data-mode=play] .tFoot{width:min(65vw,760px);top:calc(env(safe-area-inset-top) + 100px);left:clamp(14px,2vw,36px)}
+#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(21px,2.3vw,30px)}
+@media (orientation:portrait){#trillaUI[data-contact=true][data-mode=play] .tFoot{width:92%;left:4%;top:calc(env(safe-area-inset-top) + 142px)}#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(19px,4.6vw,25px)}}
+@media (orientation:landscape) and (max-height:500px){#trillaUI[data-contact=true][data-mode=play] .tFoot{width:50vw;left:10px;top:12px}#trillaUI[data-contact=true][data-mode=play] #tLine{font-size:clamp(16px,3.0vh,21px)}}
+
+/* Recovered v52: standalone certificate */
+#tFinalFade52{position:absolute;inset:0;background:#000;opacity:0;z-index:60;pointer-events:none}
+#trillaUI[data-mode=finalFade] #tLook,#trillaUI[data-mode=end] #tLook,#trillaUI[data-mode=end] .tHead,#trillaUI[data-mode=end] .tFoot{display:none!important}
+#trillaUI[data-mode=end] #tCertificate{position:absolute;inset:0;z-index:70;overflow:auto;overscroll-behavior:contain;pointer-events:auto;box-sizing:border-box;padding:clamp(8px,2vw,24px);background:#201e18;color:#493422;border:0;animation:cert52 1.5s ease both;transform:none}
+@keyframes cert52{from{opacity:0}to{opacity:1}}
+.tCertPaper{box-sizing:border-box;min-height:100%;max-width:920px;margin:auto;background:radial-gradient(ellipse at center,#f4e7c8,#d5b986);padding:clamp(8px,2vw,24px);border:1px solid #ac8b50}
+.tCertInner{box-sizing:border-box;min-height:100%;border:3px double #997744;padding:clamp(12px,3vw,32px);font:clamp(15px,2.4vw,19px) Georgia,serif;color:#493422}
+#tCertificate h2{font:600 clamp(22px,4vw,38px) Cinzel,Georgia;margin:12px 0}#tCertificate h3{font:600 clamp(22px,4.6vw,40px) Cinzel,Georgia;color:#304a36;overflow-wrap:break-word;line-height:1.15;margin:22px 0 12px}#tCertificate h4{font:600 clamp(22px,4vw,34px) Cinzel,Georgia;color:#304a36;margin:8px 0}#tCertificate small,.tCertKicker,.tCertDate{letter-spacing:.08em;color:#725437;font-size:clamp(10px,2.3vw,13px)}.tCertType{color:#405c40;font-weight:bold}.tCertLead{margin:5px 0;color:#725437}#tCertificate dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 0;border-block:1px solid #a88a56}#tCertificate dt{font-size:12px;text-transform:uppercase;color:#725437;font-weight:bold}#tCertificate dd{margin:5px 0;overflow-wrap:anywhere}.tCertSeal{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#803e35;color:#d3ab75;border:4px double #a8684c;font-size:30px;margin:15px auto}.tCertTitle{font-style:italic}.tCertSignature{font-size:14px}#tCertificate #tEnd{margin:12px 0 0;touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){#trillaUI[data-mode=end] #tCertificate{animation:none}}

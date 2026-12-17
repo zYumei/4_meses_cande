@@ -1,0 +1,25 @@
+BASGIATH v46.2 — pruebas ejecutadas
+
+PASS: sintaxis e importación de módulos locales; entradas HTML (Three.js simulado en prueba de importación).
+PASS: controlador completo, siete fases, cuatro decisiones, una transición al expediente y limpieza.
+PASS: 9 combinaciones de mano/espera/mirada y respuestas finales; duraciones de voces simuladas hasta +70% respuesta, +100% pensamiento, +30% otras; sin solapamiento, espera de respuesta antes de caminar.
+PASS: grafo de audio simulado, 64 frases, 36 efectos incorporados desde v46.1, ciclo inhalación/exhalación/pausa, eventos de contacto separados, dos emisores de alas.
+PASS: simulación 7 actores en suelo seco y separación mínima entre bordes 0,260 m, con obstáculos simulados.
+PASS: residentes con modelos reales y terreno real; seis metas secas junto a dragones distintos (17,18,20,25,19,21). No incluye todos los obstáculos de la escena renderizada.
+PASS: rig y mallas reales de Vaerath y mano de Cande; entrada central (4,-105) y entrada lateral registrada (5.6857058977,-96.1946524864).
+Central: contacto máximo durante sostén 0,0071420741 m; 3,8 s; flexión de dedos 0,045 rad; impactos por pata [5,7,5,8], distancia máxima al suelo al detectar impacto 0,03066125 m.
+Lateral: contacto máximo durante sostén 0,0046479284 m; 3,8 s; flexión de dedos 0,045 rad; impactos [9,10,9,12], distancia máxima al suelo al detectar impacto 0,03187584 m.
+PASS: separación geométrica de montura; apoyo con error mínimo numérico del orden de 1e-9 m; texturas simuladas, sin WebGL.
+PASS: montaje de geometría y shader de entorno en CPU (no compilación GPU).
+PENDIENTE: prueba visual y auditiva en navegador y móvil, render final del cielo y montaña, sincronía perceptiva y deslizamiento, rutas en escena completa, voces naturales definitivas.
+
+Comandos desde raíz:
+node --experimental-vm-modules test-trilla-v462-imports.mjs
+node test-trilla-controller-v462.mjs
+node test-trilla-v462-voice.mjs
+node test-trilla-v462-polish.mjs
+node test-trilla-v462-audio.mjs
+node --import ./tools/three-node-loader.mjs test-trilla-v462-residents.mjs
+node --import ./tools/three-node-loader.mjs test-trilla-v462-rig.mjs
+
+PASS: importador parcial de voces; copia un archivo local y conserva las otras 63 entradas y el manifiesto original.

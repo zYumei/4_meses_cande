@@ -1,0 +1,48 @@
+/* v64.5: solo la presentación del certificado. */
+#trillaUI[data-mode=end] #tCertificate{background:radial-gradient(ellipse at 50% 30%,#26261c,#100f0c 75%);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));color:#e9d9aa;scrollbar-color:#967b45 #191710;touch-action:pan-y pinch-zoom;}
+#tCertificate[data-art=ready] .tCertLegacy{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;overflow:hidden!important;clip-path:inset(50%);padding:0!important;margin:-1px!important;border:0!important;white-space:nowrap!important;}
+#tCertificate .tCert645Visual{width:100%;margin:0 auto;}
+#tCertificate .tCert645View{display:flex;justify-content:center;align-items:flex-start;overflow:auto;max-width:100%;margin:auto;touch-action:pan-x pan-y pinch-zoom;}
+#tCertificate .tCert645View img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 124px);max-height:calc(100dvh - 124px);object-fit:contain;flex:none;box-shadow:0 7px 28px #0009;}
+#tCertificate .tCert645Actions,#tCertificate .tCert645Continue{display:flex;justify-content:center;align-items:center;margin:8px auto 0;}
+#tCertificate #tCert645Zoom{font:500 13px Georgia,serif;min-height:36px;padding:6px 14px;background:transparent;color:#e4cf99;border:1px solid #80683c;touch-action:manipulation;}
+#tCertificate #tEnd{position:relative;display:inline-block;margin:0;min-height:44px;max-width:100%;padding:10px 28px;font:600 clamp(11px,2.5vw,14px) Cinzel,Georgia,serif;letter-spacing:.045em;text-transform:uppercase;color:#f0d18a;background:linear-gradient(180deg,#314435,#122119);border:3px double #c8a65e;box-shadow:inset 0 0 0 2px #18271d,0 3px 9px #0008;touch-action:manipulation;}
+#tCertificate #tEnd::before,#tCertificate #tEnd::after{content:'✦';font-size:11px;position:absolute;top:50%;transform:translateY(-50%);color:#c8a65e;}
+#tCertificate #tEnd::before{left:8px}#tCertificate #tEnd::after{right:8px}
+#tCertificate #tEnd:hover{background:linear-gradient(#405b45,#1b3022)}
+#tCertificate button:focus-visible,#tCert645View:focus-visible{outline:2px solid #f5d78e;outline-offset:3px}
+#tCertificate[data-zoom=on] .tCert645View{justify-content:flex-start;max-height:calc(100vh - 124px);max-height:calc(100dvh - 124px);}
+#tCertificate[data-zoom=on] .tCert645View img{width:max(100%,760px);max-width:none;max-height:none;height:auto;box-shadow:none;}
+@media(min-width:780px){#tCertificate[data-zoom=on] .tCert645View{max-width:1088px;}#tCertificate[data-zoom=on] .tCert645View img{width:100%;}}
+@media(max-height:360px){#tCertificate .tCert645View img{max-height:none;max-width:min(100%,420px)}#tCertificate[data-zoom=on] .tCert645View{max-height:200px}}
+
+/* v64.6: layout móvil, sin modificar el arte ni el flujo de la Trilla. */
+@media (orientation:portrait) and (max-width: 800px){
+  #trillaUI[data-mode=end] #tCertificate[data-art=ready]{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    padding:calc(env(safe-area-inset-top,0px) + 49px) max(3px,env(safe-area-inset-right,0px)) max(9px,env(safe-area-inset-bottom,0px)) max(3px,env(safe-area-inset-left,0px));
+    gap:0;overflow:auto; background:radial-gradient(ellipse at 50% 45%,#363022 0%,#1a1812 65%,#11100d 100%);
+  }
+  body[data-cert646="normal"] #aud{top:calc(env(safe-area-inset-top,0px) + 5px);right:8px;gap:6px;}
+  body[data-cert646="normal"] #aud button{width:33px;height:33px;min-height:33px;}
+  body[data-cert646="normal"] #vol{width:70px;}
+  #tCertificate[data-art=ready] .tCert645Visual{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;flex:0 1 auto;width:100%;margin:0;}
+  #tCertificate[data-art=ready] .tCert645View{width:100%;min-height:0;overflow:visible;align-items:center;}
+  #tCertificate[data-art=ready] .tCert645View img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 153px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 153px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));}
+  #tCertificate .tCert645Actions{margin:6px auto 0;flex:none;}
+  #tCertificate #tCert645Zoom{min-height:36px;padding:6px 16px;font-size:13px;}
+  #tCertificate .tCert645Continue{margin:6px auto 0;flex:none;width:min(100%,390px);}
+  #tCertificate #tEnd{min-height:44px;width:100%;padding:9px 26px;font-size:clamp(11px,3.2vw,14px);}
+}
+/* La ampliación usa todo el espacio visible. El usuario puede desplazar el papel
+   horizontal y verticalmente y cerrar con el mismo botón o Escape. */
+#trillaUI[data-mode=end] #tCertificate[data-art=ready][data-zoom=on]{display:block;padding:0;overflow:hidden;background:#0c0b09;}
+#tCertificate[data-art=ready][data-zoom=on] .tCert645Visual{display:block;position:absolute;inset:0;width:100%;margin:0;}
+#tCertificate[data-art=ready][data-zoom=on] .tCert645View{position:absolute;inset:0 0 calc(55px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:none;display:block;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;}
+#tCertificate[data-art=ready][data-zoom=on] .tCert645View img{width:max(100%,850px);height:auto;max-width:none;max-height:none;object-fit:contain;margin:0 auto;box-shadow:none;}
+#tCertificate[data-art=ready][data-zoom=on] .tCert645Actions{position:absolute;bottom:env(safe-area-inset-bottom,0px);left:0;right:0;height:55px;margin:0;background:#15140f;z-index:2;border-top:1px solid #735c36;}
+#tCertificate[data-art=ready][data-zoom=on] #tCert645Zoom{min-height:42px;}
+#tCertificate[data-art=ready][data-zoom=on] .tCert645Continue{display:none;}
+body[data-cert646="zoom"] #aud{visibility:hidden;}
+@media(min-width:801px){#tCertificate[data-art=ready][data-zoom=on] .tCert645View img{width:max(850px,min(100%,1112px));}}
+@media (orientation:portrait) and (max-height:420px){#trillaUI[data-mode=end] #tCertificate[data-art=ready]:not([data-zoom=on]){justify-content:flex-start;}#tCertificate[data-art=ready]:not([data-zoom=on]) .tCert645View img{max-height:none;}}

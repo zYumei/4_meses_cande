@@ -1,0 +1,51 @@
+{
+  "origen": "Imagen 4 PC",
+  "resolucion_origen": [
+    1672,
+    941
+  ],
+  "fragmentos": [
+    {
+      "archivo": "7_fragmento_01.png",
+      "x_en_imagen_4": 704,
+      "y_en_imagen_4": 670,
+      "ancho": 151,
+      "alto": 131
+    },
+    {
+      "archivo": "7_fragmento_02.png",
+      "x_en_imagen_4": 832,
+      "y_en_imagen_4": 704,
+      "ancho": 117,
+      "alto": 115
+    },
+    {
+      "archivo": "7_fragmento_03.png",
+      "x_en_imagen_4": 658,
+      "y_en_imagen_4": 806,
+      "ancho": 33,
+      "alto": 26
+    },
+    {
+      "archivo": "7_fragmento_04.png",
+      "x_en_imagen_4": 711,
+      "y_en_imagen_4": 827,
+      "ancho": 74,
+      "alto": 50
+    },
+    {
+      "archivo": "7_fragmento_05.png",
+      "x_en_imagen_4": 670,
+      "y_en_imagen_4": 865,
+      "ancho": 22,
+      "alto": 16
+    },
+    {
+      "archivo": "7_fragmento_06.png",
+      "x_en_imagen_4": 792,
+      "y_en_imagen_4": 866,
+      "ancho": 24,
+      "alto": 19
+    }
+  ]
+}
