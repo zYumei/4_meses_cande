@@ -142,7 +142,7 @@ function hideLayer(){layerRequest++;layered=false;layerLoading=false;layerData=n
 function paint(){
  if(!layered||!layerData||!cx)return;
  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
- const d=Math.min(devicePixelRatio||1,2);
+ const d=Math.min(devicePixelRatio||1,2,window.BasgiathCompat?.dpr2d||2);
  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
  const {base,ims}=layerData, r=rocks[renderMode],scale=Math.max(w/base.width,h/base.height),bw=base.width*scale,bh=base.height*scale;

@@ -1723,7 +1723,7 @@ function waterWorld(scene,boulder,ledge,reflectionHDR,renderer,collision){
  const loadWater=(name)=>{const t=tl.load(W+name);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t;};
  const normalLake=loadWater('lake-normal.jpg'),normalFall=loadWater('fall-normal.jpg'),normalCalm=loadWater('calm-normal.jpg'),foamMap=loadWater('foam-opacity.jpg'),foamNormal=loadWater('foam-normalgl.jpg');
  const skyMap=reflectionHDR||tl.load(BASE+'v41/sky-v41.jpg');if(!reflectionHDR)skyMap.colorSpace=T.SRGBColorSpace;
- const rt=new T.WebGLRenderTarget(mobile()?384:640,mobile()?256:384,{type:T.HalfFloatType,depthBuffer:true});
+ const rt=new T.WebGLRenderTarget(globalThis.BasgiathCompat?.low?256:mobile()?384:640,globalThis.BasgiathCompat?.low?192:mobile()?256:384,{type:renderer.extensions.has("EXT_color_buffer_float")?T.HalfFloatType:T.UnsignedByteType,depthBuffer:true});
  const reflectionMatrix=new T.Matrix4(),reflectionReady={value:0},waterObjects=[];
  const bedMap=assetTex('river_small_rocks-color.jpg');
  const uniforms={clock,lakeLevel:{value:LAKE_Y},impactXZ:{value:new T.Vector2(impact.x,impact.z)},impactWidth:{value:impact.width},skyMap:{value:skyMap},normalLake:{value:normalLake},normalFall:{value:normalFall},normalCalm:{value:normalCalm},foamMap:{value:foamMap},foamNormal:{value:foamNormal},bedMap:{value:bedMap},reflectMap:{value:rt.texture},reflectMatrix:{value:reflectionMatrix},reflectReady:reflectionReady,fogColor:{value:scene.fog.color},fogDensity:{value:scene.fog.density},kind:{value:0}};
@@ -1987,19 +1987,20 @@ export async function createTrilla(onStatus){
  let tracking=true;const stopTracking=()=>{if(tracking){tracking=false;restores.forEach(f=>f());}};
  const stageStatus=msg=>{tracker.stage=msg;onStatus(msg,{done:tracker.finished,total:tracker.started});};
 
- let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch(err){stopTracking();throw err;}
+ let renderer;try{renderer=new T.WebGLRenderer({antialias:!(globalThis.BasgiathCompat?.low),powerPreference:globalThis.BasgiathCompat?.mobile?'default':'high-performance'});}catch(err){stopTracking();throw err;}
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
- const canvas=renderer.domElement;canvas.id='trilla3dCanvas';canvas.style.cssText='position:fixed;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;display:none';document.body.appendChild(canvas);
+ const canvas=renderer.domElement;let disposed681=false;canvas.addEventListener?.('webglcontextlost',e=>{if(disposed681)return;e.preventDefault();globalThis.dispatchEvent(new CustomEvent('basgiath-3d-lost',{detail:'trilla'}))});canvas.id='trilla3dCanvas';canvas.style.cssText='position:fixed;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;display:none';document.body.appendChild(canvas);
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(67,1,.045,420);scene.add(camera);
  scene.background=new T.Color(0xa6b1ad);scene.fog=new T.FogExp2(0xa6b1a3,.015);
  const sky=atmosphericSky(scene),sunDir=V(-.48,.70,-.50).normalize();
  const hemi=new T.HemisphereLight(0xdce6e8,0x806143,1.02);scene.add(hemi);
- const sun=new T.DirectionalLight(0xffe0ad,3.20);sun.castShadow=true;sun.shadow.mapSize.set(mobile()?1024:2048,mobile()?1024:2048);
+ const sun=new T.DirectionalLight(0xffe0ad,3.20);sun.castShadow=true;sun.shadow.mapSize.set(globalThis.BasgiathCompat?.low?512:mobile()?1024:2048,globalThis.BasgiathCompat?.low?512:mobile()?1024:2048);
  Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:125});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.035;sun.shadow.bias=-.00012;scene.add(sun,sun.target);
  const rim=new T.DirectionalLight(0xc0dce6,.48);rim.position.set(15,10,18);scene.add(rim);
  const collision=[];let valleySound=null,waterSystem=null;
  const sceneFade=document.getElementById('tSceneFade');
  function dispose(){
+ disposed681=true;
  if(sceneFade)sceneFade.style.opacity='0';
  valleySound?.dispose();waterSystem?.dispose();canvas.remove();const geos=new Set(),mats=new Set(),texs=new Set();
  scene.traverse(o=>{if(o.geometry)geos.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){mats.add(m);for(const v of Object.values(m))if(v?.isTexture)texs.add(v);for(const t of m.userData?.ownedTextures48||[])texs.add(t);if(m.uniforms)for(const u of Object.values(m.uniforms))if(u?.value?.isTexture)texs.add(u.value);}});
@@ -2052,7 +2053,7 @@ export async function createTrilla(onStatus){
  const soundStatus=valleySound.status();if(soundStatus.available&&soundStatus.loadedVoice!==64)throw new Error('No se pudieron preparar las 64 voces locales.');
  stopTracking();onStatus('Escenario preparado',{done:tracker.started,total:tracker.started,ready:true});
  const forestCells=scene.children.filter(o=>o.userData.forestCell),detailCells=scene.children.filter(o=>o.userData.detail48),propCells53=scene.children.filter(o=>o.userData.cell53&&!o.userData.forestCell&&!o.userData.detail48);
- let lastW=0,lastH=0,quality=1,frames=0,total=0,lastX=0,lastZ=0,lastStep=0,lastEvent=0,lastPhase=0,prevChoice=null,lastDebug=-10;
+ let lastW=0,lastH=0,quality=globalThis.BasgiathCompat?.initial3d||1,frames=0,total=0,lastX=0,lastZ=0,lastStep=0,lastEvent=0,lastPhase=0,prevChoice=null,lastDebug=-10;
  const debug445=new URLSearchParams(location.search).has('debug445');
  const v=V(),target=V(),camTarget=V(),openingFocus=V(0,1.7,-5.6);let walk48={phase:0,amplitude:0},lastPlayer=null,previousMountEye=null,mountStride=0;let mountPlan=null,climb49=null,lastWing=-Infinity,lastState=null,handLook=null;let openingExit=null,openingRole='Superior',redYaw=null,redAim=0,encounterLook=null;
  const footDetector=makeFootDetector(),wingDetector=makeWingDetector();let footShake=0,wingMotion={offset:0,pitch:0},lastRoot=null,footCount=0,wingCount=0;const footEvents=[];
@@ -2094,7 +2095,7 @@ export async function createTrilla(onStatus){
   }
   cur.speed=speed;cur.talkOffset=wanted.talkOffset||0;if(!wanted.speed)cur.pace=0;npcMotion.set(c,cur);npcRoutes.set(c,nav);cur.eyeTarget=wanted.eyeTarget||null;c.update(dt,t,speed>.015,talking,cur);return cur;
  }
- function resize(){const a=innerWidth,b=innerHeight;if(a===lastW&&b===lastH)return;lastW=a;lastH=b;renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile()?1.25:1.7)*quality);renderer.setSize(a,b,false);camera.aspect=a/b;camera.fov=phaseNow>=5?(a<b?104:82):(a<b?83:64);camera.updateProjectionMatrix();}
+ function resize(){const a=innerWidth,b=innerHeight;if(a===lastW&&b===lastH)return;lastW=a;lastH=b;renderer.setPixelRatio(Math.min(devicePixelRatio||1,globalThis.BasgiathCompat?.dpr3d||2,mobile()?1.25:1.7)*quality);renderer.setSize(a,b,false);camera.aspect=a/b;camera.fov=phaseNow>=5?(a<b?104:82):(a<b?83:64);camera.updateProjectionMatrix();}
  let dangerGrid=null,dangerGridAt=-1,phaseNow=1;
  function moveAllowed(x,z){
   if(!valleyClear(x,z,.35)||(!walkableSlope(x,z)&&Math.abs(ground(x,z)-ground(lastX,lastZ))>.08))return false;

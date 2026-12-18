@@ -26,7 +26,7 @@ function hud(){
 async function load(){
  const mark=++token;resetInput();const loader=$('tLoad49'),loadText=$('tLoad49Text'),loadBar=$('tLoad49Progress');if(loader){loader.hidden=false;loader.classList.remove('reveal');loadText.textContent='Preparando el valle…';loadBar.removeAttribute('value');}const cert=$('tCertificate');if(cert)cert.hidden=true;finalAge=0;lastProfile=null;$('tFinalFade52').style.opacity='0';setMode('load','Preparando el valle de la Trilla…');lastOptions=lastLine='';choices.replaceChildren();choices.hidden=true;
  try{
-  api=await import('./trilla-state.mjs?v=5601');const renderer=await import('./trilla3d.mjs?v=5901');
+  api=await import('./trilla-state.mjs?v=5601');const renderer=await import('./trilla3d.mjs?v=6810');
   if(renderer.BASGIATH_BUILD59!=='59-dark-rock-02')throw new Error('Se cargó un renderer anterior. Abrí el servidor de v59.1 en el puerto 8061.');console.info('[Basgiath v59.1] build 59-dark-rock-02');
   const instance=await renderer.createTrilla((msg,p)=>{if(active&&mark===token){status.textContent=msg;if(loadText)loadText.textContent=msg+(p?.total?` · ${Math.floor(100*p.done/p.total)} % · ${p.done}/${p.total} recursos`: '');if(loadBar&&p?.total){loadBar.max=p.total;loadBar.value=p.done;}}});
   if(!active||mark!==token){instance.dispose();return;}
@@ -88,6 +88,7 @@ document.addEventListener('mousemove',e=>{if(lookMode()&&document.pointerLockEle
 run.addEventListener('pointerdown',e=>{running=true;run.setPointerCapture(e.pointerId)});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])run.addEventListener(ev,()=>{running=false});
 interact.onclick=()=>{if(api&&state&&!world?.voiceTiming?.()?.busy&&api.observe(state)){audio('step',.12,500);hud();}};
+addEventListener('basgiath-3d-lost',e=>{if(active&&e.detail==='trilla'){setMode('error','Se perdió el contexto gráfico. Reintentá en modo compatible.');window.BasgiathCompat?.error('Se perdió el contexto 3D',null,7);}});
 retry.onclick=()=>{if(world){world.dispose();world=null;}load();};
 end.onclick=()=>{if(!sent){sent=Flow.go(9,'flash');}};
 addEventListener('blur',resetInput);document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)resetInput();});

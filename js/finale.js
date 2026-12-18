@@ -6,8 +6,8 @@ let bg=new Image(),bgOK=false,T=0,V,fl=[],cs={x:0,y:0},sad=[800,700],txt=[0,0,0]
 const LEDGE_Y=900,PX=700,VS=.62,AX=768,AY=935;
 // [ilustración, plano d, escala, rumbo, velocidad, altura, amplitud, aparece(s), ondulación, fase]. La dorada (Andarna) es la más pequeña.
 const CFG=[['negro',.86,.44,-1,64,380,70,2.0,5.2,.9],['dorado',.62,.2,1,52,230,60,3.4,6.1,.4],['rojo',.66,.34,-1,44,330,90,4.6,5.7,1.7],['azul',.42,.26,1,76,150,50,6.0,7.3,2.6],['naranja',.46,.28,-1,38,260,80,7.2,6.6,3.2],['marron',.34,.22,1,58,110,45,8.4,8.0,4.1]];
-function init(){bg.onload=()=>bgOK=true;bg.src='assets/fin-bg.webp';E.Scenes[11]={canvas:true,enter,update,draw,leave(){}}}
-function enter(){T=0;V=SD.flightState('verde',3);
+function init(){bg.onload=()=>bgOK=true;E.Scenes[11]={canvas:true,enter,update,draw,leave(){}}}
+function enter(){if(!bg.getAttribute('src'))bg.src='assets/fin-bg.webp';SD.load();T=0;V=SD.flightState('verde',3);
  fl=CFG.map(([id,d,s,dir,v,y0,A,at,w,ph],i)=>({id,d,s,dir,v,y0,A,at,w,ph,f:SD.flightState(id,i+2),x:0,y:0,ang:0,vis:0}));
  mounted=false;txt=[0,0,0];againOn=0;lastFlap=0;['.fin-t1','.fin-t2','.fin-t3'].forEach(s=>$(s).classList.remove('in'));$('#again').classList.remove('in');UI.hideNext();
  cs.x=PX+250;cs.y=LEDGE_Y;cam.x=800;cam.y=760;cam.z=1.6*(E.portrait?.62:1);Aud.play('wings')}

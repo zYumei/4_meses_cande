@@ -153,7 +153,7 @@ async function settle(e=token,timeout=1500){
  if(!active||token!==e)return false;
  offsets=goals.slice();velocities=goals.map(()=>0);paint(0);return true;
 }
-function canvasSize(c,ctx){const w=world.clientWidth,h=world.clientHeight,d=Math.min(devicePixelRatio||1,1.5);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);return[w,h]}
+function canvasSize(c,ctx){const w=world.clientWidth,h=world.clientHeight,d=Math.min(devicePixelRatio||1,1.5,window.BasgiathCompat?.dpr2d||1.5);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);return[w,h]}
 
 function rockPosition(j,a){
  const o=stage.info.rocks[j];let x=o.x,y=o.y+offsets[j],scale=1,angle=0;
@@ -556,7 +556,7 @@ async function orient(){
  }catch(err){note(err.message)}
 }
 function enter(){if(active)leave();active=true;clearCombatVoices();precisionLower=false;token++;index=-1;shot='';falling=null;impactState=null;objectGravity=[100,100];permanentSink=0;damageLevel=0;renderedDamage=0;compressionBaseline=0;collapseAssets=null;fieldActivated=false;collapseReleased=false;collapseApproach=null;releaseFrame=null;dust=[];collapseDebris=[];finished=locked=phaseBusy=false;gameType='';dropAt=0;selected=-1;lifted.clear();clearLayer();particles=[];section.hidden=false;section.className='';dip.classList.add('dark');dialog.hidden=false;game.hidden=true;next.onclick=advance;pause(reduce.matches);last=0;raf=requestAnimationFrame(frame);audioEpoch++;unlock.hidden=Aud.ctx?.state==='running';if(Aud.ctx?.state==='running')audioStart();safeMood('mist');audioTimer=setInterval(()=>{if(!active||document.hidden||finished)return;if(['2','3','4','7','9'].includes(shot))cue('breath',.09)},3200);window.addEventListener('keydown',key);mq.addEventListener('change',orient);show(0);}
-function leave(){token++;active=false;clearCombatVoices();releaseFrame?.resolve?.();locked=false;finished=false;falling=null;releaseFrame=null;collapseApproach=null;phaseBusy=false;dropAt=0;stopTyping();cancelAnimationFrame(raf);clearLayer();audioStop();section.hidden=true;window.removeEventListener('keydown',key);mq.removeEventListener('change',orient);try{Aud.setTrillaMix(null,null)}catch(_){}}
+function leave(){token++;active=false;clearCombatVoices();releaseFrame?.resolve?.();locked=false;finished=false;falling=null;releaseFrame=null;collapseApproach=null;phaseBusy=false;dropAt=0;stopTyping();cancelAnimationFrame(raf);clearLayer();imageCache.clear();layerCache.clear();audioStop();section.hidden=true;window.removeEventListener('keydown',key);mq.removeEventListener('change',orient);try{Aud.setTrillaMix(null,null)}catch(_){}}
 E.Scenes[ID]={canvas:false,enter,leave};
 window.__basgiathDominio={status:()=>({active,index,shot,finished,locked,game:gameType,step:gameStep,round,precisionLower,gravity,lifted:[...lifted],selected,layer:stage?.k,mode:mode(),dropWindow,phaseBusy,lines:lines.length,gravityByRock:[...objectGravity],permanentSink,damageLevel,offsets:[...offsets],goals:[...goals],fieldActivated,combatSpeaking,collapseImpact:releaseFrame?.hit??false,collapseElapsed:releaseFrame?.elapsed??null,renderedDamage,ground:stage?stage.info.rocks.map((_,j)=>groundOffset(j)):[],area:stage?area():null,impact:impactState?{...impactState}:null})};
 })();

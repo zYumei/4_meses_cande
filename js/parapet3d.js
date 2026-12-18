@@ -339,8 +339,8 @@
   function initGL(){
     canvas=$('#p3dCanvas');
     if(!canvas)throw new Error('No se encontró el lienzo del Parapeto.');
-    gl=canvas.getContext('webgl',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'})
-      ||canvas.getContext('experimental-webgl',{alpha:false,antialias:true,depth:true});
+    gl=canvas.getContext('webgl',{alpha:false,antialias:!window.BasgiathCompat?.low,depth:true,powerPreference:window.BasgiathCompat?.mobile?'default':'high-performance'})
+      ||canvas.getContext('experimental-webgl',{alpha:false,antialias:!window.BasgiathCompat?.low,depth:true});
     if(!gl)throw new Error('No necesitás instalar nada. Este navegador no pudo crear un contexto WebGL. Actualizá Chrome o Brave y el sistema del dispositivo; en una computadora, activá la aceleración por hardware. Si vuelve a ocurrir en el celular, puede ser una limitación de la GPU o de WebGL del dispositivo.');
     const vs=shader(gl.VERTEX_SHADER,vertexSource),fs=shader(gl.FRAGMENT_SHADER,fragmentSource);
     program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
@@ -576,7 +576,7 @@
   }
   function resize(){
     if(!gl||!canvas)return;mobile=innerWidth<700;
-    const d=Math.min(devicePixelRatio||1,mobile?1.5:1.8);
+    const d=Math.min(devicePixelRatio||1,window.BasgiathCompat?.dpr3d||2,mobile?1.5:1.8);
     const w=Math.max(1,Math.round(innerWidth*d)),h=Math.max(1,Math.round(innerHeight*d));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
     perspective(projection,mobile?82*Math.PI/180:74*Math.PI/180,w/h,.08,6000);
@@ -690,7 +690,7 @@
     const hint=$('#p3dTiltHint');
     const useFallback=(message='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE')=>{
       tiltEnabled=false;swipeFallback=true;tiltCalibration=null;tiltCalibrationSamples.length=0;
-      window.removeEventListener('deviceorientation',onDeviceOrientation,true);
+      window.removeEventListener('deviceorientation',onDeviceOrientation,true);syncModeButton();
       if(tiltCalibrationTimer){clearTimeout(tiltCalibrationTimer);tiltCalibrationTimer=0;}
       const resolve=tiltCalibrationResolve;tiltCalibrationResolve=null;if(resolve)resolve(false);
       if(hint)hint.textContent=message;
@@ -720,11 +720,17 @@
         },1200);
       });
       if(!calibrated)return useFallback();
-      if(hint)hint.textContent='CENTRO 0 · INCLINÁ A IZQUIERDA Y DERECHA';
+      if(hint)hint.textContent='CENTRO 0 · INCLINÁ A IZQUIERDA Y DERECHA';syncModeButton();
       return true;
     }catch(err){console.warn('Sensor de inclinación no disponible:',err);return useFallback();}
   }
+  function syncModeButton(){const b=$('#p3dControlMode');if(b){b.hidden=!mobile;b.textContent=tiltEnabled?'Usar control táctil':'Probar inclinación';}}
   function bindControls(){
+    const modeButton=$('#p3dControlMode');if(modeButton){modeButton.onclick=async()=>{
+      if(tiltEnabled){tiltEnabled=false;swipeFallback=true;tiltAxis=0;window.removeEventListener('deviceorientation',onDeviceOrientation,true);$('#p3dTiltHint').textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';}
+      else{modeButton.disabled=true;try{await enableTilt()}finally{modeButton.disabled=false;}}
+      syncModeButton();
+    };}
     document.querySelectorAll('[data-p3d-input]').forEach(btn=>{
       if(btn.dataset.bound==='1')return;btn.dataset.bound='1';const name=btn.dataset.p3dInput;
       const down=e=>{e.preventDefault();try{btn.setPointerCapture(e.pointerId)}catch(_){}setInput(name,true);btn.classList.add('pressed');};
@@ -782,7 +788,7 @@
   function update(dt){
     t+=dt;advanceRain(dt);
     if(state==='playing'){
-      if(tiltEnabled&&lastOrientationAt&&performance.now()-lastOrientationAt>2400){tiltEnabled=false;swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';}
+      if(tiltEnabled&&lastOrientationAt&&performance.now()-lastOrientationAt>2400){tiltEnabled=false;swipeFallback=true;const hint=$('#p3dTiltHint');if(hint)hint.textContent='DESLIZÁ A IZQ. O DER. PARA EQUILIBRARTE';syncModeButton();}
       gustTimer-=dt;
       if(gustTimer<=0){gustTimer=Math.max(2.1,rand(3.4,6)-progress*1.3);gustPower=rand(.46,.72)*(.8+progress*.85);gustDir=Math.random()<.5?-1:1;gustLife=rand(1.45,2.35)+progress*.35;playSound('gust',.16,2,.3+gustPower*.25);}
       gustLife-=dt;if(gustLife<=0)gustPower=Math.max(0,gustPower-dt*.55);
@@ -839,7 +845,7 @@
       const required=['panorama','piedra','valle','cielo'].filter(name=>!textureStatus[name]?.ok);
       if(required.length)throw new Error('No se pudieron preparar estas texturas del Parapeto: '+required.join(', ')+'. Revisá la conexión y recargá la página.');
       if(failed.length)console.warn('Texturas opcionales con fallback:',failed);
-      resetRun();active=true;last=performance.now();if(!raf)raf=requestAnimationFrame(frame);
+      syncModeButton();resetRun();active=true;last=performance.now();if(!raf)raf=requestAnimationFrame(frame);
     }catch(err){if(token===enterToken)showError(err);return false;}
     finally{if(token===enterToken)enterPending=false;}
   }

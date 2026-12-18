@@ -14,7 +14,7 @@ const specs=[
  {a:4,name:'La chimenea',mode:'chimney',n:10,desc:'Alterná las manos para ascender por las paredes. Mantené el ritmo: la fuerza de agarre disminuye con el tiempo.',hint:'Izquierda, derecha. Un apoyo a la vez.',win:'Tus manos alcanzan el borde. Solo falta la rampa.'},
  {a:5,name:'La rampa final',mode:'ramp',n:2,desc:'Tocá alternativamente IZQ. y DER. para ganar velocidad. Al llegar al borde, aferrate dentro de la zona verde.',hint:'Generá impulso alternando los pasos.',win:'Tus dedos alcanzan el borde. Con el último esfuerzo, subís a la cima.'}
 ];
-const pictures=['intro',...specs.map((_,i)=>String(i+1).padStart(2,'0'))].map(name=>{const im=new Image();im.decoding='async';im.src=`assets/guantelete/${name}.webp`;return im});
+const pictures=['intro',...specs.map((_,i)=>String(i+1).padStart(2,'0'))].map(name=>{const im=new Image();im.decoding='async';im.dataset.src=`assets/guantelete/${name}.webp`;return im});
 let mode='intro',i=0,s=null,elapsed=0,attempt=0,falls=0,runTime=0,completed=0,lastAsc=0,step=0,age=0,cool=0,needle=.5,grip=1,balance=0,bv=0,advance=0,charge=0,charged=false,expected='left',speed=0,rampPhase=0,roll=0,bump=0,held=new Set();
 const route=$('gRoute'),intro=$('gIntro'),stage=$('gStage'),panel=$('gPanel'),buttons=$('gButtons'),wrap=$('gMeterWrap'),feedback=$('gFeedback'),keyText=$('gKeys');
 function sound(n,...a){try{Aud.play(n,...a)}catch(_){}}
@@ -36,7 +36,7 @@ function zone(){const bonus=Math.min(.11,attempt*.025);let c=.7,w=.13;
 function good(){const [lo,hi]=zone();return needle>=lo&&needle<=hi;}
 function oscillator(period,offset=0){return .5+.5*Math.sin(age*Math.PI*2/period+offset);}
 function resetTrial(){elapsed=age=cool=0;step=0;needle=.5;grip=1;balance=bv=advance=charge=speed=rampPhase=roll=bump=0;charged=false;expected='left';releaseAll();stepsUI();}
-function enter(){Voces68.say(["s06_0043", "s06_0044", "s06_0045"]);mode='intro';i=0;s=specs[0];attempt=falls=completed=runTime=lastAsc=0;resetTrial();root.hidden=false;intro.hidden=false;stage.hidden=panel.hidden=route.hidden=true;UI.hideNext();UI.hideSkip();UI.hideQuote();UI.prompt('');UI.acts(null);UI.hold('',false);E.cam.z=1;E.cam.shx=E.cam.shy=0;try{Aud.setWind(.45,500)}catch(_){};}
+function enter(){for(const im of pictures)if(!im.getAttribute("src"))im.src=im.dataset.src;Voces68.say(["s06_0043", "s06_0044", "s06_0045"]);mode='intro';i=0;s=specs[0];attempt=falls=completed=runTime=lastAsc=0;resetTrial();root.hidden=false;intro.hidden=false;stage.hidden=panel.hidden=route.hidden=true;UI.hideNext();UI.hideSkip();UI.hideQuote();UI.prompt('');UI.acts(null);UI.hold('',false);E.cam.z=1;E.cam.shx=E.cam.shy=0;try{Aud.setWind(.45,500)}catch(_){};}
 function preview(index){Voces68.stop();i=index;s=specs[i];mode='ready';resetTrial();intro.hidden=true;stage.hidden=panel.hidden=route.hidden=false;wrap.hidden=true;routeUI();$('gTitle').textContent=s.name;$('gInstruction').textContent=s.desc;msg(attempt>=2?'Respirá. La ventana de reacción es ahora un poco más amplia.':attempt?'Volvé a intentarlo desde este obstáculo.':s.hint);setButtons([['start','Empezar obstáculo',startTrial]],'Leé la instrucción antes de iniciar.');}
 function startTrial(){if(mode!=='ready')return;mode='play';resetTrial();wrap.hidden=false;msg(s.hint);const m=s.mode;
  if(m==='balance')setButtons([['left','◀ Izquierda',null,true],['forward','Avanzar',null,true],['right','Derecha ▶',null,true]],'A / D · EQUILIBRIO    ESPACIO · AVANZAR');

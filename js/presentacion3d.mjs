@@ -518,17 +518,17 @@ function contact(scene,x,z,width,length,opacity){
 
 export async function createPresentation(onStatus){
  poseCache.clear();materialCache.clear();cliffMaterialCache.clear();clothingCache.clear();contactTex=null;uniformWeave=null;
- const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+ const renderer=new T.WebGLRenderer({antialias:!(globalThis.BasgiathCompat?.low),alpha:false,powerPreference:globalThis.BasgiathCompat?.mobile?'default':'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
- const canvas=renderer.domElement;canvas.id='presentation3dCanvas';canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:none;';
+ const canvas=renderer.domElement;let disposed681=false;canvas.addEventListener?.('webglcontextlost',e=>{if(disposed681)return;e.preventDefault();globalThis.dispatchEvent(new CustomEvent('basgiath-3d-lost',{detail:'presentacion'}))});canvas.id='presentation3dCanvas';canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:none;';
  document.body.appendChild(canvas);
  const scene=new T.Scene();scene.background=new T.Color(0x9aaebc);scene.fog=new T.FogExp2(0xa5b8c8,.0032);
  const camera=new T.PerspectiveCamera(68,1,.10,420);scene.add(camera);
  const sky=atmosphericSky(scene);
  scene.add(new T.HemisphereLight(0xd6e6ff,0x867255,.85));
  const sun=new T.DirectionalLight(0xffe3bf,3.25);sun.position.copy(SUN_DIR).multiplyScalar(64);sun.castShadow=true;
- sun.shadow.mapSize.set(mobile()?1536:2048,mobile()?1536:2048);
+ sun.shadow.mapSize.set(globalThis.BasgiathCompat?.low?512:mobile()?1024:2048,globalThis.BasgiathCompat?.low?512:mobile()?1024:2048);
  Object.assign(sun.shadow.camera,{left:-23,right:23,top:28,bottom:-28,near:1,far:135});sun.shadow.camera.updateProjectionMatrix();
  sun.shadow.normalBias=.022;sun.shadow.bias=-.00008;sun.shadow.radius=2.5;scene.add(sun,sun.target);
  const fill=new T.DirectionalLight(0xa4bddf,.22);fill.position.set(40,25,20);scene.add(fill);
@@ -601,8 +601,8 @@ export async function createPresentation(onStatus){
 
  onStatus('Preparando las animaciones de los cadetes…');
  const cadets=Array.from({length:6},(_,i)=>cadet(scene,i%2?girl:male,hum,i,talking,i%2===1));
- let width=0,height=0,quality=1,frames=0,total=0,t=0,goodWindows=0;
- function resize(){let w=innerWidth,h=innerHeight;if(w===width&&h===height)return;width=w;height=h;renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile()?1.4:1.8)*quality);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=mobile()?76:62;camera.updateProjectionMatrix();}
+ let width=0,height=0,quality=globalThis.BasgiathCompat?.initial3d||1,frames=0,total=0,t=0,goodWindows=0;
+ function resize(){let w=innerWidth,h=innerHeight;if(w===width&&h===height)return;width=w;height=h;renderer.setPixelRatio(Math.min(devicePixelRatio||1,globalThis.BasgiathCompat?.dpr3d||2,mobile()?1.4:1.8)*quality);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=mobile()?76:62;camera.updateProjectionMatrix();}
  function update(dt,time){
   t=time;resize();const z=-SPEED*t,phase=t*2*Math.PI*1.75;
   // Paso suave y continuo: dos pasos por ciclo de balance lateral, mirada estabilizada.
@@ -626,6 +626,7 @@ export async function createPresentation(onStatus){
  }
  function show(){canvas.style.display='block';resize();update(0,0);}
  function dispose(){
+ disposed681=true;
   canvas.remove();const geometries=new Set(),materials=new Set(),textures=new Set();
   scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:o.material?[o.material]:[])){materials.add(m);for(const val of Object.values(m))if(val?.isTexture)textures.add(val);if(m.uniforms)for(const u of Object.values(m.uniforms))if(u?.value?.isTexture)textures.add(u.value);}});
   if(scene.environment?.isTexture)textures.add(scene.environment);if(contactTex)textures.add(contactTex);

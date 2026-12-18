@@ -76,7 +76,7 @@ function hud(){let i=0;while(i+1<cues.length&&time>=cues[i+1][0])i++;if(i!==spok
 async function load(){
  let stamp=++token;setMode('loading','Preparando el valle tridimensional…');speaker.textContent='';line.textContent='';
  try{
-  const mod=await import('./presentacion3d.mjs?v=42.4');
+  const mod=await import('./presentacion3d.mjs?v=6810');
   const w=await mod.createPresentation(msg=>{if(active&&stamp===token)hint.textContent=msg});
   if(!active||stamp!==token){w.dispose();return;}
   world=w;world.show();time=0;last=performance.now();spoken=-1;nextStep=.45;step=0;setMode('walk','');hud();
@@ -84,7 +84,8 @@ async function load(){
 }
 function enter(){active=true;root.hidden=false;UI.hideNext();UI.hideSkip();UI.hideQuote();UI.prompt('');UI.hold('',false);UI.acts(null);Aud.setWind(.12,360);time=0;spoken=-1;fill.style.width='0%';pct.textContent='0%';load();}
 function leave(){active=false;++token;root.hidden=true;if(world){world.dispose();world=null;}}
-button.addEventListener('click',()=>{if(active&&mode==='error')load()});
+addEventListener('basgiath-3d-lost',e=>{if(active&&e.detail==='presentacion'){setMode('error','Se perdió el contexto gráfico. Reintentá en modo compatible.');window.BasgiathCompat?.error('Se perdió el contexto 3D',null,13);}});
+button.addEventListener('click',()=>{if(active&&mode==='error'){if(world){world.dispose();world=null;}load()}});
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
 function update(dt){if(!active||!world||mode!=='walk')return;const now=performance.now();let d=Math.max(0,Math.min(.20,(now-last)/1000));last=now;if(document.hidden||Flow.busy())return;
  time=Math.min(DURATION,time+d);world.update(d,time);hud();

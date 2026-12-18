@@ -1,0 +1,90 @@
+{
+  "version": "68.1",
+  "model": "gemini-3.8-flash-tts",
+  "entries": [
+    {
+      "id": "s03_0015",
+      "escena": 3,
+      "fuente": "js/scenes_a.js",
+      "ubicacion": "dialogue[2]",
+      "parte": 0,
+      "personaje": "Cande",
+      "etiqueta": "Cande · Pensamiento",
+      "texto": "Todavía me tiemblan las piernas. Nunca había agradecido tanto tener suelo firme bajo mis pies.",
+      "voz": "Leda",
+      "estilo": "Mujer joven adulta, argentina rioplatense natural, cálida, decidida, expresiva, sin exagerar, actuación cinematográfica. Español de Argentina con voseo cuando aparezca; respetar literalmente el texto, sin agregar palabras. Monólogo interior íntimo, más suave, sin susurrar de forma ininteligible.",
+      "opcional": false,
+      "archivo": "Audios Cande/s03_0015.wav"
+    },
+    {
+      "id": "s04_0020",
+      "escena": 4,
+      "fuente": "js/scenes_b.js",
+      "ubicacion": "dialogue[3]",
+      "parte": 0,
+      "personaje": "Cande",
+      "etiqueta": "Cande · Pensamiento",
+      "texto": "Así que no basta con sobrevivir a las pruebas. Tendré que aprender a distinguir a quienes pueden ser mis aliados de quienes esperan que cometa un error.",
+      "voz": "Leda",
+      "estilo": "Mujer joven adulta, argentina rioplatense natural, cálida, decidida, expresiva, sin exagerar, actuación cinematográfica. Español de Argentina con voseo cuando aparezca; respetar literalmente el texto, sin agregar palabras. Monólogo interior íntimo, más suave, sin susurrar de forma ininteligible.",
+      "opcional": false,
+      "archivo": "Audios Cande/s04_0020.wav"
+    },
+    {
+      "id": "s05_0024",
+      "escena": 5,
+      "fuente": "js/scenes_b.js",
+      "ubicacion": "introDialogue[3]",
+      "parte": 0,
+      "personaje": "Cande",
+      "etiqueta": "Cande · Pensamiento",
+      "texto": "Bien. Primero observar sus movimientos, mantener la guardia y esperar el momento adecuado. No puedo permitirme atacar sin pensar.",
+      "voz": "Leda",
+      "estilo": "Mujer joven adulta, argentina rioplatense natural, cálida, decidida, expresiva, sin exagerar, actuación cinematográfica. Español de Argentina con voseo cuando aparezca; respetar literalmente el texto, sin agregar palabras. Monólogo interior íntimo, más suave, sin susurrar de forma ininteligible.",
+      "opcional": false,
+      "archivo": "Audios Cande/s05_0024.wav"
+    },
+    {
+      "id": "s05_0042",
+      "escena": 5,
+      "fuente": "js/scenes_b.js",
+      "ubicacion": "postBoutDialogue[3]",
+      "parte": 0,
+      "personaje": "Cande",
+      "etiqueta": "Cande · Pensamiento",
+      "texto": "No estuvo nada mal para ser mi primer combate. Aunque algo me dice que mañana voy a sentir cada uno de esos golpes.",
+      "voz": "Leda",
+      "estilo": "Mujer joven adulta, argentina rioplatense natural, cálida, decidida, expresiva, sin exagerar, actuación cinematográfica. Español de Argentina con voseo cuando aparezca; respetar literalmente el texto, sin agregar palabras. Monólogo interior íntimo, más suave, sin susurrar de forma ininteligible.",
+      "opcional": false,
+      "archivo": "Audios Cande/s05_0042.wav"
+    },
+    {
+      "id": "s06_0045",
+      "escena": 6,
+      "fuente": "index.html",
+      "ubicacion": "gauntletUI:p2",
+      "parte": 0,
+      "personaje": "Cande",
+      "etiqueta": "Cande · Pensamiento",
+      "texto": "Equilibrio, fuerza y precisión. Será mejor que estudie cada obstáculo antes de intentar atravesarlo.",
+      "voz": "Leda",
+      "estilo": "Mujer joven adulta, argentina rioplatense natural, cálida, decidida, expresiva, sin exagerar, actuación cinematográfica. Español de Argentina con voseo cuando aparezca; respetar literalmente el texto, sin agregar palabras. Monólogo interior íntimo, más suave, sin susurrar de forma ininteligible.",
+      "opcional": false,
+      "archivo": "Audios Cande/s06_0045.wav"
+    },
+    {
+      "id": "s04_0016",
+      "escena": 4,
+      "fuente": "js/scenes_b.js",
+      "ubicacion": "dialogue[0]",
+      "parte": 0,
+      "personaje": "Narrador",
+      "etiqueta": "Narración",
+      "texto": "La explanada del Cuadrante de Jinetes se abre ante vos: una fortaleza inmensa, antorchas encendidas y cadetes reunidos sobre la piedra todavía húmeda.",
+      "voz": "Charon",
+      "estilo": "Narrador cinematográfico masculino, español rioplatense natural, evocador, sobrio, ritmo claro, sin exageración. Español de Argentina con voseo cuando aparezca; respetar literalmente el texto, sin agregar palabras.",
+      "opcional": false,
+      "archivo": "Audios Narrador/s04_0016.wav"
+    }
+  ]
+}

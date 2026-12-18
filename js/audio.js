@@ -6,7 +6,7 @@ const env=(g,t,a,d,v)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTim
 const noise=()=>{const s=A.createBufferSource();s.buffer=NB;s.loop=true;return s};
 function burst(t,d,type,f,v,q=1,f2){const s=noise(),fl=A.createBiquadFilter(),g=A.createGain();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q;env(g,t,Math.min(.01,d/3),d,v);s.connect(fl);fl.connect(g);g.connect(sfx);s.start(t);s.stop(t+d+.1)}
 function tone(t,f0,f1,d,type,v,out,a=.02){const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+d);env(g,t,a,d,v);o.connect(g);g.connect(out||sfx);o.start(t);o.stop(t+d+.1)}
-function init(){if(A)return;A=new(window.AudioContext||window.webkitAudioContext)();master=A.createGain();master.gain.value=+$('#vol').value;master.connect(A.destination);
+function init(){if(A)return;const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;try{A=new Ctx()}catch(err){console.warn("Audio no disponible",err);return;}master=A.createGain();master.gain.value=+$('#vol').value;master.connect(A.destination);
  const comp=A.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;master.disconnect();master.connect(comp);comp.connect(A.destination);
  mus=A.createGain();mus.gain.value=.5;mus.connect(master);sfx=A.createGain();sfx.gain.value=.9;sfx.connect(master);
  const n=A.sampleRate*2;NB=A.createBuffer(1,n,A.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
@@ -76,6 +76,6 @@ const play=(n,...a)=>{if(A&&S[n])try{S[n](...a)}catch(e){}};
 function setup(){
  $('#vol').oninput=e=>{if(master&&!muted)master.gain.value=e.target.value};
  $('#mu').onclick=e=>{if(!A)return;musicOn=!musicOn;mus.gain.setTargetAtTime(musicOn?(trillaMusic??.5):0,A.currentTime,.3);e.currentTarget.classList.toggle('off',!musicOn)};
- $('#mt').onclick=e=>{if(!A)return;muted=!muted;master.gain.value=muted?0:+$('#vol').value;e.currentTarget.textContent=muted?'🔇':'🔊'};
+ $('#mt').onclick=e=>{muted=!muted;if(master)master.gain.value=muted?0:+$('#vol').value;e.currentTarget.textContent=muted?'🔇':'🔊'};
  document.addEventListener('visibilitychange',()=>A&&(document.hidden?A.suspend():(A.resume())))}
-return{init,play,setMood,setWind,setup,setTrillaMix(m,e){trillaMusic=m;trillaEffects=e;if(A){mus.gain.setTargetAtTime(musicOn?(m??.5):0,A.currentTime,.25);sfx.gain.setTargetAtTime(e??.9,A.currentTime,.25);}},get masterBus(){return master},get ctx(){return A},get sfxBus(){return sfx},resume(){A&&A.resume()},tone,burst,S}})();
+return{init,play,setMood,setWind,setup,setTrillaMix(m,e){trillaMusic=m;trillaEffects=e;if(A){mus.gain.setTargetAtTime(musicOn?(m??.5):0,A.currentTime,.25);sfx.gain.setTargetAtTime(e??.9,A.currentTime,.25);}},get masterBus(){return master},get ctx(){return A},get sfxBus(){return sfx},resume(){if(A)A.resume().catch(()=>{})},tone,burst,S}})();

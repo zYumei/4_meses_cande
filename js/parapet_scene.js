@@ -8,6 +8,7 @@
     canvas: false,
     enter() {
       Voces68.say(["s12_0006", "s12_0007", "s12_0008", "s12_0009"]);
+      for(const im of document.querySelectorAll('#s12 img[data-src]'))if(!im.getAttribute('src'))im.src=im.dataset.src;
       const button = $('#parapetStart');
       if (!button) return;
       // El botón queda activo desde que aparece la panorámica. Si se toca

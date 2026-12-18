@@ -102,7 +102,15 @@ const images=new Map();
 function fetchImage(name){return load(name).then(im=>{images.set(name,im);return im})}
 const get=name=>images.get(name), im=(key,m=mode())=>get(key+'-'+m+'.webp');
 function getLayout(){return layoutPromise||(layoutPromise=fetch(A+'layout.json').then(r=>{if(!r.ok)throw Error('Faltan coordenadas');return r.json()}).then(d=>layout=d).catch(e=>{layoutPromise=null;throw e}))}
-const all=()=>Promise.all([getLayout(),preloadFoley(),...allModes.flatMap(m=>[...stills,...parts].map(k=>fetchImage(k+'-'+m+'.webp'))),...allModes.flatMap(m=>[1,2].map(i=>fetchImage('paper5-written-'+i+'-'+m+'.webp'))),...['letter-side-1.webp','letter-side-2.webp','seal.webp','personal-closed.webp','personal-open.webp','paper.webp','personal-flap-closed.webp','personal-flap-open.webp','personal-body.webp','personal-pocket.webp','8_solapa_cerrada.png','8_solapa_abierta.png',...Array.from({length:6},(_,i)=>`7_fragmento_0${i+1}.png`)].map(fetchImage)]);
+async function all(){
+ const names=[...allModes.flatMap(m=>[...stills,...parts].map(k=>k+'-'+m+'.webp')),
+ ...allModes.flatMap(m=>[1,2].map(i=>'paper5-written-'+i+'-'+m+'.webp')),
+ 'letter-side-1.webp','letter-side-2.webp','seal.webp','personal-closed.webp','personal-open.webp','paper.webp','personal-flap-closed.webp','personal-flap-open.webp','personal-body.webp','personal-pocket.webp','8_solapa_cerrada.png','8_solapa_abierta.png',...Array.from({length:6},(_,i)=>`7_fragmento_0${i+1}.png`)];
+ const start=serial, preferred=mode();names.sort((a,b)=>Number(b.includes('-'+preferred+'.'))-Number(a.includes('-'+preferred+'.')));
+ await Promise.all([getLayout(),preloadFoley()]);
+ const batch=window.BasgiathCompat?.mobile?2:5;
+ for(let i=0;i<names.length;i+=batch){if(!active||start!==serial)return;await Promise.all(names.slice(i,i+batch).map(fetchImage));}
+}
 const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t), mix=(a,b,t)=>a.map((x,i)=>lerp(x,b[i],t));
 function draw(im,b,alpha=1,rot=0){
  if(!im||!b||b[2]<=0||b[3]<=0||alpha<=0)return;
@@ -289,7 +297,7 @@ function render(){
  }
  ctx.restore();
 }
-function resize(){const r=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.round(scene.clientWidth*r);canvas.height=Math.round(scene.clientHeight*r);render();}
+function resize(){const r=Math.min(devicePixelRatio||1,1.7,window.BasgiathCompat?.dpr2d||1.7);canvas.width=Math.round(scene.clientWidth*r);canvas.height=Math.round(scene.clientHeight*r);render();}
 function frame(t){if(!active)return;raf=requestAnimationFrame(frame);if(anim){anim.u=Math.min(1,(t-anim.start)/anim.duration);for(const [threshold,name,gain] of (cues[anim.kind]||[])){if(anim.u>=threshold&&!anim.fired.has(name+threshold)){anim.fired.add(name+threshold);foley(name,gain)}}render();if(anim.u>=1){const a=anim;anim=null;a.resolve(true)}}}
 function animate(kind,duration,to){return new Promise(res=>{anim={kind,to,u:0,start:performance.now(),duration:reduced.matches?90:duration,resolve:res,fired:new Set()};render()})}
 function sound(name,...args){try{Aud.play(name,...args)}catch(_){}}
@@ -355,7 +363,7 @@ async function enter(){
  if(active)leave();const e=++serial;active=true;ready=false;busy=true;at=0;state='1A';scene.hidden=false;err.hidden=true;card.hidden=false;who.textContent='Correspondencia confidencial';line.textContent='Preparando la escena…';actions.replaceChildren();unlock.hidden=Aud.ctx?.state==='running';resize();window.addEventListener('resize',resize);window.addEventListener('keydown',key);raf=requestAnimationFrame(frame);if(Aud.ctx?.state==='running')audio();
  try{await all();if(!active||e!==serial)return;ready=true;resize();const returning=returnToLetter,post=returnAfterRead;returnToLetter=false;returnAfterRead=false;if(returning||post){state='5';await show(post?postStart:readAt,false);mood('tender')}else{letterSide=1;await show(0,false)}}catch(e2){if(active&&e===serial)fail(e2)}
 }
-function leave(){serial++;active=false;ready=false;busy=false;stopTyping();if(anim){anim.resolve(false);anim=null}cancelAnimationFrame(raf);audioStop();scene.hidden=true;$('.c66-inspect')?.remove();$('.c66-end')?.remove();window.removeEventListener('resize',resize);window.removeEventListener('keydown',key)}
+function leave(){serial++;active=false;ready=false;busy=false;stopTyping();if(anim){anim.resolve(false);anim=null}cancelAnimationFrame(raf);audioStop();cache.clear();images.clear();scene.hidden=true;$('.c66-inspect')?.remove();$('.c66-end')?.remove();window.removeEventListener('resize',resize);window.removeEventListener('keydown',key)}
 E.Scenes[ID]={canvas:false,enter,leave};
 UI.ACTS[ID]='Acto IV · Lo que viene después';UI.TITLES[ID]='Correspondencia confidencial';
 // Only new scene hook; the entire v65.5 training is byte-for-byte unchanged.

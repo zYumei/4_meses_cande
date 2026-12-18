@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s);
 const AR=1672/941;
 const frameUrl=n=>`assets/entrada_frames/frame-${String(n).padStart(2,'0')}.webp`;
 const FRAME_MS={approach:110,opening:110,enter:110};
-let stg,sec,frame,frameCache=new Map(),cachedRange='',pendingRange='',pendingPromise=null,on=false,busy=false,state='approach',resizeFn,runId=0,pressedAction=null;
+let stg,sec,frame,frameCache=new Map(),on=false,busy=false,state='approach',resizeFn,runId=0,pressedAction=null;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function layout(animate=false){
  if(!stg)return;
@@ -33,54 +33,49 @@ function label(t,enabled=true){
 function loadImage(url){
  return new Promise((resolve,reject)=>{
   const im=new Image();im.decoding='async';im.loading='eager';
-  const done=async()=>{try{if(im.decode)await im.decode()}catch(_){} resolve(im)};
-  im.onload=done;im.onerror=()=>reject(new Error(`No se pudo cargar ${url}`));
+  let settled=false;const timer=setTimeout(()=>fail(),25000);
+  const fail=()=>{if(settled)return;settled=true;clearTimeout(timer);im.onload=im.onerror=null;reject(new Error(`No se pudo cargar ${url}`))};
+  const done=async()=>{if(settled)return;try{if(im.decode)await im.decode()}catch(_){}if(settled)return;if(!im.naturalWidth)return fail();settled=true;clearTimeout(timer);resolve(im)};
+  im.onload=done;im.onerror=fail;
   im.src=url;
   if(im.complete&&im.naturalWidth)done();
  });
 }
-async function preloadRange(first,last){
- const key=`${first}-${last}`;
- if(cachedRange===key&&frameCache.has(first)&&frameCache.has(last))return;
- if(pendingRange===key&&pendingPromise)return pendingPromise;
- // Decodificar por tandas pequeñas evita picos de memoria en teléfonos.
- frameCache=new Map();cachedRange='';pendingRange=key;
- pendingPromise=(async()=>{
-  const loaded=[];
-  for(let n=first;n<=last;n+=3){
-   const batch=[];
-   for(let k=n;k<=Math.min(last,n+2);k++)batch.push(loadImage(frameUrl(k)).then(im=>[k,im]));
-   loaded.push(...await Promise.all(batch));
-  }
-  if(first<=36&&last>=36){
-   const portraitUrl='assets/entrada_frames/frame-36-vertical.webp';
-   loaded.push(['36v',await loadImage(portraitUrl)]);
-  }
-  loaded.forEach(([n,im])=>frameCache.set(n,im));
-  cachedRange=key;
- })();
- try{await pendingPromise}finally{pendingRange='';pendingPromise=null}
+function getFrame(n){
+ const key=n===36&&innerWidth<innerHeight?'36v':n;
+ if(!frameCache.has(key)){
+  const promise=loadImage(key==='36v'?'assets/entrada_frames/frame-36-vertical.webp':frameUrl(n));
+  frameCache.set(key,promise);promise.catch(()=>{if(frameCache.get(key)===promise)frameCache.delete(key)});
+ }
+ return frameCache.get(key);
 }
-async function showFrame(index,token){
- if(token!==runId)return false;
- const key=(index===36&&innerWidth<innerHeight)?'36v':index;
- const im=frameCache.get(key);
- if(!im||!im.naturalWidth)return false;
- frame.src=im.src;
- frame.classList.remove('frame-soft-out');
- frame.classList.add('frame-visible');
+function prune(first,last){
+ for(const key of frameCache.keys()){const n=key==='36v'?36:key;if(n<first||n>last)frameCache.delete(key);}
+}
+function preloadRange(first,last){
+ const end=Math.min(last,first+(window.BasgiathCompat?.low?1:2));
+ prune(first,end);return Promise.all(Array.from({length:end-first+1},(_,i)=>getFrame(first+i)));
+}
+async function showFrame(index,token,last){
+ const im=await getFrame(index);
+ if(token!==runId||!on||!im.naturalWidth)return false;
+ // The previous image remains visible while the next is downloaded/decoded.
+ frame.src=im.src;frame.classList.remove('frame-soft-out');frame.classList.add('frame-visible');
+ const end=Math.min(last,index+(window.BasgiathCompat?.low?2:3));
+ prune(index+1,end);for(let n=index+1;n<=end;n++)getFrame(n).catch(()=>{});
  return true;
 }
 async function playFrames(first,last,delay){
- const token=++runId;
- busy=true;sec.classList.add('cinematic-playing');
- frame.classList.add('frame-visible');
- for(let n=first;n<=last;n++){
-  if(token!==runId)return false;
-  const ok=await showFrame(n,token);if(!ok)return false;
-  await wait(delay);
- }
- return token===runId;
+ const token=++runId;busy=true;sec.classList.add('cinematic-playing');
+ try{
+  for(let n=first;n<=last;n++){
+   if(token!==runId)return false;
+   if(!await showFrame(n,token,last))return false;
+   await wait(delay);
+  }
+  return token===runId;
+ }catch(err){console.warn('Fotograma no disponible:',err);return false;}
+ finally{frameCache.clear();}
 }
 async function settleOnStill(){
  // Mantener el último fotograma como imagen viva de la escena.
@@ -102,7 +97,7 @@ async function approach(){
  label('Acercándose a Basgiath…',false);
  Aud.init();Aud.resume();Aud.play('whoosh',.32,1.1);
  const ok=await playFrames(1,12,FRAME_MS.approach);if(!ok){finishAnimation();state='approach';label('Reintentar aproximación',true);return;}
- stg.classList.remove('sequence-approach');stg.classList.add('sequence-gate');
+ stg.classList.remove('sequence-approach');stg.classList.add('sequence-gate');const gate=stg.querySelector('.stage-img');if(!gate.getAttribute('src'))gate.src=gate.dataset.src;
  await settleOnStill();
  state='gate';sec.classList.add('gate-mode');
  Voces68.say("s01_0004");$('#gateThought').textContent='Está tan cerca que casi puedo escuchar el ruido de las puertas. No voy a detenerme ahora.';
@@ -118,14 +113,14 @@ async function openDoors(){
  try{await preloadRange(13,24)}catch(err){console.error(err);busy=false;state='gate';label('Reintentar apertura',true);return}
  Aud.resume();Aud.play('gate',.8);setTimeout(()=>{if(on)Aud.play('roar',.12)},650);
  const ok=await playFrames(13,24,FRAME_MS.opening);if(!ok){finishAnimation();state='gate';label('Reintentar apertura',true);return;}
- stg.classList.remove('sequence-gate');stg.classList.add('sequence-opening');
+ stg.classList.remove('sequence-gate');stg.classList.add('sequence-opening');const open=stg.querySelector('.open-shot');if(!open.getAttribute('src'))open.src=open.dataset.src;
  sec.classList.remove('gate-mode');sec.classList.add('threshold-mode');
  await settleOnStill();
  Voces68.say("s01_0005");$('#gateThought').textContent='Del otro lado empieza todo lo que vine a buscar. Respirá, Cande.';
  $('#gateThought').classList.add('visible');
  state='threshold';finishAnimation();
  Aud.play('bell',.42);
- warmNext(25,36,'threshold','Entrar en Basgiath');
+ warmNext(25,innerWidth<innerHeight?35:36,'threshold','Entrar en Basgiath');
 }
 async function enterCourtyard(){
  if(busy||state!=='threshold')return;
@@ -148,6 +143,11 @@ async function enterCourtyard(){
  // El fondo estable es exactamente el último fotograma de cada formato.
  // Se revela con un fundido para evitar que una imagen estática salte encima
  // de la animación cuando la cámara termina de atravesar el arco.
+ const still=stg.querySelector(portrait?'.courtyard-vertical':'.courtyard-wide');
+ if(!still.getAttribute('src'))still.src=still.dataset.src;
+ // The alternate orientation is loaded only when it is actually needed.
+ try{if(still.decode)await still.decode();if(!still.naturalWidth)throw Error('Imagen del patio no disponible');}
+ catch(err){console.warn(err);finishAnimation();return;}
  frame.classList.add('frame-soft-out');
  await wait(portrait?820:520);
  frame.classList.remove('frame-visible','frame-soft-out');
@@ -168,7 +168,10 @@ function advanceToParapet(){
 function init(){
  stg=$('#stage');sec=$('#s1');frame=$('#cinematicFrame');
  frame.draggable=false;
- resizeFn=()=>{if(on)layout()};addEventListener('resize',resizeFn);
+ resizeFn=()=>{if(on){layout();if(state==='courtyard'){
+  const im=stg.querySelector(innerWidth<innerHeight?'.courtyard-vertical':'.courtyard-wide');
+  if(!im.getAttribute('src')){frame.classList.add('frame-visible');im.onload=()=>{if(on&&state==='courtyard')frame.classList.remove('frame-visible')};im.src=im.dataset.src;}
+ }}};addEventListener('resize',resizeFn);
  $('#begin').addEventListener('click',begin);
  $('#parapetEnter').addEventListener('click',advanceToParapet);
  // Respaldo táctil: si alguna capa decorativa intercepta un toque dentro
@@ -185,7 +188,7 @@ function init(){
  document.addEventListener('pointercancel',()=>{pressedAction=null},true);
  // Cargar por etapas: primero la aproximación, luego cada bloque mientras se lee el pensamiento.
  label('Acercarse a Basgiath',true);
- preloadRange(1,12).catch(console.error);
+
 }
 function enter(){
  Voces68.say(["s01_0001", "s01_0002"]);on=true;busy=false;runId++;
@@ -200,5 +203,5 @@ function enter(){
  preloadRange(1,12).catch(console.error);
  layout();
 }
-function leave(){on=false;runId++;busy=false;pressedAction=null}
+function leave(){on=false;runId++;busy=false;pressedAction=null;frameCache.clear();frame.classList.remove('frame-visible','frame-soft-out')}
 return{init,enter,leave,layout,get on(){return on}}})();

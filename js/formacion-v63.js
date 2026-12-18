@@ -119,7 +119,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const stars=Array.from({length:65},(_,i)=>({x:Math.sin(i*19.237),y:Math.cos(i*13.95),r:.4+i%4*.4,offset:i*.68}));
 function paint(t){
  if(!pc)return;
- const w=particles.clientWidth,h=particles.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ const w=particles.clientWidth,h=particles.clientHeight,dpr=Math.min(devicePixelRatio||1,2,window.BasgiathCompat?.dpr2d||2);
  if(particles.width!==Math.round(w*dpr)||particles.height!==Math.round(h*dpr)){particles.width=Math.round(w*dpr);particles.height=Math.round(h*dpr)}
  pc.setTransform(dpr,0,0,dpr,0,0);pc.clearRect(0,0,w,h);
  const amount=phase===1?focus:energy/100;

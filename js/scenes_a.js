@@ -93,11 +93,11 @@ Scenes[2]={canvas:true,enter,update,draw,leave(){setHold(false)},hold:setHold,pd
 const S3=(()=>{
 const photo=new Image();let ready=false,elapsed=0,phase=0,nextShown=false;
 photo.decoding='async';photo.onload=()=>{ready=true};photo.onerror=()=>console.error('No se pudo cargar la imagen del patio de supervivientes.');
-photo.src='assets/patio-supervivientes-v23.webp';
+
 const dialogue=[
  '«¡Lo logramos! ¡Estamos del otro lado!»',
  '«Pensé que no iba a volver a verte», murmura una cadete, aferrándose a su compañero.',
- 'Estoy viva. El Parapeto quedó atrás… pero Basgiath apenas empieza.'
+ 'Todavía me tiemblan las piernas. Nunca había agradecido tanto tener suelo firme bajo mis pies.'
 ];
 function showDialogue(i){
  phase=i;Voces68.at("scenes_a",`dialogue[${i}]`);UI.quote(dialogue[i],0);
@@ -106,7 +106,7 @@ function showDialogue(i){
   if(i<dialogue.length-1)showDialogue(i+1);else Flow.go(4,'black');
  });
 }
-function enter(){
+function enter(){if(!photo.getAttribute("src"))photo.src='assets/patio-supervivientes-v23.webp';
  cam.z=1;cam.x=960;cam.y=540;cam.shx=cam.shy=0;elapsed=0;phase=0;nextShown=false;
  UI.hideNext();UI.prompt('');showDialogue(0);Aud.play('chime',.34);
 }

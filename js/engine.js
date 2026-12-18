@@ -3,7 +3,7 @@ const E=(()=>{
 const {clamp,lerp,ease}=G,$=s=>document.querySelector(s);
 const e={cv:null,x:null,W:1,H:1,k:1,vw:1920,vh:1080,dpr:1,portrait:false,cam:{x:960,y:540,z:1,shx:0,shy:0},T:0,t:0,dt:.016,q:1,parts:[],cur:null,Scenes:{},running:false,slow:0,frames:0};
 e.init=()=>{e.cv=$('#cv');e.x=e.cv.getContext('2d');e.resize();addEventListener('resize',e.resize);requestAnimationFrame(loop)};
-e.resize=()=>{const dprMax=e.q<.8?1:1.6;e.dpr=Math.min(devicePixelRatio||1,dprMax);e.W=e.cv.width=Math.round(innerWidth*e.dpr);e.H=e.cv.height=Math.round(innerHeight*e.dpr);e.k=e.H/e.vh;e.vw=e.W/e.k;e.portrait=innerWidth<innerHeight*.9;e.cv.style.width=innerWidth+'px';e.cv.style.height=innerHeight+'px'};
+e.resize=()=>{const dprMax=Math.min(e.q<.8?1:1.6,window.BasgiathCompat?.dpr2d||1.6);e.dpr=Math.min(devicePixelRatio||1,dprMax);e.W=e.cv.width=Math.round(innerWidth*e.dpr);e.H=e.cv.height=Math.round(innerHeight*e.dpr);e.k=e.H/e.vh;e.vw=e.W/e.k;e.portrait=innerWidth<innerHeight*.9;e.cv.style.width=innerWidth+'px';e.cv.style.height=innerHeight+'px'};
 // transformaciones de cámara (mundo lógico: alto 1080)
 e.tf=(px=1,py=px)=>{const{cam,k,W,H}=e,z=cam.z*k;e.x.setTransform(z,0,0,z,W/2-(cam.x*px-cam.shx)*z,H/2-(cam.y*py-cam.shy)*z)};
 e.tfScreen=()=>e.x.setTransform(e.k,0,0,e.k,0,0);
@@ -32,8 +32,8 @@ let last=0,acc=0;
 function loop(now){requestAnimationFrame(loop);if(document.hidden){last=now;return}const dt=Math.min(.05,(now-last)/1000||.016);last=now;e.dt=dt;e.T+=dt;
  // calidad adaptativa
  e.frames++;acc+=dt;if(acc>2.5){const fps=e.frames/acc;if(fps<26&&e.q>.6){e.q=.6;e.resize()}acc=0;e.frames=0}
- const s=e.cur;if(!s||!s.canvas)return;s.t+=dt;e.t=s.t;if(s.update)s.update(dt,s.t);stepParts(dt);
- e.x.setTransform(1,0,0,1,0,0);s.draw(e.x,dt,s.t)}
+ const s=e.cur;if(!s||!s.canvas)return;if(!e.x){window.BasgiathCompat?.error("El navegador no ofrece un lienzo 2D");return;}if(s.failed681)return;try{s.t+=dt;e.t=s.t;if(s.update)s.update(dt,s.t);stepParts(dt);
+ e.x.setTransform(1,0,0,1,0,0);s.draw(e.x,dt,s.t)}catch(err){s.failed681=true;console.error('Fallo de renderizado',err);window.BasgiathCompat?.error('Error al ejecutar la escena',err,Flow.cur())}}
 return e})();
 
 /* ================= UI + Flow ================= */
@@ -74,9 +74,9 @@ f.go=(n,tr='black',after)=>{if(busy)return false;
   // El audio nunca debe poder interrumpir el flujo de escenas (p. ej. la intro 12).
   try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0);}catch(err){console.warn('Audio de escena no disponible:',err)}
   UI.chapter(n);
-  try{if(s){s.t=0;s.done=false;if(s.enter)s.enter();}}catch(err){console.error('No se pudo iniciar la escena '+n,err)}
+  try{if(s){s.t=0;s.done=false;s.failed681=false;if(s.enter)s.enter();}}catch(err){console.error('No se pudo iniciar la escena '+n,err);window.BasgiathCompat?.error('No se pudo iniciar la escena '+n,err,n)}
   if(after)after();
   setTimeout(()=>{v.className='v-'+tr+' out';setTimeout(()=>{v.className='';busy=0},dur)},60)},dur*.52);return true};
 f.busy=()=>busy;
-f.first=(n)=>{Voces68.stop();if(n===12)parapetIntroConsumed=true;if(n===1)parapetIntroConsumed=false;cur=n;show(n);const s=E.Scenes[n];E.cur=s||null;try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0)}catch(err){console.warn('Audio de escena no disponible:',err)}UI.chapter(n);if(s){s.t=0;s.done=false;try{if(s.enter)s.enter()}catch(err){console.error('No se pudo iniciar la escena '+n,err)}}};
+f.first=(n)=>{Voces68.stop();if(n===12)parapetIntroConsumed=true;if(n===1)parapetIntroConsumed=false;cur=n;show(n);const s=E.Scenes[n];E.cur=s||null;try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0)}catch(err){console.warn('Audio de escena no disponible:',err)}UI.chapter(n);if(s){s.t=0;s.done=false;s.failed681=false;try{if(s.enter)s.enter()}catch(err){console.error('No se pudo iniciar la escena '+n,err);window.BasgiathCompat?.error('No se pudo iniciar la escena '+n,err,n)}}};
 return f})();

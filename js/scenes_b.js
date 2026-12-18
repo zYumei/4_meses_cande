@@ -9,14 +9,14 @@ const bg=new Image();let bgReady=false,bgFailed=false,elapsed=0,stage=-1,active=
 bg.decoding='async';
 bg.onload=()=>{bgReady=true};
 bg.onerror=()=>{bgFailed=true;console.error('No se pudo cargar el patio del Cuadrante de Jinetes.')};
-bg.src='assets/cuadrante-jinetes-patio-v25.webp';
+
 // Los diálogos quedan en pantalla hasta que la persona pulse el botón.
 // Así Cande puede recorrer la escena y leer a su ritmo, sin que el texto desaparezca solo.
 const dialogue=[
- {text:'El Parapeto quedó atrás. La explanada del Cuadrante de Jinetes se abre ante vos: una fortaleza inmensa, antorchas encendidas y cadetes reunidos sobre la piedra todavía húmeda.',prompt:'CAMINÁS ENTRE LOS GRUPOS DE CADETES.'},
+ {text:'La explanada del Cuadrante de Jinetes se abre ante vos: una fortaleza inmensa, antorchas encendidas y cadetes reunidos sobre la piedra todavía húmeda.',prompt:'CAMINÁS ENTRE LOS GRUPOS DE CADETES.'},
  {text:'Una voz a tu lado rompe el silencio: «Conseguir que un dragón te elija no va a ser tu único problema. Tus compañeros también pueden volverse contra vos. Algunos serían capaces de matarte por una oportunidad».',prompt:'UN CADETE TE HABLA EN VOZ BAJA.'},
  {text:'La advertencia te tensa los hombros. Mirás alrededor: algunos conversan como si nada; otros observan en silencio, midiendo a quienes podrían convertirse en rivales. No todos van a estar de tu lado.',prompt:'EN EL CUADRANTE, NO TODOS SON ALIADOS.'},
- {text:'Me preocupa. Sería absurdo pensar que no. Tendré que aprender en quién puedo confiar y no voy a subestimar a nadie. Pero tampoco voy a entrar sintiéndome menos que ellos: crucé el Parapeto. Me gané mi lugar. Puedo tener miedo y aun así confiar en mí.',prompt:'LOS GOLPES DEL PATIO DE ENTRENAMIENTO RETUMBAN A LO LEJOS.'}
+ {text:'Así que no basta con sobrevivir a las pruebas. Tendré que aprender a distinguir a quienes pueden ser mis aliados de quienes esperan que cometa un error.',prompt:'LOS GOLPES DEL PATIO DE ENTRENAMIENTO RETUMBAN A LO LEJOS.'}
 ];
 function showDialogue(index){
  clearTimeout(nextTimer);
@@ -32,7 +32,7 @@ function showDialogue(index){
  }
 }
 
-function enter(){
+function enter(){if(!bg.getAttribute("src"))bg.src='assets/cuadrante-jinetes-patio-v25.webp';
  clearTimeout(nextTimer);
  active=true;elapsed=0;stage=-1;
  cam.z=1;cam.x=960;cam.y=540;cam.shx=cam.shy=0;
@@ -80,23 +80,23 @@ let wide=new Image(),mobile=new Image(),wideReady=false,mobileReady=false;
 wide.decoding='async';mobile.decoding='async';
 wide.onload=()=>{wideReady=true};wide.onerror=()=>console.error('No se pudo cargar el fondo del entrenamiento.');
 mobile.onload=()=>{mobileReady=true};mobile.onerror=()=>console.warn('No se pudo cargar el recorte móvil del entrenamiento; se usará el fondo horizontal.');
-wide.src='assets/patio-entrenamiento-v24.webp';
-mobile.src='assets/patio-entrenamiento-movil-v24.webp';
-const guard=new Image();guard.decoding='async';guard.src='assets/combate-guardia-v28.webp';
-const blockSuccess=new Image();blockSuccess.decoding='async';blockSuccess.src='assets/combate-bloqueo-exitoso-v29.webp';
-const guardMobile=new Image();guardMobile.decoding='async';guardMobile.src='assets/combate-guardia-movil-v32.webp';
-const blockSuccessMobile=new Image();blockSuccessMobile.decoding='async';blockSuccessMobile.src='assets/combate-bloqueo-exitoso-movil-v32.webp';
-const dodgeSuccess=new Image();dodgeSuccess.decoding='async';dodgeSuccess.src='assets/combate-esquive-v33.webp';
-const receivedHit=new Image();receivedHit.decoding='async';receivedHit.src='assets/combate-golpe-recibido-v33.webp';
-const strikeSuccess=new Image();strikeSuccess.decoding='async';strikeSuccess.src='assets/combate-contraataque-v34.webp';
-const helpRival=new Image();helpRival.decoding='async';helpRival.src='assets/combate-ayudar-rival-v34.webp';
+
+
+const guard=new Image();guard.decoding='async';
+const blockSuccess=new Image();blockSuccess.decoding='async';
+const guardMobile=new Image();guardMobile.decoding='async';
+const blockSuccessMobile=new Image();blockSuccessMobile.decoding='async';
+const dodgeSuccess=new Image();dodgeSuccess.decoding='async';
+const receivedHit=new Image();receivedHit.decoding='async';
+const strikeSuccess=new Image();strikeSuccess.decoding='async';
+const helpRival=new Image();helpRival.decoding='async';
 const loaded=img=>img.complete&&img.naturalWidth>0;
 let ph='intro',pt=0,introStep=0,rd=0,tries=0,anim='',at=0,shake=0,flash=0,done=0,ambientAt=2.1,ambientIndex=0;
 const introDialogue=[
  ['El sonido de los golpes resuena bajo las bóvedas. Cada impacto hace vibrar el suelo de piedra. Nadie quiere ser el siguiente.','EL ENTRENAMIENTO · LOS CADETES ESPERAN SU TURNO'],
  ['«¡Siguiente pareja! ¡Al centro!»','VOZ DEL INSTRUCTOR'],
  ['«Respirá. Mirá sus hombros, no sus puños. Vas a ver venir el golpe».','UNA CADETE A TU LADO TE HABLA EN VOZ BAJA'],
- ['Tengo miedo. No voy a fingir que no. Pero crucé el Parapeto para llegar hasta acá. No necesito estar segura de ganar; necesito confiar en mí y dar el primer paso.','PENSAMIENTO DE CANDE'],
+ ['Bien. Primero observar sus movimientos, mantener la guardia y esperar el momento adecuado. No puedo permitirme atacar sin pensar.','PENSAMIENTO DE CANDE'],
  ['«¡Cande! ¡Te toca!»','EL INSTRUCTOR TE LLAMA AL CÍRCULO']
 ];
 function showIntro(i){
@@ -105,7 +105,7 @@ function showIntro(i){
  if(i<introDialogue.length-1)UI.next('Siguiente diálogo',()=>showIntro(i+1));
  else{ph='call';UI.next('Acercarme al círculo',beginBout)}
 }
-function enter(){
+function enter(){if(!wide.getAttribute("src")){wide.src='assets/patio-entrenamiento-v24.webp';mobile.src='assets/patio-entrenamiento-movil-v24.webp';guard.src='assets/combate-guardia-v28.webp';blockSuccess.src='assets/combate-bloqueo-exitoso-v29.webp';guardMobile.src='assets/combate-guardia-movil-v32.webp';blockSuccessMobile.src='assets/combate-bloqueo-exitoso-movil-v32.webp';dodgeSuccess.src='assets/combate-esquive-v33.webp';receivedHit.src='assets/combate-golpe-recibido-v33.webp';strikeSuccess.src='assets/combate-contraataque-v34.webp';helpRival.src='assets/combate-ayudar-rival-v34.webp';}
  ph='intro';pt=0;introStep=0;rd=0;tries=0;anim='';at=0;shake=0;flash=0;done=0;ambientAt=2.1;ambientIndex=0;
  cam.z=1;cam.x=960;cam.y=540;cam.shx=cam.shy=0;
  UI.acts(null);UI.hideNext();UI.hideSkip();showIntro(0);
@@ -120,14 +120,14 @@ function beginBout(){
  Aud.play('bell');
 }
 function press(a){
- if(done||ph==='res'||ph==='hit'||ph==='intro'||ph==='call'||ph==='fin')return;
+ if(done||ph==='res'||ph==='hit'||ph==='intro'||ph==='call'||ph==='fin'||ph==='finishVoice')return;
  if(ph==='wind'&&pt>.22){const need=R[rd].need,ok=a===need,late=pt>R[rd].T+.2;if(ok&&!late)succeed(a);else fail()}
 }
 function succeed(a){
  const current=rd;ph='res';pt=0;anim=a;at=0;tries=0;shake=a==='strike'?.65:.32;flash=.16;
  Voces68.at("scenes_b",`R[${current}].ok`);UI.quote(R[current].ok,180);UI.prompt(current===2?'EL CONTRAATAQUE CONECTA':'MANTENÉ LA GUARDIA');
  Aud.play(a==='block'?'block':a==='dodge'?'whoosh':'hit');
- setTimeout(()=>{if(ph!=='res'||rd!==current)return;rd++;if(rd>=R.length)finish();else{ph='wait';pt=0;anim='';}},1450);
+ setTimeout(()=>{if(ph!=='res'||rd!==current)return;rd++;if(rd>=R.length){ph='finishVoice';pt=0;}else{ph='wait';pt=0;anim='';}},1450);
 }
 function fail(){
  if(ph==='hit'||done)return;
@@ -143,7 +143,7 @@ const postBoutDialogue=[
  ['«¡Fin del combate!», ordena el instructor. Tu rival queda sentado sobre la estera. Te acercás y le ofrecés la mano. «¿Estás bien?»','CANDE · LE OFRECÉS LA MANO'],
  ['«Sí… No esperaba que me ganaras», admite. Acepta tu mano. «Buen combate, Cande».','EL RIVAL · ACEPTA TU AYUDA'],
  ['«Igualmente. No hace falta que seamos enemigos por estar en el mismo cuadrante». Lo ayudás a ponerse de pie.','CANDE'],
- ['Crucé el Parapeto y sobreviví a mi primer combate. Puedo confiar en mí sin dejar de ser quien soy.','PENSAMIENTO DE CANDE']
+ ['No estuvo nada mal para ser mi primer combate. Aunque algo me dice que mañana voy a sentir cada uno de esos golpes.','PENSAMIENTO DE CANDE']
 ];
 function showPostBout(i){
  if(ph!=='fin')return;
@@ -168,7 +168,8 @@ function update(dt,t){
  if(ph==='intro')return;
  if(ph==='call'||ph==='fin')return;
  pt+=dt;at+=dt;
- if(ph==='wait'&&pt>(tries>=2?.62:1.15)){
+ if(ph==='finishVoice'){if(!Voces68.playing||pt>20)finish();return;}
+ if(ph==='wait'&&pt>(tries>=2?.62:1.15)&&(!Voces68.playing||pt>20)){
   ph='wind';pt=0;R[rd].T=tries>=2?1.7:1.18;UI.prompt(R[rd].lab);
   document.querySelectorAll('#acts button').forEach(b=>b.classList.toggle('want',b.dataset.id===R[rd].need));
  }
@@ -182,7 +183,7 @@ function drawBackground(x,W,H,t){
  if(inBout){
   const showBlockSuccess=ph==='res'&&anim==='block';
   if(ph==='fin'&&loaded(helpRival))img=helpRival;
-  else if(ph==='res'&&anim==='strike'&&loaded(strikeSuccess))img=strikeSuccess;
+  else if((ph==='res'||ph==='finishVoice')&&anim==='strike'&&loaded(strikeSuccess))img=strikeSuccess;
   else if(ph==='hit'&&loaded(receivedHit))img=receivedHit;
   else if(ph==='res'&&anim==='dodge'&&loaded(dodgeSuccess))img=dodgeSuccess;
   else if(E.portrait){

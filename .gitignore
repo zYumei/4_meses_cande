@@ -4,3 +4,7 @@
 /temp/
 /backups/
 *.hdr.original
+
+# Local v68.1 Gemini generation cache (only assets/voces/v681 is deployed)
+/tools/v681-voces/Audios Basgiath/
+/tools/v681-voces/__pycache__/
