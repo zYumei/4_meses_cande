@@ -14,9 +14,9 @@ bg.onerror=()=>{bgFailed=true;console.error('No se pudo cargar el patio del Cuad
 // Así Cande puede recorrer la escena y leer a su ritmo, sin que el texto desaparezca solo.
 const dialogue=[
  {text:'La explanada del Cuadrante de Jinetes se abre ante vos: una fortaleza inmensa, antorchas encendidas y cadetes reunidos sobre la piedra todavía húmeda.',prompt:'CAMINÁS ENTRE LOS GRUPOS DE CADETES.'},
- {text:'Una voz a tu lado rompe el silencio: «Conseguir que un dragón te elija no va a ser tu único problema. Tus compañeros también pueden volverse contra vos. Algunos serían capaces de matarte por una oportunidad».',prompt:'UN CADETE TE HABLA EN VOZ BAJA.'},
+ {text:'Una voz a tu lado rompe el silencio: «Acá no alcanza con conseguir que un dragón te elija. Fijate en los que te rodean. Hay cadetes que compartirían su última venda con vos y otros que estarían encantados de quitarse un rival de encima. Aprendé a distinguirlos».',prompt:'UN CADETE TE HABLA EN VOZ BAJA.'},
  {text:'La advertencia te tensa los hombros. Mirás alrededor: algunos conversan como si nada; otros observan en silencio, midiendo a quienes podrían convertirse en rivales. No todos van a estar de tu lado.',prompt:'EN EL CUADRANTE, NO TODOS SON ALIADOS.'},
- {text:'Así que no basta con sobrevivir a las pruebas. Tendré que aprender a distinguir a quienes pueden ser mis aliados de quienes esperan que cometa un error.',prompt:'LOS GOLPES DEL PATIO DE ENTRENAMIENTO RETUMBAN A LO LEJOS.'}
+ {text:'Por lo visto, acá no voy a tener que aprender solamente a pelear. También voy a tener que aprender a leer a la gente.',prompt:'LOS GOLPES DEL PATIO DE ENTRENAMIENTO RETUMBAN A LO LEJOS.'}
 ];
 function showDialogue(index){
  clearTimeout(nextTimer);
@@ -97,8 +97,8 @@ const introDialogue=[
  ['El sonido de los golpes resuena bajo las bóvedas. Cada impacto hace vibrar el suelo de piedra. Nadie quiere ser el siguiente.','EL ENTRENAMIENTO · LOS CADETES ESPERAN SU TURNO'],
  ['«¡Siguiente pareja! ¡Al centro!»','VOZ DEL INSTRUCTOR'],
  ['«Respirá. Mirá sus hombros, no sus puños. Vas a ver venir el golpe».','UNA CADETE A TU LADO TE HABLA EN VOZ BAJA'],
- ['Bien. Primero observar sus movimientos, mantener la guardia y esperar el momento adecuado. No puedo permitirme atacar sin pensar.','PENSAMIENTO DE CANDE'],
- ['«¡Cande! ¡Te toca!»','EL INSTRUCTOR TE LLAMA AL CÍRCULO']
+ ['Tiene más alcance que yo. No me conviene atacarlo de frente. Voy a esperar a que haga el primer movimiento.','PENSAMIENTO DE CANDE'],
+ ['«Cande, te toca. Golpes limpios. Cuando ordene parar, se termina».','EL INSTRUCTOR TE LLAMA AL CÍRCULO']
 ];
 function showIntro(i){
  introStep=i;Voces68.at("scenes_b",`introDialogue[${i}]`);UI.quote(introDialogue[i][0],0);UI.prompt(introDialogue[i][1]);
@@ -116,7 +116,7 @@ function beginBout(){
  if(done)return;
  UI.hideNext();
  ph='wait';pt=0;rd=0;tries=0;anim='';at=0;
- Voces68.at("scenes_b","beginBout");UI.quote('«Cande. Al centro». El ruido del patio parece alejarse mientras tu oponente levanta la guardia.',350);
+ Voces68.at("scenes_b","beginBout");UI.quote('«¡En guardia! ¡Comiencen!» El ruido del patio parece alejarse mientras tu oponente levanta la guardia.',350);
  UI.prompt('TU COMBATE ESTÁ POR COMENZAR');
  UI.acts([['block','Bloquear',()=>press('block')],['dodge','Esquivar',()=>press('dodge')],['strike','Golpear',()=>press('strike')]]);
  Aud.play('bell');
@@ -135,18 +135,14 @@ function fail(){
  if(ph==='hit'||done)return;
  ph='hit';pt=0;anim='hit';at=0;tries++;shake=.72;flash=0;
  const failedNeed=R[rd]?.need;
- const message=failedNeed==='block'?'No bloqueaste a tiempo.':failedNeed==='dodge'?'No esquivaste a tiempo.':'El rival aprovechó tu error.';
- Voces68.at("scenes_b",`fail:${rd}`);UI.quote('Recibiste un golpe. '+message+' Recuperá la guardia.',0);
+ const messages=["La patada te alcanza antes de que puedas cerrar la guardia. Mantené el antebrazo firme.","El golpe te alcanza cuando todavía estás en su trayectoria. Reaccioná en cuanto empiece a mover el hombro.","Te adelantaste y dejaste una abertura. Esperá el momento adecuado para contraatacar."];
+ const message=messages[rd]||messages[2];
+ Voces68.at("scenes_b",`fail:${rd}`);UI.quote(message,0);
  UI.prompt('GOLPE RECIBIDO · RECUPERÁ LA GUARDIA');
  Aud.play('hit',.42);Aud.play('grunt');
  setTimeout(()=>{if(ph!=='hit')return;ph='wait';pt=0;anim='';UI.prompt('MANTENÉ LA GUARDIA');},1450);
 }
-const postBoutDialogue=[
- ['«¡Fin del combate!», ordena el instructor. Tu rival queda sentado sobre la estera. Te acercás y le ofrecés la mano. «¿Estás bien?»','CANDE · LE OFRECÉS LA MANO'],
- ['«Sí… No esperaba que me ganaras», admite. Acepta tu mano. «Buen combate, Cande».','EL RIVAL · ACEPTA TU AYUDA'],
- ['«Igualmente. No hace falta que seamos enemigos por estar en el mismo cuadrante». Lo ayudás a ponerse de pie.','CANDE'],
- ['No estuvo nada mal para ser mi primer combate. Aunque algo me dice que mañana voy a sentir cada uno de esos golpes.','PENSAMIENTO DE CANDE']
-];
+const postBoutDialogue=[["«¡Fin del combate!», ordena el instructor. Tu rival queda sentado sobre la estera. Te acercás y le ofrecés la mano. «¿Estás bien?»","CANDE · LE OFRECÉS LA MANO"],["«Sí... Admito que te subestimé». Acepta tu mano.","EL RIVAL · ACEPTA TU AYUDA"],["«Me di cuenta».","CANDE"],["«La próxima no voy a cometer el mismo error».","EL RIVAL"],["«Espero que no. Sería demasiado aburrido». Lo ayudás a ponerse de pie.","CANDE"],["No estuvo nada mal para ser mi primer combate. Aunque algo me dice que mañana voy a sentir cada uno de esos golpes.","PENSAMIENTO DE CANDE"]];
 function showPostBout(i){
  if(ph!=='fin')return;
  const [line,speaker]=postBoutDialogue[i];

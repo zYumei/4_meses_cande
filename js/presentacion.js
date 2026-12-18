@@ -7,42 +7,42 @@ const cues=[
   [
     0,
     "Jefa de escuadrón",
-    "Dejen espacio entre ustedes. Sigan caminando y hablen; los dragones quieren conocerlos."
+    "Mantengan la formación y dejen espacio entre ustedes. Los dragones están observando tanto sus movimientos como sus palabras."
   ],
   [
     6.9,
     "Cadete de adelante",
-    "Nunca había visto tantos juntos. Desde las aulas parecían mucho menos intimidantes."
+    "Desde el aula parecían mucho menos intimidantes. De cerca, lo único que consigo mirar son sus dientes."
   ],
   [
     12.8,
     "Cande",
-    "No te quedes mirando sus ojos. Especialmente los de los rojos."
+    "Entonces mirá por dónde pisás. No creo que les guste demasiado que tropieces encima de ellos."
   ],
   [
     18.4,
     "Otra cadete",
-    "Mi hermano decía que podía reconocer un dragón por el sonido de sus alas."
+    "Mi hermano decía que podía reconocer un dragón escuchando el sonido de sus alas."
   ],
   [
     24.0,
     "Cadete de adelante",
-    "¿Y también te explicó cómo hacer para que no te calcine?"
+    "Qué considerado. ¿También te explicó qué hacer si uno decide que le molestás?"
   ],
   [
     29.4,
     "Cadete de atrás",
-    "Cande, no te hagas la valiente. Ningún dragón va a elegir a alguien como vos."
+    "¿Ahora estás dando consejos? Haber llegado hasta acá no significa que sepas tratar con un dragón."
   ],
   [
     35.5,
     "Otra cadete",
-    "Qué fácil hablar después de ver cuántos no llegaron a la cima."
+    "Dale, dejala. Estamos todos en la misma situación."
   ],
   [
     41.0,
     "Cande",
-    "Ninguno de nosotros tiene un vínculo todavía. No somos mejores que los demás."
+    "Tenés razón en algo: ninguno de nosotros sabe qué va a pasar. Pero discutir en medio de todos estos dragones no parece una gran estrategia."
   ],
   [
     47.0,
@@ -62,7 +62,7 @@ const cues=[
   [
     62.2,
     "Cande",
-    "No conocemos su fuerza. Y no somos nosotros quienes decidimos si es digno."
+    "Si el tamaño fuera lo único que importa, ninguno de nosotros tendría mucho que ofrecerles."
   ],
   [
     67.7,
@@ -70,7 +70,7 @@ const cues=[
     "Sigamos. Ya casi llegamos."
   ]
 ];
-let loadingWatch=0,active=false,token=0,world=null,mode='loading',time=0,last=0,spoken=-1,nextStep=.45,step=0;
+let loadingWatch=0,active=false,token=0,world=null,mode='loading',time=0,last=0,spoken=-1,nextStep=.45,step=0,voiceHoldAt=0;
 function setMode(m,message=''){mode=m;root.dataset.mode=m;button.hidden=m!=='error';button.disabled=m!=='error';button.textContent='Reintentar carga';hint.textContent=message;root.querySelector('.p-dialogue').style.visibility=m==='loading'?'hidden':'visible';}
 function hud(){let i=0;while(i+1<cues.length&&time>=cues[i+1][0])i++;if(i!==spoken){spoken=i;Voces68.at("presentacion",i);speaker.textContent=cues[i][1];line.textContent='«'+cues[i][2]+'»';line.animate?.([{opacity:.28,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});}let n=Math.min(100,Math.floor(time/DURATION*100));fill.style.width=n+'%';pct.textContent=n+'%';$('pProgress').setAttribute('aria-valuenow',String(n));}
 async function load(){
@@ -79,7 +79,7 @@ async function load(){
   const mod=await import('./presentacion3d.mjs?v=6850');
   const w=await mod.createPresentation(msg=>{if(active&&stamp===token){hint.textContent=msg;arm()}});
   if(!active||stamp!==token){w.dispose();return;}clearTimeout(loadingWatch);
-  world=w;world.show();time=0;last=performance.now();spoken=-1;nextStep=.45;step=0;setMode('walk','');hud();
+  world=w;world.show();time=0;last=performance.now();spoken=-1;nextStep=.45;step=0;setMode('walk','');voiceHoldAt=0;hud();
  }catch(err){console.error('Presentación 3D',err);if(active&&stamp===token){if(world){try{world.dispose()}catch(cleanupErr){console.warn(cleanupErr)}world=null;}const detail=err instanceof Error?err.name+': '+err.message:String(err);setMode('error','Error 3D: '+detail.slice(0,320));speaker.textContent='Presentación';line.textContent='No se pudo iniciar el recorrido.';window.BasgiathCompat?.error('No se pudo cargar la Presentación',err,13);}}finally{if(stamp===token)clearTimeout(loadingWatch)}
 }
 function enter(){active=true;root.hidden=false;UI.hideNext();UI.hideSkip();UI.hideQuote();UI.prompt('');UI.hold('',false);UI.acts(null);Aud.setWind(.12,360);time=0;spoken=-1;fill.style.width='0%';pct.textContent='0%';load();}
@@ -88,7 +88,13 @@ addEventListener('basgiath-3d-lost',e=>{if(active&&e.detail==='presentacion'){se
 button.addEventListener('click',()=>{if(active&&mode==='error')window.BasgiathCompat?.retry(false)});
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
 function update(dt){if(!active||!world||mode!=='walk')return;const now=performance.now();let d=Math.max(0,Math.min(.20,(now-last)/1000));last=now;if(document.hidden||Flow.busy())return;
- time=Math.min(DURATION,time+d);world.update(d,time);hud();
+ const boundary=cues[spoken+1]?.[0]??DURATION;
+ const approaching=time+d>=boundary;
+ if(approaching&&Voces68.current&&!voiceHoldAt)voiceHoldAt=now;
+ const hold=approaching&&!!Voces68.current&&(Voces68.playing||now-voiceHoldAt<8000);
+ if(!hold)voiceHoldAt=0;
+ const elapsed=hold?Math.max(0,Math.min(d,boundary-time-.001)):d;
+ time=Math.min(DURATION,time+elapsed);world.update(elapsed,time);hud();
  if(time>=nextStep){nextStep+=.57;Aud.play('step',.12,310);}
  if(Math.floor(time/11)>step){step=Math.floor(time/11);Aud.play('growl',.08,350);}
  if(time>=DURATION){setMode('end','PRESENTACIÓN SUPERADA');Aud.play('chime',0);if(!Flow.go(7,'fog'))setMode('end','PRESENTACIÓN SUPERADA');}}

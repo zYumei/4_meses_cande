@@ -10,8 +10,8 @@ import {gesture50,gripPlan50,gripSample50,climbStyle50,surfaceGrip53} from './tr
 import {cameraFilter53,openingRole53,profileCollector53} from './trilla-cinematics-v53.mjs?v=5601';
 import {poseFilter51,restClip51,openingDirection51,walkStep51,openTerrain51,terrainAxis51} from './trilla-v51.mjs';
 import {LAKE_Y,lakeDist,streamX,streamWidth,streamY,waterMask,ground,habitatClear,populationSpec,boxClearance,blocksStep,gridClearance,blocksGrid,blocksCircle,valleyClear,walkableSlope,fallsAt,ridgeHeight,mountainEdge,ridgeCenter,APPROACH,approachClear,waterfallImpact,waterSurfaceY,waterDepth,shoreWetness} from './trilla-world-v4451.mjs?v=5100';
-import {LOC,thought} from './trilla-state.mjs?v=5601';
-import {createValleyAudio} from './trilla-audio.mjs?v=5000';
+import {LOC,thought} from './trilla-state.mjs?v=6860';
+import {createValleyAudio} from './trilla-audio.mjs?v=6860';
 import {encounter,RETREAT,CONTACT_ADVANCE} from './trilla-encounter-v4458.mjs?v=5300';
 import {MOUNT,mountTimeline,instructorRoute,planPawWalk,pathPoint,uniformPixel,steerStep,flightMotion,clippedTop} from './trilla-v45-motion.mjs?v=5300';
 import {openingActor,solitudeReady,walkMotion,dialogueGesture,flightCurve,boardingLift} from './trilla-v48-polish.mjs';
@@ -1960,8 +1960,8 @@ export function population(scene,eu,mountain,obstacles){
    d.outer.visible=active;d.px=x;d.pz=z;d.live=active;
    if(!air53&&active&&d.kind==='rest'&&distance<12&&d.d.dragon.visible&&t>=d.gridAt){d.gridAt=t+.65;d.outer.updateMatrixWorld(true);d.grid=buildBodyGrid(d.d.dragon,d.outer);}
    if(!air53&&active&&d.kind==='walk'&&distance<20&&t>=d.gridAt){d.gridAt=t+.22;d.outer.updateMatrixWorld(true);d.grid=buildBodyGrid(d.rig,d.outer);}
-   if(active&&st.phase<=4&&t>=d.next){d.next=t+range(12,27);if(distance<55){sound.play(d.kind==='fly'?'wing':distance<15?'breath':'roar',{x,y:y+d.h*.6,z},d.kind==='fly'?.18:.31,.9+rand()*.2);if(d.kind==='fly')thought(st,'fly','Desde aquí parecen todavía más grandes.');}}
-   if(active&&d.kind==='walk'&&d.walkWeight>.5&&distance<20&&t>=d.step){d.step=t+1.4;sound.play('heavy',{x,y,z},.24,1.1);if(distance<13)thought(st,'cross','No me ha visto. Será mejor que no llame su atención.');}
+   if(active&&st.phase<=4&&t>=d.next){d.next=t+range(12,27);if(distance<55){sound.play(d.kind==='fly'?'wing':distance<15?'breath':'roar',{x,y:y+d.h*.6,z},d.kind==='fly'?.18:.31,.9+rand()*.2);if(d.kind==='fly')thought(st,'fly','Desde acá puedo apreciar mucho mejor su tamaño. En las ilustraciones de las aulas no parecía tan enorme.');}}
+   if(active&&d.kind==='walk'&&d.walkWeight>.5&&distance<20&&t>=d.step){d.step=t+1.4;sound.play('heavy',{x,y,z},.24,1.1);if(distance<13)thought(st,'cross','No parece haberme visto. Voy a procurar que siga siendo así.');}
   }
  }
  function blocked(x,z,px,pz){return residents.some(d=>d.kind!=='fly'&&d.placed&&d.live&&d.outer.visible&&Math.hypot(x-d.px,z-d.pz)<Math.hypot(d.hx,d.hz)+3&&blocksGrid(x,z,px,pz,footprint(d),.43));}
@@ -2055,7 +2055,7 @@ export async function createTrilla(onStatus){
  if(tracker.finished<tracker.started)throw new Error('La carga de texturas no terminó. Revisá la carpeta local.');
  const failedRequired=tracker.failures.filter(url=>!/(?:forest|lakeside|valley-reconstructed-1k)\.hdr(?:\?|$)|(?:^|\/)Talking\.fbx(?:\?|$)/i.test(url));
  if(failedRequired.length)throw new Error('Recursos gráficos no disponibles: '+failedRequired.slice(0,3).join(', '));
- const soundStatus=valleySound.status();if(soundStatus.available&&soundStatus.loadedVoice!==64)throw new Error('No se pudieron preparar las 64 voces locales.');
+ const soundStatus=valleySound.status();if(soundStatus.available&&soundStatus.loadedVoice+(soundStatus.pending686||0)!==64)throw new Error('No se pudieron preparar las voces locales disponibles.');
  stopTracking();onStatus('Escenario preparado',{done:tracker.started,total:tracker.started,ready:true});
  const forestCells=scene.children.filter(o=>o.userData.forestCell),detailCells=scene.children.filter(o=>o.userData.detail48),propCells53=scene.children.filter(o=>o.userData.cell53&&!o.userData.forestCell&&!o.userData.detail48);
  let lastW=0,lastH=0,quality=globalThis.BasgiathCompat?.initial3d||1,frames=0,total=0,lastX=0,lastZ=0,lastStep=0,lastEvent=0,lastPhase=0,prevChoice=null,lastDebug=-10;

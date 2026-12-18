@@ -162,20 +162,20 @@ $('.r61-fog.f1').dataset.asset='niebla_01.png';$('.r61-fog.f2').dataset.asset='n
 const nodes={
  arrival:{who:'Narración',text:'Al otro lado del valle, las torres de Basgiath se alzan entre la niebla. La Trilla ha terminado. Es hora de volver.',next:'patio',shot:'panorama'},
  patio:{who:'Narración',text:'De vuelta en el patio de los jinetes, el viento arrastra hojas sobre la piedra húmeda. Los supervivientes se reúnen junto a las murallas.',next:'cande',shot:'patio'},
- cande:{who:'Cande',text:'Volví. Hace unas horas no sabía si iba a sobrevivir… y ahora estoy vinculada a un dragón.',next:'vaerath',shot:'patio'},
- vaerath:{who:'Vaerath · en tu mente',text:'Sobrevivir es apenas el comienzo, pequeña jinete. No confundas haber cruzado un umbral con haber llegado al final.',next:'look',shot:'patio',bond:true},
- look:{who:'Cande',text:'El patio se siente distinto. Algunos regresaron sonriendo; otros buscan rostros que ya no volverán.',shot:'patio',options:[['Mirar a los demás jinetes','observe'],['Responder a Vaerath','reply']]},
- observe:{who:'Narración',text:'Los uniformes todavía llevan el polvo del valle. Entre las conversaciones y los silencios, entendés cuánto ha cambiado este día para todos.',next:'friend',shot:'patio'},
- reply:{who:'Cande',text:'Lo sé. Pero por primera vez siento que no tengo que enfrentar todo sola.',next:'replyV',shot:'patio',bond:true},
- replyV:{who:'Vaerath · en tu mente',text:'Entonces no olvides escuchar. Incluso cuando creas saber más que yo.',next:'friend',shot:'patio',bond:true},
- friend:{who:'Cadete',text:'¡Cande! Estás acá. Vi llegar a tu dragón desde las murallas. ¿Cómo estás?',shot:'companion',options:[['Todavía no puedo creerlo','friendA'],['Cansada, pero feliz','friendB']]},
- friendA:{who:'Cande',text:'Siento que en cualquier momento voy a despertar y todo habrá sido un sueño.',next:'friendEnd',shot:'companion'},
- friendB:{who:'Cande',text:'Me duelen hasta los huesos, pero lo volvería a hacer. Se llama Vaerath.',next:'friendEnd',shot:'companion'},
+ cande:{who:'Cande',text:'Volví. Hace unas horas no sabía qué iba a encontrar en aquel valle... y ahora estoy vinculada a un dragón.',next:'vaerath',shot:'patio'},
+ vaerath:{who:'Vaerath · en tu mente',text:'Y desde ahora tendré que escuchar cada una de tus impresiones sobre Basgiath. Procuremos que sean interesantes, humana.',next:'look',shot:'patio',bond:true},
+ look:{who:'Cande',text:'El patio se siente distinto. Algunos regresaron sonriendo; otros buscan rostros que ya no volverán.',shot:'patio',options:[['Observar a quienes regresaron y pensar en los que faltan','observe'],['Compartir con Vaerath lo extraño que se siente volver siendo jinete','reply']]},
+ observe:{who:'Narración',text:'Reconocés algunos de los rostros que viste esta mañana. En otros grupos, los espacios vacíos dicen más que cualquier conversación.',next:'friend',shot:'patio'},
+ reply:{who:'Cande',text:'Todavía me cuesta creer que puedas estar conmigo incluso cuando no te veo.',next:'replyV',shot:'patio',bond:true},
+ replyV:{who:'Vaerath · en tu mente',text:'No hace falta que me tengas delante para que te escuche. Resultará particularmente útil cuando decidas meterte en problemas.',next:'friend',shot:'patio',bond:true},
+ friend:{who:'Cadete',text:'¡Cande! Estás acá. Vi llegar a tu dragón desde las murallas. ¿Cómo estás?',shot:'companion',options:[['Por un momento pensé que no iba a volver a verte.','friendA'],['¿Viste el tamaño de mi dragón? Todavía no sé cómo conseguí subirme.','friendB']]},
+ friendA:{who:'Cande',text:'Por un momento pensé que no iba a volver a verte.',next:'friendEnd',shot:'companion'},
+ friendB:{who:'Cande',text:'¿Viste el tamaño de mi dragón? Todavía no sé cómo conseguí subirme.',next:'friendEnd',shot:'companion'},
  friendEnd:{who:'Cadete',text:'Me alegra que hayas vuelto. Ya tendremos tiempo para contarnos todo. Por ahora, hay que descansar.',next:'instructor',shot:'companion'},
  instructor:{who:'Instructora',text:'Jinetes, escuchen. La Trilla terminó, no su formación. Quienes hayan establecido el vínculo deben presentarse mañana para recibir las nuevas instrucciones.',next:'instructor2',shot:'instructor'},
  instructor2:{who:'Instructora',text:'Esta noche, recuperen fuerzas. Y no intenten forzar la magia del vínculo. Aprenderán a canalizarla cuando estén preparados.',next:'leave',shot:'instructor'},
  leave:{who:'Vaerath · en tu mente',text:'Ve a descansar, humana. Mañana tendrás suficiente de qué preocuparte.',next:'end',shot:'patio',bond:true},
- end:{who:'Cande',text:'Respiro hondo y miro hacia la entrada de la fortaleza. Por hoy, sobrevivir es suficiente.',shot:'patio',done:true}
+ end:{who:'Cande',text:'Esta mañana todavía era una cadete sin vínculo. Ahora regreso a Basgiath acompañada por Vaerath. Por hoy, no tengo ganas de pensar en la próxima prueba. Quiero disfrutar esto.',shot:'patio',done:true}
 };
 
 let active=false,serial=0,current='arrival',shot='',paused=false,locked=false,shown=0,typing=0,raf=0,last=0,px=0,py=0,tx=0,ty=0,loaded=false;

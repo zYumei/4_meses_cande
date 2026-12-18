@@ -1,0 +1,426 @@
+﻿punto;id;personaje;anterior;definitivo;tipo
+1;s01_0002;Cande;No mires atrás, Cande. Ya llegaste hasta acá. Un paso más.;Vine a Basgiath para convertirme en jinete. No pienso quedarme mirando desde afuera.;regenerar
+2;s01_0004;Cande;Está tan cerca que casi puedo escuchar el ruido de las puertas. No voy a detenerme ahora.;Desde acá alcanzo a escuchar el movimiento del otro lado de las puertas.;regenerar
+2;s01_0005;Cande;Del otro lado empieza todo lo que vine a buscar. Respirá, Cande.;Dentro de unos minutos, voy a ser una más entre todos ellos.;regenerar
+3;s01_0003;Cande;Ellos tienen miedo por mí. Yo tengo que mantener la calma. El Parapeto está delante… y estoy lista para cruzarlo.;Cada uno está concentrado en lo suyo. Algunos no dejan de mirar el Parapeto. Yo prefiero mirar hacia donde termina. Ahí es donde voy a estar dentro de unos minutos.;regenerar
+4;s12_0007;Narrador;Desde aquí arriba, el Parapeto parece apenas un puente entre dos fortalezas. La niebla oculta el vacío, pero no lo vuelve menos profundo.;Desde lo alto, el Parapeto conecta ambos lados de la fortaleza. La niebla oculta parte del recorrido.;regenerar
+4;s12_0008;Narrador;Cada año, el 15 % de los cadetes que intenta cruzarlo muere antes de alcanzar el otro lado. El viento no distingue entre valientes y temerosos. Un paso en falso puede ser el último.;Cada año, el 15 % de los cadetes que intenta cruzarlo muere antes de alcanzar el otro lado.;regenerar
+4;s12_0009;Narrador;No hay barandas. No hay rescate. Solo queda avanzar.;Las ráfagas de viento pueden cambiar sin previo aviso. Elegí bien cuándo avanzar y cuándo recuperar el equilibrio.;regenerar
+5;s03_0015;Cande;Todavía me tiemblan las piernas. Nunca había agradecido tanto tener suelo firme bajo mis pies.;Todavía me tiemblan las piernas. Nunca había agradecido tanto tener suelo firme bajo mis pies.;conservado: v68.1
+6;s04_0018;Cadete del patio;Conseguir que un dragón te elija no va a ser tu único problema. Tus compañeros también pueden volverse contra vos. Algunos serían capaces de matarte por una oportunidad.;Acá no alcanza con conseguir que un dragón te elija. Fijate en los que te rodean. Hay cadetes que compartirían su última venda con vos y otros que estarían encantados de quitarse un rival de encima. Aprendé a distinguirlos.;regenerar
+7;s04_0020;Cande;Así que no basta con sobrevivir a las pruebas. Tendré que aprender a distinguir a quienes pueden ser mis aliados de quienes esperan que cometa un error.;Por lo visto, acá no voy a tener que aprender solamente a pelear. También voy a tener que aprender a leer a la gente.;regenerar
+8;s05_0025;Instructor;¡Cande! ¡Te toca!;Cande, te toca. Golpes limpios. Cuando ordene parar, se termina.;regenerar
+8;s05_0026;Instructor;Cande. Al centro;¡En guardia! ¡Comiencen!;regenerar
+9;s05_0023;Amiga;Respirá. Mirá sus hombros, no sus puños. Vas a ver venir el golpe.;Respirá. Mirá sus hombros, no sus puños. Vas a ver venir el golpe.;conservado
+10;s05_0024;Cande;Bien. Primero observar sus movimientos, mantener la guardia y esperar el momento adecuado. No puedo permitirme atacar sin pensar.;Tiene más alcance que yo. No me conviene atacarlo de frente. Voy a esperar a que haga el primer movimiento.;regenerar
+11;s05_0031;Narrador;Recibiste un golpe. No bloqueaste a tiempo. Recuperá la guardia.;La patada te alcanza antes de que puedas cerrar la guardia. Mantené el antebrazo firme.;regenerar
+11;s05_0032;Narrador;Recibiste un golpe. No esquivaste a tiempo. Recuperá la guardia.;El golpe te alcanza cuando todavía estás en su trayectoria. Reaccioná en cuanto empiece a mover el hombro.;regenerar
+11;s05_0033;Narrador;Recibiste un golpe. El rival aprovechó tu error. Recuperá la guardia.;Te adelantaste y dejaste una abertura. Esperá el momento adecuado para contraatacar.;regenerar
+12;s05_0037;Rival del primer combate;Sí… No esperaba que me ganaras;Sí... Admito que te subestimé.;regenerar
+12;s05_0038;Narrador;admite. Acepta tu mano.;Acepta tu mano.;regenerar
+12;s05_686001;Cande;;Me di cuenta.;nuevo
+12;s05_0039;Rival del primer combate;Buen combate, Cande;La próxima no voy a cometer el mismo error.;regenerar
+12;s05_0040;Cande;Igualmente. No hace falta que seamos enemigos por estar en el mismo cuadrante;Espero que no. Sería demasiado aburrido.;regenerar
+13;s06_0046;Narrador;La madera gira bajo tus botas, pero alcanzás la piedra firme.;El tronco todavía gira cuando tus botas vuelven a encontrar piedra firme.;regenerar
+13;s06_0047;Narrador;Cuatro saltos. Cuatro aterrizajes. Seguís en pie.;Cuatro saltos, cuatro aterrizajes. Cada vez calculás mejor las distancias.;regenerar
+13;s06_0048;Narrador;Saltás por la abertura y llegás al primer descanso.;Pasás por la abertura aprovechando el impulso del último salto.;regenerar
+13;s06_0049;Narrador;El hierro queda atrás. Tus brazos empiezan a sentir el esfuerzo.;El hierro queda atrás. Tus brazos comienzan a acusar el esfuerzo.;regenerar
+13;s06_0050;Narrador;La última barra queda atrás. Aún te queda fuerza.;Agotás casi toda tu fuerza en el último impulso.;regenerar
+13;s06_0051;Narrador;La última columna se sacude a tus espaldas. Alcanzaste suelo firme.;La columna se sacude bajo tu último apoyo, pero conseguís aterrizar en suelo firme.;regenerar
+13;s06_0052;Narrador;El último tronco gira en el vacío. Llegaste a la pared.;El último tronco continúa girando a tus espaldas. Frente a vos se alza la pared.;regenerar
+13;s06_0053;Narrador;Tus manos alcanzan el borde. Solo falta la rampa.;La pared queda debajo de tus pies. Solo falta la rampa.;regenerar
+13;s06_0054;Narrador;Tus dedos alcanzan el borde. Con el último esfuerzo, subís a la cima.;Con el último impulso, alcanzás el borde y conseguís subir.;regenerar
+14;s06_0055;Cande;Me tiemblan las piernas. Pero lo logré. Si un dragón me elige, será porque merezco estar acá;Desde acá se ve todo el valle. Dentro de poco, voy a conocer a los dragones que viven ahí abajo. No podría imaginar una mejor razón para haber subido hasta acá.;regenerar
+15;s13_0056;Jefa de escuadron;"Dejen espacio entre ustedes. Sigan caminando y hablen; los dragones quieren conocerlos.";Mantengan la formación y dejen espacio entre ustedes. Los dragones están observando tanto sus movimientos como sus palabras.;regenerar
+15;s13_0057;Cadete de adelante;Nunca había visto tantos juntos. Desde las aulas parecían mucho menos intimidantes.;Desde el aula parecían mucho menos intimidantes. De cerca, lo único que consigo mirar son sus dientes.;regenerar
+15;s13_0058;Cande;No te quedes mirando sus ojos. Especialmente los de los rojos.;Entonces mirá por dónde pisás. No creo que les guste demasiado que tropieces encima de ellos.;regenerar
+15;s13_0059;Otra cadete;Mi hermano decía que podía reconocer un dragón por el sonido de sus alas.;Mi hermano decía que podía reconocer un dragón escuchando el sonido de sus alas.;regenerar
+15;s13_0060;Cadete de adelante;¿Y también te explicó cómo hacer para que no te calcine?;Qué considerado. ¿También te explicó qué hacer si uno decide que le molestás?;regenerar
+16;s13_0061;Cadete de atras;Cande, no te hagas la valiente. Ningún dragón va a elegir a alguien como vos.;¿Ahora estás dando consejos? Haber llegado hasta acá no significa que sepas tratar con un dragón.;regenerar
+16;s13_0062;Otra cadete;Qué fácil hablar después de ver cuántos no llegaron a la cima.;Dale, dejala. Estamos todos en la misma situación.;regenerar
+16;s13_0063;Cande;Ninguno de nosotros tiene un vínculo todavía. No somos mejores que los demás.;Tenés razón en algo: ninguno de nosotros sabe qué va a pasar. Pero discutir en medio de todos estos dragones no parece una gran estrategia.;regenerar
+17;s13_0067;Cande;No conocemos su fuerza. Y no somos nosotros quienes decidimos si es digno.;Si el tamaño fuera lo único que importa, ninguno de nosotros tendría mucho que ofrecerles.;regenerar
+18;v001;Instructor;Todo lo que han aprendido hasta ahora los ha traído a este momento. Pero ninguna de sus victorias les garantiza un dragón.;Hasta ahora, cada prueba ha servido para medir aquello de lo que son capaces.;regenerar
+18;v002;Instructor;No confundan valentía con arrogancia. Estas criaturas no están aquí para servirles.;Hoy será diferente. Ningún dragón tiene la obligación de elegirlos, independientemente de sus habilidades o sus victorias.;regenerar
+18;v003;Instructor;Observen, manténganse alerta y recuerden que son ellos quienes deciden.;Observen, manténganse alerta y sepan reconocer cuándo no son bienvenidos. Lo que ocurra en este valle dependerá tanto de ustedes como de las criaturas que lo habitan.;regenerar
+19;v007;Cande;Una prueba más. Solo una más.;Esta vez no hay una meta marcada. Hay un valle entero por recorrer y algún dragón al que todavía tengo que conocer. Bien. Empecemos.;regenerar
+20;v008;Cande;Supongo que ahora estoy sola.;Ya no escucho a los demás cadetes. Mejor. Ahora voy a poder prestar atención a lo que ocurre en el bosque.;regenerar
+20;v059;Cande;Es increíble que un lugar tan hermoso pueda ser tan peligroso.;Si fuera un dragón y quisiera que me dejaran en paz, probablemente elegiría un lugar así.;regenerar
+20;v019;Cande;El bosque está demasiado silencioso.;El bosque está demasiado tranquilo. Si hay algún dragón durmiendo cerca, espero que tenga el sueño pesado. No tengo ganas de terminar calcinada.;regenerar
+20;v061;Cande;Desde aquí parecen todavía más grandes.;Desde acá puedo apreciar mucho mejor su tamaño. En las ilustraciones de las aulas no parecía tan enorme.;regenerar
+20;v062;Cande;No me ha visto. Será mejor que no llame su atención.;No parece haberme visto. Voy a procurar que siga siendo así.;regenerar
+21;danger:still/back/near;Cande;opciones previas;opciones aprobadas en trilla-state.mjs;texto de elección solamente
+22;v011;Narrador;El dragón acerca ligeramente el hocico, olfatea el aire y pierde el interés.;El dragón se acerca ligeramente, olfatea el aire y vuelve a apartarse.;regenerar
+22;v012;Cande;No estoy aquí para desafiarte.;Bueno... supongo que no soy de tu interés. Que tengas un buen día.;regenerar
+22;v015;Narrador;El dragón sigue tus movimientos con la mirada, pero permite que te alejes.;El dragón sigue tus movimientos, pero no intenta detenerte.;regenerar
+22;v016;Cande;No todos los riesgos merecen la pena.;Me dejó ir. No hay ningún motivo para insistir.;regenerar
+22;v017;Narrador;El dragón emite un gruñido de advertencia y extiende parcialmente sus alas.;El dragón extiende parcialmente las alas y emite un gruñido de advertencia.;regenerar
+22;v018;Cande;Entendido. Este es tu territorio.;Entendido. Mensaje recibido. No voy a discutir con algo que tiene alas más grandes que yo.;regenerar
+22;v013;Cande;No me ha elegido. Será mejor seguir.;No fue por acá. Voy a seguir buscando.;regenerar
+23;v060;Cande;Estas huellas son diferentes a las anteriores.;Estas huellas son mucho más grandes que las que encontré antes.;regenerar
+23;v063;Cande;Las marcas atraviesan las hojas y llegan hasta la tierra. ¿Qué criatura habrá pasado por acá?;Las garras atravesaron las hojas y dejaron surcos profundos en la tierra. El dragón que pasó por acá debe de ser enorme.;regenerar
+24;v023;Cande;No voy a hacerte daño. Aunque supongo que eso ya lo sabés.;Bueno… creo que los dos sabemos cuál de nosotros debería estar preocupado.;regenerar
+25;v024;Cande;No sos como los demás, ¿verdad?;Los otros dragones dejaron bastante claro cuándo querían que me alejara. Vos, en cambio, seguís esperando.;regenerar
+26;v026;Cande;Si quisieras matarme, ya lo habrías hecho. ¿Qué esperás de mí?;¿Por qué seguís acá? No me da la impresión de que te hayas detenido a mirar a cualquiera;regenerar
+26;v035;Cande;Vine buscando un dragón. Aunque no esperaba encontrarme con uno como vos.;Bueno, si vamos a quedarnos acá mirándonos, alguno de los dos tendrá que romper el silencio. Supongo que me toca a mí.;regenerar
+26;v037;Cande;No pienso darte la espalda. Si querés que me vaya, vas a tener que hacérmelo saber.;No voy a pedirte que me elijas. Pero, si decidiste acercarte, no tengo ningún apuro por marcharme.;regenerar
+27;v027;Narrador;El dragón inclina lentamente la cabeza, sin apartar la mirada de vos.;El dragón inclina la cabeza ligeramente. Por primera vez, su mirada parece expresar algo más que simple curiosidad.;regenerar
+27;v036;Narrador;La criatura se incorpora ligeramente y extiende parte de sus alas.;La criatura se incorpora y extiende parte de sus alas. Parece haberse interesado en la pequeña humana que acaba de romper el silencio.;regenerar
+27;v038;Narrador;Un gruñido profundo resuena en su pecho. Finalmente baja el cuello, permitiéndote permanecer frente a él.;Un gruñido profundo resuena en su pecho. Sin embargo, en vez de alejarte, baja lentamente el cuello hasta quedar frente a vos.;regenerar
+27;v029;Narrador;Extendés la mano derecha y esperás. Vaerath mantiene su hocico frente a vos.;Extendés la mano derecha y esperás. El dragón mantiene su hocico frente a vos.;regenerar
+28;trust:hand/wait/gaze;Cande;opciones previas;opciones aprobadas en trilla-state.mjs;texto de elección solamente
+29;v032;Cande;Me tiembla la mano… Después de todo lo que pasé, estoy acá. ¿De verdad me eligió a mí?;Fue él quien decidió acercarse. Podría haberse marchado en cualquier momento. Y, sin embargo, sigue acá, frente a mí.;regenerar
+30;v045;Vaerath;Recordá bien ese nombre, pequeña humana. Será el que lleves contigo durante el resto de tu vida.;Ahora sos mi jinete. Y cuando actúes, llevarás mi nombre junto al tuyo.;regenerar
+31;v047;Vaerath;Porque muchos de ellos confunden el poder con el derecho a poseerlo. Vos permaneciste frente a mí sabiendo que no podías obligarme a nada. Eso llamó mi atención. No me hagas arrepentirme.;Porque supiste observar antes de actuar. Permaneciste frente a mí sin apresurarte a demostrarme de lo que eras capaz. Tengo curiosidad por descubrir hasta dónde podés llegar, humana.;regenerar
+31;v052;Vaerath;Evidentemente. Y si todos tus pensamientos son tan ruidosos como los de ahora, tendremos mucho trabajo por delante. Aprenderás a proteger tu mente.;Evidentemente. Y tu sorpresa está haciendo que sea bastante difícil no escucharte. Con el tiempo aprenderás a proteger tu mente. Hasta entonces, procuraré sobrevivir al ruido.;regenerar
+31;v054;Vaerath;A menos que pretendas regresar caminando a Basgiath. Sube por mi pata delantera y procura no caerte, humana. Sería una manera bastante ridícula de terminar tu primera Trilla.;"Preferiría no tener que transportarte en una de mis garras. Subí por mi pata delantera. Yo me encargaré de volar; vos procurá no caerte.";regenerar
+32;v048;Vaerath;Has sobrevivido al Parapeto, al Guantelete y a la Trilla. No confundas eso con haber terminado tu entrenamiento.;Ahora tendrás que aprender a luchar desde el aire, escucharme incluso cuando no puedas verme y mantenerte sobre mi lomo en algo más complicado que un vuelo tranquilo.;regenerar
+33;s14_0135;Cande;Volví. Hace unas horas no sabía si iba a sobrevivir… y ahora estoy vinculada a un dragón.;Volví. Hace unas horas no sabía qué iba a encontrar en aquel valle... y ahora estoy vinculada a un dragón.;regenerar
+33;s14_0136;Vaerath;Sobrevivir es apenas el comienzo, pequeña jinete. No confundas haber cruzado un umbral con haber llegado al final.;Y desde ahora tendré que escuchar cada una de tus impresiones sobre Basgiath. Procuremos que sean interesantes, humana.;regenerar
+34;s14_0138;Narrador;Los uniformes todavía llevan el polvo del valle. Entre las conversaciones y los silencios, entendés cuánto ha cambiado este día para todos.;Reconocés algunos de los rostros que viste esta mañana. En otros grupos, los espacios vacíos dicen más que cualquier conversación.;regenerar
+34;s14_0139;Cande;Lo sé. Pero por primera vez siento que no tengo que enfrentar todo sola.;Todavía me cuesta creer que puedas estar conmigo incluso cuando no te veo.;regenerar
+34;s14_0140;Vaerath;Entonces no olvides escuchar. Incluso cuando creas saber más que yo.;No hace falta que me tengas delante para que te escuche. Resultará particularmente útil cuando decidas meterte en problemas.;regenerar
+35;s14_0142;Cande;Siento que en cualquier momento voy a despertar y todo habrá sido un sueño.;Por un momento pensé que no iba a volver a verte.;regenerar
+35;s14_0143;Cande;Me duelen hasta los huesos, pero lo volvería a hacer. Se llama Vaerath.;¿Viste el tamaño de mi dragón? Todavía no sé cómo conseguí subirme.;regenerar
+36;s14_0148;Cande;Respiro hondo y miro hacia la entrada de la fortaleza. Por hoy, sobrevivir es suficiente.;Esta mañana todavía era una cadete sin vínculo. Ahora regreso a Basgiath acompañada por Vaerath. Por hoy, no tengo ganas de pensar en la próxima prueba. Quiero disfrutar esto.;regenerar
+37;s15_686001;Cande;;El mío se llama Vaerath. ¡Contame! ¿Cómo encontraste al tuyo?;nuevo
+37;s15_686002;Amiga;;Se llama Caorann. Es un dragón marrón de cola de espada. Lo encontré junto a unas rocas enormes.;nuevo
+37;s15_686003;Amiga;;Me quedé inmóvil y él ni siquiera se molestó en levantarse. Pensé que estaba esperando que me fuera.;nuevo
+37;s15_686004;Cande;;¿Y entonces?;nuevo
+37;s15_686005;Amiga;;Escuché su voz dentro de mi cabeza. Lo primero que me dijo fue que dejara de quedarme ahí parada. Me había elegido.;nuevo
+37;s15_686006;Cande;;Parece que a ninguno de los dos le gusta esperar.;nuevo
+37;s15_686007;Cande;;Ahora quiero descubrir qué voy a poder hacer con el poder de Vaerath. Me intriga que cada jinete manifieste algo diferente.;nuevo
+37;s15_686008;Amiga;;Imaginate que terminamos manifestando sellos que funcionen muy bien juntos.;nuevo
+37;s15_686009;Cande;;Los instructores no van a saber qué hacer con nosotras.;nuevo
+37;s15_686010;Amiga;;Tenemos aproximadamente seis meses para manifestarlo una vez que empecemos a canalizar. Si no lo conseguimos, el poder podría acabar matándonos.;nuevo
+37;s15_0151;Cande;¡Contame! ¿Cómo encontraste a tu dragón?;;retirado del guion (archivo preservado)
+37;s15_0152;Amiga;Se llama Caorann. Es un dragón marrón de cola de espada. Lo encontré cerca de unas formaciones rocosas, apartado de los demás.;;retirado del guion (archivo preservado)
+37;s15_0153;Amiga;Pensé que iba a matarme. Me quedé inmóvil, sosteniéndole la mirada. Entonces escuché su voz dentro de mi cabeza. Me había elegido.;;retirado del guion (archivo preservado)
+37;s15_0154;Cande;¡Es increíble! Ahora no puedo dejar de pensar en qué sello voy a manifestar.;;retirado del guion (archivo preservado)
+37;s15_0155;Amiga;Yo tampoco. Aunque tenemos aproximadamente seis meses para manifestarlo una vez que empecemos a canalizar. Si no lo conseguimos, el poder podría acabar matándonos.;;retirado del guion (archivo preservado)
+37;s15_0156;Cande;Qué manera de arruinarme la emoción.;;retirado del guion (archivo preservado)
+37;s15_0157;Amiga;¡Alguien tiene que mantenerte con los pies en la tierra!;;retirado del guion (archivo preservado)
+38;s15_686017;Cande;;¿Y si manifiesto algo que no sé controlar?;nuevo
+38;s15_686018;Vaerath;;Entonces aprenderás a hacerlo. No necesitás conocer todas las respuestas antes de empezar, humana.;nuevo
+38;s15_686019;Cande;;¿Vas a tener algo de paciencia conmigo?;nuevo
+38;s15_686020;Vaerath;;La suficiente.;nuevo
+38;s15_686021;Cande;;Bueno, con eso me alcanza.;nuevo
+38;s15_0181;Cande;No puedo dejar de pensar en qué sello voy a manifestar.;;retirado del guion (archivo preservado)
+38;s15_0182;Vaerath;Tu sello será una manifestación de lo que reside en lo más profundo de tu ser. De aquello que verdaderamente necesitás, incluso si todavía no sos consciente de ello.;;retirado del guion (archivo preservado)
+38;s15_0183;Cande;¿Y si nunca llego a manifestarlo?;;retirado del guion (archivo preservado)
+38;s15_0184;Vaerath;No te elegí porque dudara de tus capacidades, humana.;;retirado del guion (archivo preservado)
+38;s15_0185;Cande;¿Eso fue un cumplido?;;retirado del guion (archivo preservado)
+38;s15_0186;Vaerath;No te acostumbres.;;retirado del guion (archivo preservado)
+39;s15_686011;Vaerath;;Soy perfectamente consciente de ello.;nuevo
+39;s15_686012;Cande;;Qué suerte la mía. Encontré al dragón más humilde de todo el valle.;nuevo
+39;s15_0161;Vaerath;Soy perfectamente consciente de ello, humana.;;retirado del guion (archivo preservado)
+39;s15_0162;Cande;Sos insoportable.;;retirado del guion (archivo preservado)
+39;s15_0163;Vaerath;Y, aun así, aquí estás. Vinculada a mí.;;retirado del guion (archivo preservado)
+39;s15_0166;Cande;Y encima humilde.;;retirado del guion (archivo preservado)
+39;s15_0167;Vaerath;Me alegra que empieces a reconocer mis virtudes.;;retirado del guion (archivo preservado)
+40;s15_686013;Cande;;Trato hecho. Si llegás primero, guardame un lugar.;nuevo
+40;s15_686014;Amiga;;Y si alguna se queda dormida, la otra va a buscarla.;nuevo
+40;s15_686015;Cande;;Me parece justo. Buenas noches.;nuevo
+40;s15_686016;Amiga;;Descansá, Cande. Mañana tenemos mucho que hacer.;nuevo
+40;s15_0174;Cande;Obviamente.;;retirado del guion (archivo preservado)
+40;s15_0175;Amiga;Descansá, Cande. Me alegra que hayas sobrevivido.;;retirado del guion (archivo preservado)
+40;s15_0176;Cande;A mí también me alegra que estés acá. Buenas noches.;;retirado del guion (archivo preservado)
+41;s16_686001;Vaerath;;El sol ya está sobre las cumbres, humana.;nuevo
+41;s16_686002;Cande;;Y la cama sigue siendo muy cómoda.;nuevo
+41;s16_686003;Vaerath;;Me parece recordar que hiciste una promesa sobre el desayuno.;nuevo
+41;s16_686004;Cande;;Está bien, está bien. Decididamente no necesito despertador.;nuevo
+41;s16_686005;Vaerath;;Me alegra que reconozcas otra de las ventajas de nuestro vínculo.;nuevo
+41;s16_0191;Vaerath;¿Cuánto tiempo más pensás permanecer ahí, humana?;;retirado del guion (archivo preservado)
+41;s16_0192;Cande;Buenos días para vos también.;;retirado del guion (archivo preservado)
+41;s16_0193;Vaerath;Llevo un buen rato despierto.;;retirado del guion (archivo preservado)
+41;s16_0194;Cande;Bueno, algunos necesitamos dormir.;;retirado del guion (archivo preservado)
+41;s16_0195;Vaerath;Hay una diferencia entre descansar y pretender que la mañana no existe.;;retirado del guion (archivo preservado)
+41;s16_0196;Cande;¿Vas a empezar tan temprano?;;retirado del guion (archivo preservado)
+41;s16_0197;Vaerath;Podría haber empezado antes. Consideralo un gesto de consideración.;;retirado del guion (archivo preservado)
+41;s16_0198;Cande;Qué generoso.;;retirado del guion (archivo preservado)
+42;s16_686006;Amiga;;Caorann me dijo que le avisara cuando estuviera lista. Después dejó de hablarme.;nuevo
+42;s16_686007;Cande;;Qué suerte. El mío no contempla el silencio como una alternativa.;nuevo
+42;s16_686008;Vaerath;;Quien está llenando nuestra conversación de pensamientos sos vos.;nuevo
+42;s16_686009;Amiga;;Por tu cara, algo me dice que acaba de contestarte.;nuevo
+42;s16_686010;Cande;;Exactamente.;nuevo
+42;s16_0203;Amiga;¿El tuyo también? Caorann lleva toda la mañana quejándose de lo lento que hago las cosas.;;retirado del guion (archivo preservado)
+42;s16_0204;Cande;Empiezo a pensar que todos los dragones son iguales.;;retirado del guion (archivo preservado)
+42;s16_0205;Vaerath;Retirá inmediatamente esa afirmación.;;retirado del guion (archivo preservado)
+42;s16_0206;Cande;¿Ves? A esto me refiero.;;retirado del guion (archivo preservado)
+43;s16_686011;Instructora;;La magia que utilizarán proviene del poder que sus dragones les permiten canalizar. Sin embargo, tener acceso a ese poder no significa que sus cuerpos puedan soportarlo indefinidamente.;nuevo
+43;s16_686012;Instructora;;Cada uno manifestará su sello a su debido tiempo. Canalizar más poder no hará que aparezca antes y podría ponerlos en peligro.;nuevo
+43;s16_686013;Instructora;;Por ahora, cierren los ojos. Busquen la presencia de sus dragones en sus mentes. No intenten utilizar su magia. Solo reconocerla.;nuevo
+43;s16_0216;Instructora;La magia que podrán utilizar proviene del poder que sus dragones les permiten canalizar.;;retirado del guion (archivo preservado)
+43;s16_0217;Instructora;Sin embargo, acceder a ese poder no significa que sean capaces de controlarlo.;;retirado del guion (archivo preservado)
+43;s16_0218;Instructora;Cada uno manifestará su sello a su debido tiempo. No intenten forzarlo.;;retirado del guion (archivo preservado)
+43;s16_0219;Instructora;Canalizar más poder del que su cuerpo puede soportar podría tener consecuencias fatales.;;retirado del guion (archivo preservado)
+43;s16_0220;Instructora;Por ahora, concéntrense en percibir la presencia de sus dragones. No intenten utilizar su magia. Solo sentirla.;;retirado del guion (archivo preservado)
+43;s16_686015;Instructora;;El resto de su formación continuará junto a sus dragones. Ellos podrán guiarlos durante sus primeros intentos de canalización.;nuevo
+43;s16_0228;Instructora;Bien. El resto del entrenamiento lo realizarán junto a sus dragones. Recuerden: el control es más importante que la cantidad de poder.;;retirado del guion (archivo preservado)
+44;s16_686016;Cande;;¿Cómo encontraste este lugar?;nuevo
+44;s16_686017;Vaerath;;He recorrido estas montañas desde mucho antes de que nacieras.;nuevo
+44;s16_686018;Cande;;Es precioso. ¿Venís seguido?;nuevo
+44;s16_686019;Vaerath;;Cuando quiero escuchar el viento sin que otro dragón o un humano decida intervenir.;nuevo
+44;s16_686020;Cande;;Entonces me estás mostrando tu lugar.;nuevo
+44;s16_686021;Vaerath;;No suelo traer compañía, humana.;nuevo
+44;s16_686022;Cande;;Tranquilo. No voy a contarle a nadie.;nuevo
+44;s16_686023;Vaerath;;Eso espero.;nuevo
+44;s16_0240;Cande;¿Cómo conocés este lugar?;;retirado del guion (archivo preservado)
+44;s16_0241;Vaerath;Ya recorría estas montañas mucho antes de que nacieras, humana.;;retirado del guion (archivo preservado)
+44;s16_0242;Cande;Es precioso.;;retirado del guion (archivo preservado)
+44;s16_0243;Vaerath;Y lo suficientemente tranquilo para que aprendas a concentrarte.;;retirado del guion (archivo preservado)
+44;s16_0244;Cande;¿Venís acá seguido?;;retirado del guion (archivo preservado)
+44;s16_0245;Vaerath;Cuando necesito tranquilidad. Aunque hoy hice una excepción.;;retirado del guion (archivo preservado)
+44;s16_0246;Cande;Voy a fingir que eso fue algo bonito.;;retirado del guion (archivo preservado)
+44;s16_0247;Vaerath;No arruines el momento, humana.;;retirado del guion (archivo preservado)
+45;s16_686014;Cande;;Puedo sentirte. Pero también percibo algo más.;nuevo
+45;s16_0223;Cande;Puedo sentirte, pero hay algo más.;;retirado del guion (archivo preservado)
+45;s16_686024;Cande;;¿Cómo sé cuánto puedo soportar antes de perder el control?;nuevo
+45;s16_686025;Vaerath;;Si empieza a resultarte difícil detener el flujo, ya te estás excediendo. Aprendé a reducirlo antes de llegar a ese punto.;nuevo
+45;s16_686026;Cande;;Entonces no tengo que intentar conseguir la mayor cantidad de poder posible.;nuevo
+45;s16_686027;Vaerath;;Exactamente. Ahora permití que una pequeña parte fluya hacia vos.;nuevo
+45;s16_686028;Vaerath;;Bien. Reducilo poco a poco. No pierdas la conexión mientras lo hacés.;nuevo
+45;s16_686029;Cande;;Creo que empiezo a entenderlo.;nuevo
+45;s16_686030;Vaerath;;Nada mal para tu primer intento, humana.;nuevo
+45;s16_0249;Vaerath;Veamos cuánto aprendiste esta mañana, humana.;;retirado del guion (archivo preservado)
+45;s16_0250;Cande;¿No podrías enseñarme sin ponerme nerviosa?;;retirado del guion (archivo preservado)
+45;s16_0251;Vaerath;Podría. Pero perdería parte del entretenimiento.;;retirado del guion (archivo preservado)
+45;s16_0252;Cande;Qué considerado.;;retirado del guion (archivo preservado)
+45;s16_0257;Vaerath;Ahora permití que una pequeña parte de mi poder fluya hacia vos.;;retirado del guion (archivo preservado)
+45;s16_0258;Cande;¿Y si pierdo el control?;;retirado del guion (archivo preservado)
+45;s16_0259;Vaerath;Entonces deberás aprender a detenerte. El poder es mío, humana, pero el control debe ser tuyo.;;retirado del guion (archivo preservado)
+45;s16_0262;Vaerath;Recordá esa sensación. Acceder al poder es solo el principio, humana. El verdadero dominio consiste en saber cuándo limitarlo.;;retirado del guion (archivo preservado)
+45;s16_0263;Vaerath;Reducí el flujo poco a poco, sin perder el control.;;retirado del guion (archivo preservado)
+45;s16_0264;Cande;¿Eso significa que ya puedo usar mi sello?;;retirado del guion (archivo preservado)
+45;s16_0265;Vaerath;Apenas aprendiste a acceder a una pequeña fracción de mi poder, humana. No confundas canalizar magia con dominarla.;;retirado del guion (archivo preservado)
+45;s16_0266;Cande;Siempre tan alentador.;;retirado del guion (archivo preservado)
+45;s16_0267;Vaerath;Para ser tu primer intento, no ha sido completamente desastroso.;;retirado del guion (archivo preservado)
+45;s16_0268;Cande;Voy a tomarlo como un cumplido.;;retirado del guion (archivo preservado)
+45;s16_0269;Vaerath;Hacé lo que quieras.;;retirado del guion (archivo preservado)
+45;s16_0270;Cande;Gracias por confiar en mí.;;retirado del guion (archivo preservado)
+45;s16_0271;Vaerath;Nunca habría establecido nuestro vínculo de no hacerlo.;;retirado del guion (archivo preservado)
+46;s17_686001;Cande;;Algunos compañeros ya saben exactamente qué pueden hacer con su magia. Yo sigo sin tener ninguna respuesta y cada día queda menos tiempo.;nuevo
+46;s17_686002;Amiga;;Hace unos meses apenas sabíamos canalizar. Ahora volás con Vaerath y controlás su poder. No estás tan atrasada como pensás.;nuevo
+46;s17_686003;Cande;;Lo sé. Pero quiero descubrir de qué soy capaz.;nuevo
+46;s17_686004;Vaerath;;No sé cuándo se manifestará tu sello, humana. Que otros ya hayan descubierto el suyo no cambia nada para vos.;nuevo
+46;s17_686005;Cande;;¿Entonces solo tengo que esperar?;nuevo
+46;s17_686006;Vaerath;;Seguí entrenando. Sea cual sea tu sello, vas a necesitar controlar el poder cuando aparezca.;nuevo
+46;s17_0290;Cande;Es difícil no estarlo cuando todos parecen avanzar menos yo.;;retirado del guion (archivo preservado)
+46;s17_0291;Amiga;Hace cinco meses apenas sabíamos cómo canalizar. Mirá todo lo que aprendiste desde entonces.;;retirado del guion (archivo preservado)
+46;s17_0292;Cande;¿Y si no es suficiente?;;retirado del guion (archivo preservado)
+46;s17_0293;Amiga;Cuando llegue el momento, vas a estar preparada.;;retirado del guion (archivo preservado)
+46;s17_0294;Vaerath;Tu impaciencia comienza a resultar agotadora, humana.;;retirado del guion (archivo preservado)
+46;s17_0295;Cande;¿No te preocupa que todavía no haya manifestado mi sello?;;retirado del guion (archivo preservado)
+46;s17_0296;Vaerath;Me preocuparía más que intentaras convertirte en alguien que no sos.;;retirado del guion (archivo preservado)
+46;s17_0297;Cande;¿Qué se supone que significa eso?;;retirado del guion (archivo preservado)
+46;s17_0298;Vaerath;Que tu poder responderá a tu naturaleza, no a tus expectativas.;;retirado del guion (archivo preservado)
+47;s17_686007;Amiga;;Te juro que cuando termine este entrenamiento no quiero volver a ver una montaña por lo menos durante una semana.;nuevo
+47;s17_686008;Cande;;Decís eso ahora. Mañana vas a querer salir a volar con Caorann.;nuevo
+47;s17_686009;Amiga;;Bueno, volar es diferente. No tengo que subir todas estas pendientes caminando.;nuevo
+47;s17_686010;Cande;;Cuando volvamos, vamos directo al comedor.;nuevo
+47;s17_686011;Amiga;;Por fin una propuesta que me gusta.;nuevo
+47;s17_0300;Amiga;¿Seguís dándole vueltas a lo del sello?;;retirado del guion (archivo preservado)
+47;s17_0301;Cande;Un poco.;;retirado del guion (archivo preservado)
+47;s17_0302;Amiga;Entonces intentá no pensar en eso por cinco minutos.;;retirado del guion (archivo preservado)
+47;s17_0303;Cande;Cinco minutos suena demasiado ambicioso.;;retirado del guion (archivo preservado)
+48;s17_686012;Cande;;¡Cuidado!;nuevo
+48;s17_686013;Amiga;;¡CANDE!;nuevo
+48;s17_686014;Cande;;¡Agarrate de mí! ¡No te sueltes!;nuevo
+48;s17_686015;Vaerath;;¡¡ALEJATE DEL BORDE, HUMANA!!;nuevo
+48;s17_686016;Cande;;¡No! ¡No voy a soltarla!;nuevo
+48;s17_686017;Narrador;;Las grietas se extienden bajo tus pies. El terreno cede.;nuevo
+48;s17_686018;Cande;;¡No te sueltes!;nuevo
+48;s17_686019;Cande;;No... No hay nada de donde agarrarnos.;nuevo
+48;s17_686020;Cande;;¡Tengo que detener esto!;nuevo
+48;s17_686021;Cande;;¡POR FAVOR, QUE PARE!;nuevo
+48;s17_686022;Narrador;;Una presión desconocida recorre tu cuerpo. Esperás el impacto... pero nunca llega.;nuevo
+48;s17_0305;Cande;¡Cuidado!;;retirado del guion (archivo preservado)
+48;s17_0306;Amiga;¡Cande!;;retirado del guion (archivo preservado)
+48;s17_0307;Cande;¡Agarrate de mí!;;retirado del guion (archivo preservado)
+48;s17_0308;Narrador;Intentás levantarla, pero las grietas comienzan a extenderse bajo tus propios pies.;;retirado del guion (archivo preservado)
+48;s17_0309;Vaerath;¡Alejate del borde, humana!;;retirado del guion (archivo preservado)
+48;s17_0310;Cande;¡No puedo dejarla!;;retirado del guion (archivo preservado)
+48;s17_0311;Cande;¡No te sueltes!;;retirado del guion (archivo preservado)
+48;s17_0312;Cande;Tengo que hacer algo.;;retirado del guion (archivo preservado)
+48;s17_0313;Cande;No hay nada de donde agarrarnos.;;retirado del guion (archivo preservado)
+48;s17_0314;Cande;Tenemos que dejar de caer.;;retirado del guion (archivo preservado)
+48;s17_0315;Cande;Por favor...;;retirado del guion (archivo preservado)
+48;s17_0316;Narrador;Una presión desconocida recorre tu cuerpo. Esperás el impacto... pero nunca llega.;;retirado del guion (archivo preservado)
+49;s17_686023;Cande;;Solo quería que dejáramos de caer.;nuevo
+49;s17_686024;Vaerath;;Y eso hiciste. Alteraste la gravedad.;nuevo
+49;s17_686025;Cande;;¿Mi sello?;nuevo
+49;s17_686026;Vaerath;;Sí. Cuando el suelo cedió, no pensaste únicamente en salvarte. Deseabas detener la caída de ambas.;nuevo
+49;s17_0346;Cande;Entonces... ¿qué acaba de pasar?;;retirado del guion (archivo preservado)
+49;s17_0347;Vaerath;Manifestaste tu sello. Has alterado la gravedad.;;retirado del guion (archivo preservado)
+49;s17_0348;Cande;Solo quería evitar que cayéramos.;;retirado del guion (archivo preservado)
+49;s17_0349;Vaerath;Precisamente.;;retirado del guion (archivo preservado)
+49;s17_0350;Cande;¿Por eso manifesté este poder?;;retirado del guion (archivo preservado)
+49;s17_0351;Vaerath;Cuando todo se derrumbaba a tu alrededor, lo único que deseabas era impedir que alguien más cayera.;;retirado del guion (archivo preservado)
+50;s18_686001;Cande;;Si conseguí detener nuestra caída, quizás pueda hacer lo mismo con una de estas piedras.;nuevo
+50;s18_686002;Vaerath;;Probá con una de las pequeñas. Veamos qué ocurre.;nuevo
+50;s18_686003;Cande;;¡Funcionó! Y las piedras que tiene al lado no se movieron.;nuevo
+50;s18_686004;Vaerath;;Interesante. Parece que podés elegir qué objetos quedan afectados.;nuevo
+50;s18_0361;Vaerath;Recordá lo que sentiste en el barranco, humana. No necesitás volver a caer por un precipicio para acceder a tu poder.;;retirado del guion (archivo preservado)
+50;s18_0362;Cande;Qué alivio.;;retirado del guion (archivo preservado)
+50;s18_0363;Instructora;Interesante.;;retirado del guion (archivo preservado)
+50;s18_0364;Cande;¿Lo estoy haciendo bien?;;retirado del guion (archivo preservado)
+50;s18_686005;Cande;;Entonces quizás también pueda controlar varias por separado.;nuevo
+50;s18_686006;Vaerath;;Habrá que comprobarlo.;nuevo
+50;s18_0374;Vaerath;Decime, humana. ¿Qué fue lo primero que intentaste hacer cuando manifestaste tu sello?;;retirado del guion (archivo preservado)
+50;s18_0375;Cande;Detener nuestra caída.;;retirado del guion (archivo preservado)
+50;s18_0376;Vaerath;Exactamente. No intentaste levantar las rocas. Tampoco pensaste en cómo modificar la gravedad.;;retirado del guion (archivo preservado)
+50;s18_0377;Cande;Solo quería que dejáramos de caer.;;retirado del guion (archivo preservado)
+50;s18_0378;Vaerath;Tu poder respondió a esa necesidad. Ahora debés aprender a dirigirlo mediante tu voluntad.;;retirado del guion (archivo preservado)
+50;s18_0379;Cande;Suena más fácil cuando lo decís vos.;;retirado del guion (archivo preservado)
+50;s18_0380;Vaerath;Naturalmente. Yo no tengo la costumbre de complicar las cosas innecesariamente.;;retirado del guion (archivo preservado)
+50;s18_0381;Cande;Claro, seguramente el problema soy yo.;;retirado del guion (archivo preservado)
+50;s18_0382;Vaerath;Me alegra que hayamos llegado a un acuerdo.;;retirado del guion (archivo preservado)
+50;s18_0383;Cande;Sos insoportable.;;retirado del guion (archivo preservado)
+50;s18_0384;Vaerath;Y, aun así, estás aquí para aprender de mí.;;retirado del guion (archivo preservado)
+50;s18_0385;Vaerath;Concentrate en las piedras que tenés delante.;;retirado del guion (archivo preservado)
+50;s18_0386;Vaerath;No alteres todo lo que te rodea. Elegí aquello sobre lo que querés ejercer tu poder.;;retirado del guion (archivo preservado)
+50;s18_0387;Cande;Es más difícil cuando intento controlar varias a la vez.;;retirado del guion (archivo preservado)
+50;s18_0388;Vaerath;Entonces aprendé a distinguirlas incluso cuando no estés mirándolas directamente.;;retirado del guion (archivo preservado)
+50;s18_0389;Vaerath;Mucho mejor. Has conseguido separar tu influencia sobre cada objeto.;;retirado del guion (archivo preservado)
+50;s18_0390;Cande;Empiezo a entender cómo funciona.;;retirado del guion (archivo preservado)
+50;s18_0391;Vaerath;Comprender tu sello es apenas el comienzo. Ahora veamos cuánto control tenés sobre su intensidad.;;retirado del guion (archivo preservado)
+50;s18_686007;Cande;;Si puedo reducir la gravedad de una piedra, quizás también pueda aumentarla.;nuevo
+50;s18_686008;Vaerath;;Probá.;nuevo
+50;s18_686009;Cande;;Es increíble. Sigue teniendo el mismo tamaño, pero ahora prácticamente no puedo moverla.;nuevo
+50;s18_686010;Vaerath;;Si podés conseguir el mismo efecto sobre otro jinete, le resultaría bastante difícil combatir.;nuevo
+50;s18_686011;Cande;;No necesitaría tener más fuerza que mi rival. Podría impedir que utilizara la suya.;nuevo
+50;s18_0392;Vaerath;Hasta ahora has reducido la gravedad para levantar objetos. Pero tu poder no se limita a eso.;;retirado del guion (archivo preservado)
+50;s18_0393;Cande;¿También puedo aumentarla?;;retirado del guion (archivo preservado)
+50;s18_0394;Vaerath;Probalo.;;retirado del guion (archivo preservado)
+50;s18_0396;Cande;Puedo hacerla más pesada.;;retirado del guion (archivo preservado)
+50;s18_0397;Vaerath;Considerablemente más pesada, si aprendés a hacerlo bien.;;retirado del guion (archivo preservado)
+50;s18_0398;Cande;Entonces podría impedir que alguien se mueva.;;retirado del guion (archivo preservado)
+50;s18_0399;Vaerath;Entre otras muchas posibilidades.;;retirado del guion (archivo preservado)
+50;s18_0400;Vaerath;Pero aumentar la intensidad sin control no te convierte en una mejor jinete.;;retirado del guion (archivo preservado)
+50;s18_0401;Cande;Puedo hacer que una roca enorme apenas pese o que una pequeña sea prácticamente imposible de mover.;;retirado del guion (archivo preservado)
+50;s18_0402;Vaerath;Y cuanto mejor comprendas esa diferencia, menos poder desperdiciarás.;;retirado del guion (archivo preservado)
+50;s18_0403;Cande;Nunca imaginé que mi sello pudiera hacer tantas cosas.;;retirado del guion (archivo preservado)
+50;s18_0404;Vaerath;Aún estás descubriendo sus posibilidades.;;retirado del guion (archivo preservado)
+51;s18_686013;Rival;;Espero que no tengas pensado convertirme en parte de la estera.;nuevo
+51;s18_686014;Rival;;Bueno, eso me deja un poco más tranquila.;nuevo
+51;s18_686015;Vaerath;;Qué falta de ambición, humana.;nuevo
+51;s18_686016;Cande;;Estamos entrenando, Vaerath.;nuevo
+51;s18_0418;Rival;Espero que no tengas pensado aplastarme contra el suelo.;;retirado del guion (archivo preservado)
+51;s18_0420;Rival;Me quedo más tranquila.;;retirado del guion (archivo preservado)
+51;s18_0421;Vaerath;Procurá no convertirla en parte de la estera, humana.;;retirado del guion (archivo preservado)
+51;s18_0422;Cande;Gracias por el consejo.;;retirado del guion (archivo preservado)
+51;s18_686017;Cande;;Perdón. Todavía estoy descubriendo cuánto poder necesito utilizar.;nuevo
+51;s18_686018;Rival;;Mejor que lo descubras acá. Si algún día tenemos que luchar juntas, voy a agradecer que estés de nuestro lado.;nuevo
+51;s18_0430;Cande;Perdón.;;retirado del guion (archivo preservado)
+51;s18_0431;Rival;No te disculpes. Prefiero enfrentarme a vos aquí antes que encontrarte del otro lado de un campo de batalla.;;retirado del guion (archivo preservado)
+51;s18_0495;Rival;¡A ver cómo frenás esto!;;retirado del guion (archivo preservado)
+51;s18_0496;Rival;¡¿Qué…?! ¡Apenas puedo moverme!;¡Así no hay quien levante una pierna!;regenerar
+51;s18_0497;Rival;Bien. No voy a dejar que me sorprendas otra vez.;Bien. No voy a dejar que me sorprendas otra vez. Voy a tener que moverme antes de que consigas aumentar mi peso.;regenerar
+52;s18_686019;Cande;;En el barranco conseguí detener nuestra caída, pero apenas podía mantener todo lo que había alrededor. ¿Qué habría pasado si hubiera habido cinco personas? ¿O diez?;nuevo
+52;s18_686020;Vaerath;;Tu capacidad de protegerlas dependerá de cuánto poder seas capaz de controlar. No solamente de cuánto puedas canalizar.;nuevo
+52;s18_686021;Cande;;Entonces quiero descubrir hasta dónde puedo extenderlo.;nuevo
+52;s18_686022;Vaerath;;Hacelo con cuidado, humana.;nuevo
+52;s18_686023;Cande;;Puedo mantenerlas suspendidas sin que se toquen.;nuevo
+52;s18_686024;Vaerath;;Bien. Conservá ese límite.;nuevo
+52;s18_686025;Cande;;Creo que todavía puedo abarcar un poco más...;nuevo
+52;s18_0437;Vaerath;Has aprendido a controlar objetivos individuales. Hoy intentarás extender tu influencia sobre una zona más amplia.;;retirado del guion (archivo preservado)
+52;s18_0438;Cande;Como cuando detuve todas las rocas del barranco.;;retirado del guion (archivo preservado)
+52;s18_0439;Vaerath;Exactamente. Pero esta vez decidirás qué espacio querés afectar.;;retirado del guion (archivo preservado)
+52;s18_0440;Cande;¿Hasta dónde puedo extenderlo?;;retirado del guion (archivo preservado)
+52;s18_0441;Vaerath;Eso dependerá de cuánto poder seas capaz de canalizar y controlar.;;retirado del guion (archivo preservado)
+52;s18_0442;Cande;Vamos a descubrirlo.;;retirado del guion (archivo preservado)
+52;s18_0443;Vaerath;Sin excesos, humana.;;retirado del guion (archivo preservado)
+52;s18_0444;Cande;Lo estoy consiguiendo.;;retirado del guion (archivo preservado)
+52;s18_0445;Vaerath;Mantené el control. No expandas tu influencia más de lo necesario.;;retirado del guion (archivo preservado)
+52;s18_0446;Cande;Creo que todavía puedo canalizar más.;;retirado del guion (archivo preservado)
+52;s18_0447;Vaerath;Poder hacerlo no significa que debas hacerlo.;;retirado del guion (archivo preservado)
+52;s18_0448;Cande;Solo un poco más.;;retirado del guion (archivo preservado)
+52;s18_0449;Narrador;Intentás concentrar una mayor cantidad de poder sobre las rocas suspendidas. Sin embargo, algo comienza a cambiar.;;retirado del guion (archivo preservado)
+52;s18_686026;Narrador;;Las rocas comienzan a desplazarse hacia un mismo punto.;nuevo
+52;s18_686027;Cande;;Esperá... Esto no es lo que estaba intentando hacer.;nuevo
+52;s18_686028;Vaerath;;¡INTERRUMPÍ EL FLUJO, HUMANA! ¡AHORA!;nuevo
+52;s18_686029;Cande;;¡No consigo detenerlo!;nuevo
+52;s18_686030;Vaerath;;¡DEJÁ DE ALIMENTAR ESA FUERZA! ¡HACÉ TIERRA! ¡NO INTENTES SOSTENERLAS!;nuevo
+52;s18_0450;Narrador;Las rocas dejan de responder de manera individual. Comienzan a desplazarse hacia un mismo punto, arrastrando consigo otros fragmentos del terreno.;;retirado del guion (archivo preservado)
+52;s18_0451;Cande;Esto no es lo que estaba intentando hacer...;;retirado del guion (archivo preservado)
+52;s18_0452;Vaerath;Interrumpí el flujo. Ahora, humana.;;retirado del guion (archivo preservado)
+52;s18_0453;Cande;¡No consigo detenerlo!;;retirado del guion (archivo preservado)
+52;s18_0454;Narrador;Las rocas comienzan a chocar entre sí. El suelo se agrieta.;;retirado del guion (archivo preservado)
+52;s18_0455;Vaerath;Dejá de intentar controlar cada roca. Sos vos quien está alterando la gravedad. Dejá de alimentarla.;;retirado del guion (archivo preservado)
+52;s18_0456;Cande;¡Cada vez me cuesta más mantenerlo!;;retirado del guion (archivo preservado)
+52;s18_0457;Vaerath;Hacé tierra. Recordá tu entrenamiento.;;retirado del guion (archivo preservado)
+52;s18_0458;Vaerath;No intentes dominar esa fuerza. Interrumpí la canalización.;;retirado del guion (archivo preservado)
+52;s18_0509;Vaerath;Hacé tierra, humana.;Hacé tierra, humana.;regenerar por actuación urgente
+52;s18_0510;Vaerath;Recordá tu entrenamiento.;Recordá tu entrenamiento.;regenerar por actuación urgente
+52;s18_0511;Vaerath;Interrumpí la canalización.;Interrumpí la canalización.;regenerar por actuación urgente
+53;s18_686031;Cande;;Vaerath... ¿Alguna vez vas a decirme qué viste en mí aquel día?;nuevo
+53;s18_686032;Vaerath;;Te observé desde que llegaste al claro. Vi a una humana dispuesta a aprender y capaz de tomar sus propias decisiones. Eso me interesó.;nuevo
+53;s18_686033;Cande;;¿Lo del barranco tuvo algo que ver?;nuevo
+53;s18_686034;Vaerath;;Aquello ocurrió mucho después de nuestra elección, humana. Solo confirmó algo que ya sabía de vos.;nuevo
+53;s18_686035;Cande;;¿Y qué era?;nuevo
+53;s18_686036;Vaerath;;Que, cuando llegara el momento, ibas a utilizar mi poder para algo más importante que engrandecerte a vos misma.;nuevo
+53;s18_686037;Vaerath;;No confundas que te exija más con que no valore lo que ya conseguiste.;nuevo
+53;s18_686038;Cande;;Voy a tomar eso como un sí.;nuevo
+53;s18_686039;Vaerath;;Hacé lo que quieras, humana.;nuevo
+53;s18_0480;Cande;¿Y por qué me elegiste?;;retirado del guion (archivo preservado)
+53;s18_0481;Vaerath;Porque, incluso cuando desconocías tu propio poder, estabas dispuesta a arriesgarte por alguien más.;;retirado del guion (archivo preservado)
+53;s18_0482;Cande;¿Por lo que pasó en el barranco?;;retirado del guion (archivo preservado)
+53;s18_0483;Vaerath;Aquello solo confirmó algo que ya sabía de vos.;;retirado del guion (archivo preservado)
+53;s18_0485;Vaerath;No confundas mi silencio con desaprobación, humana.;;retirado del guion (archivo preservado)
+53;s18_0486;Cande;Eso casi ha sonado como un cumplido.;;retirado del guion (archivo preservado)
+53;s18_0487;Vaerath;Procurá no arruinarlo.;;retirado del guion (archivo preservado)
+54;s19_686001;Cande;;¿Para Cande...?;nuevo
+54;s19_686002;Cande;;Esto no es una orden del coronel.;nuevo
+54;s19_686003;Cande;;La firma, el sello, los registros... Todo lo que había afuera estaba ahí para proteger esta carta.;nuevo
+54;s19_686004;Vaerath;;Quienquiera que la haya enviado sabía muy bien lo que hacía.;nuevo
+54;s19_0545;Cande;¿Qué...?;;retirado del guion (archivo preservado)
+54;s19_0546;Cande;¿Para Cande?;;retirado del guion (archivo preservado)
+54;s19_0547;Cande;Esto no es un documento oficial.;;retirado del guion (archivo preservado)
+54;s19_0548;Vaerath;Una observación sorprendentemente acertada.;;retirado del guion (archivo preservado)
+54;s19_0549;Cande;Alguien hizo pasar una carta personal por correspondencia del coronel...;;retirado del guion (archivo preservado)
+54;s19_0550;Cande;La firma, el sello, los registros... Todo era para que nadie pudiera abrirla antes que yo.;;retirado del guion (archivo preservado)
+54;s19_0551;Vaerath;Parece que alguien estaba bastante decidido a hacerte llegar ese pedazo de papel.;;retirado del guion (archivo preservado)
+54;s19_686005;Cande;;Hace meses que no recibo noticias de afuera...;nuevo
+54;s19_0552;Cande;Hace tanto que no recibo noticias de afuera...;;retirado del guion (archivo preservado)
+54;s19_0553;Cande;¿Quién habrá conseguido enviarme esto?;;retirado del guion (archivo preservado)
+55;s19_686006;Cande;;Ojalá pudiera responderle. Seguramente todavía se pregunta si la carta llegó.;nuevo
+55;s19_686007;Vaerath;;¿Acaso te ha entristecido, Cande?;nuevo
+55;s19_686008;Cande;;No. Todo lo contrario. Es que, después de tantos meses, por fin tengo algo de él entre mis manos y ni siquiera puedo decirle que estoy bien.;nuevo
+55;s19_686009;Vaerath;;Por lo visto, ese humano no entiende demasiado bien las prohibiciones de Basgiath.;nuevo
+55;s19_686010;Cande;;Las entiende perfectamente. Por eso se tomó tanto trabajo.;nuevo
+55;s19_686011;Vaerath;;Entonces conservá esa carta. Cuando finalmente puedas responderle, tendrás mucho que contarle.;nuevo
+55;s19_0558;Cande;Había imaginado tantas veces cómo sería volver a saber de vos...;;retirado del guion (archivo preservado)
+55;s19_0559;Cande;Pero nunca imaginé que conseguirías hacerme llegar algo hasta acá.;;retirado del guion (archivo preservado)
+55;s19_0560;Cande;Ojalá pudiera responderte.;;retirado del guion (archivo preservado)
+55;s19_0561;Vaerath;¿Acaso esa carta te ha entristecido?;;retirado del guion (archivo preservado)
+55;s19_0562;Cande;No. Todo lo contrario.;;retirado del guion (archivo preservado)
+55;s19_0563;Cande;Es solo que lo extraño. Y ahora mismo daría cualquier cosa por poder abrazarlo.;;retirado del guion (archivo preservado)
+55;s19_0564;Vaerath;Conozco esa sensación, Cande. Ninguna distancia resulta soportable cuando lo único que deseás es estar junto a quien elegiste.;;retirado del guion (archivo preservado)
+55;s19_0565;Cande;Hay personas que hacen que ningún otro lugar se sienta como estar en casa.;;retirado del guion (archivo preservado)
+55;s19_0566;Cande;Seguramente todavía se pregunta si la carta llegó. Si estoy bien... Si sigo acá.;;retirado del guion (archivo preservado)
+55;s19_0567;Vaerath;Entonces tendrás que sobrevivir a este lugar y encargarte de decírselo personalmente.;;retirado del guion (archivo preservado)
+55;s19_0569;Vaerath;Bien. No esperaba menos de mi jinete.;;retirado del guion (archivo preservado)
+55;s19_0570;Cande;Tengo tantas cosas que contarte...;;retirado del guion (archivo preservado)
+55;s19_0571;Cande;Quisiera que estuvieras acá para contártelas todas.;;retirado del guion (archivo preservado)
+55;s19_0572;Cande;Hasta que podamos volver a encontrarnos, voy a guardar esta carta conmigo.;;retirado del guion (archivo preservado)
+56;s21_686001;Cande;;¡Vaerath, todavía hay jinetes ahí abajo! ¡Tengo que detener esas rocas!;nuevo
+56;s21_686002;Vaerath;;¡Los veo! ¡No esperes a que las rocas lleguen hasta ellos!;nuevo
+56;s21_686003;Narrador;;Esta vez no necesitaste esperar a que tu poder respondiera por instinto. Sabías exactamente qué querías proteger y cómo hacerlo.;nuevo
+56;s21_686004;Narrador;;Extendiste tu influencia sobre las rocas, manteniéndolas suspendidas el tiempo suficiente para que los demás jinetes pudieran escapar.;nuevo
+56;s21_0591;Cande;¡Vaerath, tenemos que ayudarlos!;;retirado del guion (archivo preservado)
+56;s21_0592;Vaerath;Concentrate, humana. Sabés lo que tenés que hacer.;;retirado del guion (archivo preservado)
+56;s21_0593;Narrador;Extendiste tu voluntad sobre las rocas. Alteraste su gravedad y las mantuviste suspendidas el tiempo suficiente para que los jinetes pudieran escapar.;;retirado del guion (archivo preservado)
+56;s21_0594;Narrador;Esta vez no fue un acto desesperado ni un accidente. Dominabas tu sello y lo utilizaste para salvar vidas.;;retirado del guion (archivo preservado)
+56;s21_686005;Cande;;Hace unos meses apenas conseguía controlar un par de piedras al mismo tiempo.;nuevo
+56;s21_686006;Amiga;;Y ahora ninguno de nosotros estaría contando esta historia si no hubieras detenido aquel derrumbe.;nuevo
+56;s21_686007;Cande;;No iba a dejarlos atrás.;nuevo
+56;s21_686008;Amiga;;Ya lo sé. Por eso me alegra tenerte de mi lado.;nuevo
+56;s21_0597;Cande;Yo también pensé que las cosas podían terminar muy mal cuando empezó el derrumbe.;;retirado del guion (archivo preservado)
+56;s21_0598;Amiga;Si no hubieras detenido esas rocas, algunos de nosotros no estaríamos acá.;;retirado del guion (archivo preservado)
+56;s21_0599;Cande;Hice lo que tenía que hacer. No iba a dejarlos atrás.;;retirado del guion (archivo preservado)
+56;s21_0600;Amiga;Bueno, ahora vas a tener que acostumbrarte a que te recuerde que nos salvaste. ¡Vamos, que está por empezar!;;retirado del guion (archivo preservado)
+56;s21_686009;Cande;;¡Lo conseguimos, Vaerath!;nuevo
+56;s21_686010;Vaerath;;No tengo por costumbre felicitar a los humanos, pero hoy voy a hacer una excepción. Bien hecho, Cande.;nuevo
+56;s21_686011;Vaerath;;Sos mi jinete. ¿Dónde más iba a estar?;nuevo
+56;s21_0609;Cande;¡No puedo creerlo!;;retirado del guion (archivo preservado)
+56;s21_0610;Vaerath;Te lo dije desde el principio, humana. Yo no me equivoco.;;retirado del guion (archivo preservado)

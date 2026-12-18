@@ -494,8 +494,8 @@ async function combatPanel(steps,n=0){
  });
 }
 const combatFirst=[
- {shot:'6B',result:'6C',title:'Frenar el ataque',prompt:'La rival se lanza hacia vos. Elegí cómo frenar su avance.',phase:'COMBATE · 1 DE 3',answer:'increase',hint:'Aumentá su peso para frenar el impulso.',before:'¡A ver cómo frenás esto!',after:'¡¿Qué…?! ¡Apenas puedo moverme!'},
- {shot:'6C',result:'6D',title:'Recuperación',prompt:'Dejá que la rival recupere la movilidad.',phase:'COMBATE · 1 DE 3',answer:'normal',hint:'Liberá la presión sobre ella.',after:'Bien. No voy a dejar que me sorprendas otra vez.'},
+ {shot:'6B',result:'6C',title:'Frenar el ataque',prompt:'La rival se lanza hacia vos. Elegí cómo frenar su avance.',phase:'COMBATE · 1 DE 3',answer:'increase',hint:'Aumentá su peso para frenar el impulso.',after:'¡Así no hay quien levante una pierna!'},
+ {shot:'6C',result:'6D',title:'Recuperación',prompt:'Dejá que la rival recupere la movilidad.',phase:'COMBATE · 1 DE 3',answer:'normal',hint:'Liberá la presión sobre ella.',after:'Bien. No voy a dejar que me sorprendas otra vez. Voy a tener que moverme antes de que consigas aumentar mi peso.'},
  {shot:'6D',result:'6E',title:'Desequilibrar',prompt:'La rival vuelve a avanzar. Hacé que pierda apoyo.',phase:'COMBATE · 2 DE 3',answer:'reduce',hint:'Reducí su peso para que su propio impulso la desequilibre.',after:'¡Mierda! ¡No consigo mantener el equilibrio!'}];
 const combatFinal=[{shot:'6F',result:'6G',title:'Neutralizar',prompt:'Acaba de recuperar el apoyo. Impedile levantarse sin lastimarla.',phase:'COMBATE · 3 DE 3',answer:'increase',hint:'Aumentá moderadamente su peso.',before:'Todavía no terminamos.'}];
 // The existing 6G narrative line is the sixth approved phrase; do not duplicate it.

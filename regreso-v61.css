@@ -87,3 +87,7 @@ body[data-s="14"] #hud,body[data-s="14"] #cv,body[data-s="14"] #fx{visibility:hi
 /* v61.2: solo visible si el navegador aún no ha autorizado audio. */
 #regreso61 .r61-audio-start{position:absolute;z-index:4;top:calc(env(safe-area-inset-top,0px) + 108px);right:12px;color:#f4dfb7;background:#181710e8;border:1px solid #b99a60;border-radius:4px;padding:9px 12px;font-size:12px;min-height:36px}
 @media(orientation:portrait){#regreso61 .r61-audio-start{top:calc(env(safe-area-inset-top,0px) + 11px);left:12px;right:auto;transform:translateY(37px)}}
+
+/* v68.6: permitir leer todas las alternativas sin recortar el diálogo. */
+.r61-choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.r61-bottom{max-height:75vh;max-height:75dvh;overflow-y:auto;overscroll-behavior:contain}

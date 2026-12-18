@@ -104,3 +104,12 @@ body[data-s="7"] #hud,body[data-s="8"] #hud{display:none!important}
 .tCertInner{box-sizing:border-box;min-height:100%;border:3px double #997744;padding:clamp(12px,3vw,32px);font:clamp(15px,2.4vw,19px) Georgia,serif;color:#493422}
 #tCertificate h2{font:600 clamp(22px,4vw,38px) Cinzel,Georgia;margin:12px 0}#tCertificate h3{font:600 clamp(22px,4.6vw,40px) Cinzel,Georgia;color:#304a36;overflow-wrap:break-word;line-height:1.15;margin:22px 0 12px}#tCertificate h4{font:600 clamp(22px,4vw,34px) Cinzel,Georgia;color:#304a36;margin:8px 0}#tCertificate small,.tCertKicker,.tCertDate{letter-spacing:.08em;color:#725437;font-size:clamp(10px,2.3vw,13px)}.tCertType{color:#405c40;font-weight:bold}.tCertLead{margin:5px 0;color:#725437}#tCertificate dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 0;border-block:1px solid #a88a56}#tCertificate dt{font-size:12px;text-transform:uppercase;color:#725437;font-weight:bold}#tCertificate dd{margin:5px 0;overflow-wrap:anywhere}.tCertSeal{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#803e35;color:#d3ab75;border:4px double #a8684c;font-size:30px;margin:15px auto}.tCertTitle{font-style:italic}.tCertSignature{font-size:14px}#tCertificate #tEnd{margin:12px 0 0;touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){#trillaUI[data-mode=end] #tCertificate{animation:none}}
+
+/* v68.6: opciones nuevas más largas, con desplazamiento en pantallas bajas. */
+#trillaUI[data-choosing=true] .tFoot{max-height:66vh;max-height:66dvh;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;touch-action:pan-y}
+#trillaUI[data-choosing=true] #tChoices button{white-space:normal;overflow-wrap:anywhere;touch-action:pan-y}
+@media(max-height:500px) and (orientation:landscape){
+ #trillaUI[data-choosing=true] .tFoot{max-height:70vh;max-height:70dvh}
+ #trillaUI[data-choosing=true] #tLine{font-size:clamp(15px,3.4vh,20px)}
+ #trillaUI[data-choosing=true] #tChoices button{font-size:14px;padding:6px 10px;min-height:40px}
+}

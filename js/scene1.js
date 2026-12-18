@@ -102,7 +102,7 @@ async function approach(){
  stg.classList.remove('sequence-approach');stg.classList.add('sequence-gate');const gate=stg.querySelector('.stage-img');if(!gate.getAttribute('src'))gate.src=gate.dataset.src;
  await settleOnStill();
  state='gate';sec.classList.add('gate-mode');
- Voces68.say("s01_0004");$('#gateThought').textContent='Está tan cerca que casi puedo escuchar el ruido de las puertas. No voy a detenerme ahora.';
+ Voces68.say("s01_0004");$('#gateThought').textContent='Desde acá alcanzo a escuchar el movimiento del otro lado de las puertas.';
  $('#gateThought').classList.add('visible');
  finishAnimation();
  Aud.play('step',.18,220);Aud.play('clank',.45);
@@ -118,7 +118,7 @@ async function openDoors(){
  stg.classList.remove('sequence-gate');stg.classList.add('sequence-opening');const open=stg.querySelector('.open-shot');if(!open.getAttribute('src'))open.src=open.dataset.src;
  sec.classList.remove('gate-mode');sec.classList.add('threshold-mode');
  await settleOnStill();
- Voces68.say("s01_0005");$('#gateThought').textContent='Del otro lado empieza todo lo que vine a buscar. Respirá, Cande.';
+ Voces68.say("s01_0005");$('#gateThought').textContent='Dentro de unos minutos, voy a ser una más entre todos ellos.';
  $('#gateThought').classList.add('visible');
  state='threshold';finishAnimation();
  Aud.play('bell',.42);
