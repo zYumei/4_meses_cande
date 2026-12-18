@@ -137,7 +137,7 @@ function fail(){
  Voces68.at("scenes_b",`fail:${rd}`);UI.quote('Recibiste un golpe. '+message+' Recuperá la guardia.',0);
  UI.prompt('GOLPE RECIBIDO · RECUPERÁ LA GUARDIA');
  Aud.play('hit',.42);Aud.play('grunt');
- setTimeout(()=>{if(ph!=='hit')return;ph='wait';pt=0;anim='';UI.quote('',0);UI.prompt('MANTENÉ LA GUARDIA');},1450);
+ setTimeout(()=>{if(ph!=='hit')return;ph='wait';pt=0;anim='';UI.prompt('MANTENÉ LA GUARDIA');},1450);
 }
 const postBoutDialogue=[
  ['«¡Fin del combate!», ordena el instructor. Tu rival queda sentado sobre la estera. Te acercás y le ofrecés la mano. «¿Estás bien?»','CANDE · LE OFRECÉS LA MANO'],
@@ -168,8 +168,11 @@ function update(dt,t){
  if(ph==='intro')return;
  if(ph==='call'||ph==='fin')return;
  pt+=dt;at+=dt;
- if(ph==='finishVoice'){if(!Voces68.playing||pt>20)finish();return;}
- if(ph==='wait'&&pt>(tries>=2?.62:1.15)&&(!Voces68.playing||pt>20)){
+ // La voz puede estar cargando aunque playing sea false. Conservá la
+ // leyenda hasta que termine la cola, sin alterar la ventana de reacción.
+ if(ph==='finishVoice'){if(!Voces68.current||pt>20)finish();return;}
+ if(ph==='wait'&&pt>(tries>=2?.62:1.15)&&(!Voces68.current||pt>20)){
+  UI.quote('',0);
   ph='wind';pt=0;R[rd].T=tries>=2?1.7:1.18;UI.prompt(R[rd].lab);
   document.querySelectorAll('#acts button').forEach(b=>b.classList.toggle('want',b.dataset.id===R[rd].need));
  }

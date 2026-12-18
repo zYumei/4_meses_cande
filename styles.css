@@ -1146,3 +1146,41 @@ body:is([data-s="3"],[data-s="5"]) #quote{font-size:clamp(1.16rem,3.7vw,1.98rem)
  #s1 .s1-head{top:calc(env(safe-area-inset-top) + 60px)!important;left:12px;right:12px}
  #s1 .s1-head small{display:block;font-size:clamp(.46rem,2.25vw,.62rem);letter-spacing:.18em;line-height:1.5;white-space:normal}
 }
+
+/* v68.2 · centrar las placas del acceso, conservar el ancho táctil y
+   mantener los dos pensamientos de la portada dentro del mismo bloque. */
+#s1 .s1-foot > #begin{
+  display:inline-grid!important;
+  margin-inline:auto!important;
+  max-width:100%;
+  box-sizing:border-box;
+  vertical-align:middle;
+}
+#s1 .s1-quote{max-width:min(100%,38em);margin-inline:auto}
+#s1 .s1-quote > span{display:block}
+#s1 .s1-quote > span + span{margin-top:.22em}
+
+/* La posición de estos botones absolutos debe conservar el eje horizontal
+   al cambiar el rótulo, al recibir foco y durante las animaciones. */
+#hud #next{left:50%;right:auto;max-width:92vw;white-space:normal;text-align:center;box-sizing:border-box}
+#hud #next > b{min-width:0;overflow-wrap:anywhere}
+#s12 #parapetStart{left:50%;right:auto;max-width:92vw;box-sizing:border-box}
+
+/* No mover las elecciones ni los controles jugables: los siguientes
+   botones se ajustan a su propio panel, incluso con rótulos largos. */
+:is(#regreso61 .r61-next,#pasillos62 .r62-next,#formacion63 .r63-next,#gravedad64 .g64-next,#dominio65 .d65-next,#correo66 .c66-actions button,#fin67 .f67-next){
+  box-sizing:border-box;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+/* La portada ahora tiene dos frases, sin ampliar ni reducir los botones
+   móviles que ya estaban aprobados. */
+@media(max-width:700px){
+  #s1 .s1-quote{font-size:clamp(.96rem,3.8vw,1.25rem);line-height:1.35;margin-bottom:.9em;max-width:100%}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #s1 .s1-quote{font-size:clamp(.95rem,3.8vh,1.2rem);line-height:1.25;margin-bottom:.6em}
+  #s1 .s1-head h1{font-size:clamp(2rem,12vh,4.2rem)}
+}
