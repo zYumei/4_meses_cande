@@ -49,6 +49,17 @@
 <link rel="stylesheet" href="fin-v67.css?v=6700">
 </head>
 <body data-s="0">
+<style>
+#boot685,#resume685{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#f1dfb9;background:linear-gradient(#0c0a0dcc,#0c0a0de8),url("assets/entrada-aproximacion-685.jpg") center/cover no-repeat #171319;box-sizing:border-box}
+#boot685[hidden],#resume685[hidden],#compatError[hidden],#compatLow[hidden]{display:none!important}
+#boot685 h2,#resume685 h2{margin:0;font:500 clamp(1.7rem,6vw,3.6rem) Cinzel,Georgia,serif;letter-spacing:.13em}
+#boot685 p,#resume685 p{font:1.05rem Georgia,serif;margin:0;line-height:1.5}
+#resume685 button,#compatError button{min-height:49px;max-width:100%;padding:12px 20px;color:#f1dfb9;border:1px solid #b18b4b;background:#241d22;font:600 14px system-ui;cursor:pointer}
+#resume685 button{width:min(100%,350px)}
+#compatError{z-index:10002!important;max-height:75vh;overflow:auto}
+</style>
+<div id="boot685" role="status"><h2>Cande</h2><p>Preparando Basgiath…</p><button style="color:#f1dfb9;background:#241d22;border:1px solid #b18b4b;padding:10px" onclick="location.reload()">Reintentar carga</button></div>
+<div id="resume685" hidden role="dialog" aria-modal="true" aria-labelledby="resume685Title"><h2 id="resume685Title">Cande</h2><p id="resume685Info"></p><button id="resume685Continue">Continuar la historia</button><button id="resume685New">Comenzar de nuevo</button></div>
 
 <canvas id="cv" aria-label="Escena de la historia"></canvas>
 <canvas id="fx"></canvas>
@@ -56,10 +67,10 @@
 
 <div id="start" hidden aria-hidden="true"></div>
 <div id="compatError" role="alert" hidden style="position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;padding:16px;background:#211b20;color:#f1dfb9;border:1px solid #b18b4b;text-align:center;font:16px system-ui">
- <p id="compatMessage">No se pudo iniciar Basgiath.</p><button onclick="location.reload()">Reintentar</button>
+ <p id="compatMessage">No se pudo iniciar Basgiath.</p><button id="compatRetry">Reintentar escena</button>
  <button id="compatLow">Modo compatible</button>
 </div>
-<noscript><div style="position:fixed;z-index:9999;bottom:0;background:#211b20;color:#f1dfb9;padding:18px">Activá JavaScript en tu navegador para continuar.</div></noscript>
+<noscript><div style="position:fixed;z-index:10003;bottom:0;background:#211b20;color:#f1dfb9;padding:18px">Activá JavaScript en tu navegador para continuar.</div></noscript>
 
 <div id="aud" hidden>
   <button id="mu" title="Música" aria-label="Activar o pausar la música">♫</button>
@@ -236,7 +247,8 @@
 <section id="trillaUI" hidden aria-label="La Trilla"><div id="tLook" aria-label="Arrastrá para mirar"></div><div id="tBondFlash"></div><div id="tSceneFade" aria-hidden="true"></div><div id="tFinalFade52" aria-hidden="true"></div><section id="tCertificate" hidden aria-labelledby="tCertTitle"><article class="tCertPaper tCertLegacy"><div class="tCertInner"><small>REINO DE NAVARRE · COLEGIO DE GUERRA DE BASGIATH</small><div class="tCertMark"><svg viewBox="0 0 240 100" aria-hidden="true"><path d="M118 47 Q64 4 3 9 Q40 26 30 66 Q75 37 109 72 L120 95 L131 72 Q165 37 210 66 Q200 26 237 9 Q176 4 122 47 L130 25 L120 3 L110 25Z" fill="currentColor"/></svg></div><p class="tCertKicker">CUADRANTE DE JINETES · LIBRO DE JINETES</p><h2 id="tCertTitle">Certificado de vinculación</h2><p class="tCertDate">Registro de la Trilla · 1 de octubre</p><h3>Joaquina Candelaria Sanchez Marzuil</h3><p class="tCertLead">Dragón vinculado</p><h4>Vaerath Aer’Khalion</h4><p class="tCertType">Verde cola de maza · Verde esmeralda oscuro</p><dl><div><dt>Ala</dt><dd>Ala Cuatro</dd></div><div><dt>Sección</dt><dd>Garra</dd></div><div><dt>Pelotón</dt><dd>Primero</dd></div><div><dt>Condición</dt><dd>Jinete vinculada</dd></div><div><dt>Nombre habitual</dt><dd>Vaerath</dd></div><div><dt>Linaje</dt><dd>Vhaelor y Serakyth</dd></div><div><dt>Trilla</dt><dd>Superada</dd></div><div><dt>Vínculo</dt><dd>Forjado</dd></div><div><dt>Formación</dt><dd>Primer año · en curso</dd></div><div><dt>Sello mágico</dt><dd>Aún no manifestado</dd></div></dl><p class="tCertTitle">Guardián del valle cubierto de niebla</p><div class="tCertSeal" aria-hidden="true">✦</div><p class="tCertSignature">Registro del Cuadrante de Jinetes</p></div></article><div class="tCert645Visual" hidden><div id="tCert645View" class="tCert645View" tabindex="0" aria-label="Vista del certificado"><img id="tCert645Art" loading="lazy" src="assets/certificado/v645/vinculacion.webp" width="1112" height="1415" alt="" decoding="async" draggable="false"></div><div class="tCert645Actions"><button id="tCert645Zoom" type="button" aria-expanded="false" aria-controls="tCert645View">Ampliar certificado</button></div></div><div class="tCert645Continue"><button id="tEnd" hidden>Continuar al expediente</button></div></section><div id="tLoad49" hidden role="status" aria-live="polite"><div class="tLoad49Card"><small>COLEGIO DE GUERRA DE BASGIATH</small><div class="tLoad49Mark">✦</div><h2>LA TRILLA</h2><p>El valle aguarda.</p><progress id="tLoad49Progress" aria-label="Recursos cargados"></progress><span id="tLoad49Text">Preparando el valle…</span></div></div><header class="tHead"><small>BASGIATH · TRILLA V59.1 LOCAL</small><h2>LA TRILLA</h2><p id="tPhase"></p><div class="tMeter"><div id="tProgress"></div></div></header><div class="tFoot"><button id="tInteract" hidden>Examinar huellas</button><div class="tDialogue"><span id="tSpeaker"></span><p id="tLine"></p></div><div id="tChoices" hidden></div><span id="tHint"></span><span id="tStatus"></span><button id="tRetry" hidden>Reintentar carga</button></div><div id="tJoy" role="group" aria-label="Joystick de movimiento"><div id="tThumb"></div></div><button id="tRun" aria-label="Correr">CORRER</button></section>
 <div id="veil"></div>
 
-<script src="js/compat-v681.js?v=6810"></script>
+<script src="js/compat-v681.js?v=6850"></script>
+<script src="js/progreso-v685.js?v=6850"></script>
 <script src="carta.js?v=20261205a"></script>
 <script src="js/gfx.js?v=20261205a"></script>
 <script src="js/rig.js?v=20261205a"></script>
@@ -245,29 +257,29 @@
 <script src="js/audio.js?v=6810"></script>
 <script src="js/voces-v681-ready.js?v=6810"></script>
 <script src="js/voces-v68.js?v=6810"></script>
-<script src="js/engine.js?v=6810"></script>
+<script src="js/engine.js?v=6850"></script>
 <script src="js/scenery.js?v=20261205a"></script>
-<script src="js/scene1.js?v=6810"></script>
+<script src="js/scene1.js?v=6850"></script>
 <script src="js/scenes_a.js?v=6810"></script>
 <script src="js/scenes_b.js?v=6830"></script>
 <script src="js/gauntlet.js?v=6810"></script>
 <script src="js/scenes_c.js?v=20261205a"></script>
-<script src="js/trilla.js?v=6810"></script>
-<script src="js/presentacion.js?v=6810"></script>
+<script src="js/trilla.js?v=6850"></script>
+<script src="js/presentacion.js?v=6850"></script>
 <script src="js/dossier.js?v=20261205a"></script>
 <script src="js/finale.js?v=6810"></script>
-<script src="js/main.js?v=6810"></script>
-<script src="js/parapet_scene.js?v=6810"></script>
-<script src="js/parapet3d.js?v=6840"></script>
-<script src="js/regreso-v61.js?v=6800"></script>
-<script src="js/pasillos-v62.js?v=6800"></script>
-<script src="js/formacion-v63.js?v=6810"></script>
-<script src="js/gravedad-v64.js?v=6810"></script>
+<script src="js/main.js?v=6850"></script>
+<script src="js/parapet_scene.js?v=6850"></script>
+<script src="js/parapet3d.js?v=6850"></script>
+<script src="js/regreso-v61.js?v=6850"></script>
+<script src="js/pasillos-v62.js?v=6850"></script>
+<script src="js/formacion-v63.js?v=6850"></script>
+<script src="js/gravedad-v64.js?v=6850"></script>
 <script src="js/certificado-v645.js?v=6460"></script>
 <script src="js/dominio-v65-data.js?v=65.5"></script>
-<script src="js/dominio-v65.js?v=6810"></script>
-<script src="js/correspondencia-v66.js?v=6810"></script>
+<script src="js/dominio-v65.js?v=6850"></script>
+<script src="js/correspondencia-v66.js?v=6850"></script>
 <script src="js/fin-v67-data.js?v=6700"></script>
-<script src="js/fin-v67.js?v=6800"></script>
+<script src="js/fin-v67.js?v=6850"></script>
 </body>
 </html>

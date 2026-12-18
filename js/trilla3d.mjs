@@ -29,6 +29,8 @@ const smooth=(a,b,v)=>{let q=T.MathUtils.clamp((v-a)/(b-a),0,1);return q*q*(3-2*
 const center=z=>3.4*Math.sin(-z*.045)+1.4*Math.sin(-z*.101);
 // Low undulation follows the valley; the path is wear on the SAME surface, not a ribbon.
 const loader=new GLTFLoader(),tl=new T.TextureLoader();
+const ownedTextures685=new Set(),loadTexture685=tl.load.bind(tl);
+tl.load=(...args)=>{const t=loadTexture685(...args);ownedTextures685.add(t);return t;};
 function map(name,r=1,s=r,srgb=true){let t=tl.load(BASE+name);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(r,s);t.anisotropy=4;if(srgb)t.colorSpace=T.SRGBColorSpace;return t;}
 function std(c,tex){return new T.MeshStandardMaterial({color:c,map:tex||null,roughness:.89});}
 function obj(g,m,x,y,z){let o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o;}
@@ -1988,6 +1990,7 @@ export async function createTrilla(onStatus){
  const stageStatus=msg=>{tracker.stage=msg;onStatus(msg,{done:tracker.finished,total:tracker.started});};
 
  let renderer;try{renderer=new T.WebGLRenderer({antialias:!(globalThis.BasgiathCompat?.low),powerPreference:globalThis.BasgiathCompat?.mobile?'default':'high-performance'});}catch(err){stopTracking();throw err;}
+ if(renderer.debug)renderer.debug.onShaderError=(gl,program)=>{throw new Error('No se pudo compilar un material gráfico: '+(gl.getProgramInfoLog(program)||'shader incompatible').slice(0,140))};
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  const canvas=renderer.domElement;let disposed681=false;canvas.addEventListener?.('webglcontextlost',e=>{if(disposed681)return;e.preventDefault();globalThis.dispatchEvent(new CustomEvent('basgiath-3d-lost',{detail:'trilla'}))});canvas.id='trilla3dCanvas';canvas.style.cssText='position:fixed;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;display:none';document.body.appendChild(canvas);
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(67,1,.045,420);scene.add(camera);
@@ -2000,11 +2003,11 @@ export async function createTrilla(onStatus){
  const collision=[];let valleySound=null,waterSystem=null;
  const sceneFade=document.getElementById('tSceneFade');
  function dispose(){
- disposed681=true;
+ if(disposed681)return;disposed681=true;
  if(sceneFade)sceneFade.style.opacity='0';
- valleySound?.dispose();waterSystem?.dispose();canvas.remove();const geos=new Set(),mats=new Set(),texs=new Set();
- scene.traverse(o=>{if(o.geometry)geos.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){mats.add(m);for(const v of Object.values(m))if(v?.isTexture)texs.add(v);for(const t of m.userData?.ownedTextures48||[])texs.add(t);if(m.uniforms)for(const u of Object.values(m.uniforms))if(u?.value?.isTexture)texs.add(u.value);}});
- if(scene.environment)texs.add(scene.environment);for(const g of geos)g.dispose();for(const m of mats)m.dispose();for(const t of texs)t.dispose();renderer.dispose();renderer.forceContextLoss();poseCache.clear();materialCache.clear();clothingCache.clear();cliffMaterialCache.clear();
+ try{valleySound?.dispose()}catch(err){console.warn(err)}try{waterSystem?.dispose()}catch(err){console.warn(err)}canvas.remove();const geos=new Set(),mats=new Set(),texs=new Set();
+ scene.traverse(o=>{if(o.skeleton)o.skeleton.dispose?.();if(o.geometry)geos.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){mats.add(m);for(const v of Object.values(m))if(v?.isTexture)texs.add(v);for(const t of m.userData?.ownedTextures48||[])texs.add(t);if(m.uniforms)for(const u of Object.values(m.uniforms))if(u?.value?.isTexture)texs.add(u.value);}});
+ if(scene.environment)texs.add(scene.environment);if(contactTex)texs.add(contactTex);if(uniformWeave?.isTexture)texs.add(uniformWeave);for(const t of ownedTextures685)texs.add(t);ownedTextures685.clear();for(const g of geos)g.dispose();for(const m of mats)m.dispose();for(const t of texs)t.dispose();sun.shadow.map?.dispose();sun.shadow.mapPass?.dispose();scene.clear();renderer.renderLists?.dispose();renderer.dispose();renderer.forceContextLoss();poseCache.clear();materialCache.clear();clothingCache.clear();cliffMaterialCache.clear();contactTex=null;uniformWeave=null;
  }
  try{
  stageStatus('Cargando los árboles y el suelo otoñal…');
@@ -2050,6 +2053,8 @@ export async function createTrilla(onStatus){
  // All asynchronous texture loads must settle before the narrative clock begins.
  const deadline=Date.now()+45000;while(tracker.finished<tracker.started&&Date.now()<deadline)await new Promise(r=>setTimeout(r,40));
  if(tracker.finished<tracker.started)throw new Error('La carga de texturas no terminó. Revisá la carpeta local.');
+ const failedRequired=tracker.failures.filter(url=>!/(?:forest|lakeside|valley-reconstructed-1k)\.hdr(?:\?|$)|(?:^|\/)Talking\.fbx(?:\?|$)/i.test(url));
+ if(failedRequired.length)throw new Error('Recursos gráficos no disponibles: '+failedRequired.slice(0,3).join(', '));
  const soundStatus=valleySound.status();if(soundStatus.available&&soundStatus.loadedVoice!==64)throw new Error('No se pudieron preparar las 64 voces locales.');
  stopTracking();onStatus('Escenario preparado',{done:tracker.started,total:tracker.started,ready:true});
  const forestCells=scene.children.filter(o=>o.userData.forestCell),detailCells=scene.children.filter(o=>o.userData.detail48),propCells53=scene.children.filter(o=>o.userData.cell53&&!o.userData.forestCell&&!o.userData.detail48);

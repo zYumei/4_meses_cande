@@ -39,7 +39,7 @@ motion.onclick=()=>pause(!paused);
 motion.hidden=true;
 const imageCache=new Map(),layerCache=new Map();
 const versioned=url=>url.startsWith(A)&&!url.includes('?')?url+'?v=65.5':url;
-function loadImage(url){url=versioned(url);if(!imageCache.has(url)){const p=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{if(i.decode)i.decode().catch(()=>{}).then(()=>res(i));else res(i)};i.onerror=()=>rej(Error('No se pudo cargar '+url));i.src=url});imageCache.set(url,p);p.catch(()=>imageCache.delete(url))}return imageCache.get(url)}
+function loadImage(url){url=versioned(url);if(!imageCache.has(url)){const p=window.BasgiathCompat.loadImage(url);imageCache.set(url,p);p.catch(()=>{if(imageCache.get(url)===p)imageCache.delete(url)})}return imageCache.get(url)}
 function warmShot(k){return Promise.all(['pc','movil'].map(m=>loadImage(imageURL(k,m))))}
 function imageURL(k,m=mode()){return A+k+'-'+m+'.webp'}
 async function ensure(k){await loadImage(imageURL(k))}
@@ -358,7 +358,8 @@ function drawFX(dt){
  if(shake>.008){world.style.transform=`translate(${Math.sin(performance.now()*.059)*shake*3}px,${Math.cos(performance.now()*.043)*shake*2}px) scale(1.012)`;shake*=Math.exp(-dt*5)}else world.style.transform='';
 }
 
-function frame(t){
+function frame(t){try{frame685(t)}catch(err){cancelAnimationFrame(raf);window.BasgiathCompat.error('Error gráfico en la escena',err,18)}}
+function frame685(t){
  if(!active)return;const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
  if(impactState?.falling&&gameType==='impact'&&stage&&!document.hidden){
    const q=impactState;q.elapsed+=dt;
@@ -556,7 +557,7 @@ async function orient(){
  }catch(err){note(err.message)}
 }
 function enter(){if(active)leave();active=true;clearCombatVoices();precisionLower=false;token++;index=-1;shot='';falling=null;impactState=null;objectGravity=[100,100];permanentSink=0;damageLevel=0;renderedDamage=0;compressionBaseline=0;collapseAssets=null;fieldActivated=false;collapseReleased=false;collapseApproach=null;releaseFrame=null;dust=[];collapseDebris=[];finished=locked=phaseBusy=false;gameType='';dropAt=0;selected=-1;lifted.clear();clearLayer();particles=[];section.hidden=false;section.className='';dip.classList.add('dark');dialog.hidden=false;game.hidden=true;next.onclick=advance;pause(reduce.matches);last=0;raf=requestAnimationFrame(frame);audioEpoch++;unlock.hidden=Aud.ctx?.state==='running';if(Aud.ctx?.state==='running')audioStart();safeMood('mist');audioTimer=setInterval(()=>{if(!active||document.hidden||finished)return;if(['2','3','4','7','9'].includes(shot))cue('breath',.09)},3200);window.addEventListener('keydown',key);mq.addEventListener('change',orient);show(0);}
-function leave(){token++;active=false;clearCombatVoices();releaseFrame?.resolve?.();locked=false;finished=false;falling=null;releaseFrame=null;collapseApproach=null;phaseBusy=false;dropAt=0;stopTyping();cancelAnimationFrame(raf);clearLayer();imageCache.clear();layerCache.clear();audioStop();section.hidden=true;window.removeEventListener('keydown',key);mq.removeEventListener('change',orient);try{Aud.setTrillaMix(null,null)}catch(_){}}
+function leave(){token++;active=false;clearCombatVoices();releaseFrame?.resolve?.();locked=false;finished=false;falling=null;releaseFrame=null;collapseApproach=null;phaseBusy=false;dropAt=0;stopTyping();cancelAnimationFrame(raf);clearLayer();imageCache.clear();layerCache.clear();collapseAssets=null;particles=[];dust=[];collapseDebris=[];source.removeAttribute('srcset');img.removeAttribute('src');layer.width=layer.height=fx.width=fx.height=1;audioStop();section.hidden=true;window.removeEventListener('keydown',key);mq.removeEventListener('change',orient);try{Aud.setTrillaMix(null,null)}catch(_){}}
 E.Scenes[ID]={canvas:false,enter,leave};
 window.__basgiathDominio={status:()=>({active,index,shot,finished,locked,game:gameType,step:gameStep,round,precisionLower,gravity,lifted:[...lifted],selected,layer:stage?.k,mode:mode(),dropWindow,phaseBusy,lines:lines.length,gravityByRock:[...objectGravity],permanentSink,damageLevel,offsets:[...offsets],goals:[...goals],fieldActivated,combatSpeaking,collapseImpact:releaseFrame?.hit??false,collapseElapsed:releaseFrame?.elapsed??null,renderedDamage,ground:stage?stage.info.rocks.map((_,j)=>groundOffset(j)):[],area:stage?area():null,impact:impactState?{...impactState}:null})};
 })();

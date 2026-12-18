@@ -84,6 +84,8 @@ async function settleOnStill(){
  frame.classList.add('frame-visible');
 }
 function finishAnimation(){busy=false;sec.classList.remove('cinematic-playing')}
+async function stillFallback(im){if(!im)return false;if(!im.getAttribute('src'))im.src=im.dataset.src;if(!await window.BasgiathCompat.imageReady(im)||!on)return false;frame.src=im.src;frame.classList.remove('frame-soft-out');frame.classList.add('frame-visible');return true}
+function sound685(fn){try{fn()}catch(err){console.warn('El audio no pudo iniciarse',err)}}
 function warmNext(first,last,expectedState,buttonText){
  // El botón permanece disponible: si la precarga sigue en curso, la acción
  // espera por ella después del toque en vez de parecer bloqueada.
@@ -93,10 +95,10 @@ function warmNext(first,last,expectedState,buttonText){
 async function approach(){
  if(busy||state!=='approach')return;
  state='approach-animation';busy=true;label('Preparando la aproximación…',false);
- try{await preloadRange(1,12)}catch(err){console.error(err);busy=false;state='approach';label('Reintentar aproximación',true);return}
+ try{await preloadRange(1,12)}catch(err){console.warn(err)}
  label('Acercándose a Basgiath…',false);
- Aud.init();Aud.resume();Aud.play('whoosh',.32,1.1);
- const ok=await playFrames(1,12,FRAME_MS.approach);if(!ok){finishAnimation();state='approach';label('Reintentar aproximación',true);return;}
+ sound685(()=>{Aud.init();Aud.resume();Aud.play('whoosh',.32,1.1)});
+ const ok=await playFrames(1,12,FRAME_MS.approach);if(!ok&&!await stillFallback(stg.querySelector('.stage-img'))){finishAnimation();state='approach';label('Reintentar aproximación',true);window.BasgiathCompat.error('No se pudo cargar la aproximación',null,1);return;}if(!on)return;
  stg.classList.remove('sequence-approach');stg.classList.add('sequence-gate');const gate=stg.querySelector('.stage-img');if(!gate.getAttribute('src'))gate.src=gate.dataset.src;
  await settleOnStill();
  state='gate';sec.classList.add('gate-mode');
@@ -110,9 +112,9 @@ async function openDoors(){
  if(busy||state!=='gate')return;
  state='opening';
  busy=true;label('Preparando la apertura…',false);
- try{await preloadRange(13,24)}catch(err){console.error(err);busy=false;state='gate';label('Reintentar apertura',true);return}
- Aud.resume();Aud.play('gate',.8);setTimeout(()=>{if(on)Aud.play('roar',.12)},650);
- const ok=await playFrames(13,24,FRAME_MS.opening);if(!ok){finishAnimation();state='gate';label('Reintentar apertura',true);return;}
+ try{await preloadRange(13,24)}catch(err){console.warn(err)}
+ sound685(()=>{Aud.resume();Aud.play('gate',.8)});setTimeout(()=>{if(on)Aud.play('roar',.12)},650);
+ const ok=await playFrames(13,24,FRAME_MS.opening);if(!ok&&!await stillFallback(stg.querySelector('.open-shot'))){finishAnimation();state='gate';label('Reintentar apertura',true);window.BasgiathCompat.error('No se pudo cargar la apertura',null,1);return;}if(!on)return;
  stg.classList.remove('sequence-gate');stg.classList.add('sequence-opening');const open=stg.querySelector('.open-shot');if(!open.getAttribute('src'))open.src=open.dataset.src;
  sec.classList.remove('gate-mode');sec.classList.add('threshold-mode');
  await settleOnStill();
@@ -131,10 +133,10 @@ async function enterCourtyard(){
  // mientras todavía se atraviesa el umbral; ya no cambia de golpe al final.
  if(portrait)layout(true);
  const lastFrame=portrait?35:36;
- try{await preloadRange(25,lastFrame)}catch(err){console.error(err);busy=false;state='threshold';layout();label('Reintentar ingreso',true);return}
+ try{await preloadRange(25,lastFrame)}catch(err){console.warn(err)}
  $('#gateThought').classList.remove('visible');
  Aud.play('whoosh',.25,.8);Aud.play('step',.2,240);
- const ok=await playFrames(25,lastFrame,FRAME_MS.enter);if(!ok){finishAnimation();state='threshold';layout();label('Reintentar ingreso',true);return;}
+ const ok=await playFrames(25,lastFrame,FRAME_MS.enter);if(!ok&&!await stillFallback(stg.querySelector(portrait?'.courtyard-vertical':'.courtyard-wide'))){finishAnimation();state='threshold';layout();label('Reintentar ingreso',true);window.BasgiathCompat.error('No se pudo cargar el patio',null,1);return;}if(!on)return;
  stg.classList.remove('sequence-opening');stg.classList.add('sequence-courtyard');
  sec.classList.remove('threshold-mode');sec.classList.add('courtyard-mode');
  state='courtyard';layout();
@@ -146,7 +148,7 @@ async function enterCourtyard(){
  const still=stg.querySelector(portrait?'.courtyard-vertical':'.courtyard-wide');
  if(!still.getAttribute('src'))still.src=still.dataset.src;
  // The alternate orientation is loaded only when it is actually needed.
- try{if(still.decode)await still.decode();if(!still.naturalWidth)throw Error('Imagen del patio no disponible');}
+ try{if(!await window.BasgiathCompat.imageReady(still))throw Error('Imagen del patio no disponible');}
  catch(err){console.warn(err);finishAnimation();return;}
  frame.classList.add('frame-soft-out');
  await wait(portrait?820:520);
@@ -203,5 +205,5 @@ function enter(){
  preloadRange(1,12).catch(console.error);
  layout();
 }
-function leave(){on=false;runId++;busy=false;pressedAction=null;frameCache.clear();frame.classList.remove('frame-visible','frame-soft-out')}
+function leave(){on=false;runId++;busy=false;pressedAction=null;frameCache.clear();frame.classList.remove('frame-visible','frame-soft-out');for(const im of stg.querySelectorAll('img[data-src]')){im.onload=null;im.removeAttribute('src')}}
 return{init,enter,leave,layout,get on(){return on}}})();

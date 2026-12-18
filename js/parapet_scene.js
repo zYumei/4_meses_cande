@@ -37,7 +37,7 @@
         };
         startWhenReady();
       };
-    }
+    },leave(){for(const im of document.querySelectorAll('#s12 img[data-src]'))im.removeAttribute('src')}
   };
 
   E.Scenes[2] = {

@@ -95,11 +95,11 @@ const stills=['1A','1B','1C','2','3A','3B','4','5','10','desk'];
 const parts=['back','front','unsealed','seal','flap','open','pocket','empty','left5','right5','paper5','frags5'];
 function load(name){
  if(cache.has(name))return cache.get(name);
- const p=new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(Error('No se pudo cargar '+name));im.src=A+name;});
+ const p=window.BasgiathCompat.loadImage(A+name);
  cache.set(name,p);p.catch(()=>{if(cache.get(name)===p)cache.delete(name)});return p;
 }
 const images=new Map();
-function fetchImage(name){return load(name).then(im=>{images.set(name,im);return im})}
+function fetchImage(name){const e=serial;return load(name).then(im=>{if(active&&serial===e)images.set(name,im);return im})}
 const get=name=>images.get(name), im=(key,m=mode())=>get(key+'-'+m+'.webp');
 function getLayout(){return layoutPromise||(layoutPromise=fetch(A+'layout.json').then(r=>{if(!r.ok)throw Error('Faltan coordenadas');return r.json()}).then(d=>layout=d).catch(e=>{layoutPromise=null;throw e}))}
 async function all(){
@@ -298,7 +298,8 @@ function render(){
  ctx.restore();
 }
 function resize(){const r=Math.min(devicePixelRatio||1,1.7,window.BasgiathCompat?.dpr2d||1.7);canvas.width=Math.round(scene.clientWidth*r);canvas.height=Math.round(scene.clientHeight*r);render();}
-function frame(t){if(!active)return;raf=requestAnimationFrame(frame);if(anim){anim.u=Math.min(1,(t-anim.start)/anim.duration);for(const [threshold,name,gain] of (cues[anim.kind]||[])){if(anim.u>=threshold&&!anim.fired.has(name+threshold)){anim.fired.add(name+threshold);foley(name,gain)}}render();if(anim.u>=1){const a=anim;anim=null;a.resolve(true)}}}
+function frame(t){try{frame685(t)}catch(err){cancelAnimationFrame(raf);window.BasgiathCompat.error('Error gráfico en la escena',err,19)}}
+function frame685(t){if(!active)return;raf=requestAnimationFrame(frame);if(anim){anim.u=Math.min(1,(t-anim.start)/anim.duration);for(const [threshold,name,gain] of (cues[anim.kind]||[])){if(anim.u>=threshold&&!anim.fired.has(name+threshold)){anim.fired.add(name+threshold);foley(name,gain)}}render();if(anim.u>=1){const a=anim;anim=null;a.resolve(true)}}}
 function animate(kind,duration,to){return new Promise(res=>{anim={kind,to,u:0,start:performance.now(),duration:reduced.matches?90:duration,resolve:res,fired:new Set()};render()})}
 function sound(name,...args){try{Aud.play(name,...args)}catch(_){}}
 function mood(name){try{Aud.setMood(name);Aud.setWind(state.startsWith('1')?.025:.045)}catch(_){}}
@@ -363,7 +364,7 @@ async function enter(){
  if(active)leave();const e=++serial;active=true;ready=false;busy=true;at=0;state='1A';scene.hidden=false;err.hidden=true;card.hidden=false;who.textContent='Correspondencia confidencial';line.textContent='Preparando la escena…';actions.replaceChildren();unlock.hidden=Aud.ctx?.state==='running';resize();window.addEventListener('resize',resize);window.addEventListener('keydown',key);raf=requestAnimationFrame(frame);if(Aud.ctx?.state==='running')audio();
  try{await all();if(!active||e!==serial)return;ready=true;resize();const returning=returnToLetter,post=returnAfterRead;returnToLetter=false;returnAfterRead=false;if(returning||post){state='5';await show(post?postStart:readAt,false);mood('tender')}else{letterSide=1;await show(0,false)}}catch(e2){if(active&&e===serial)fail(e2)}
 }
-function leave(){serial++;active=false;ready=false;busy=false;stopTyping();if(anim){anim.resolve(false);anim=null}cancelAnimationFrame(raf);audioStop();cache.clear();images.clear();scene.hidden=true;$('.c66-inspect')?.remove();$('.c66-end')?.remove();window.removeEventListener('resize',resize);window.removeEventListener('keydown',key)}
+function leave(){serial++;active=false;ready=false;busy=false;stopTyping();if(anim){anim.resolve(false);anim=null}cancelAnimationFrame(raf);audioStop();cache.clear();images.clear();canvas.width=canvas.height=1;scene.hidden=true;$('.c66-inspect')?.remove();$('.c66-end')?.remove();window.removeEventListener('resize',resize);window.removeEventListener('keydown',key)}
 E.Scenes[ID]={canvas:false,enter,leave};
 UI.ACTS[ID]='Acto IV · Lo que viene después';UI.TITLES[ID]='Correspondencia confidencial';
 // Only new scene hook; the entire v65.5 training is byte-for-byte unchanged.
@@ -394,5 +395,5 @@ rb('next').onclick=()=>{if(readerBusy)return;if(readerSide===1){readerTurn(2);re
 rb('back').onclick=()=>{if(readerBusy)return;returnToLetter=true;returnAfterRead=false;if(!Flow.go(ID,'black'))returnToLetter=false};
 rb('zoom').onclick=()=>{readerZoom=!readerZoom;art.classList.toggle('c66-zoomed',readerZoom);rb('zoom').textContent=readerZoom?'Reducir':'Ampliar';rb('zoom').setAttribute('aria-pressed',String(readerZoom))};
 function readerEnter(){reader.hidden=false;readerBusy=false;readerZoom=false;art.classList.remove('c66-zoomed','c66-page-turn');rb('zoom').textContent='Ampliar';rb('zoom').setAttribute('aria-pressed','false');page(1);void preloadFoley();try{Aud.setMood('tender');Aud.setWind(.03);if(Aud.ctx)void decodeFoley()}catch(_){}}
-E.Scenes[NEXT]={canvas:false,enter:readerEnter,leave(){reader.hidden=true;stopFoley();art.classList.remove('c66-page-turn')}};UI.ACTS[NEXT]='Acto IV · Lo que viene después';UI.TITLES[NEXT]='La carta';
+E.Scenes[NEXT]={canvas:false,enter:readerEnter,leave(){reader.hidden=true;stopFoley();ri.removeAttribute('src');art.classList.remove('c66-page-turn')}};UI.ACTS[NEXT]='Acto IV · Lo que viene después';UI.TITLES[NEXT]='La carta';
 })();

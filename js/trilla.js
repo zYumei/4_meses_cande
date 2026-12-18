@@ -3,7 +3,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),root=$('trillaUI'),status=$('tStatus'),choices=$('tChoices'),joy=$('tJoy'),thumb=$('tThumb'),look=$('tLook'),run=$('tRun'),retry=$('tRetry'),end=$('tEnd'),interact=$('tInteract');
-let active=false,token=0,world=null,api=null,state=null,last=0,mode='load',finalAge=0,lastProfile=null,keys=new Set(),stick={x:0,y:0},lookDelta={x:0,y:0},lookId=null,lookLast=null,joyId=null,running=false,step=0,ambient=0,lastPhase=0,lastLine='',lastOptions='',sent=false;
+let loadingWatch=0,active=false,token=0,world=null,api=null,state=null,last=0,mode='load',finalAge=0,lastProfile=null,keys=new Set(),stick={x:0,y:0},lookDelta={x:0,y:0},lookId=null,lookLast=null,joyId=null,running=false,step=0,ambient=0,lastPhase=0,lastLine='',lastOptions='',sent=false;
 const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
 function audio(n,...a){try{Aud.play(n,...a)}catch(_){}}
 function resetInput(){keys.clear();stick.x=stick.y=0;lookDelta.x=lookDelta.y=0;lookId=null;joyId=null;running=false;thumb.style.transform='translate(-50%,-50%)';}
@@ -24,20 +24,20 @@ function hud(){
  $('tBondFlash').classList.toggle('pulse',state.phase===7&&state.elapsed>5.8&&state.elapsed<8.5);
 }
 async function load(){
- const mark=++token;resetInput();const loader=$('tLoad49'),loadText=$('tLoad49Text'),loadBar=$('tLoad49Progress');if(loader){loader.hidden=false;loader.classList.remove('reveal');loadText.textContent='Preparando el valle…';loadBar.removeAttribute('value');}const cert=$('tCertificate');if(cert)cert.hidden=true;finalAge=0;lastProfile=null;$('tFinalFade52').style.opacity='0';setMode('load','Preparando el valle de la Trilla…');lastOptions=lastLine='';choices.replaceChildren();choices.hidden=true;
+ const mark=++token;clearTimeout(loadingWatch);const arm=()=>{clearTimeout(loadingWatch);loadingWatch=setTimeout(()=>{if(active&&mark===token){++token;const loader=$('tLoad49');if(loader)loader.hidden=true;const err=new Error('No llegaron recursos nuevos en 90 segundos.');setMode('error','La carga del valle se interrumpió.');window.BasgiathCompat?.error('La Trilla no terminó de cargar',err,7)}},90000)};arm();resetInput();const loader=$('tLoad49'),loadText=$('tLoad49Text'),loadBar=$('tLoad49Progress');if(loader){loader.hidden=false;loader.classList.remove('reveal');loadText.textContent='Preparando el valle…';loadBar.removeAttribute('value');}const cert=$('tCertificate');if(cert)cert.hidden=true;finalAge=0;lastProfile=null;$('tFinalFade52').style.opacity='0';setMode('load','Preparando el valle de la Trilla…');lastOptions=lastLine='';choices.replaceChildren();choices.hidden=true;
  try{
-  api=await import('./trilla-state.mjs?v=5601');const renderer=await import('./trilla3d.mjs?v=6810');
+  api=await import('./trilla-state.mjs?v=5601');const renderer=await import('./trilla3d.mjs?v=6850');
   if(renderer.BASGIATH_BUILD59!=='59-dark-rock-02')throw new Error('Se cargó un renderer anterior. Abrí el servidor de v59.1 en el puerto 8061.');console.info('[Basgiath v59.1] build 59-dark-rock-02');
-  const instance=await renderer.createTrilla((msg,p)=>{if(active&&mark===token){status.textContent=msg;if(loadText)loadText.textContent=msg+(p?.total?` · ${Math.floor(100*p.done/p.total)} % · ${p.done}/${p.total} recursos`: '');if(loadBar&&p?.total){loadBar.max=p.total;loadBar.value=p.done;}}});
-  if(!active||mark!==token){instance.dispose();return;}
+  const instance=await renderer.createTrilla((msg,p)=>{if(active&&mark===token){arm();status.textContent=msg;if(loadText)loadText.textContent=msg+(p?.total?` · ${Math.floor(100*p.done/p.total)} % · ${p.done}/${p.total} recursos`: '');if(loadBar&&p?.total){loadBar.max=p.total;loadBar.value=p.done;}}});
+  if(!active||mark!==token){instance.dispose();return;}clearTimeout(loadingWatch);
   world=instance;state=api.initial();if(typeof location!=='undefined'&&/test-trilla-v(?:44|56|57|58|59)\.html$/.test(location.pathname)&&new URLSearchParams(location.search).has('debug445'))globalThis.__basgiath59=globalThis.__basgiath57=globalThis.__basgiath56=globalThis.__basgiath55=globalThis.__basgiath54=globalThis.__basgiath53=globalThis.__basgiath52=globalThis.__basgiath51=globalThis.__basgiath50=globalThis.__basgiath49=globalThis.__basgiath48=globalThis.__basgiath47=globalThis.__basgiath462=globalThis.__basgiath461=globalThis.__basgiath46={snapshot:()=>({state:{...state},...world?.debugSnapshot?.()}),diagnostics:world.diagnostics,performance52:()=>world?.performance52?.()||lastProfile,performance53:()=>world?.performance53?.()||lastProfile,performance54:()=>world?.performance53?.()||lastProfile,performance55:()=>world?.performance53?.()||lastProfile,performance56:()=>world?.performance53?.()||lastProfile,downloadPerformance55:()=>{const data=world?.performance53?.()||lastProfile;if(!data)throw new Error('Todavía no hay mediciones.');const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='rendimiento_v59.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}, ...(new URLSearchParams(location.search).has('manual46')?{step:(dt=.1,render=false)=>{if(mode!=='play')return state.elapsed;api.advance(state,dt,{},world.moveAllowed);world.update(dt,state,render);hud();return state.elapsed;},choose:id=>api.choose(state,id),options:()=>api.options(state),render:()=>world.update(0,state,true)}:{})};if(globalThis.__basgiath55){globalThis.__basgiath59.downloadPerformance59=globalThis.__basgiath57.downloadPerformance57=globalThis.__basgiath56.downloadPerformance56=globalThis.__basgiath55.downloadPerformance53=globalThis.__basgiath55.downloadPerformance54=globalThis.__basgiath55.downloadPerformance55;}if(typeof location!=='undefined'&&/test-trilla-v(?:44|56|57|58|59)\.html$/.test(location.pathname)&&new URLSearchParams(location.search).has('encounter'))Object.assign(state,{phase:5,x:4,z:-105,yaw:0,elapsed:0,total:0});lastPhase=0;step=0;ambient=0;sent=false;world.show();world.update(0,state);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(!active||mark!==token)return;
   if(loader){loader.classList.add('reveal');await new Promise(r=>setTimeout(r,650));if(!active||mark!==token)return;loader.hidden=true;}
   // Only now the first subtitle and voice may start, after the visible reveal.
   last=performance.now();setMode('play');hud();
- }catch(e){console.error('[Basgiath v56][LOAD]',e);if(loader)loader.hidden=true;if(active&&mark===token){if(world){try{world.dispose()}catch(_){}world=null;}setMode('error','Error 3D: '+String(e?.message||e).slice(0,350));$('tSpeaker').textContent='La Trilla';$('tLine').textContent='No se pudo cargar el valle.';}}
+ }catch(e){console.error('[Basgiath v56][LOAD]',e);if(loader)loader.hidden=true;if(active&&mark===token){if(world){try{world.dispose()}catch(_){}world=null;}setMode('error','Error 3D: '+String(e?.message||e).slice(0,350));$('tSpeaker').textContent='La Trilla';$('tLine').textContent='No se pudo cargar el valle.';window.BasgiathCompat?.error('No se pudo cargar la Trilla',e,7);}}finally{if(mark===token)clearTimeout(loadingWatch)}
 }
 function enter(){active=true;root.hidden=false;UI.hideNext();UI.hideSkip();UI.hideQuote();UI.prompt('');UI.hold('',false);UI.acts(null);load();}
-function leave(){active=false;token++;root.hidden=true;resetInput();if(document.pointerLockElement===look)document.exitPointerLock();if(world){world.dispose();world=null;}}
+function leave(){active=false;token++;clearTimeout(loadingWatch);root.hidden=true;resetInput();if(document.pointerLockElement===look)document.exitPointerLock();if(world){world.dispose();world=null;}}
 function phaseEvent(p){
  resetInput();lastPhase=p;if(p!==2&&p!==4&&document.pointerLockElement===look)document.exitPointerLock();
  try{Aud.setWind(.015,320);Aud.setMood(p===3?'danger':p>=5?'impact':'major')}catch(_){}
@@ -69,7 +69,7 @@ function update(){
  if(state.phase===3&&state.total>=ambient){ambient=state.total+5.5;audio('heartbeat',.27);}
  if(state.contactReached&&!state.contactHeartbeat){state.contactHeartbeat=true;} // contact heartbeat belongs to the ducked valley bus
  if(state.events.includes('bond')){try{Aud.setMood('tender')}catch(_){}}
- try{world.update(dt,state);}catch(err){console.error(err);setMode('error','Error de renderizado: '+String(err?.message||err));return;}
+ try{world.update(dt,state);}catch(err){console.error(err);setMode('error','Error de renderizado: '+String(err?.message||err));window.BasgiathCompat?.error('Error gráfico en la Trilla',err,7);return;}
  hud();
  if(state.done){world.voice?.('','');root.dataset.explore='false';root.dataset.flight='false';root.dataset.contact='false';interact.hidden=true;choices.hidden=true;finalAge=0;setMode('finalFade');$('tProgress').style.width='100%';if(document.pointerLockElement===look)document.exitPointerLock();}
 }
@@ -89,7 +89,7 @@ run.addEventListener('pointerdown',e=>{running=true;run.setPointerCapture(e.poin
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])run.addEventListener(ev,()=>{running=false});
 interact.onclick=()=>{if(api&&state&&!world?.voiceTiming?.()?.busy&&api.observe(state)){audio('step',.12,500);hud();}};
 addEventListener('basgiath-3d-lost',e=>{if(active&&e.detail==='trilla'){setMode('error','Se perdió el contexto gráfico. Reintentá en modo compatible.');window.BasgiathCompat?.error('Se perdió el contexto 3D',null,7);}});
-retry.onclick=()=>{if(world){world.dispose();world=null;}load();};
+retry.onclick=()=>window.BasgiathCompat?.retry(false);
 end.onclick=()=>{if(!sent){sent=Flow.go(9,'flash');}};
 addEventListener('blur',resetInput);document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)resetInput();});
 E.Scenes[7]={canvas:true,enter,leave,draw,update,kd,ku};

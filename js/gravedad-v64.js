@@ -116,12 +116,8 @@ window.__basgiathGravedadAudio={status:audio.status,setVoiceActive:audio.setVoic
 function sfx(k,...a){try{Aud.play(k,...a)}catch(_){}}
 function pause(v){paused=v;section.classList.toggle('paused',v);motion.setAttribute('aria-pressed',String(v));motion.textContent=v?'Reanudar ambiente':'Pausar ambiente'}
 motion.onclick=()=>pause(!paused);
-async function ensure(k){
- const p=pictures[k];
- if(!p.img.hasAttribute('src')){p.src.srcset=A+k+'_mobile.webp?v=64';p.img.src=A+k+'_pc.webp?v=64'}
- try{await p.img.decode();return true}catch(_){return p.img.complete&&p.img.naturalWidth>0}
-}
-const loadImg=async n=>{const im=new Image();im.src=A+n;await im.decode();return im};
+async function ensure(k){return window.BasgiathCompat.picture(pictures[k],A+k+'_pc.webp?v=64',A+k+'_mobile.webp?v=64')}
+const loadImg=n=>window.BasgiathCompat.loadImage(A+n);
 async function loadLayer(mode){
  if(!loaded[mode]){
   loaded[mode]=Promise.all([loadImg('8_clean_'+mode+'.webp'),...rocks[mode].map(r=>loadImg(r.file))]).then(([base,...ims])=>({base,ims})).catch(e=>{delete loaded[mode];throw e});
@@ -245,7 +241,8 @@ async function startGame(n){
  track.setAttribute('aria-label',n===1?'Rocas liberadas':'Descenso');
  locked=false;updateGame();hold.focus({preventScroll:true});raf=requestAnimationFrame(frame);
 }
-function frame(t){
+function frame(t){try{frame685(t)}catch(err){cancelAnimationFrame(raf);window.BasgiathCompat.error('Error gráfico en la escena',err,17)}}
+function frame685(t){
  if(!active||!phase)return;
  let dt=last?Math.min(.05,(t-last)/1000):0;last=t;
  if(document.hidden||layerLoading){release();dt=0}
@@ -323,12 +320,12 @@ function enter(){
  next.onclick=advance;next.disabled=false;for(const p of Object.values(pictures))p.pic.classList.remove('visible');
  pause(reduced.matches);audio.enter();show(0);
  // Prefetch the visual sequence; especially 5B and 7/8 for direct cuts.
- for(const k of Object.keys(pictures))ensure(k);
+ if(!window.BasgiathCompat?.low)for(const k of Object.keys(pictures))ensure(k);
  loadLayer(currentMode()).catch(()=>{});
  window.addEventListener('keydown',key);window.addEventListener('keyup',keyup);window.addEventListener('blur',release);window.addEventListener('resize',resize);document.addEventListener('visibilitychange',release);
 }
 function leave(){
- token++;active=false;locked=false;phase=0;release();cancelAnimationFrame(raf);stopTyping();hideLayer();audio.leave();section.hidden=true;
+ token++;active=false;locked=false;phase=0;release();cancelAnimationFrame(raf);stopTyping();hideLayer();for(const k of Object.keys(loaded))delete loaded[k];canvas.width=1;canvas.height=1;audio.leave();section.hidden=true;window.BasgiathCompat.releasePictures(pictures);
  window.removeEventListener('keydown',key);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',release);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',release);
 }
 E.Scenes[ID]={canvas:false,enter,leave};

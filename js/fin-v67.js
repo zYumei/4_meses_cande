@@ -24,7 +24,7 @@ function clearTimers(){for(const t of timers)clearTimeout(t);timers.clear()}
 function path(s,m=mode()){return ROOT+s+'-'+m+'.webp'}
 function preload(s,m=mode()){
  const url=path(s,m);if(cache.has(url))return cache.get(url);
- const promise=new Promise((res,rej)=>{let i=new Image();i.onload=()=>res(url);i.onerror=()=>{cache.delete(url);rej(Error('No se pudo cargar '+url))};i.src=url;});
+ const promise=window.BasgiathCompat.loadImage(url).then(()=>url);promise.catch(()=>{if(cache.get(url)===promise)cache.delete(url)});
  cache.set(url,promise);return promise;
 }
 function prefetch(){for(const s of shots.slice(index(shot)+1,index(shot)+3))preload(s).catch(()=>{});}
@@ -139,7 +139,7 @@ async function enter(){
  window.addEventListener('keydown',key);window.addEventListener('resize',rotate);document.addEventListener('visibilitychange',visibility);document.querySelector('#mu')?.addEventListener('click',musicToggle);
  if(Aud.ctx?.state==='running')void sound();await show(0);
 }
-function leave(){active=false;serial++;stopTyping();clearTimers();stopAudio();el.hidden=true;end.hidden=true;document.body.classList.remove('basgiath67-ended');window.removeEventListener('keydown',key);window.removeEventListener('resize',rotate);document.removeEventListener('visibilitychange',visibility);document.querySelector('#mu')?.removeEventListener('click',musicToggle);busy=false;finished=false;finishStarted=false}
+function leave(){active=false;serial++;stopTyping();clearTimers();stopAudio();el.hidden=true;cache.clear();for(const im of bg)im.removeAttribute('src');end.hidden=true;document.body.classList.remove('basgiath67-ended');window.removeEventListener('keydown',key);window.removeEventListener('resize',rotate);document.removeEventListener('visibilitychange',visibility);document.querySelector('#mu')?.removeEventListener('click',musicToggle);busy=false;finished=false;finishStarted=false}
 next.onclick=advance;unlock.onclick=()=>void sound();err.querySelector('button').onclick=()=>void show(requested,true);
 E.Scenes[ID]={canvas:false,enter,leave};UI.ACTS[ID]='Acto IV · Lo que viene después';UI.TITLES[ID]='Fin del primer año';
 window.addEventListener('basgiath:escena7-completa',()=>{if(Flow.cur()!==19)return;const go=()=>{if(Flow.cur()===19&&!Flow.go(ID,'black'))setTimeout(go,100)};go()});

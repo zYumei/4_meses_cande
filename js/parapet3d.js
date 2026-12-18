@@ -16,7 +16,20 @@
   const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const norm = (a) => { const l=Math.hypot(a[0],a[1],a[2])||1; return [a[0]/l,a[1]/l,a[2]/l]; };
 
-  let canvas, gl, program, active=false, raf=0, last=0, t=0, built=false;
+  let canvas, gl, program, active=false, raf=0, last=0, t=0, built=false,controlsBound=false,contextBound=false,firstFrame685=true;
+  const gpu={Texture:new Set(),Buffer:new Set(),Program:new Set(),Shader:new Set()},pendingImages=new Set();
+  function createGPU(kind,...args){const obj=gl['create'+kind](...args);if(!obj)throw new Error('No se pudo reservar memoria gráfica ('+kind+').');gpu[kind].add(obj);return obj;}
+  function disposeGPU(){
+    active=false;cancelAnimationFrame(raf);raf=0;
+    for(const cancel of [...pendingImages])cancel();
+    const context=gl;if(context){try{context.useProgram(null);context.bindBuffer(context.ARRAY_BUFFER,null);context.bindBuffer(context.ELEMENT_ARRAY_BUFFER,null);for(let i=0;i<5;i++){context.activeTexture(context.TEXTURE0+i);context.bindTexture(context.TEXTURE_2D,null)}}catch(_){}for(const kind of ['Texture','Buffer','Program','Shader'])for(const obj of gpu[kind])try{context['delete'+kind](obj)}catch(_){}}
+    for(const set of Object.values(gpu))set.clear();
+    if(canvas){canvas.width=1;canvas.height=1;}
+    gl=null;built=false;program=envProgram=rainProgram=null;envBuffer=rainBuffer=null;
+    envTexture=skyTexture=stoneTexture=meadowTexture=meadowDetailTexture=null;
+    staticBuffers={};staticCount=0;rainData=null;rainDrops=[];textureLoadPromises.length=0;
+    world={positions:[],normals:[],colors:[],emissive:[],meadowUvs:[],materials:[]};
+  }
   let staticCount=0, staticBuffers={}, rainProgram=null, rainAttrib={}, rainUniform={}, rainBuffer=null, rainCount=560, rainData=null, rainDrops=[];
   let u={}, a={}, projection=new Float32Array(16), view=new Float32Array(16), backgroundView=new Float32Array(16);
   let envProgram=null, envAttrib={}, envUniform={}, envBuffer=null, envTexture=null, skyTexture=null, stoneTexture=null, meadowTexture=null, meadowDetailTexture=null, envVertexCount=0;
@@ -237,7 +250,7 @@
     }
   `;
   function makeTexture(name,url,unit,repeat=false,flipY=true,useMipmaps=repeat){
-    const tex=gl.createTexture();
+    const tex=createGPU('Texture');
     gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([88,92,98,255]));
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -245,16 +258,20 @@
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     const promise=new Promise(resolve=>{
-      const img=new Image();
+      const img=new Image();const context=gl,token=enterToken;let done=false,timer=0,workCanvas=null;
+      const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);pendingImages.delete(cancel);img.onload=img.onerror=null;if(workCanvas){workCanvas.width=1;workCanvas.height=1;}resolve(ok);};
+      const cancel=()=>{finish(false);img.removeAttribute('src');};
+      pendingImages.add(cancel);timer=setTimeout(()=>{textureStatus[name]={ok:false,error:'Tiempo de espera agotado: '+url};cancel()},30000);
       img.onload=()=>{
+        if(done||gl!==context||token!==enterToken){cancel();return;}
         let width=img.naturalWidth||img.width,height=img.naturalHeight||img.height;
         try{
           // Algunos móviles exponen un MAX_TEXTURE_SIZE inferior al de escritorio.
           // Reducimos la imagen ANTES de subirla para evitar INVALID_VALUE/OUT_OF_MEMORY.
-          const cap=Math.max(256,Math.min(maxTextureSize,mobile?2048:4096));
+          const cap=Math.max(256,Math.min(maxTextureSize,window.BasgiathCompat?.low?1024:mobile?2048:4096));
           const scale=Math.min(1,cap/Math.max(width,height));
           width=Math.max(1,Math.round(width*scale));height=Math.max(1,Math.round(height*scale));
-          const canvas2d=document.createElement('canvas');canvas2d.width=width;canvas2d.height=height;
+          const canvas2d=workCanvas=document.createElement('canvas');canvas2d.width=width;canvas2d.height=height;
           const ctx=canvas2d.getContext('2d',{alpha:false});
           if(!ctx)throw new Error('No se pudo convertir la imagen '+name+' para WebGL.');
           ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,width,height);
@@ -296,9 +313,9 @@
         }catch(err){
           textureStatus[name]={ok:false,error:String(err?.message||err)};
           console.warn('No se pudo subir la textura '+name+':',err);
-        }finally{gl.activeTexture(gl.TEXTURE0);resolve(textureStatus[name]?.ok===true);}
+        }finally{try{context.activeTexture(context.TEXTURE0)}catch(_){}finish(textureStatus[name]?.ok===true);}
       };
-      img.onerror=()=>{textureStatus[name]={ok:false,error:'No se pudo descargar o decodificar '+url};console.warn(textureStatus[name].error);resolve(false);};
+      img.onerror=()=>{if(done)return;textureStatus[name]={ok:false,error:'No se pudo descargar o decodificar '+url};console.warn(textureStatus[name].error);finish(false);};
       img.decoding='async';img.src=url;
     });
     textureLoadPromises.push(promise);
@@ -310,7 +327,7 @@
     if(gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)<5)throw new Error('Este navegador no ofrece suficientes unidades de textura para cargar el paisaje del Parapeto.');
     anisotropyExt=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic')||gl.getExtension('MOZ_EXT_texture_filter_anisotropic');
     const vs=shader(gl.VERTEX_SHADER,envVertexSource),fs=shader(gl.FRAGMENT_SHADER,envFragmentSource);
-    envProgram=gl.createProgram();gl.attachShader(envProgram,vs);gl.attachShader(envProgram,fs);gl.linkProgram(envProgram);
+    envProgram=createGPU('Program');gl.attachShader(envProgram,vs);gl.attachShader(envProgram,fs);gl.linkProgram(envProgram);gl.deleteShader(vs);gl.deleteShader(fs);gpu.Shader.delete(vs);gpu.Shader.delete(fs);
     if(!gl.getProgramParameter(envProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(envProgram)||'No se pudo crear el fondo panorámico.');
     envAttrib.position=gl.getAttribLocation(envProgram,'aPosition');
     envUniform.texture=gl.getUniformLocation(envProgram,'uEnvironment');envUniform.sky=gl.getUniformLocation(envProgram,'uSky');envUniform.meadow=gl.getUniformLocation(envProgram,'uMeadow');envUniform.time=gl.getUniformLocation(envProgram,'uTime');envUniform.flash=gl.getUniformLocation(envProgram,'uFlash');
@@ -319,7 +336,7 @@
     // Un único cuadrilátero a pantalla completa. Cada píxel genera su propio
     // rayo de cámara, por lo que no hay triángulos panorámicos ni estiramiento.
     const quad=new Float32Array([-1,-1, 1,-1, 1,1, -1,-1, 1,1, -1,1]);
-    envVertexCount=6;envBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,quad,gl.STATIC_DRAW);
+    envVertexCount=6;envBuffer=createGPU('Buffer');gl.bindBuffer(gl.ARRAY_BUFFER,envBuffer);gl.bufferData(gl.ARRAY_BUFFER,quad,gl.STATIC_DRAW);
     envTexture=makeTexture('panorama','assets/parapet-environment-wrap.webp?v=20261207v21',gl.TEXTURE0,false,false,false);
     stoneTexture=makeTexture('piedra','assets/parapet-stone.webp?v=20261207v21',gl.TEXTURE1,true,true,true);
     meadowTexture=makeTexture('valle','assets/parapet-valley-v21.webp?v=20261207v21',gl.TEXTURE2,false,false,true);
@@ -328,15 +345,15 @@
   }
   function setupRain(){
     const vs=shader(gl.VERTEX_SHADER,rainVertexSource),fs=shader(gl.FRAGMENT_SHADER,rainFragmentSource);
-    rainProgram=gl.createProgram();gl.attachShader(rainProgram,vs);gl.attachShader(rainProgram,fs);gl.linkProgram(rainProgram);
+    rainProgram=createGPU('Program');gl.attachShader(rainProgram,vs);gl.attachShader(rainProgram,fs);gl.linkProgram(rainProgram);gl.deleteShader(vs);gl.deleteShader(fs);gpu.Shader.delete(vs);gpu.Shader.delete(fs);
     if(!gl.getProgramParameter(rainProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(rainProgram)||'No se pudo crear el sistema de lluvia.');
     rainAttrib.position=gl.getAttribLocation(rainProgram,'aPosition');rainAttrib.alpha=gl.getAttribLocation(rainProgram,'aAlpha');rainAttrib.uv=gl.getAttribLocation(rainProgram,'aUv');
     rainUniform.projection=gl.getUniformLocation(rainProgram,'uProjection');rainUniform.view=gl.getUniformLocation(rainProgram,'uView');
   }
   function shader(type,src){
     if(type===gl.FRAGMENT_SHADER){const hp=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);if(!hp||!hp.precision)src=src.replace(/precision highp float;/g,'precision mediump float;');}
-    const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
-    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const msg=gl.getShaderInfoLog(sh);gl.deleteShader(sh);throw new Error(msg||'No se pudo compilar el shader WebGL.');}
+    const sh=createGPU('Shader', type);gl.shaderSource(sh,src);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const msg=gl.getShaderInfoLog(sh);gl.deleteShader(sh);gpu.Shader.delete(sh);throw new Error(msg||'No se pudo compilar el shader WebGL.');}
     return sh;
   }
   function initGL(){
@@ -346,7 +363,7 @@
       ||canvas.getContext('experimental-webgl',{alpha:false,antialias:!window.BasgiathCompat?.low,depth:true});
     if(!gl)throw new Error('No necesitás instalar nada. Este navegador no pudo crear un contexto WebGL. Actualizá Chrome o Brave y el sistema del dispositivo; en una computadora, activá la aceleración por hardware. Si vuelve a ocurrir en el celular, puede ser una limitación de la GPU o de WebGL del dispositivo.');
     const vs=shader(gl.VERTEX_SHADER,vertexSource),fs=shader(gl.FRAGMENT_SHADER,fragmentSource);
-    program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+    program=createGPU('Program');gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);gpu.Shader.delete(vs);gpu.Shader.delete(fs);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||'No se pudo enlazar el renderizador WebGL.');
     gl.useProgram(program);
     a.position=gl.getAttribLocation(program,'aPosition');a.normal=gl.getAttribLocation(program,'aNormal');a.color=gl.getAttribLocation(program,'aColor');a.emissive=gl.getAttribLocation(program,'aEmissive');
@@ -355,7 +372,7 @@
     setupEnvironment();setupRain();
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(.035,.048,.066,1);
     resize();
-    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();active=false;showError(new Error('El navegador perdió el contexto gráfico. Cerrá otras pestañas con video o juegos y volvé a intentar.'));});
+    if(!contextBound){contextBound=true;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(active||enterPending)showError(new Error('El navegador perdió el contexto gráfico. Cerrá otras pestañas y reintentá.'));});}
   }
   function pushVertex(p,n,c,e=0,uv=[0,0],material=0){world.positions.push(...p);world.normals.push(...n);world.colors.push(...c);world.emissive.push(e);world.meadowUvs.push(...uv);world.materials.push(material);}
   function tri(a,b,c,n,col,e=0){pushVertex(a,n,col,e);pushVertex(b,n,col,e);pushVertex(c,n,col,e);}
@@ -514,7 +531,7 @@
     uploadWorld();
     buildRainData();
   }
-  function buffer(data,usage=gl.STATIC_DRAW){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,usage);return b;}
+  function buffer(data,usage=gl.STATIC_DRAW){const b=createGPU('Buffer');gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,usage);return b;}
   function uploadWorld(){
     staticCount=world.positions.length/3;
     staticBuffers.pos=buffer(new Float32Array(world.positions));
@@ -772,7 +789,7 @@
     $('#p3dHelpContinue').hidden=kind!=='help';$('#p3dContinue').hidden=kind!=='won';$('#p3dRetry').hidden=kind!=='error';
   }
   function showError(err){
-    console.error('Parapeto WebGL:',err);active=false;cancelAnimationFrame(raf);raf=0;
+    console.error('Parapeto WebGL:',err);enterToken++;enterPending=false;disposeGPU();window.BasgiathCompat?.error('No se pudo ejecutar el Parapeto',err,2);
     const loading=$('#p3dLoading');if(loading)loading.hidden=true;
     const panel=$('#p3dError');panel.hidden=false;
     panel.querySelector('[data-error]').textContent=err?.message||'No se pudo iniciar el entorno gráfico.';
@@ -824,18 +841,18 @@
   function frame(){
     if(!active){raf=0;return;}
     const now=performance.now(),dt=Math.min(.035,Math.max(.001,(now-last)/1000));last=now;
-    update(dt);
+    try{if(gl.isContextLost())throw new Error('Se perdió el contexto WebGL');update(dt);}catch(err){showError(err);return;}
     const falling=state==='falling',roll=falling?Math.sign(fallStart.dir)*clamp(fallTime*.62,0,.95):(Math.sin(t*2.1)*.012+gustDir*gustPower*.035+player.vx*.18);
     const yaw=lookYaw+player.vx*.045,pitch=falling?lookPitch-.2-fallTime*.38:lookPitch+gustPower*.014;
     const eye=[player.x,player.y,player.z];
-    try{render(eye,roll,yaw,pitch);}catch(err){showError(err);return;}
+    try{render(eye,roll,yaw,pitch);if(firstFrame685){firstFrame685=false;const code=gl.getError();if(code!==gl.NO_ERROR)throw new Error('El primer fotograma WebGL falló (código '+code+').')}}catch(err){showError(err);return;}
     raf=requestAnimationFrame(frame);
   }
   async function enter(){
     if(active||enterPending){console.warn('Se ignoró una segunda entrada al Parapeto para preservar la partida y sus texturas.');return;}
     const token=++enterToken;enterPending=true;
     try{
-      if(!built){initGL();buildWorld();bindControls();built=true;}
+      if(!built){for(const key of Object.keys(textureStatus))delete textureStatus[key];initGL();buildWorld();if(!controlsBound){bindControls();controlsBound=true;}built=true;}
       else{resize();}
       $('#parapetGame').classList.add('active');$('#parapetGame').setAttribute('aria-hidden','false');
       $('#p3dError').hidden=true;
@@ -850,10 +867,10 @@
       const required=['panorama','piedra','valle','cielo'].filter(name=>!textureStatus[name]?.ok);
       if(required.length)throw new Error('No se pudieron preparar estas texturas del Parapeto: '+required.join(', ')+'. Revisá la conexión y recargá la página.');
       if(failed.length)console.warn('Texturas opcionales con fallback:',failed);
-      syncModeButton();resetRun();active=true;last=performance.now();if(!raf)raf=requestAnimationFrame(frame);
+      syncModeButton();resetRun();firstFrame685=true;active=true;last=performance.now();if(!raf)raf=requestAnimationFrame(frame);
     }catch(err){if(token===enterToken)showError(err);return false;}
     finally{if(token===enterToken)enterPending=false;}
   }
-  function leave(){enterToken++;enterPending=false;active=false;state='paused';clearInput();$('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;const loading=$('#p3dLoading');if(loading)loading.hidden=true;}
+  function leave(){enterToken++;enterPending=false;active=false;state='paused';clearInput();disposeGPU();window.removeEventListener('deviceorientation',onDeviceOrientation,true);tiltEnabled=false;tiltCalibration=null;tiltAxis=0;clearTimeout(tiltCalibrationTimer);tiltCalibrationResolve?.(false);tiltCalibrationResolve=null;$('#p3dOverlay').hidden=true;$('#p3dError').hidden=true;const loading=$('#p3dLoading');if(loading)loading.hidden=true;}
   const api={enter,leave,enableTilt,get diagnostics(){return{maxTextureSize,textureStatus,active,enterPending,tiltEnabled,tiltCalibration,tiltAxis,tiltCalibrationSamples:tiltCalibrationSamples.length}}};window.Parapet3D=api;window.Parapet3DReady=Promise.resolve(api);
 })();

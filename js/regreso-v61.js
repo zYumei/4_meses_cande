@@ -186,11 +186,7 @@ motion.onclick=()=>pause(!paused);
 function stopTyping(){clearInterval(typing);typing=0;}
 function finishText(){stopTyping();if(nodes[current])line.textContent=nodes[current].text;}
 function enable(on){next.disabled=!on;for(const b of choices.children)b.disabled=!on;}
-async function ensure(key){
- const {src,img}=pictures[key];
- if(!img.hasAttribute('src')){src.srcset=A+key+'_mobile.webp?v=6110';img.src=A+key+'_pc.webp?v=6110';}
- try{await img.decode();return true;}catch(_){return img.complete&&img.naturalWidth>0;}
-}
+async function ensure(key){return window.BasgiathCompat.picture(pictures[key],A+key+'_pc.webp?v=6110',A+key+'_mobile.webp?v=6110')}
 function applyShot(key){
  shot=key;section.dataset.shot=key;
  for(const k of shots)pictures[k].pic.classList.toggle('visible',k===key);
@@ -243,7 +239,8 @@ function keyboard(e){
  if(/^[12]$/.test(e.key)&&choices.children.length){e.preventDefault();choices.children[+e.key-1]?.click();}
 }
 function pointer(e){if(!active||paused||e.pointerType==='touch')return;tx=(e.clientX/innerWidth-.5)*8;ty=(e.clientY/innerHeight-.5)*5;}
-function frame(t){
+function frame(t){try{frame685(t)}catch(err){cancelAnimationFrame(raf);window.BasgiathCompat.error('Error gráfico en la escena',err,14)}}
+function frame685(t){
  if(!active)return;raf=requestAnimationFrame(frame);
  const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
  if(document.hidden||paused||reduced.matches)return;
@@ -260,12 +257,12 @@ function enter(){
  rAudio.enter();
  show('arrival');
  // precarga únicamente al entrar a esta escena, no durante la Trilla.
- for(const key of shots.slice(1))ensure(key);
+ if(!window.BasgiathCompat?.low)for(const key of shots.slice(1))ensure(key);
  raf=requestAnimationFrame(frame);
  window.addEventListener('keydown',keyboard);window.addEventListener('pointermove',pointer,{passive:true});
 }
 function leave(){
- serial++;active=false;locked=false;stopTyping();cancelAnimationFrame(raf);rAudio.leave();section.hidden=true;
+ serial++;active=false;locked=false;stopTyping();cancelAnimationFrame(raf);rAudio.leave();section.hidden=true;window.BasgiathCompat.releasePictures(pictures);for(const im of section.querySelectorAll('[data-asset]'))im.removeAttribute('src');loaded=false;
  window.removeEventListener('keydown',keyboard);window.removeEventListener('pointermove',pointer);try{Aud.setWind(0)}catch(_){}
 }
 E.Scenes[ID]={canvas:false,enter,leave};

@@ -2,8 +2,8 @@
 const E=(()=>{
 const {clamp,lerp,ease}=G,$=s=>document.querySelector(s);
 const e={cv:null,x:null,W:1,H:1,k:1,vw:1920,vh:1080,dpr:1,portrait:false,cam:{x:960,y:540,z:1,shx:0,shy:0},T:0,t:0,dt:.016,q:1,parts:[],cur:null,Scenes:{},running:false,slow:0,frames:0};
-e.init=()=>{e.cv=$('#cv');e.x=e.cv.getContext('2d');e.resize();addEventListener('resize',e.resize);requestAnimationFrame(loop)};
-e.resize=()=>{const dprMax=Math.min(e.q<.8?1:1.6,window.BasgiathCompat?.dpr2d||1.6);e.dpr=Math.min(devicePixelRatio||1,dprMax);e.W=e.cv.width=Math.round(innerWidth*e.dpr);e.H=e.cv.height=Math.round(innerHeight*e.dpr);e.k=e.H/e.vh;e.vw=e.W/e.k;e.portrait=innerWidth<innerHeight*.9;e.cv.style.width=innerWidth+'px';e.cv.style.height=innerHeight+'px'};
+e.init=()=>{e.cv=$('#cv');try{e.x=e.cv.getContext('2d')}catch(err){console.warn('Canvas 2D no disponible',err)}e.resize();addEventListener('resize',e.resize);e.cv.addEventListener('contextlost',ev=>{ev.preventDefault();if(e.cur?.canvas)window.BasgiathCompat?.error('Se perdió el lienzo gráfico',null,Flow.cur())});requestAnimationFrame(loop)};
+e.resize=()=>{if(!e.cv)return;const dprMax=Math.min(e.q<.8?1:1.6,window.BasgiathCompat?.dpr2d||1.6);e.dpr=Math.min(devicePixelRatio||1,dprMax);e.W=Math.max(1,Math.round(innerWidth*e.dpr));e.H=Math.max(1,Math.round(innerHeight*e.dpr));if(e.cur?.canvas){if(e.cv.width!==e.W)e.cv.width=e.W;if(e.cv.height!==e.H)e.cv.height=e.H}else{e.cv.width=1;e.cv.height=1;vig=null;}e.k=e.H/e.vh;e.vw=e.W/e.k;e.portrait=innerWidth<innerHeight*.9;e.cv.style.width=innerWidth+'px';e.cv.style.height=innerHeight+'px'};
 // transformaciones de cámara (mundo lógico: alto 1080)
 e.tf=(px=1,py=px)=>{const{cam,k,W,H}=e,z=cam.z*k;e.x.setTransform(z,0,0,z,W/2-(cam.x*px-cam.shx)*z,H/2-(cam.y*py-cam.shy)*z)};
 e.tfScreen=()=>e.x.setTransform(e.k,0,0,e.k,0,0);
@@ -63,20 +63,39 @@ const MOOD={1:'mist',2:'danger',3:'mist',4:'hard',5:'hard',6:'hard',7:'major',8:
 const WIND={1:.2,2:.7,3:.35,4:.12,5:.18,6:.45,7:.4,8:.3,9:.05,10:.04,11:.5,12:.58,13:.18};
 function show(n){const dom=DOMS[n];['#s1','#s9','#s10','#s12'].forEach(id=>$(id).classList.toggle('on',id===dom));$('#s9').classList.toggle('broke',false);$('#cv').style.visibility=(n===1||n===12||n===2)?'hidden':'visible';$('#parapetGame').classList.toggle('active',n===2);
  $('#hud').classList.toggle('off',n===1||n===10||n===12||n===2);document.body.dataset.s=n}
-f.go=(n,tr='black',after)=>{if(busy)return false;
- // El Parapeto es una escena de entrada de una sola vez por recorrido. Un callback
- // tardío de la escena del patio no puede devolver al jugador a la panorámica.
- if(n===12){if(cur!==1||parapetIntroConsumed){console.warn('Se bloqueó una reapertura no solicitada de la introducción del Parapeto.',{from:cur,consumed:parapetIntroConsumed});return false;}parapetIntroConsumed=true;}
+function report(n,err){console.error('Error en escena '+n,err);window.BasgiathCompat?.error('No se pudo iniciar la escena '+n,err,n)}
+function enter(n){
+ cur=n;const s=E.Scenes[n];E.cur=s||null;
+ window.BasgiathCompat?.dismiss?.();window.BasgiathProgress?.save(n);
+ show(n);E.parts.length=0;E.resize();
+ try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0)}catch(err){console.warn('Audio de escena no disponible:',err)}
+ UI.chapter(n);
+ if(s){s.t=0;s.done=false;s.failed681=false;const result=s.enter?.();if(result?.then)result.catch(err=>{if(cur===n&&E.cur===s)report(n,err)})}
+}
+f.go=(n,tr='black',after)=>{
+ if(busy||!E.Scenes[n])return false;
+ // La introducción del Parapeto solo pertenece a la primera entrada.
+ if(n===12){if(cur!==1||parapetIntroConsumed){console.warn('Se bloqueó una reapertura no solicitada de la introducción del Parapeto.',{from:cur,consumed:parapetIntroConsumed});return false;}parapetIntroConsumed=true}
  if(n===1)parapetIntroConsumed=false;
- Voces68.stop();busy=1;const v=$('#veil');UI.hideNext();UI.hideSkip();UI.hold('',0);UI.acts(null);UI.prompt('');UI.hideQuote();
- const dur={black:1100,fog:1500,flash:900,smoke:1400,white:1400}[tr]||1100;v.className='';void v.offsetWidth;v.className='v-'+tr+' go';v.style.setProperty('--d',dur+'ms');
- setTimeout(()=>{const old=E.Scenes[cur];if(old&&old.leave)old.leave();cur=n;show(n);E.parts.length=0;const s=E.Scenes[n];E.cur=s||null;
-  // El audio nunca debe poder interrumpir el flujo de escenas (p. ej. la intro 12).
-  try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0);}catch(err){console.warn('Audio de escena no disponible:',err)}
-  UI.chapter(n);
-  try{if(s){s.t=0;s.done=false;s.failed681=false;if(s.enter)s.enter();}}catch(err){console.error('No se pudo iniciar la escena '+n,err);window.BasgiathCompat?.error('No se pudo iniciar la escena '+n,err,n)}
-  if(after)after();
-  setTimeout(()=>{v.className='v-'+tr+' out';setTimeout(()=>{v.className='';busy=0},dur)},60)},dur*.52);return true};
+ const v=$('#veil'),dur={black:1100,fog:1500,flash:900,smoke:1400,white:1400}[tr]||1100;
+ busy=1;
+ let watchdog;
+ const release=()=>{clearTimeout(watchdog);v.className='';busy=0};
+ watchdog=setTimeout(()=>{if(busy){release();console.warn('Se liberó un fundido bloqueado')}},dur*3+1000);
+ try{
+  try{Voces68.stop()}catch(err){console.warn(err)}
+  UI.hideNext();UI.hideSkip();UI.hold('',0);UI.acts(null);UI.prompt('');UI.hideQuote();
+  v.className='';void v.offsetWidth;v.className='v-'+tr+' go';v.style.setProperty('--d',dur+'ms');
+  setTimeout(()=>{
+   try{
+    const old=E.Scenes[cur];try{old?.leave?.()}catch(err){console.warn('Error al liberar escena anterior',err)}
+    enter(n);if(after)after();
+   }catch(err){report(n,err)}
+   finally{setTimeout(()=>{v.className='v-'+tr+' out';setTimeout(release,dur)},60)}
+  },dur*.52);
+ }catch(err){release();report(cur||n,err);return false}
+ return true
+};
 f.busy=()=>busy;
-f.first=(n)=>{Voces68.stop();if(n===12)parapetIntroConsumed=true;if(n===1)parapetIntroConsumed=false;cur=n;show(n);const s=E.Scenes[n];E.cur=s||null;try{Aud.setMood(MOOD[n]||'mist');Aud.setWind(Number.isFinite(WIND[n])?WIND[n]:0)}catch(err){console.warn('Audio de escena no disponible:',err)}UI.chapter(n);if(s){s.t=0;s.done=false;s.failed681=false;try{if(s.enter)s.enter()}catch(err){console.error('No se pudo iniciar la escena '+n,err);window.BasgiathCompat?.error('No se pudo iniciar la escena '+n,err,n)}}};
+f.first=n=>{try{Voces68.stop()}catch(err){console.warn(err)};parapetIntroConsumed=n!==1;try{enter(n)}catch(err){report(n,err)}};
 return f})();

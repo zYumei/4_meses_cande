@@ -19,6 +19,8 @@ const ground=(x,z)=>{
  +bank*(.36*Math.sin(x*.25+z*.08)+.27*Math.cos(z*.19-x*.21)+.095*Math.sin(x*1.3+z*.83));
 };
 const loader=new GLTFLoader(),tl=new T.TextureLoader();
+const ownedTextures685=new Set(),loadTexture685=tl.load.bind(tl);
+tl.load=(...args)=>{const t=loadTexture685(...args);ownedTextures685.add(t);return t;};
 function map(name,r=1,s=r,srgb=true){let t=tl.load(BASE+name);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(r,s);t.anisotropy=4;if(srgb)t.colorSpace=T.SRGBColorSpace;return t;}
 function std(c,tex){return new T.MeshStandardMaterial({color:c,map:tex||null,roughness:.89});}
 function obj(g,m,x,y,z){let o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o;}
@@ -519,6 +521,7 @@ function contact(scene,x,z,width,length,opacity){
 export async function createPresentation(onStatus){
  poseCache.clear();materialCache.clear();cliffMaterialCache.clear();clothingCache.clear();contactTex=null;uniformWeave=null;
  const renderer=new T.WebGLRenderer({antialias:!(globalThis.BasgiathCompat?.low),alpha:false,powerPreference:globalThis.BasgiathCompat?.mobile?'default':'high-performance'});
+ if(renderer.debug)renderer.debug.onShaderError=(gl,program)=>{throw new Error('No se pudo compilar un material gráfico: '+(gl.getProgramInfoLog(program)||'shader incompatible').slice(0,140))};
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  const canvas=renderer.domElement;let disposed681=false;canvas.addEventListener?.('webglcontextlost',e=>{if(disposed681)return;e.preventDefault();globalThis.dispatchEvent(new CustomEvent('basgiath-3d-lost',{detail:'presentacion'}))});canvas.id='presentation3dCanvas';canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:none;';
@@ -532,9 +535,23 @@ export async function createPresentation(onStatus){
  Object.assign(sun.shadow.camera,{left:-23,right:23,top:28,bottom:-28,near:1,far:135});sun.shadow.camera.updateProjectionMatrix();
  sun.shadow.normalBias=.022;sun.shadow.bias=-.00008;sun.shadow.radius=2.5;scene.add(sun,sun.target);
  const fill=new T.DirectionalLight(0xa4bddf,.22);fill.position.set(40,25,20);scene.add(fill);
+ function dispose(){
+ if(disposed681)return;disposed681=true;
+  canvas.remove();const geometries=new Set(),materials=new Set(),textures=new Set();
+  scene.traverse(o=>{if(o.skeleton)o.skeleton.dispose?.();if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:o.material?[o.material]:[])){materials.add(m);for(const val of Object.values(m))if(val?.isTexture)textures.add(val);if(m.uniforms)for(const u of Object.values(m.uniforms))if(u?.value?.isTexture)textures.add(u.value);}});
+  if(scene.environment?.isTexture)textures.add(scene.environment);if(contactTex)textures.add(contactTex);if(uniformWeave?.isTexture)textures.add(uniformWeave);for(const t of ownedTextures685)textures.add(t);ownedTextures685.clear();
+  for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const tex of textures)tex.dispose();
+  poseCache.clear();materialCache.clear();cliffMaterialCache.clear();clothingCache.clear();contactTex=null;uniformWeave=null;sun.shadow.map?.dispose();sun.shadow.mapPass?.dispose();scene.clear();renderer.renderLists?.dispose();renderer.dispose();renderer.forceContextLoss();
+ }
+ const manager=T.DefaultLoadingManager,orig={start:manager.itemStart,end:manager.itemEnd,error:manager.itemError};
+ let pending=0,completed=0,failures=[],tracking=true;
+ const restore=()=>{if(tracking){tracking=false;manager.itemStart=orig.start;manager.itemEnd=orig.end;manager.itemError=orig.error;}};
+ manager.itemStart=function(url){pending++;return orig.start.call(this,url)};
+ manager.itemEnd=function(url){pending=Math.max(0,pending-1);completed++;onStatus('Preparando recursos · '+completed+' cargados');return orig.end.call(this,url)};
+ manager.itemError=function(url){failures.push(url);return orig.error.call(this,url)};
+ try{
  addGround(scene);terrainMountain(scene);let water=waterfall(scene);
  onStatus('Cargando los dragones y cadetes…');
- try{
 
  const rockNames=['granite','cliff','formation','spire','sharp','ledge03','ledge12','ledgeMid','cliffMid','boulder','scatter'];
  onStatus('Cargando las rocas de la versión local…');
@@ -601,6 +618,11 @@ export async function createPresentation(onStatus){
 
  onStatus('Preparando las animaciones de los cadetes…');
  const cadets=Array.from({length:6},(_,i)=>cadet(scene,i%2?girl:male,hum,i,talking,i%2===1));
+ const deadline=Date.now()+45000;while(pending>0&&Date.now()<deadline)await new Promise(r=>setTimeout(r,40));
+ if(pending>0)throw new Error('La carga de texturas de la Presentación no terminó.');
+ const missing=failures.filter(url=>!/(?:valley-reconstructed-1k\.hdr|Talking\.fbx)(?:\?|$)/i.test(url));
+ if(missing.length)throw new Error('Recursos gráficos no disponibles: '+missing.slice(0,3).join(', '));
+ restore();
  let width=0,height=0,quality=globalThis.BasgiathCompat?.initial3d||1,frames=0,total=0,t=0,goodWindows=0;
  function resize(){let w=innerWidth,h=innerHeight;if(w===width&&h===height)return;width=w;height=h;renderer.setPixelRatio(Math.min(devicePixelRatio||1,globalThis.BasgiathCompat?.dpr3d||2,mobile()?1.4:1.8)*quality);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=mobile()?76:62;camera.updateProjectionMatrix();}
  function update(dt,time){
@@ -625,14 +647,7 @@ export async function createPresentation(onStatus){
   }
  }
  function show(){canvas.style.display='block';resize();update(0,0);}
- function dispose(){
- disposed681=true;
-  canvas.remove();const geometries=new Set(),materials=new Set(),textures=new Set();
-  scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:o.material?[o.material]:[])){materials.add(m);for(const val of Object.values(m))if(val?.isTexture)textures.add(val);if(m.uniforms)for(const u of Object.values(m.uniforms))if(u?.value?.isTexture)textures.add(u.value);}});
-  if(scene.environment?.isTexture)textures.add(scene.environment);if(contactTex)textures.add(contactTex);
-  for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const tex of textures)tex.dispose();
-  poseCache.clear();materialCache.clear();cliffMaterialCache.clear();clothingCache.clear();contactTex=null;uniformWeave=null;renderer.dispose();renderer.forceContextLoss();
- }
+
  return {show,update,dispose,hide(){canvas.style.display='none'},duration:DURATION};
- }catch(e){canvas.remove();renderer.dispose();throw e;}
+ }catch(e){restore();dispose();throw e;}
 }

@@ -201,11 +201,7 @@ function key(e){
  if(e.repeat||e.target.closest('button,input,a'))return;
  if(e.key==='Enter'||e.code==='Space'){e.preventDefault();advance()}
 }
-async function ensure(k){
- const {src,img}=pictures[k];
- if(!img.hasAttribute('src')){src.srcset=A+k+'_mobile.webp?v=6310';img.src=A+k+'_pc.webp?v=6310'}
- try{await img.decode();return true}catch(_){return img.complete&&img.naturalWidth>0}
-}
+async function ensure(k){return window.BasgiathCompat.picture(pictures[k],A+k+'_pc.webp?v=6310',A+k+'_mobile.webp?v=6310')}
 function stopTyping(){clearInterval(typing);typing=0}
 function reveal(){stopTyping();if(lines[index])line.textContent=lines[index][2]}
 async function show(i){
@@ -271,10 +267,10 @@ next.onclick=advance;
 function enter(){
  if(active)leave();active=true;token++;index=-1;shot='';carry=0;retryUntil=0;locked=finished=false;section.hidden=false;section.classList.remove('ending','bond','cinema','descending','training','sensing');dip.classList.add('dark');next.onclick=advance;next.disabled=false;stopGame();
  for(const p of Object.values(pictures))p.pic.classList.remove('visible');
- pause(reduced.matches);audio.enter();show(0);for(const k of Object.keys(pictures))ensure(k);
+ pause(reduced.matches);audio.enter();show(0);if(!window.BasgiathCompat?.low)for(const k of Object.keys(pictures))ensure(k);
  window.addEventListener('keydown',key);window.addEventListener('keyup',keyup);window.addEventListener('blur',release);document.addEventListener('visibilitychange',release);
 }
-function leave(){token++;active=false;locked=false;stopTyping();stopGame();audio.leave();section.hidden=true;window.removeEventListener('keydown',key);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',release);document.removeEventListener('visibilitychange',release)}
+function leave(){token++;active=false;locked=false;stopTyping();stopGame();audio.leave();section.hidden=true;window.BasgiathCompat.releasePictures(pictures);window.removeEventListener('keydown',key);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',release);document.removeEventListener('visibilitychange',release)}
 E.Scenes[ID]={canvas:false,enter,leave};
 window.__basgiathFormacion={status:()=>({active,shot,index,phase,energy,stable,focus,held,finished,locked,audio:audio.status()})};
 })();
