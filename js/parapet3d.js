@@ -32,6 +32,9 @@
   const startZ=9,endZ=-124,totalDistance=startZ-endZ;
   let world={positions:[],normals:[],colors:[],emissive:[],meadowUvs:[],materials:[]};
   let mobile=innerWidth<700;
+  // v68.4: tolerancia mínima, solo para control móvil. La anchura
+  // del puente y el límite original del teclado se conservan.
+  const fallLimit=()=>mobile ? .58 : .56;
 
   const vertexSource=`
     attribute vec3 aPosition;
@@ -621,8 +624,10 @@
   }
   function progressUI(){
     const p=clamp(progress,0,1);$('#p3dProgress').style.width=(p*100)+'%';$('#p3dProgressPct').textContent=Math.round(p*100)+'%';
-    $('#p3dBalanceNeedle').style.left=(clamp((player.x+.62)/1.24,0,1)*100)+'%';
-    $('#p3dBalance').classList.toggle('danger',Math.abs(player.x)>.82);
+    const edge=fallLimit();
+    $('#p3dBalanceNeedle').style.left=(clamp((player.x+edge)/(2*edge),0,1)*100)+'%';
+    // El aviso debe verse antes de caer, no después de superar el borde.
+    $('#p3dBalance').classList.toggle('danger',Math.abs(player.x)>edge*.76);
     $('#p3dStatus').textContent=state==='falling'?'PERDIENDO EL EQUILIBRIO':gustPower>.35?'RÁFAGA DE VIENTO':'MANTENÉ EL EQUILIBRIO';
   }
   function playSound(name,...args){try{window.ParapetSound?.(name,...args)}catch(_){}}
@@ -678,11 +683,11 @@
       }
     }else neutralFrames=0;
     // Zona muerta más amplia alrededor del vertical real: evita inclinaciones fantasma.
-    const dead=5.2,span=24.0;
+    const dead=5.8,span=26.0;
     let target=0;
     if(Math.abs(delta)>dead)target=Math.sign(delta)*clamp((Math.abs(delta)-dead)/span,0,1);
     // Al volver al centro, recentra con más decisión.
-    const smoothing=target===0?.34:.18;
+    const smoothing=target===0?.38:.17;
     tiltAxis+=(target-tiltAxis)*smoothing;
     if(Math.abs(tiltAxis)<.012)tiltAxis=0;
   }
@@ -750,7 +755,7 @@
       swipe.x=e.clientX;swipe.y=e.clientY;
       if(lookDrag){lookYaw=clamp(lookYaw-dx*.004,-3.05,3.05);lookPitch=clamp(lookPitch-dy*.004,-.82,.48);}
       else if(tiltEnabled){lookYaw=clamp(lookYaw-dx*.004,-3.05,3.05);lookPitch=clamp(lookPitch-dy*.002,-.82,.35);swipe.axis=0;}
-      else {swipe.axis=clamp((e.clientX-swipe.startX)/75,-1,1);lookPitch=clamp(lookPitch-dy*.002,-.82,.35);}
+      else {swipe.axis=clamp((e.clientX-swipe.startX)/(mobile?82:75),-1,1);lookPitch=clamp(lookPitch-dy*.002,-.82,.35);}
     });
     ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>{swipe.active=false;swipe.axis=0;lookDrag=false}));
     canvas.addEventListener('contextmenu',e=>e.preventDefault());
@@ -793,15 +798,15 @@
       if(gustTimer<=0){gustTimer=Math.max(2.1,rand(3.4,6)-progress*1.3);gustPower=rand(.46,.72)*(.8+progress*.85);gustDir=Math.random()<.5?-1:1;gustLife=rand(1.45,2.35)+progress*.35;playSound('gust',.16,2,.3+gustPower*.25);}
       gustLife-=dt;if(gustLife<=0)gustPower=Math.max(0,gustPower-dt*.55);
       const steer=(input.right?1:0)-(input.left?1:0)+(tiltEnabled?tiltAxis:0)+swipe.axis;
-      const windForce=gustDir*gustPower*(1.18+progress*.95);
-      player.vx+=(steer*6.1+windForce)*dt;player.vx*=Math.exp(-2.55*dt);player.x+=player.vx*dt;
+      const windForce=gustDir*gustPower*(1.18+progress*.95)*(mobile ? .94 : 1);
+      player.vx+=(steer*6.1+windForce)*dt;player.vx*=Math.exp(-(mobile?2.68:2.55)*dt);player.x+=player.vx*dt;
       const forward=(input.forward?1:0)-(input.back?1:0);
       if(forward>0){player.z-=4.7*dt;walkTime+=dt*8.7;const step=Math.floor(walkTime/1.08);if(step!==lastFootstep){lastFootstep=step;playSound('step',.12,260)}}
       else if(forward<0){player.z+=1.45*dt;walkTime+=dt*3.6;}
       progress=clamp((startZ-player.z)/totalDistance,0,1);
       if(progress>checkpointProgress+.32&&progress<.99){checkpointProgress=Math.min(.66,checkpointProgress+.33);checkpointZ=player.z;$('#p3dCheckpoint').classList.add('visible');setTimeout(()=>$('#p3dCheckpoint').classList.remove('visible'),1700);playSound('chime',.8)}
       player.y=1.72+(forward?Math.sin(walkTime)*.045:Math.sin(t*1.15)*.012);
-      if(Math.abs(player.x)>.56)beginFall();
+      if(Math.abs(player.x)>fallLimit())beginFall();
       if(player.z<=endZ){state='won';clearInput();showOverlay('won','Has llegado al otro lado','El puente quedó atrás. Cande alcanzó la fortaleza. El siguiente desafío la espera al otro lado de estas puertas.');}
     } else if(state==='falling'){
       fallTime+=dt;const f=fallTime,dir=fallStart.dir;
