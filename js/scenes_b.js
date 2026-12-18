@@ -90,6 +90,7 @@ const dodgeSuccess=new Image();dodgeSuccess.decoding='async';
 const receivedHit=new Image();receivedHit.decoding='async';
 const strikeSuccess=new Image();strikeSuccess.decoding='async';
 const helpRival=new Image();helpRival.decoding='async';
+const helpRivalWide=new Image();helpRivalWide.decoding='async';
 const loaded=img=>img.complete&&img.naturalWidth>0;
 let ph='intro',pt=0,introStep=0,rd=0,tries=0,anim='',at=0,shake=0,flash=0,done=0,ambientAt=2.1,ambientIndex=0;
 const introDialogue=[
@@ -106,6 +107,7 @@ function showIntro(i){
  else{ph='call';UI.next('Acercarme al círculo',beginBout)}
 }
 function enter(){if(!wide.getAttribute("src")){wide.src='assets/patio-entrenamiento-v24.webp';mobile.src='assets/patio-entrenamiento-movil-v24.webp';guard.src='assets/combate-guardia-v28.webp';blockSuccess.src='assets/combate-bloqueo-exitoso-v29.webp';guardMobile.src='assets/combate-guardia-movil-v32.webp';blockSuccessMobile.src='assets/combate-bloqueo-exitoso-movil-v32.webp';dodgeSuccess.src='assets/combate-esquive-v33.webp';receivedHit.src='assets/combate-golpe-recibido-v33.webp';strikeSuccess.src='assets/combate-contraataque-v34.webp';helpRival.src='assets/combate-ayudar-rival-v34.webp';}
+ prepareHelpRivalWide();
  ph='intro';pt=0;introStep=0;rd=0;tries=0;anim='';at=0;shake=0;flash=0;done=0;ambientAt=2.1;ambientIndex=0;
  cam.z=1;cam.x=960;cam.y=540;cam.shx=cam.shy=0;
  UI.acts(null);UI.hideNext();UI.hideSkip();showIntro(0);
@@ -180,12 +182,18 @@ function update(dt,t){
  if(ph!=='wind')document.querySelectorAll('#acts button').forEach(b=>b.classList.remove('want'));
  shake=Math.max(0,shake-dt*1.9);if(flash>0)flash=Math.max(0,flash-dt*.75);else if(flash<0)flash=Math.min(0,flash+dt*.75);
 }
+// Solo descargar la variante horizontal cuando la pantalla la necesita.
+function prepareHelpRivalWide(){
+ if(!E.portrait&&!helpRivalWide.getAttribute('src'))helpRivalWide.src='assets/combate-ayudar-rival-pc-v683.webp';
+}
 function drawBackground(x,W,H,t){
+ prepareHelpRivalWide();
  const inBout=ph!=='intro'&&ph!=='call';
  let img;
  if(inBout){
   const showBlockSuccess=ph==='res'&&anim==='block';
-  if(ph==='fin'&&loaded(helpRival))img=helpRival;
+  if(ph==='fin'&&!E.portrait&&loaded(helpRivalWide))img=helpRivalWide;
+  else if(ph==='fin'&&loaded(helpRival))img=helpRival;
   else if((ph==='res'||ph==='finishVoice')&&anim==='strike'&&loaded(strikeSuccess))img=strikeSuccess;
   else if(ph==='hit'&&loaded(receivedHit))img=receivedHit;
   else if(ph==='res'&&anim==='dodge'&&loaded(dodgeSuccess))img=dodgeSuccess;
@@ -210,7 +218,7 @@ function drawBackground(x,W,H,t){
  let sw,sh,sx,sy;
  if(srcAspect>aspect){sh=img.height;sw=sh*aspect;sx=(img.width-sw)*.5;sy=0}
  else{sw=img.width;sh=sw/aspect;sx=0;sy=(img.height-sh)*.5}
- const newCombatFrame=img===dodgeSuccess||img===receivedHit||img===strikeSuccess||img===helpRival;
+ const newCombatFrame=img===dodgeSuccess||img===receivedHit||img===strikeSuccess||img===helpRival||img===helpRivalWide;
  const zoom=newCombatFrame?1:!inBout?1.025+.018*(.5+.5*Math.sin(t*.13)):(E.portrait?1.015+.006*Math.sin(t*.18):1.045+.012*Math.sin(t*.18));
  sw/=zoom;sh/=zoom;
  const drift=inBout?0:E.portrait?Math.sin(t*.08)*img.width*.006:Math.sin(t*.06)*img.width*.003;
